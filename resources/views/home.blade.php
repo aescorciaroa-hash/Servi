@@ -11,15 +11,15 @@
 
     // Carrusel del hero: lugares emblemáticos de Yaguará
     $heroSlides = [
-        ['image' => 'images/hero_mirador_loma_panorama.png', 'alt' => 'Panorámica del Mirador Loma de San Pedro'],
-        ['image' => 'images/hero_cueva_rica.png', 'alt' => 'Pictografías prehistóricas de Cueva Rica'],
-        ['image' => 'images/hero_mural_yaguarasaurus.png', 'alt' => 'Mural fósil de Yaguarasaurus en Yaguará'],
-        ['image' => 'images/hero_muelle_puerto_yaguara.png', 'alt' => 'Muelle de Puerto Yaguará al atardecer'],
-        ['image' => 'images/hero_mural_tropical.png', 'alt' => 'Mural tropical de Yaguará con aves'],
-        ['image' => 'images/hero_mural_arte_local.png', 'alt' => 'Mural de arte local en una fachada de Yaguará'],
-        ['image' => 'images/hero_charco_el_polvo.png', 'alt' => 'Aguas turquesas y naturaleza en El Charco el Polvo'],
-        ['image' => 'images/hero_parque_angel_maria_paredes.png', 'alt' => 'Parque Ángel María Paredes al anochecer en Yaguará'],
-        ['image' => 'images/hero_pozas_turquesas.png', 'alt' => 'Pozas turquesas en la selva'],
+        ['image' => 'images/hero_mirador_loma_panorama.webp', 'alt' => 'Panorámica del Mirador Loma de San Pedro'],
+        ['image' => 'images/hero_cueva_rica.webp', 'alt' => 'Pictografías prehistóricas de Cueva Rica'],
+        ['image' => 'images/hero_mural_yaguarasaurus.webp', 'alt' => 'Mural fósil de Yaguarasaurus en Yaguará'],
+        ['image' => 'images/hero_muelle_puerto_yaguara.webp', 'alt' => 'Muelle de Puerto Yaguará al atardecer'],
+        ['image' => 'images/hero_mural_tropical.webp', 'alt' => 'Mural tropical de Yaguará con aves'],
+        ['image' => 'images/hero_mural_arte_local.webp', 'alt' => 'Mural de arte local en una fachada de Yaguará'],
+        ['image' => 'images/hero_charco_el_polvo.webp', 'alt' => 'Aguas turquesas y naturaleza en El Charco el Polvo'],
+        ['image' => 'images/hero_parque_angel_maria_paredes.webp', 'alt' => 'Parque Ángel María Paredes al anochecer en Yaguará'],
+        ['image' => 'images/hero_pozas_turquesas.webp', 'alt' => 'Pozas turquesas en la selva'],
     ];
     $heroOverlay = 'linear-gradient(90deg, #00060c 0%, #00060c 28%, rgba(0, 6, 12, 0.96) 36%, rgba(0, 6, 12, 0.78) 44%, rgba(0, 6, 12, 0.5) 52%, rgba(0, 6, 12, 0.22) 62%, rgba(0, 6, 12, 0) 74%), linear-gradient(0deg, rgba(0, 6, 12, 0.88) 0%, rgba(0, 6, 12, 0) 23%)';
     $heroSideMask = 'linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.22) 10%, rgba(0, 0, 0, 0.68) 24%, #000 42%)';
