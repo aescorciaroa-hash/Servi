@@ -6,9 +6,6 @@
     <body class="antialiased">
         @php($role = auth()->user()?->roleName())
 
-        {{-- El modal de login se mantiene en la raíz para sobreponerse a cualquier página --}}
-        <x-auth-modal />
-
         <div class="min-h-screen bg-[#0a0a0a]">
             <x-header />
 

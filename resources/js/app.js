@@ -2,7 +2,7 @@
 import Alpine from 'alpinejs';
 
 import registerStores from './servigo/stores';
-import { siteHeader, locationSelector, authModal, cartDrawer, facturaCard, startInactivityLock } from './servigo/layout';
+import { siteHeader, locationSelector, cartDrawer, facturaCard, startInactivityLock } from './servigo/layout';
 import chatBubble from './servigo/chat-bubble';
 import promotionCheckout from './servigo/promotion-checkout';
 import directory from './servigo/directory';
@@ -21,7 +21,6 @@ registerStores(Alpine);
 
 Alpine.data('siteHeader', siteHeader);
 Alpine.data('locationSelector', locationSelector);
-Alpine.data('authModal', authModal);
 Alpine.data('cartDrawer', cartDrawer);
 Alpine.data('facturaCard', facturaCard);
 Alpine.data('chatBubble', chatBubble);

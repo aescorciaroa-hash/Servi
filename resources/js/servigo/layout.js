@@ -1,4 +1,4 @@
-// Componentes del layout: header, selector de ubicación, modal de login, carrito y factura.
+// Componentes del layout: header, selector de ubicación, carrito y factura.
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
@@ -58,24 +58,6 @@ export function locationSelector() {
         this.isLocating = false;
         this.showLocationSelector = false;
       }, 1500);
-    },
-  };
-}
-
-export function authModal({ email, isLogin }) {
-  return {
-    isLogin,
-    email,
-    password: 'password',
-
-    init() {
-      if (this.$store.auth.modalTab === 'register') this.isLogin = false;
-    },
-
-    fillDemo(demoEmail) {
-      this.isLogin = true;
-      this.email = demoEmail;
-      this.password = 'password';
     },
   };
 }

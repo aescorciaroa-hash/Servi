@@ -4,22 +4,15 @@ import { http } from './http';
 export default function registerStores(Alpine) {
   const app = window.ServiGo;
 
-  // Sesión del usuario y modal de inicio de sesión
+  // Sesión del usuario. open() lleva a la página de inicio de sesión;
+  // después de entrar, Laravel devuelve al usuario a la página donde estaba.
   Alpine.store('auth', {
     user: app.user,
     role: app.user?.role ?? 'guest',
     isAuthenticated: !!app.user,
-    isModalOpen: !!app.authModal,
-    modalReason: ['inactivity', 'logout'].includes(app.authModal) ? app.authModal : null,
-    modalTab: app.authModal === 'register' ? 'register' : 'login',
 
-    open(reason = null) {
-      this.modalReason = reason;
-      this.isModalOpen = true;
-    },
-    close() {
-      this.isModalOpen = false;
-      this.modalReason = null;
+    open() {
+      window.location.href = app.routes.login;
     },
   });
 

@@ -8,15 +8,18 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * El login es un modal: vuelve al inicio con el modal abierto.
+     * Página de inicio de sesión.
      */
-    public function create(): RedirectResponse
+    public function create(Request $request): View
     {
-        return redirect()->route('home')->with('auth_modal', 'login');
+        self::rememberIntendedUrl($request);
+
+        return view('auth.login');
     }
 
     /**
@@ -26,10 +29,10 @@ class AuthenticatedSessionController extends Controller
     {
         $credentials = $request->validated();
 
-        if (! Auth::attempt($credentials, true)) {
+        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => 'Error al iniciar sesión. Revisa tus credenciales.',
-            ])->redirectTo(url()->previous());
+                'email' => 'Correo o contraseña incorrectos. Revisa tus credenciales.',
+            ]);
         }
 
         $user = $request->user();
@@ -39,7 +42,7 @@ class AuthenticatedSessionController extends Controller
 
             throw ValidationException::withMessages([
                 'email' => 'Tu cuenta está inactiva. Comunícate con el administrador.',
-            ])->redirectTo(url()->previous());
+            ]);
         }
 
         $request->session()->regenerate();
@@ -50,7 +53,7 @@ class AuthenticatedSessionController extends Controller
             'provider' => ($business = $user->businesses()->orderBy('id')->first())
                 ? redirect()->route('provider.show', $business)
                 : redirect()->route('business.register'),
-            default => redirect()->intended(url()->previous()),
+            default => redirect()->intended(route('home')),
         };
     }
 
@@ -64,8 +67,27 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        $reason = $request->input('reason') === 'inactivity' ? 'inactivity' : 'logout';
+        if ($request->input('reason') === 'inactivity') {
+            return redirect()->route('login')->with('auth_notice', 'inactivity');
+        }
 
-        return redirect()->route('home')->with('auth_modal', $reason);
+        return redirect()->route('home');
+    }
+
+    /**
+     * Recuerda la página desde la que se llegó al login o al registro
+     * para volver a ella después de entrar.
+     */
+    public static function rememberIntendedUrl(Request $request): void
+    {
+        $previous = url()->previous();
+        $authPaths = ['login', 'register', 'forgot-password', 'reset-password'];
+
+        $isInternal = str_starts_with($previous, url('/'));
+        $isAuthPage = collect($authPaths)->contains(fn ($path) => str_starts_with($previous, url($path)));
+
+        if ($isInternal && ! $isAuthPage && $previous !== $request->fullUrl()) {
+            $request->session()->put('url.intended', $previous);
+        }
     }
 }

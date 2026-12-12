@@ -10,8 +10,6 @@
 
 @php
     $authUser = auth()->user();
-    $authModal = session('auth_modal')
-        ?? ($errors->getBag('register')->any() ? 'register' : (old('_form') === 'login' && $errors->any() ? 'login' : null));
 @endphp
 
 <script>
@@ -25,11 +23,11 @@
             'role' => $authUser->roleName(),
             'businessId' => optional($authUser->businesses()->orderBy('id')->first())->id,
         ] : null,
-        'authModal' => $authModal,
         'cart' => \App\Http\Controllers\CartController::items(),
         'location' => session('location', 'Yaguará'),
         'routes' => [
             'home' => route('home'),
+            'login' => route('login'),
             'cart' => url('/cart'),
             'orders' => route('orders.store'),
             'promotions' => route('promotions.store'),

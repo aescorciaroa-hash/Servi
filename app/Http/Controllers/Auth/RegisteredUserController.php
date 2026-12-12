@@ -8,13 +8,25 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
     /**
-     * Registra un cliente nuevo desde el modal y le inicia sesión.
+     * Página de registro de clientes.
+     */
+    public function create(Request $request): View
+    {
+        AuthenticatedSessionController::rememberIntendedUrl($request);
+
+        return view('auth.register');
+    }
+
+    /**
+     * Registra un cliente nuevo y le inicia sesión.
      */
     public function store(RegisterRequest $request): RedirectResponse
     {
@@ -22,13 +34,11 @@ class RegisteredUserController extends Controller
 
         $user = User::create([
             'role_id' => Role::where('nombre', $validated['role'] ?? 'client')->value('id') ?? Role::CLIENT,
-            'name' => $validated['name'],
+            'name' => trim($validated['first_name']).' '.trim($validated['last_name']),
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'phone' => $validated['phone'] ?? null,
-            'address' => $validated['address'] ?? null,
-            'vehicle' => $validated['vehicle'] ?? null,
-            'plate' => $validated['plate'] ?? null,
+            'phone' => $validated['phone'],
+            'birth_date' => $validated['birth_date'],
             'estado' => 'activo',
         ]);
 
@@ -37,6 +47,6 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect(url()->previous());
+        return redirect()->intended(route('home'));
     }
 }

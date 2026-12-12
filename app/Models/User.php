@@ -17,6 +17,7 @@ use Illuminate\Notifications\Notifiable;
     'password',
     'phone',
     'address',
+    'birth_date',
     'vehicle',
     'plate',
     'avatar',
@@ -39,6 +40,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'birth_date' => 'date',
             'password' => 'hashed',
         ];
     }

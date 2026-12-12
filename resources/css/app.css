@@ -8,6 +8,19 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* Modo claro de las páginas de acceso (login/registro): clase theme-light en <html> */
+@custom-variant light (&:where(.theme-light, .theme-light *));
+
+/* Selector de fecha del registro: el ícono nativo ocupa la zona del ícono propio */
+.auth-date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: 3.5rem;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
 /* Alpine.js: oculta los elementos hasta que el componente se inicializa */
 [x-cloak] {
   display: none !important;

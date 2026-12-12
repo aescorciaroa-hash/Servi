@@ -63,38 +63,111 @@ class ServiGoFlowTest extends TestCase
         $this->post('/login', ['email' => 'proveedor@servigo.com', 'password' => 'password'])->assertRedirect(route('provider.show', 1));
     }
 
-    public function test_login_with_wrong_password_reopens_the_modal_with_an_error(): void
+    public function test_login_with_wrong_password_returns_to_the_login_page_with_an_error(): void
     {
-        $this->from('/')
-            ->post('/login', ['_form' => 'login', 'email' => 'cliente@servigo.com', 'password' => 'mala'])
-            ->assertRedirect('/')
+        $this->from('/login')
+            ->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'mala'])
+            ->assertRedirect('/login')
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
     }
 
-    public function test_guest_can_register_as_client(): void
+    public function test_login_and_register_pages_are_rendered(): void
     {
-        $this->from('/')->post('/register', [
-            'name' => 'Laura Gutiérrez',
+        $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar Sesión')->assertSee('Recordar mi sesión en este equipo');
+        $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear Cuenta')->assertSee('Fecha de Nacimiento');
+        $this->get('/forgot-password')->assertOk()->assertViewIs('auth.forgot-password');
+    }
+
+    public function test_client_returns_to_the_page_they_were_on_after_login(): void
+    {
+        $this->get('/login', ['referer' => url('/provider/1')])->assertOk();
+
+        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password'])
+            ->assertRedirect(url('/provider/1'));
+    }
+
+    public function test_remember_me_is_optional(): void
+    {
+        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password']);
+        $this->assertNull($this->user('cliente@servigo.com')->remember_token);
+        $this->post('/logout');
+
+        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password', 'remember' => '1']);
+        $this->assertNotNull($this->user('cliente@servigo.com')->remember_token);
+    }
+
+    private function registrationData(array $overrides = []): array
+    {
+        return array_merge([
+            'first_name' => 'Laura',
+            'last_name' => 'Gutiérrez',
             'email' => 'laura.g@servigo.com',
             'phone' => '312 000 0000',
-            'address' => 'Calle 5 # 4-12',
+            'birth_date' => '1995-04-12',
             'password' => 'secreto123',
-        ])->assertRedirect('/');
+            'password_confirmation' => 'secreto123',
+            'terms' => '1',
+        ], $overrides);
+    }
+
+    public function test_guest_can_register_as_client(): void
+    {
+        $this->post('/register', $this->registrationData())->assertRedirect(route('home'));
 
         $this->assertAuthenticated();
-        $this->assertSame('client', $this->user('laura.g@servigo.com')->roleName());
+        $user = $this->user('laura.g@servigo.com');
+        $this->assertSame('client', $user->roleName());
+        $this->assertSame('Laura Gutiérrez', $user->name);
+        $this->assertSame('1995-04-12', $user->birth_date->format('Y-m-d'));
+    }
+
+    public function test_register_requires_terms_and_matching_passwords(): void
+    {
+        $this->post('/register', $this->registrationData(['terms' => null, 'password_confirmation' => 'otra']))
+            ->assertSessionHasErrors(['terms', 'password']);
+
+        $this->assertGuest();
     }
 
     public function test_register_never_allows_admin_role(): void
     {
-        $this->post('/register', [
-            'name' => 'Intruso',
-            'email' => 'intruso@servigo.com',
-            'password' => 'secreto123',
-            'role' => 'admin',
-        ])->assertSessionHasErrors('role', null, 'register');
+        $this->post('/register', $this->registrationData(['role' => 'admin']))->assertSessionHasErrors('role');
+
+        $this->assertGuest();
+    }
+
+    public function test_inactivity_logout_shows_the_notice_on_the_login_page(): void
+    {
+        $this->actingAs($this->user('cliente@servigo.com'))
+            ->post('/logout', ['reason' => 'inactivity'])
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('auth_notice', 'inactivity');
+    }
+
+    public function test_user_can_reset_a_forgotten_password(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+
+        $this->post('/forgot-password', ['email' => 'cliente@servigo.com'])->assertSessionHas('status');
+
+        $user = $this->user('cliente@servigo.com');
+        \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\ResetPassword::class, function ($notification) use ($user) {
+            $this->get('/reset-password/'.$notification->token.'?email='.$user->email)->assertOk();
+
+            $this->post('/reset-password', [
+                'token' => $notification->token,
+                'email' => $user->email,
+                'password' => 'nueva-clave',
+                'password_confirmation' => 'nueva-clave',
+            ])->assertRedirect(route('login'));
+
+            return true;
+        });
+
+        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'nueva-clave']);
+        $this->assertAuthenticated();
     }
 
     public function test_roles_are_protected(): void
@@ -107,7 +180,7 @@ class ServiGoFlowTest extends TestCase
     public function test_guests_are_sent_to_login_for_private_pages(): void
     {
         $this->get('/admin')->assertRedirect(route('login'));
-        $this->get('/login')->assertRedirect(route('home'))->assertSessionHas('auth_modal', 'login');
+        $this->get('/login')->assertOk();
     }
 
     /*

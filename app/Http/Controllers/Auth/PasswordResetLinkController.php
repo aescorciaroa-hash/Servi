@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
+use Illuminate\View\View;
+
+class PasswordResetLinkController extends Controller
+{
+    /**
+     * Página "¿Olvidaste tu contraseña?".
+     */
+    public function create(): View
+    {
+        return view('auth.forgot-password');
+    }
+
+    /**
+     * Envía el enlace para restablecer la contraseña. Siempre responde lo mismo
+     * para no revelar qué correos están registrados.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $request->validate(
+            ['email' => ['required', 'email']],
+            ['email.required' => 'Ingresa tu correo electrónico.', 'email.email' => 'Ingresa un correo electrónico válido.'],
+        );
+
+        Password::sendResetLink($request->only('email'));
+
+        return back()->with('status', 'Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña.');
+    }
+}

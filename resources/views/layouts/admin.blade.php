@@ -4,7 +4,6 @@
         @include('layouts.partials.head')
     </head>
     <body class="antialiased">
-        <x-auth-modal />
 
         @php
             $navItems = [
