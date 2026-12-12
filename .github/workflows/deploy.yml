@@ -1,0 +1,82 @@
+name: Deploy a Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Carpeta de la app en Hostinger (relativa al home del usuario SSH)
+      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/servigo
+      WEB_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/public_html
+      PHP_BIN: ${{ secrets.HOSTINGER_PHP_BIN || 'php' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Dependencias PHP (produccion)
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Compilar assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p ${{ secrets.HOSTINGER_PORT }} -H ${{ secrets.HOSTINGER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Subir archivos
+        run: |
+          SSH="ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519"
+          $SSH ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} "mkdir -p $APP_DIR"
+          rsync -az --delete -e "$SSH" \
+            --exclude '/.git/' --exclude '/.github/' --exclude '/node_modules/' --exclude '/tests/' \
+            --exclude '/.agents/' \
+            --filter 'P /.env' --exclude '/.env' \
+            --filter 'P /storage/' --exclude '/storage/' \
+            --filter 'P /public/uploads/' --filter 'P /public/storage' \
+            ./ ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:$APP_DIR/
+          # Estructura de storage (sin pisar lo que ya exista; public/uploads nunca se borra)
+          rsync -az --ignore-existing -e "$SSH" storage/ ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:$APP_DIR/storage/
+
+      - name: Tareas en el servidor
+        run: |
+          ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} bash -s <<EOF
+          set -e
+          cd ~/$APP_DIR
+          if [ ! -f .env ]; then echo "Falta el archivo .env en ~/$APP_DIR"; exit 1; fi
+          # public_html apunta a la carpeta public de Laravel (respaldo la primera vez)
+          cd ~
+          if [ ! -L "$WEB_DIR" ]; then
+            [ -e "$WEB_DIR" ] && mv "$WEB_DIR" "${WEB_DIR}_respaldo_\$(date +%Y%m%d%H%M%S)"
+            ln -s ~/$APP_DIR/public "$WEB_DIR"
+          fi
+          cd ~/$APP_DIR
+          $PHP_BIN artisan migrate --force
+          $PHP_BIN artisan storage:link || true
+          $PHP_BIN artisan optimize:clear
+          $PHP_BIN artisan optimize
+          EOF
