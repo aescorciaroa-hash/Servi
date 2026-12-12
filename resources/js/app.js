@@ -12,6 +12,8 @@ import providerProfile, { productCard, availabilityManager, providerDashboard } 
 import registerBusiness from './servigo/register-business';
 import chatView from './servigo/chat-view';
 import deliveryPanel from './servigo/delivery';
+import heroCarousel from './servigo/hero-carousel';
+import { registerOfflineMode } from './servigo/offline';
 
 window.Alpine = Alpine;
 
@@ -34,7 +36,10 @@ Alpine.data('providerDashboard', providerDashboard);
 Alpine.data('registerBusiness', registerBusiness);
 Alpine.data('chatView', chatView);
 Alpine.data('deliveryPanel', deliveryPanel);
+Alpine.data('heroCarousel', heroCarousel);
 
 Alpine.start();
 
 startInactivityLock();
+
+registerOfflineMode();

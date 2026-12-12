@@ -35,6 +35,7 @@
             'promotions' => route('promotions.store'),
             'chat' => route('chat'),
             'logout' => route('logout'),
+            'serviceWorker' => asset('sw.js'),
         ],
     ]);
 </script>
