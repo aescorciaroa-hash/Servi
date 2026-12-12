@@ -76,7 +76,7 @@ class ServiGoFlowTest extends TestCase
     public function test_login_and_register_pages_are_rendered(): void
     {
         $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar Sesión')->assertSee('Recordar mi sesión en este equipo');
-        $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear Cuenta')->assertSee('Fecha de Nacimiento');
+        $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear Cuenta')->assertSee('Dirección Yaguará')->assertDontSee('Fecha de Nacimiento');
         $this->get('/forgot-password')->assertOk()->assertViewIs('auth.forgot-password');
     }
 
@@ -98,42 +98,30 @@ class ServiGoFlowTest extends TestCase
         $this->assertNotNull($this->user('cliente@servigo.com')->remember_token);
     }
 
-    private function registrationData(array $overrides = []): array
-    {
-        return array_merge([
-            'first_name' => 'Laura',
-            'last_name' => 'Gutiérrez',
-            'email' => 'laura.g@servigo.com',
-            'phone' => '312 000 0000',
-            'birth_date' => '1995-04-12',
-            'password' => 'secreto123',
-            'password_confirmation' => 'secreto123',
-            'terms' => '1',
-        ], $overrides);
-    }
-
     public function test_guest_can_register_as_client(): void
     {
-        $this->post('/register', $this->registrationData())->assertRedirect(route('home'));
+        $this->post('/register', [
+            'name' => 'Laura Gutiérrez',
+            'email' => 'laura.g@servigo.com',
+            'phone' => '312 000 0000',
+            'address' => 'Calle 5 # 4-12',
+            'password' => 'secreto123',
+        ])->assertRedirect(route('home'));
 
         $this->assertAuthenticated();
         $user = $this->user('laura.g@servigo.com');
         $this->assertSame('client', $user->roleName());
-        $this->assertSame('Laura Gutiérrez', $user->name);
-        $this->assertSame('1995-04-12', $user->birth_date->format('Y-m-d'));
-    }
-
-    public function test_register_requires_terms_and_matching_passwords(): void
-    {
-        $this->post('/register', $this->registrationData(['terms' => null, 'password_confirmation' => 'otra']))
-            ->assertSessionHasErrors(['terms', 'password']);
-
-        $this->assertGuest();
+        $this->assertSame('Calle 5 # 4-12', $user->address);
     }
 
     public function test_register_never_allows_admin_role(): void
     {
-        $this->post('/register', $this->registrationData(['role' => 'admin']))->assertSessionHasErrors('role');
+        $this->post('/register', [
+            'name' => 'Intruso',
+            'email' => 'intruso@servigo.com',
+            'password' => 'secreto123',
+            'role' => 'admin',
+        ])->assertSessionHasErrors('role');
 
         $this->assertGuest();
     }

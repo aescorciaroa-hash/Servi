@@ -19,9 +19,9 @@
 
         <x-auth.field name="email" type="email" label="Correo Electrónico" icon="lucide-mail" :value="old('email', $email)" autocomplete="email" required />
 
-        <x-auth.password name="password" label="Nueva contraseña" autocomplete="new-password" minlength="6" required autofocus />
+        <x-auth.password name="password" label="Nueva contraseña" placeholder="Mínimo 6 caracteres" autocomplete="new-password" minlength="6" required autofocus />
 
-        <x-auth.password name="password_confirmation" label="Confirmar" confirms="password" autocomplete="new-password" minlength="6" required />
+        <x-auth.password name="password_confirmation" label="Confirmar" confirms="password" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
 
         <button type="submit" class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#ff6b00] text-lg font-bold text-white shadow-lg shadow-[#ff6b00]/25 transition hover:bg-[#ff7a1a] active:scale-[0.98]">
             Guardar contraseña

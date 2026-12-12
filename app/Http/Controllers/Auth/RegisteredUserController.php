@@ -34,11 +34,13 @@ class RegisteredUserController extends Controller
 
         $user = User::create([
             'role_id' => Role::where('nombre', $validated['role'] ?? 'client')->value('id') ?? Role::CLIENT,
-            'name' => trim($validated['first_name']).' '.trim($validated['last_name']),
+            'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'phone' => $validated['phone'],
-            'birth_date' => $validated['birth_date'],
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'vehicle' => $validated['vehicle'] ?? null,
+            'plate' => $validated['plate'] ?? null,
             'estado' => 'activo',
         ]);
 

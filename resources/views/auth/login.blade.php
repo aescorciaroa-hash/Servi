@@ -39,7 +39,7 @@
             autofocus
         />
 
-        <x-auth.password name="password" label="Contraseña" autocomplete="current-password" required>
+        <x-auth.password name="password" label="Contraseña" placeholder="••••••••" autocomplete="current-password" required>
             <x-slot:labelAside>
                 <a href="{{ route('password.request') }}" class="text-sm font-medium text-[#ff6b00] transition-colors hover:text-[#ff8533]">¿Olvidaste tu contraseña?</a>
             </x-slot:labelAside>
@@ -50,7 +50,7 @@
                 type="checkbox"
                 name="remember"
                 value="1"
-                @checked(old('remember'))
+                @checked(old('remember', true))
                 class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-[#1d1d1d] light:bg-zinc-50 transition checked:border-[#ff6b00] checked:bg-[#ff6b00] checked:[background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M20 6 9 17l-5-5%22/></svg>')] bg-center bg-no-repeat [background-size:70%] focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40"
             >
             Recordar mi sesión en este equipo
