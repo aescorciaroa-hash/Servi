@@ -1,0 +1,42 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<title>@yield('title', config('app.name', 'Servi-Go'))</title>
+<link rel="icon" type="image/png" href="{{ asset('uploads/servigo-icon.png') }}">
+
+<!-- Wompi Checkout Script -->
+<script src="https://checkout.wompi.co/widget.js" defer></script>
+
+@php
+    $authUser = auth()->user();
+    $authModal = session('auth_modal')
+        ?? ($errors->getBag('register')->any() ? 'register' : (old('_form') === 'login' && $errors->any() ? 'login' : null));
+@endphp
+
+<script>
+    window.ServiGo = @js([
+        'user' => $authUser ? [
+            'id' => (string) $authUser->id,
+            'name' => $authUser->name,
+            'email' => $authUser->email,
+            'phone' => $authUser->phone,
+            'address' => $authUser->address,
+            'role' => $authUser->roleName(),
+            'businessId' => optional($authUser->businesses()->orderBy('id')->first())->id,
+        ] : null,
+        'authModal' => $authModal,
+        'cart' => \App\Http\Controllers\CartController::items(),
+        'location' => session('location', 'Yaguará'),
+        'routes' => [
+            'home' => route('home'),
+            'cart' => url('/cart'),
+            'orders' => route('orders.store'),
+            'promotions' => route('promotions.store'),
+            'chat' => route('chat'),
+            'logout' => route('logout'),
+        ],
+    ]);
+</script>
+
+@vite(['resources/css/app.css', 'resources/js/app.js'])

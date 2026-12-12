@@ -1,0 +1,598 @@
+@extends('layouts.app')
+
+@php
+    // Ícono de la etiqueta de cada promoción (igual que en el Home original)
+    $promoIcon = fn ($icon) => match ($icon) {
+        'PenTool' => 'lucide-pen-tool',
+        'Utensils' => 'lucide-utensils',
+        'Hotel' => 'lucide-hotel',
+        default => 'lucide-wrench',
+    };
+@endphp
+
+@section('content')
+<div class="space-y-8" x-data="directory({ businesses: @js($businesses), categories: @js($categories) })">
+
+    {{-- Search Header Container (Iglesia de Yaguará Hero) --}}
+    <div class="relative rounded-[2rem] overflow-hidden bg-[#090d16] border border-white/10 shadow-2xl group min-h-[340px] flex items-center">
+
+        {{-- Background Church Image & Smooth Transition --}}
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            {{-- Parque Principal de Yaguará image on the right --}}
+            <div
+                class="absolute right-0 top-0 bottom-0 w-full md:w-[62%] lg:w-[56%] bg-cover bg-[position:75%_center] sm:bg-[position:70%_center] transition-transform duration-1000 group-hover:scale-105"
+                style="background-image: url('/images/parque_yaguara.jpg')"
+            ></div>
+
+            {{-- Smooth dark gradient overlay from left to blend with church --}}
+            <div class="absolute inset-0 bg-gradient-to-r from-[#090d16] via-[#090d16]/95 md:via-[#090d16]/85 to-transparent w-full md:w-[68%]"></div>
+
+            {{-- Subtle top and bottom dark vignetting --}}
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090d16]/70 via-transparent to-[#090d16]/50 pointer-events-none"></div>
+
+            {{-- Angled curved separator with smooth blur --}}
+            <div class="hidden md:block absolute -top-16 -bottom-16 left-[46%] w-28 bg-gradient-to-r from-[#090d16] to-transparent transform -skew-x-12 pointer-events-none blur-[2px]"></div>
+            <div class="hidden md:block absolute -top-16 bottom-0 left-[50%] w-[1.5px] bg-gradient-to-b from-transparent via-[#ff6b00]/30 to-transparent transform -skew-x-12 blur-[1px] pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 p-6 md:p-10 lg:p-12 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 w-full">
+            <div class="max-w-3xl">
+                {{-- Tag / Subheading --}}
+                <div class="flex items-center gap-2 mb-3">
+                    <x-lucide-map-pin class="w-5 h-5 text-[#ff6b00] fill-[#ff6b00]" />
+                    <h4 class="text-[#ff6b00] font-bold text-xs tracking-[0.2em] uppercase">
+                        Descubre, apoya y conecta
+                    </h4>
+                </div>
+
+                {{-- Main Heading --}}
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-white mb-3 leading-tight tracking-tight">
+                    Servicios y comercios locales en <span class="text-[#ff6b00]" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
+                </h1>
+
+                {{-- Description --}}
+                <p class="text-zinc-300 text-sm sm:text-[15px] max-w-xl leading-relaxed font-normal">
+                    Encuentra lo que necesitas, apoya el talento local y disfruta de las mejores ofertas en un solo lugar.
+                </p>
+            </div>
+
+            {{-- Register Business CTA Button --}}
+            <div class="flex-shrink-0 w-full lg:w-auto flex justify-start lg:justify-end">
+                <a
+                    href="{{ route('business.register') }}"
+                    class="w-full sm:w-auto flex justify-center items-center gap-2.5 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] hover:scale-105 transition-all duration-300 text-white font-bold py-3.5 px-7 rounded-full shadow-[0_4px_25px_rgba(255,107,0,0.45)] whitespace-nowrap text-sm sm:text-base"
+                >
+                    <x-lucide-plus class="w-5 h-5 stroke-[2.5]" />
+                    <span>Registrar mi negocio</span>
+                    <x-lucide-chevron-right class="w-5 h-5 stroke-[2.5]" />
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {{-- Animated Business Ad Banner (Vitrina Comercial Servi-Go) --}}
+    <x-business-ad-banner :ads="$bannerAds" />
+
+    {{-- Promociones destacadas Section --}}
+    @if ($promotions->isNotEmpty())
+        <div class="animate-in fade-in slide-in-from-top-4 duration-500">
+
+            {{-- Header --}}
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <x-lucide-megaphone class="w-6 h-6 text-[#ff6b00]" stroke-width="2.5" />
+                    <h3 class="text-2xl font-black text-white tracking-tight">
+                        Promociones destacadas
+                    </h3>
+                    <span class="inline-flex items-center gap-1.5 bg-[#ff6b00]/10 text-[#ff6b00] text-xs font-bold px-3 py-1 rounded-full border border-[#ff6b00]/30">
+                        <x-lucide-clock class="w-3.5 h-3.5" /> Por tiempo limitado
+                    </span>
+                </div>
+
+                {{-- Action Buttons & Navigation --}}
+                <div class="flex items-center gap-3">
+                    <button
+                        type="button"
+                        @click="$store.promo.open()"
+                        class="flex items-center gap-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] px-4 py-2 rounded-full shadow-[0_2px_12px_rgba(255,107,0,0.35)] transition-all hover:scale-105"
+                    >
+                        <x-lucide-sparkles class="w-3.5 h-3.5" />
+                        <span>Pautar mi negocio ($10.000 / 24h)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            class="w-8 h-8 rounded-full bg-[#131b26] hover:bg-[#1a2433] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                            title="Anterior"
+                        >
+                            <x-lucide-chevron-left class="w-4 h-4" />
+                        </button>
+                        <button
+                            type="button"
+                            class="w-8 h-8 rounded-full bg-[#131b26] hover:bg-[#1a2433] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                            title="Siguiente"
+                        >
+                            <x-lucide-chevron-right class="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Cards Grid --}}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                @foreach ($promotions as $promo)
+                    <a
+                        href="{{ route('provider.show', $promo['providerId']) }}#{{ $promo['id'] }}"
+                        class="relative rounded-[1.75rem] overflow-hidden p-6 bg-gradient-to-br {{ $promo['color'] }} border {{ $promo['border'] ?: 'border-white/10' }} shadow-xl flex items-center justify-between group hover:scale-[1.02] transition-transform duration-200 min-h-[235px]"
+                    >
+                        {{-- Left Content --}}
+                        <div class="relative z-10 w-[58%] pr-2 flex flex-col justify-between h-full">
+                            <div>
+                                {{-- Tag badge --}}
+                                <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider mb-2.5 bg-black/35 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15 text-white">
+                                    <x-dynamic-component :component="$promoIcon($promo['categoryIcon'])" class="w-3.5 h-3.5 text-white" stroke-width="2.2" />
+                                    <span>{{ $promo['providerName'] }}</span>
+                                </div>
+
+                                {{-- Title --}}
+                                <h4 class="font-black text-xl leading-tight mb-2 text-white drop-shadow-md">
+                                    {{ $promo['title'] }}
+                                </h4>
+
+                                {{-- Description --}}
+                                <p class="text-xs text-white/90 leading-relaxed font-normal mb-4">
+                                    {{ $promo['description'] }}
+                                </p>
+                            </div>
+
+                            {{-- Time Badge --}}
+                            <div>
+                                <div class="text-xs font-bold bg-white text-zinc-950 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-md">
+                                    <x-lucide-clock class="w-3.5 h-3.5 text-zinc-950" />
+                                    <span>Quedan {{ $promo['daysLeft'] ?: 2 }} {{ $promo['daysLeft'] === 1 ? 'día' : 'días' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Right Image with Smooth Gradient Mask --}}
+                        <div class="absolute right-0 top-0 bottom-0 w-[48%] pointer-events-none overflow-hidden">
+                            <img
+                                src="{{ $promo['image'] }}"
+                                alt="{{ $promo['title'] }}"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                style="mask-image: linear-gradient(to right, transparent 0%, black 35%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 35%)"
+                            />
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    {{-- Directorio en mapa Section --}}
+    <div class="w-full">
+        <div class="relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-[#090e16] min-h-[170px] flex items-stretch shadow-2xl">
+
+            {{-- Detailed Realistic Blueprint / Night Map Vector Background --}}
+            <div class="absolute inset-0 z-0 pointer-events-none">
+                <svg class="w-full h-full opacity-70" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {{-- Map Grid Roads (Thin Slate) --}}
+                    <g stroke="#131e2d" stroke-width="1.5" opacity="0.6">
+                        <line x1="0" y1="40" x2="1200" y2="40" />
+                        <line x1="0" y1="90" x2="1200" y2="90" />
+                        <line x1="0" y1="140" x2="1200" y2="140" />
+                        <line x1="0" y1="190" x2="1200" y2="190" />
+                        <line x1="0" y1="240" x2="1200" y2="240" />
+                        <line x1="0" y1="290" x2="1200" y2="290" />
+                        <line x1="100" y1="0" x2="100" y2="320" />
+                        <line x1="220" y1="0" x2="220" y2="320" />
+                        <line x1="340" y1="0" x2="340" y2="320" />
+                        <line x1="460" y1="0" x2="460" y2="320" />
+                        <line x1="580" y1="0" x2="580" y2="320" />
+                        <line x1="700" y1="0" x2="700" y2="320" />
+                        <line x1="820" y1="0" x2="820" y2="320" />
+                        <line x1="940" y1="0" x2="940" y2="320" />
+                        <line x1="1060" y1="0" x2="1060" y2="320" />
+                    </g>
+
+                    {{-- Major Arterial Roads (Angled & Curved) --}}
+                    <g stroke="#1d2c40" stroke-width="2.5" opacity="0.8">
+                        <path d="M0,80 Q250,120 500,70 T1000,110 T1200,90" fill="none" />
+                        <path d="M0,230 Q300,180 600,220 T1100,190 T1200,200" fill="none" />
+                        <path d="M200,0 L420,180 L520,320" fill="none" />
+                        <path d="M780,0 L660,160 L800,320" fill="none" />
+                        <path d="M920,0 L880,180 L1020,320" fill="none" />
+                    </g>
+
+                    {{-- Winding Blue River --}}
+                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#023b6b" stroke-width="26" stroke-linecap="round" fill="none" />
+                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#0284c7" stroke-width="14" stroke-linecap="round" fill="none" />
+                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.7" fill="none" />
+                </svg>
+
+                {{-- Radial gradient vignette to keep text readable --}}
+                <div class="absolute inset-0 bg-gradient-to-r from-[#090e16] via-[#090e16]/80 to-transparent w-[45%]"></div>
+                <div class="absolute inset-0 bg-gradient-to-l from-[#090e16] via-transparent to-transparent w-[30%]"></div>
+
+                {{-- Glowing Pins --}}
+                @foreach ([['32%', '48%'], ['86%', '38%'], ['88%', '50%'], ['34%', '79%'], ['88%', '74%']] as [$top, $left])
+                    <div class="absolute -translate-x-1/2 -translate-y-1/2" style="top: {{ $top }}; left: {{ $left }}">
+                        <div class="relative w-6 h-6 text-[#ff6b00] drop-shadow-[0_0_8px_rgba(255,107,0,0.85)]">
+                            <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
+                            <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] bg-white rounded-full flex items-center justify-center">
+                                <div class="w-1 h-1 bg-[#ff6b00] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+
+                {{-- Main Glowing Pin with Yaguará Pill (Center Right) --}}
+                <div class="absolute top-[48%] left-[63%] -translate-x-1/2 -translate-y-1/2 flex items-center">
+                    <div class="relative flex items-center justify-center">
+                        {{-- Large outer glow rings --}}
+                        <div class="absolute w-28 h-28 bg-[#ff6b00]/25 rounded-full blur-xl animate-pulse"></div>
+                        <div class="absolute w-16 h-16 bg-[#ff6b00]/30 rounded-full blur-md"></div>
+                        <div class="absolute w-12 h-12 border-2 border-[#ff6b00]/70 rounded-full animate-ping"></div>
+
+                        {{-- Main Pin Icon --}}
+                        <div class="relative w-9 h-9 text-[#ff6b00] drop-shadow-[0_0_16px_rgba(255,107,0,1)] z-10">
+                            <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
+                            <div class="absolute top-[41.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white rounded-full flex items-center justify-center shadow-inner">
+                                <div class="w-1.5 h-1.5 bg-[#ff6b00] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Yaguará Tag --}}
+                    <div class="ml-3 bg-[#0d131c]/90 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15 text-white font-bold text-xs shadow-xl relative z-20 whitespace-nowrap">
+                        Yaguará
+                    </div>
+                </div>
+            </div>
+
+            {{-- Section Content --}}
+            <div class="relative z-10 w-full flex flex-col md:flex-row justify-between items-start md:items-center p-6 sm:p-8 gap-6">
+
+                {{-- Left Column: Text + Button --}}
+                <div class="flex flex-col items-start gap-4">
+                    <div class="flex items-start gap-3.5 text-left">
+                        <div class="p-1 rounded-lg">
+                            <x-lucide-map class="w-8 h-8 text-[#ff6b00]" stroke-width="2.2" />
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white mb-1 tracking-tight leading-none">
+                                Directorio en mapa
+                            </h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 font-normal">
+                                Explora los negocios más cercanos a tu ubicación.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        @click="showMap = !showMap"
+                        class="flex items-center justify-center bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-[0_4px_20px_rgba(255,107,0,0.4)] text-sm group"
+                    >
+                        <x-lucide-navigation class="w-4 h-4 mr-2 fill-white text-white group-hover:translate-x-0.5 transition-transform" />
+                        <span x-text="showMap ? 'Ocultar mapa' : 'Explorar mapa'"></span>
+                        <x-lucide-chevron-right class="w-4 h-4 ml-1.5 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+                </div>
+
+                {{-- Right Column: Stats Box --}}
+                <div class="bg-[#0b1017]/90 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center min-w-[210px] shadow-2xl">
+                    <div class="flex items-center gap-1.5 text-xs text-zinc-300 font-semibold mb-1">
+                        <x-lucide-target class="w-4 h-4 text-[#ff6b00]" stroke-width="2.5" />
+                        <span>Negocios cerca de ti</span>
+                    </div>
+                    <div class="text-[2.6rem] font-black text-[#ff6b00] leading-none tracking-tight my-1 drop-shadow-sm">
+                        +200
+                    </div>
+                    <div class="text-xs text-zinc-400 font-medium">
+                        establecimientos
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {{-- Expanded Interactive Leaflet Map --}}
+        <template x-if="showMap">
+            <div class="mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div class="bg-[#111] p-2 rounded-[2rem] border border-white/5">
+                    <x-interactive-map businesses="filteredBusinesses" closest="closestBusinessId" />
+                </div>
+            </div>
+        </template>
+    </div>
+
+    {{-- Dedicated Directory Section & Filter Controls --}}
+    <div id="directorio" class="space-y-4 pt-4 scroll-mt-28">
+
+        {{-- Header & Main Info --}}
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-white/[0.08]">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest bg-[#ff6b00]/15 text-[#ff6b00] border border-[#ff6b00]/30 shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b00] animate-pulse"></span>
+                        Directorio Oficial
+                    </span>
+                    <span class="text-zinc-600 text-xs font-semibold">•</span>
+                    <span class="text-zinc-400 text-xs font-semibold">Yaguará, Huila</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex flex-wrap items-center gap-3">
+                    <span>Servicios y Comercios</span>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300" x-text="`${filteredBusinesses.length} ${filteredBusinesses.length === 1 ? 'establecimiento' : 'establecimientos'}`"></span>
+                </h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
+                    Filtra entre servicios especializados, oficios y comercios de la región.
+                </p>
+            </div>
+
+            {{-- Quick Active Filters Reset --}}
+            <div class="flex items-center gap-2 flex-wrap">
+                <button
+                    x-show="hasActiveFilters"
+                    x-cloak
+                    @click="resetFilters()"
+                    class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-2 rounded-full border border-white/10 transition-all hover:border-[#ff6b00]/40 group"
+                >
+                    <x-lucide-rotate-ccw class="w-3.5 h-3.5 group-hover:-rotate-90 transition-transform" />
+                    <span>Restablecer filtros</span>
+                </button>
+            </div>
+        </div>
+
+        {{-- Primary Filter Toolbar --}}
+        <div class="bg-[#0b1017] p-2.5 sm:p-3 rounded-2xl border border-white/[0.08] shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+
+                {{-- 1. Botón de Filtros Desplegable en Lista (Tipo) --}}
+                <div class="relative">
+                    <button
+                        type="button"
+                        id="btn-filtro-tipo"
+                        @click="isDirFilterOpen = !isDirFilterOpen"
+                        :class="isServiceActive
+                            ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400/40 shadow-blue-500/25 scale-[1.02]'
+                            : isCommerceActive
+                            ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400/40 shadow-amber-500/25 scale-[1.02]'
+                            : 'bg-[#131b26] text-white border-white/10 hover:border-white/20'"
+                        class="flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
+                    >
+                        <x-lucide-wrench class="w-4 h-4 text-blue-300" x-show="isServiceActive" />
+                        <x-lucide-store class="w-4 h-4 text-amber-300" x-show="isCommerceActive" />
+                        <x-lucide-filter class="w-4 h-4 text-[#ff6b00]" x-show="!isServiceActive && !isCommerceActive" />
+                        <span x-text="isServiceActive ? 'Filtrar: Solo Servicios' : isCommerceActive ? 'Filtrar: Solo Comercio' : 'Filtrar: Todos'"></span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="isServiceActive ? servicesCount : isCommerceActive ? commerceCount : totalCount"></span>
+                        <x-lucide-chevron-down class="w-4 h-4 text-zinc-400 transition-transform duration-200" x-bind:class="isDirFilterOpen ? 'rotate-180 text-white' : ''" />
+                    </button>
+
+                    {{-- Lista Desplegable flotante --}}
+                    <template x-if="isDirFilterOpen">
+                        <div class="contents">
+                            <div class="fixed inset-0 z-40" @click="isDirFilterOpen = false"></div>
+                            <div class="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-[#0d131c]/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                                <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-black uppercase tracking-wider text-zinc-400">
+                                        Seleccionar Filtro
+                                    </span>
+                                    <button
+                                        x-show="$store.directory.businessType !== 'all'"
+                                        @click="handleTypeChange('all')"
+                                        class="text-[11px] font-bold text-[#ff6b00] hover:underline flex items-center gap-1"
+                                    >
+                                        <x-lucide-rotate-ccw class="w-3 h-3" /> Ver Todos
+                                    </button>
+                                </div>
+
+                                <ul class="space-y-1">
+                                    {{-- Opción 1: Todos --}}
+                                    <li>
+                                        <button
+                                            type="button"
+                                            @click="handleTypeChange('all')"
+                                            :class="isAllActive
+                                                ? 'bg-gradient-to-r from-[#ff6b00]/20 to-[#ff4500]/10 border border-[#ff6b00]/40 text-white'
+                                                : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
+                                            class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-left group"
+                                        >
+                                            <div class="flex items-center gap-3">
+                                                <div :class="isAllActive ? 'bg-[#ff6b00] text-white shadow-md shadow-[#ff6b00]/30' : 'bg-white/5 text-zinc-400 group-hover:text-white'" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                                                    <x-lucide-layout-grid class="w-4 h-4" />
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-bold flex items-center gap-1.5">
+                                                        <span>Todos los establecimientos</span>
+                                                        <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/10 text-zinc-300" x-text="totalCount"></span>
+                                                    </div>
+                                                    <div class="text-xs text-zinc-400">Mostrar servicios y comercios</div>
+                                                </div>
+                                            </div>
+                                            <x-lucide-check class="w-4 h-4 text-[#ff6b00]" x-show="isAllActive" />
+                                        </button>
+                                    </li>
+
+                                    {{-- Opción 2: Solo Servicios --}}
+                                    <li>
+                                        <button
+                                            type="button"
+                                            @click="handleTypeChange('services')"
+                                            :class="isServiceActive ? 'bg-blue-600/20 border border-blue-500/40 text-white' : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
+                                            class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-left group"
+                                        >
+                                            <div class="flex items-center gap-3">
+                                                <div :class="isServiceActive ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-white/5 text-blue-400'" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                                                    <x-lucide-wrench class="w-4 h-4" />
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-bold flex items-center gap-1.5 text-blue-300">
+                                                        <span>Solo Servicios</span>
+                                                        <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-500/20 text-blue-200" x-text="servicesCount"></span>
+                                                    </div>
+                                                    <div class="text-xs text-zinc-400">Técnicos, oficios y profesionales</div>
+                                                </div>
+                                            </div>
+                                            <x-lucide-check class="w-4 h-4 text-blue-400" x-show="isServiceActive" />
+                                        </button>
+                                    </li>
+
+                                    {{-- Opción 3: Solo Comercio --}}
+                                    <li>
+                                        <button
+                                            type="button"
+                                            @click="handleTypeChange('commerce')"
+                                            :class="isCommerceActive ? 'bg-amber-600/20 border border-amber-500/40 text-white' : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
+                                            class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-left group"
+                                        >
+                                            <div class="flex items-center gap-3">
+                                                <div :class="isCommerceActive ? 'bg-amber-600 text-white shadow-md shadow-amber-500/30' : 'bg-white/5 text-amber-400'" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                                                    <x-lucide-store class="w-4 h-4" />
+                                                </div>
+                                                <div>
+                                                    <div class="text-sm font-bold flex items-center gap-1.5 text-amber-300">
+                                                        <span>Solo Comercio</span>
+                                                        <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-200" x-text="commerceCount"></span>
+                                                    </div>
+                                                    <div class="text-xs text-zinc-400">Tiendas, locales y restaurantes</div>
+                                                </div>
+                                            </div>
+                                            <x-lucide-check class="w-4 h-4 text-amber-400" x-show="isCommerceActive" />
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                {{-- 2. Botón: Filtrar por Rubro --}}
+                <button
+                    type="button"
+                    id="btn-filtrar-rubro"
+                    @click="showCategoryDrawer = !showCategoryDrawer"
+                    :class="showCategoryDrawer || activeCategory !== 'all'
+                        ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white border-[#ff6b00]/50 shadow-[#ff6b00]/25 scale-[1.02]'
+                        : 'bg-[#131b26] text-white border-white/10 hover:border-white/20'"
+                    class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
+                >
+                    <x-lucide-sliders-horizontal class="w-4 h-4" x-bind:class="showCategoryDrawer || activeCategory !== 'all' ? 'text-white' : 'text-[#ff6b00]'" />
+                    <span x-text="activeCategory !== 'all' ? `Rubro: ${categoryLabel(activeCategory)}` : 'Filtrar por Rubro'"></span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="availableCategoryCount"></span>
+                    <x-lucide-chevron-down class="w-4 h-4 text-zinc-400 transition-transform duration-200" x-bind:class="showCategoryDrawer ? 'rotate-180 text-white' : ''" />
+                </button>
+
+            </div>
+        </div>
+
+        {{-- Collapsible Category Chips (Rubros) --}}
+        <div x-show="showCategoryDrawer" x-cloak class="bg-[#0e141f] border border-white/[0.08] rounded-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+            <div class="flex items-center justify-between mb-3 px-1 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider" x-text="isServiceActive ? 'Rubros de Servicios' : isCommerceActive ? 'Rubros de Comercio' : 'Seleccionar Rubro Específico'"></span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-zinc-300" x-text="`${availableCategoryCount} ${availableCategoryCount === 1 ? 'rubro disponible' : 'rubros disponibles'}`"></span>
+                </div>
+
+                <button
+                    x-show="activeCategory !== 'all'"
+                    @click="$store.directory.selectedCategory = null"
+                    class="text-xs text-[#ff6b00] hover:underline font-bold flex items-center gap-1"
+                >
+                    <x-lucide-rotate-ccw class="w-3 h-3" />
+                    <span x-text="isServiceActive ? 'Ver todos los servicios' : isCommerceActive ? 'Ver todos los comercios' : 'Ver todos los rubros'"></span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                {{-- "Todos" --}}
+                <button
+                    @click="$store.directory.selectedCategory = null"
+                    :class="activeCategory === 'all'
+                        ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
+                        : 'bg-[#151d29] text-zinc-300 hover:bg-[#1c2738] hover:text-white border border-white/5'"
+                    class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
+                >
+                    <x-lucide-list class="w-4 h-4 mr-1.5" />
+                    <span x-text="isServiceActive ? 'Todos los Servicios' : isCommerceActive ? 'Todos los Comercios' : 'Todos los Rubros'"></span>
+                    <span :class="activeCategory === 'all' ? 'bg-black/30 text-white' : 'bg-white/10 text-zinc-400'" class="text-[10px] px-1.5 py-0.5 rounded-full font-black" x-text="categoryCount('all')"></span>
+                </button>
+
+                @foreach ($categories as $category)
+                    <button
+                        x-show="categoryCount(@js($category->id)) > 0"
+                        @click="$store.directory.selectedCategory = @js($category->id)"
+                        :class="activeCategory === @js($category->id)
+                            ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
+                            : 'bg-[#151d29] text-zinc-300 hover:bg-[#1c2738] hover:text-white border border-white/5'"
+                        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
+                    >
+                        <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-4 h-4 mr-1.5" />
+                        <span>{{ $category->label }}</span>
+                        <span :class="activeCategory === @js($category->id) ? 'bg-black/30 text-white' : 'bg-white/10 text-zinc-400'" class="text-[10px] px-1.5 py-0.5 rounded-full font-black" x-text="categoryCount(@js($category->id))"></span>
+                    </button>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Active Filter Badges Bar --}}
+        <div x-show="hasActiveFilters" x-cloak class="flex items-center gap-2 flex-wrap text-xs text-zinc-400 pt-1">
+            <span class="font-semibold text-zinc-500">Filtros activos:</span>
+
+            <span
+                x-show="$store.directory.businessType !== 'all'"
+                :class="isServiceActive ? 'bg-blue-900/40 border-blue-500/40 text-blue-200' : 'bg-amber-900/40 border-amber-500/40 text-amber-200'"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-white font-semibold"
+            >
+                <span x-text="isServiceActive ? '🔧 Tipo: Servicios' : '🏪 Tipo: Comercios'"></span>
+                <button @click="$store.directory.businessType = 'all'" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
+                    <x-lucide-x class="w-3 h-3" />
+                </button>
+            </span>
+
+            <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/40 text-orange-200 font-semibold">
+                <span x-text="`Rubro: ${categoryLabel(activeCategory)}`"></span>
+                <button @click="$store.directory.selectedCategory = null" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
+                    <x-lucide-x class="w-3 h-3" />
+                </button>
+            </span>
+
+            <span x-show="onlyVerified" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold">
+                Solo verificados
+                <button @click="onlyVerified = false" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
+                    <x-lucide-x class="w-3 h-3" />
+                </button>
+            </span>
+
+            <span x-show="$store.directory.searchQuery" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/20 text-white font-semibold">
+                <span x-text="`Búsqueda: &quot;${$store.directory.searchQuery}&quot;`"></span>
+                <button @click="$store.directory.searchQuery = ''" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
+                    <x-lucide-x class="w-3 h-3" />
+                </button>
+            </span>
+        </div>
+    </div>
+
+    {{-- Main Content (Grid) --}}
+    <div x-show="filteredBusinesses.length > 0" class="mb-0! grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-start">
+        <template x-for="business in filteredBusinesses" :key="business.id">
+            <x-business-card />
+        </template>
+    </div>
+    <div x-show="filteredBusinesses.length === 0" x-cloak class="text-center py-16 bg-[#131b26]/60 rounded-3xl border border-white/10 p-8">
+        <x-lucide-shield-check class="w-12 h-12 text-zinc-500 mx-auto mb-4" />
+        <h3 class="text-xl font-bold text-white mb-2">No se encontraron establecimientos</h3>
+        <p class="text-zinc-400 text-sm max-w-md mx-auto mb-6">
+            No hay servicios o comercios que coincidan con los filtros seleccionados actualmente.
+        </p>
+        <button
+            @click="resetFilters()"
+            class="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold py-2.5 px-6 rounded-full text-sm transition-all shadow-[0_4px_16px_rgba(255,107,0,0.35)]"
+        >
+            <x-lucide-rotate-ccw class="w-4 h-4" />
+            <span>Restablecer todos los filtros</span>
+        </button>
+    </div>
+</div>
+@endsection

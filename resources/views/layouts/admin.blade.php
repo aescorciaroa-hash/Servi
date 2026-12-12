@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        @include('layouts.partials.head')
+    </head>
+    <body class="antialiased">
+        <x-auth-modal />
+
+        @php
+            $navItems = [
+                ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'route' => 'admin.dashboard'],
+                ['label' => 'Negocios', 'icon' => 'lucide-store', 'route' => 'admin.negocios'],
+                ['label' => 'Usuarios', 'icon' => 'lucide-users', 'route' => 'admin.usuarios'],
+                ['label' => 'Reportes', 'icon' => 'lucide-bar-chart-3', 'route' => 'admin.reportes'],
+                ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'route' => 'admin.ajustes'],
+            ];
+        @endphp
+
+        <div class="min-h-screen bg-[#0a0a0a] flex" x-data="{ sidebarOpen: false }">
+
+            {{-- Sidebar - Desktop --}}
+            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#0f0f14] border-r border-white/5 transform transition-transform duration-300 lg:translate-x-0 lg:static">
+
+                {{-- Sidebar Header --}}
+                <div class="flex items-center justify-between px-6 h-[88px] border-b border-white/5">
+                    <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
+                        <img loading="lazy" decoding="async"
+                            src="/uploads/servigo-icon.png"
+                            alt="Logo"
+                            class="h-[76px] sm:h-[88px] w-auto object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.3)] group-hover:scale-105 transition-all duration-300"
+                        />
+                        <div class="flex flex-col justify-center">
+                            <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] to-[#ff3b00] drop-shadow-md leading-none mb-1">
+                                Servi-Go
+                            </span>
+                            <span class="text-[10px] font-bold text-[#ff6b00] tracking-[0.15em] uppercase leading-none">
+                                Admin
+                            </span>
+                        </div>
+                    </a>
+                    <button @click="sidebarOpen = false" class="lg:hidden text-gray-400 hover:text-white">
+                        <x-lucide-x class="w-5 h-5" />
+                    </button>
+                </div>
+
+                {{-- Admin Badge --}}
+                <div class="px-6 py-4">
+                    <div class="flex items-center space-x-2 bg-green-500/10 border border-green-500/20 rounded-xl px-3 py-2">
+                        <x-lucide-shield-check class="w-4 h-4 text-green-400" />
+                        <span class="text-xs font-bold text-green-400">Administrador</span>
+                    </div>
+                </div>
+
+                {{-- Navigation --}}
+                <nav class="px-4 space-y-1">
+                    @foreach ($navItems as $item)
+                        @php($isActive = request()->routeIs($item['route']))
+                        <a
+                            href="{{ route($item['route']) }}"
+                            class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-[#ff6b00]/10 text-[#ff6b00]' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
+                        >
+                            <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 {{ $isActive ? 'text-[#ff6b00]' : 'text-gray-600 group-hover:text-gray-300' }}" />
+                            <span>{{ $item['label'] }}</span>
+                            @if ($isActive)
+                                <x-lucide-chevron-right class="w-3.5 h-3.5 ml-auto" />
+                            @endif
+                        </a>
+                    @endforeach
+                </nav>
+
+                {{-- Sidebar Footer --}}
+                <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/5">
+                    <button
+                        type="submit"
+                        form="logout-form"
+                        class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all"
+                    >
+                        <x-lucide-log-out class="w-4.5 h-4.5" />
+                        <span>Cerrar Sesión</span>
+                    </button>
+                </div>
+            </aside>
+
+            {{-- Mobile Overlay --}}
+            <div x-show="sidebarOpen" x-cloak class="fixed inset-0 bg-black/60 z-40 lg:hidden" @click="sidebarOpen = false"></div>
+
+            {{-- Main Content --}}
+            <div class="flex-1 flex flex-col min-h-screen">
+                {{-- Top Bar --}}
+                <header class="sticky top-0 z-30 h-[88px] bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 flex items-center px-4 sm:px-6 lg:px-8">
+                    <button @click="sidebarOpen = true" class="lg:hidden mr-4 text-gray-400 hover:text-white">
+                        <x-lucide-menu class="w-5 h-5" />
+                    </button>
+                    <h1 class="text-lg font-bold text-white">Panel de Administración</h1>
+                </header>
+
+                {{-- Page Content --}}
+                <main class="flex-1 px-4 sm:px-6 lg:px-8 py-8">
+                    @if (session('success'))
+                        <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)" x-show="show" class="mb-6 p-3.5 rounded-2xl bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-bold flex items-center gap-2">
+                            <x-lucide-check-circle-2 class="w-4 h-4 flex-shrink-0" />
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @yield('content')
+                </main>
+            </div>
+        </div>
+
+        <x-logout-form />
+    </body>
+</html>

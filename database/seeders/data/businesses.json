@@ -1,0 +1,621 @@
+[
+  {
+    "id": "food_factory_1",
+    "name": "Food Factory",
+    "description": "Las mejores hamburguesas artesanales de la ciudad. ¡Pruébalas y no te arrepentirás!",
+    "category": "Comidas Rápidas",
+    "categoryId": "comidas_rapidas",
+    "rating": "5.0",
+    "reviews": 42,
+    "location": "Yaguará",
+    "distance": "0.2 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/food_factory_cover.jpg",
+    "bannerImage": "/uploads/food_factory_banner.png",
+    "avatar": "/uploads/food_factory_avatar.jpg",
+    "highlights": [
+      "Hamburguesas Artesanales"
+    ],
+    "products": [
+      {
+        "id": 201,
+        "name": "Hamburguesa Especial",
+        "category": "Hamburguesas",
+        "price": 18000,
+        "unit": "unidad",
+        "description": "Carne artesanal, tocineta, queso y vegetales.",
+        "image": "/uploads/food_factory_cover.jpg"
+      }
+    ],
+    "gallery": []
+  },
+  {
+    "id": "tattoo_1",
+    "name": "Josetovart",
+    "description": "Estudio de tatuajes profesional (Diablito Est. 2024). Diseños personalizados y la mejor calidad.",
+    "category": "Tatuajes y Arte",
+    "categoryId": "belleza",
+    "rating": "5.0",
+    "reviews": 15,
+    "location": "Yaguará",
+    "distance": "0.3 km",
+    "type": "service",
+    "verified": true,
+    "responseTime": "100% resp. (~10 min)",
+    "image": "/uploads/tattoo_cover.jpg",
+    "bannerImage": "/uploads/josetovart_banner.png",
+    "avatar": "/uploads/tattoo_avatar.jpg",
+    "highlights": [
+      "Arte Único",
+      "Higiene 100%"
+    ],
+    "products": [
+      {
+        "id": 1201,
+        "name": "Tatuaje Minimalista",
+        "category": "Servicios",
+        "price": 80000,
+        "unit": "sesión",
+        "description": "Diseño pequeño o de líneas finas.",
+        "image": "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=400"
+      },
+      {
+        "id": 1202,
+        "name": "Sesión de Tatuaje",
+        "category": "Servicios",
+        "price": 250000,
+        "unit": "sesión",
+        "description": "Cotiza tu diseño personalizado.",
+        "image": "https://images.unsplash.com/photo-1560707303-4e980ce87606?auto=format&fit=crop&q=80&w=400"
+      }
+    ],
+    "gallery": [
+      "/uploads/media_1790637848461.jpg",
+      "/uploads/media_1790637848516.jpg",
+      "/uploads/media_1790637848572.jpg",
+      "/uploads/media_1790637848613.jpg",
+      "/uploads/media_1790637848710.jpg",
+      "/uploads/media_1790638071295.jpg",
+      "/uploads/media_1790638071360.jpg",
+      "/uploads/media_1790638661234.jpg",
+      "/uploads/media_1790638661263.jpg",
+      "/uploads/media_1790638661298.jpg"
+    ]
+  },
+  {
+    "id": "tecnologia_0",
+    "name": "Budaphone",
+    "description": "Servicio Técnico Especializado y Accesorios Móviles. Diagnóstico en 24 horas. ¡Reparar con nosotros es muy fácil!",
+    "category": "Tecnología y Telefonía",
+    "categoryId": "tecnologia",
+    "rating": "5.0",
+    "reviews": 120,
+    "location": "Yaguará",
+    "distance": "0.5 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/budaphone_cover.jpg",
+    "bannerImage": "/uploads/budaphone_banner.png",
+    "avatar": "/uploads/media_1789657878799.png",
+    "highlights": [],
+    "gallery": [
+      "/uploads/media_1789652811976.jpg",
+      "/uploads/media_1789652812023.jpg",
+      "/uploads/media_1789652812057.jpg",
+      "/uploads/media_1789652812074.jpg"
+    ],
+    "products": [
+      {
+        "id": 101,
+        "name": "iPhone 15 Pro (128GB)",
+        "category": "Smartphones",
+        "price": 4500000,
+        "unit": "unidad",
+        "description": "Cuerpo de titanio, chip A17 Pro y sistema de cámaras pro.",
+        "image": "/uploads/tech_iphone.jpg"
+      },
+      {
+        "id": 102,
+        "name": "Samsung Galaxy S24 Ultra",
+        "category": "Smartphones",
+        "price": 5200000,
+        "unit": "unidad",
+        "description": "Galaxy AI, titanio y cámara de 200MP.",
+        "image": "/uploads/tech_samsung.jpg"
+      },
+      {
+        "id": 103,
+        "name": "MacBook Air M3 (8GB/256GB)",
+        "category": "Computadores",
+        "price": 4800000,
+        "unit": "unidad",
+        "description": "Pantalla Liquid Retina de 13.6 pulgadas, chip M3, diseño ultraligero.",
+        "image": "/uploads/tech_macbook.jpg"
+      },
+      {
+        "id": 104,
+        "name": "AirPods Pro (2da Gen)",
+        "category": "Audio",
+        "price": 1200000,
+        "unit": "unidad",
+        "description": "Cancelación activa de ruido y audio espacial.",
+        "image": "/uploads/tech_airpods.jpg"
+      },
+      {
+        "id": 105,
+        "name": "Audífonos JBL Tune 520BT",
+        "category": "Audio",
+        "price": 250000,
+        "unit": "unidad",
+        "description": "Sonido JBL Pure Bass y hasta 57 horas de batería.",
+        "image": "/uploads/tech_headphones.jpg"
+      },
+      {
+        "id": 106,
+        "name": "Xiaomi Redmi Note 13 Pro",
+        "category": "Smartphones",
+        "price": 1300000,
+        "unit": "unidad",
+        "description": "Pantalla AMOLED 120Hz, cámara de 200MP y carga ultrarrápida.",
+        "image": "/uploads/tech_xiaomi.jpg"
+      },
+      {
+        "id": 107,
+        "name": "Cargador Rápido 20W PD",
+        "category": "Accesorios",
+        "price": 60000,
+        "unit": "unidad",
+        "description": "Cargador de pared con puerto USB-C y carga rápida certificada.",
+        "image": "/uploads/tech_charger.jpg"
+      },
+      {
+        "id": 1,
+        "name": "Diagnóstico y Reparación",
+        "category": "Servicio Técnico",
+        "price": 10000,
+        "unit": "servicio",
+        "description": "Diagnóstico en 24 horas para celulares y tablets.",
+        "image": "/uploads/media_1789652812023.jpg"
+      }
+    ]
+  },
+  {
+    "id": "tecnologia_1",
+    "name": "MultimediaShop - Doctor Móvil",
+    "description": "Servicio técnico especializado en celulares y tablets. Venta de accesorios, estuches, cargadores, audífonos y más. Reparaciones garantizadas en Yaguará.",
+    "category": "Tecnología y Telefonía",
+    "categoryId": "tecnologia",
+    "rating": "4.9",
+    "reviews": 95,
+    "location": "Yaguará",
+    "distance": "0.3 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/multimediashop_portada_principal.jpg?t=1791389",
+    "bannerImage": "/uploads/multimediashop_banner_wide.jpg",
+    "avatar": "/uploads/multimediashop_avatar.jpg",
+    "address": "Calle 3 # 5-73 frente a Mercacentro Justo & Bueno",
+    "highlights": [
+      "Servicio Técnico",
+      "Accesorios",
+      "Recargas Claro"
+    ],
+    "gallery": [
+      "/uploads/multimediashop_portada_principal.jpg",
+      "/uploads/multimediashop_banner_wide.jpg",
+      "/uploads/multimediashop_banner_main.jpg"
+    ],
+    "products": [
+      {
+        "id": 1301,
+        "name": "Reparación de Pantalla",
+        "category": "Servicio Técnico",
+        "price": 80000,
+        "unit": "servicio",
+        "description": "Cambio de pantalla original para la mayoría de marcas.",
+        "image": "/uploads/multimediashop_cover.jpg"
+      },
+      {
+        "id": 1302,
+        "name": "Estuches y Forros",
+        "category": "Accesorios",
+        "price": 15000,
+        "unit": "unidad",
+        "description": "Gran variedad de estuches para todas las marcas.",
+        "image": "/uploads/multimediashop_cover.jpg"
+      },
+      {
+        "id": 1303,
+        "name": "Cargadores y Cables",
+        "category": "Accesorios",
+        "price": 20000,
+        "unit": "unidad",
+        "description": "Cargadores originales y genéricos de alta calidad.",
+        "image": "/uploads/multimediashop_cover.jpg"
+      },
+      {
+        "id": 1304,
+        "name": "Audífonos Bluetooth",
+        "category": "Audio",
+        "price": 35000,
+        "unit": "unidad",
+        "description": "Audífonos inalámbricos con buena calidad de sonido.",
+        "image": "/uploads/multimediashop_cover.jpg"
+      }
+    ]
+  },
+  {
+    "id": "fresitas_carlitos",
+    "name": "Fresitas Carlitos - Hechas con Amor",
+    "description": "Deliciosas fresas con crema, postres artesanales, batidos y malteadas preparadas con ingredientes frescos de la mejor calidad en Yaguará.",
+    "category": "Comidas Típicas y Restaurantes",
+    "categoryId": "comidas_tipicas",
+    "rating": "5.0",
+    "reviews": 42,
+    "location": "Yaguará",
+    "distance": "0.2 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~3 min)",
+    "image": "/uploads/fresitas_carlitos_portada.jpg",
+    "bannerImage": "/uploads/fresitas_carlitos_portada.jpg",
+    "avatar": "/uploads/fresitas_carlitos_avatar.jpg",
+    "address": "Yaguará, Huila",
+    "highlights": [
+      "Fresas con Crema",
+      "Postres Artesanales",
+      "Domicilios Rápidos"
+    ],
+    "gallery": [
+      "/uploads/fresitas_carlitos_portada.jpg",
+      "/uploads/fresitas_carlitos_avatar.jpg"
+    ],
+    "products": [
+      {
+        "id": 1401,
+        "name": "Fresas con Crema Tradicionales",
+        "category": "Postres",
+        "price": 8000,
+        "unit": "vaso",
+        "description": "Fresas frescas con nuestra receta de crema especial casera.",
+        "image": "/uploads/fresitas_carlitos_avatar.jpg"
+      },
+      {
+        "id": 1402,
+        "name": "Fresas Especiales con Toppings",
+        "category": "Postres",
+        "price": 12000,
+        "unit": "vaso",
+        "description": "Con crema, galleta Oreo, chispas de chocolate y lecherita.",
+        "image": "/uploads/fresitas_carlitos_avatar.jpg"
+      },
+      {
+        "id": 1403,
+        "name": "Malteada de Fresa Natural",
+        "category": "Bebidas",
+        "price": 10000,
+        "unit": "vaso",
+        "description": "Cremosa malteada preparada con helado y fruta natural.",
+        "image": "/uploads/fresitas_carlitos_avatar.jpg"
+      }
+    ]
+  },
+  {
+    "id": "comidas_tipicas_0",
+    "name": "Restaurante Chino Jinlong",
+    "description": "Auténtica comida china en Yaguará. ¡Disfruta de nuestros deliciosos platos con el mejor sabor oriental!",
+    "category": "Comidas Típicas y Restaurantes",
+    "categoryId": "comidas_tipicas",
+    "rating": "4.8",
+    "reviews": 85,
+    "location": "Yaguará",
+    "distance": "0.8 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~10 min)",
+    "image": "/uploads/restaurante_chino_fondo.png",
+    "bannerImage": "/uploads/jinlong_banner.png",
+    "avatar": "/uploads/media_1789658561433.jpg",
+    "highlights": [],
+    "gallery": [
+      "/uploads/media_1789659640534.jpg",
+      "/uploads/media_1789659640577.jpg",
+      "/uploads/media_1789659640602.jpg",
+      "/uploads/media_1789659640649.jpg",
+      "/uploads/media_1789659640660.jpg",
+      "/uploads/media_1789660012309.jpg",
+      "/uploads/media_1789660012320.jpg"
+    ],
+    "products": [
+      {
+        "id": 101,
+        "name": "Chop Suey (acompañado de arroz frito)",
+        "category": "Especialidades",
+        "price": 20000,
+        "unit": "plato",
+        "description": "Delicioso Chop Suey acompañado de arroz frito tradicional.",
+        "image": "/uploads/media_1789692950638.jpg"
+      },
+      {
+        "id": 102,
+        "name": "Promoción (arroz frito, ensalada, tortilla china y papas fritas)",
+        "category": "Promociones",
+        "price": 18000,
+        "unit": "plato",
+        "description": "Arroz frito, ensalada fresca, tortilla china y papas fritas.",
+        "image": "/uploads/media_1789692950613.jpg"
+      },
+      {
+        "id": 103,
+        "name": "Arroz Frito Especial con Pollo",
+        "category": "Especialidades",
+        "price": 22000,
+        "unit": "plato",
+        "description": "Arroz frito cantonés servido con pollo asado oriental.",
+        "image": "/uploads/media_1789692950550.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hoteles_0",
+    "name": "Hotel El Chuira",
+    "description": "Cómodas habitaciones y el mejor servicio en Yaguará. ¡Tu descanso es nuestra prioridad!",
+    "category": "Hoteles y Hospedajes",
+    "categoryId": "hoteles",
+    "rating": "4.9",
+    "reviews": 65,
+    "location": "Yaguará",
+    "distance": "0.2 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/hotel_chuira_fondo.jpg",
+    "bannerImage": "/uploads/hotel_chuira_banner.png",
+    "bannerPosition": "object-top",
+    "avatar": "/uploads/media_1789666023579.jpg",
+    "highlights": [],
+    "gallery": [
+      "/uploads/media_1789683655082.png",
+      "/uploads/media_1789666547093.jpg",
+      "/uploads/media_1789666547173.jpg",
+      "/uploads/media_1789666547208.jpg",
+      "/uploads/media_1789666547244.jpg",
+      "/uploads/media_1789666547285.jpg"
+    ],
+    "products": []
+  },
+  {
+    "id": "panaderia_0",
+    "name": "Burritos Pan",
+    "description": "El mejor pan fresco, postres y hojaldres de la región.",
+    "category": "Panaderías y Repostería",
+    "categoryId": "panaderias",
+    "rating": "4.8",
+    "reviews": 120,
+    "location": "Yaguará",
+    "distance": "0.4 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/panaderia_fondo.jpg",
+    "bannerImage": "/uploads/burritos_pan_banner.png",
+    "avatar": "/uploads/media_1789667003092.jpg",
+    "highlights": [],
+    "gallery": [
+      "/uploads/media_1789671705325.jpg",
+      "/uploads/media_1789671705426.jpg",
+      "/uploads/media_1789671705429.jpg"
+    ],
+    "products": []
+  },
+  {
+    "id": "hamburguesas_0",
+    "name": "Ninfa's Burger",
+    "description": "Las mejores hamburguesas a la parrilla con nuestro toque secreto.",
+    "category": "Comidas Rápidas",
+    "categoryId": "comidas_rapidas",
+    "rating": "4.9",
+    "reviews": 210,
+    "location": "Yaguará",
+    "distance": "0.1 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "/uploads/hamburguesa_fondo.jpg",
+    "avatar": "/uploads/media_1789671042651.jpg",
+    "highlights": [],
+    "gallery": [
+      "/uploads/media_1789683979856.jpg",
+      "/uploads/media_1789683979802.jpg",
+      "/uploads/media_1789683979740.jpg",
+      "/uploads/media_1789683979618.jpg",
+      "/uploads/media_1789683979549.jpg"
+    ],
+    "products": []
+  },
+  {
+    "id": "servicio_1",
+    "name": "Servicio de Maquillaje de Uñas (Pendiente)",
+    "description": "Espacio reservado para el servicio de uñas y estética.",
+    "category": "Belleza y Estética",
+    "categoryId": "belleza",
+    "rating": "0.0",
+    "reviews": 0,
+    "location": "Yaguará",
+    "distance": "0.0 km",
+    "type": "service",
+    "verified": false,
+    "responseTime": "-",
+    "image": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=400",
+    "avatar": "https://i.pravatar.cc/100?img=16",
+    "highlights": [],
+    "products": []
+  },
+  {
+    "id": "ferreteria_1",
+    "name": "Ferretería El Constructor",
+    "description": "Todo en materiales de construcción, herramientas, pintura y plomería. Cotizamos tus proyectos con los mejores precios.",
+    "category": "Ferreterías y Materiales",
+    "categoryId": "ferreteria",
+    "rating": "4.7",
+    "reviews": 145,
+    "location": "Yaguará",
+    "distance": "1.2 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "95% resp. (~15 min)",
+    "image": "https://images.unsplash.com/photo-1581147036324-c1088f114660?auto=format&fit=crop&q=80&w=400",
+    "avatar": "https://i.pravatar.cc/100?img=33",
+    "highlights": [
+      "Servicio a Domicilio",
+      "Venta al Por Mayor"
+    ],
+    "products": [
+      {
+        "id": 801,
+        "name": "Cemento Gris x 50kg",
+        "category": "Materiales",
+        "price": 28500,
+        "unit": "bulto",
+        "description": "Cemento gris de alta resistencia",
+        "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=400"
+      },
+      {
+        "id": 802,
+        "name": "Pintura Vinilo Blanco",
+        "category": "Pinturas",
+        "price": 45000,
+        "unit": "galón",
+        "description": "Pintura interior/exterior lavable",
+        "image": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80&w=400"
+      }
+    ],
+    "gallery": []
+  },
+  {
+    "id": "veterinaria_1",
+    "name": "Veterinaria Mascotas Felices",
+    "description": "Consultas, vacunación, peluquería canina y venta de alimentos y accesorios para tus mascotas.",
+    "category": "Mascotas y Veterinaria",
+    "categoryId": "veterinaria",
+    "rating": "4.9",
+    "reviews": 89,
+    "location": "Yaguará",
+    "distance": "0.5 km",
+    "type": "service",
+    "verified": true,
+    "responseTime": "100% resp. (~5 min)",
+    "image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=400",
+    "avatar": "https://i.pravatar.cc/100?img=47",
+    "highlights": [
+      "Urgencias 24/7",
+      "Peluquería"
+    ],
+    "products": [
+      {
+        "id": 901,
+        "name": "Consulta General",
+        "category": "Servicios Médicos",
+        "price": 35000,
+        "unit": "consulta",
+        "description": "Revisión general de tu mascota",
+        "image": "https://images.unsplash.com/photo-1628009368231-7bb7cbcb8127?auto=format&fit=crop&q=80&w=400"
+      },
+      {
+        "id": 902,
+        "name": "Bulto Alimento Adultos 15kg",
+        "category": "Alimentación",
+        "price": 115000,
+        "unit": "bulto",
+        "description": "Alimento premium para razas medianas y grandes",
+        "image": "https://images.unsplash.com/photo-1585849834908-3481231155e8?auto=format&fit=crop&q=80&w=400"
+      }
+    ],
+    "gallery": []
+  },
+  {
+    "id": "barberia_1",
+    "name": "Barber Shop VIP Style",
+    "description": "Cortes modernos, perfilado de barba, mascarillas y el mejor ambiente. ¡Reserva tu cita ya!",
+    "category": "Peluquerías y Barberías",
+    "categoryId": "belleza",
+    "rating": "4.8",
+    "reviews": 210,
+    "location": "Yaguará",
+    "distance": "0.3 km",
+    "type": "service",
+    "verified": true,
+    "responseTime": "90% resp. (~20 min)",
+    "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=400",
+    "avatar": "https://i.pravatar.cc/100?img=11",
+    "highlights": [
+      "Wifi Gratis",
+      "Bebidas"
+    ],
+    "products": [
+      {
+        "id": 1001,
+        "name": "Corte de Cabello Clásico/Moderno",
+        "category": "Servicios",
+        "price": 15000,
+        "unit": "corte",
+        "description": "Incluye lavado y peinado",
+        "image": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=400"
+      },
+      {
+        "id": 1002,
+        "name": "Perfilado y Arreglo de Barba",
+        "category": "Servicios",
+        "price": 10000,
+        "unit": "servicio",
+        "description": "Con toalla caliente y vapor",
+        "image": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=400"
+      }
+    ],
+    "gallery": []
+  },
+  {
+    "id": "supermercado_1",
+    "name": "Supermercado El Ahorro",
+    "description": "Venta de víveres, abarrotes, frutas, verduras y licores. Todo lo que necesitas para tu hogar al mejor precio.",
+    "category": "Supermercados y Minimarkets",
+    "categoryId": "supermercados",
+    "rating": "4.6",
+    "reviews": 350,
+    "location": "Yaguará",
+    "distance": "1.0 km",
+    "type": "commerce",
+    "verified": true,
+    "responseTime": "100% resp. (~2 min)",
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400",
+    "avatar": "https://i.pravatar.cc/100?img=68",
+    "highlights": [
+      "Domicilio Gratis",
+      "Corresponsal Bancario"
+    ],
+    "products": [
+      {
+        "id": 1101,
+        "name": "Canasta Básica Familiar",
+        "category": "Combos",
+        "price": 85000,
+        "unit": "combo",
+        "description": "Mercado básico con arroz, aceite, granos y enlatados",
+        "image": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&q=80&w=400"
+      },
+      {
+        "id": 1102,
+        "name": "Six Pack Cerveza Nacional",
+        "category": "Licores",
+        "price": 18000,
+        "unit": "pack",
+        "description": "Lata 330ml bien fría",
+        "image": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&q=80&w=400"
+      }
+    ]
+  }
+]

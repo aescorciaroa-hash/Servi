@@ -1,0 +1,323 @@
+{
+  "comidas_tipicas": [
+    {
+      "id": 1,
+      "author": "Andrés Felipe Polanía",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 2 días",
+      "verifiedPurchase": true,
+      "comment": "¡El mejor quesillo que he probado en todo Yaguará! Viene fresquito, suave y con ese sabor tradicional inconfundible de nuestra tierra. La mojarra frita también súper crocante y bien servida. Llegó en menos de 25 minutos con el domiciliario.",
+      "likes": 14,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Claudia Marcela Perdomo",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 1 semana",
+      "verifiedPurchase": true,
+      "comment": "Excelente atención a través del chatbot de la app, pedí un quesillo familiar de kilo y asado huilense para un almuerzo familiar y quedamos fascinados. La factura electrónica me llegó al instante. Muy puntuales y limpios.",
+      "likes": 8,
+      "isLiked": false
+    },
+    {
+      "id": 3,
+      "author": "Jhon Fredy Tovar",
+      "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=120",
+      "rating": 4,
+      "date": "Hace 2 semanas",
+      "verifiedPurchase": true,
+      "comment": "Muy buena sazón tradicional de nuestro pueblo. El kumis bien espeso y delicioso como nos gusta a los yaguareños. Solo tardó 5 minutos más de lo esperado pero la comida llegó bien caliente.",
+      "likes": 5,
+      "isLiked": false
+    },
+    {
+      "id": 4,
+      "author": "María Camila Rojas",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 3 semanas",
+      "verifiedPurchase": true,
+      "comment": "Increíble servicio. Compré por la app pagando con Nequi y todo fue súper transparente y rápido. El patacón con ahogado y la mojarra estaban de 10. ¡100% recomendado!",
+      "likes": 11,
+      "isLiked": false
+    }
+  ],
+  "transporte": [
+    {
+      "id": 1,
+      "author": "Carlos Eduardo Peña",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Ayer",
+      "verifiedPurchase": true,
+      "comment": "Conductor muy prudente y el vehículo impecable. Viajamos hacia Neiva ida y vuelta y todo salió perfecto. Muy puntual.",
+      "likes": 9,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Diana Marcela Torres",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 5 días",
+      "verifiedPurchase": true,
+      "comment": "Excelente servicio hacia la represa de Betania. Precio justo acordado y amabilidad de primera.",
+      "likes": 6,
+      "isLiked": false
+    },
+    {
+      "id": 3,
+      "author": "Héctor Fabio Charry",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120",
+      "rating": 4,
+      "date": "Hace 2 semanas",
+      "verifiedPurchase": true,
+      "comment": "Rápida respuesta por el chat de Servi-Go y llegó al punto en menos de 7 minutos.",
+      "likes": 3,
+      "isLiked": false
+    }
+  ],
+  "droguerias": [
+    {
+      "id": 1,
+      "author": "Lucía Fernández",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 3 días",
+      "verifiedPurchase": true,
+      "comment": "Tenían exactamente los medicamentos recetados y el kit de primeros auxilios. El servicio a domicilio fue rapidísimo.",
+      "likes": 7,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Hernando Cuéllar",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 1 semana",
+      "verifiedPurchase": true,
+      "comment": "Muy buena atención profesional en inyectología y toma de tensión. Muy higiénico todo.",
+      "likes": 4,
+      "isLiked": false
+    }
+  ],
+  "belleza": [
+    {
+      "id": 1,
+      "author": "Felipe Vargas",
+      "avatar": "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=120",
+      "rating": 5,
+      "date": "Hace 3 días",
+      "verifiedPurchase": true,
+      "comment": "Excelente estudio de tatuajes. El diseño me encantó, muy buena higiene y profesionalismo total. ¡Recomendadísimo!",
+      "likes": 25,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Sara Gómez",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120",
+      "rating": 5,
+      "date": "Hace 1 semana",
+      "verifiedPurchase": true,
+      "comment": "Me hice un tatuaje minimalista y quedó precioso. Las líneas súper definidas y cicatrizó perfecto.",
+      "likes": 12,
+      "isLiked": false
+    }
+  ],
+  "tecnologia": [
+    {
+      "id": 1,
+      "author": "Juan Pablo Ríos",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120",
+      "rating": 5,
+      "date": "Ayer",
+      "verifiedPurchase": true,
+      "comment": "Repararon la pantalla de mi celular rapidísimo y quedó como nuevo. Además, compré unos audífonos de excelente calidad.",
+      "likes": 18,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Laura Martínez",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120",
+      "rating": 5,
+      "date": "Hace 5 días",
+      "verifiedPurchase": true,
+      "comment": "Compré un cargador original y me atendieron súper bien. Tienen gran variedad de accesorios.",
+      "likes": 9,
+      "isLiked": false
+    }
+  ],
+  "hoteles": [
+    {
+      "id": 1,
+      "author": "Mónica Castro",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120",
+      "rating": 5,
+      "date": "Hace 2 semanas",
+      "verifiedPurchase": true,
+      "comment": "Las habitaciones son muy cómodas y limpias. La atención del personal fue excelente durante todo nuestro hospedaje.",
+      "likes": 32,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Carlos Sánchez",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120",
+      "rating": 4,
+      "date": "Hace 1 mes",
+      "verifiedPurchase": true,
+      "comment": "Muy buena ubicación cerca del parque principal. El ambiente es tranquilo, ideal para descansar después de visitar la represa.",
+      "likes": 15,
+      "isLiked": false
+    }
+  ],
+  "panaderias": [
+    {
+      "id": 1,
+      "author": "Camila Osorio",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120",
+      "rating": 5,
+      "date": "Hoy",
+      "verifiedPurchase": true,
+      "comment": "El pan es siempre fresco y calientito. Los hojaldres son una delicia total, súper recomendados para el desayuno.",
+      "likes": 11,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "David Muñoz",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120",
+      "rating": 5,
+      "date": "Hace 3 días",
+      "verifiedPurchase": true,
+      "comment": "Los mejores postres y tortas de Yaguará. Encargué una torta para un cumpleaños y estaba espectacular.",
+      "likes": 20,
+      "isLiked": false
+    }
+  ],
+  "comidas_rapidas": [
+    {
+      "id": 1,
+      "author": "Sebastián López",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120",
+      "rating": 5,
+      "date": "Hace 2 días",
+      "verifiedPurchase": true,
+      "comment": "¡Las mejores hamburguesas artesanales! La carne súper jugosa y las salsas de la casa le dan el toque perfecto.",
+      "likes": 45,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Daniela Ramírez",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120",
+      "rating": 5,
+      "date": "Hace 1 semana",
+      "verifiedPurchase": true,
+      "comment": "El pedido por la app llegó rapidísimo y todo estaba bien caliente. Excelentes porciones, quedamos súper llenos.",
+      "likes": 28,
+      "isLiked": false
+    }
+  ],
+  "domicilios": [
+    {
+      "id": 1,
+      "author": "Natalia Ortiz",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hoy",
+      "verifiedPurchase": true,
+      "comment": "Me recogió un paquete urgente y lo entregó en 15 minutos en el barrio El Carmen. Súper confiable.",
+      "likes": 12,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Oscar Monje",
+      "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 4 días",
+      "verifiedPurchase": true,
+      "comment": "Hicieron una diligencia de pago en el banco y me enviaron la foto del comprobante inmediatamente. Excelente honestidad.",
+      "likes": 15,
+      "isLiked": false
+    }
+  ],
+  "acarreos": [
+    {
+      "id": 1,
+      "author": "Mauricio Dussán",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 4 días",
+      "verifiedPurchase": true,
+      "comment": "Excelente mudanza. Llegaron con mantas para proteger los muebles y entre 3 muchachos subieron todo con mucho cuidado. Recomendadísimos.",
+      "likes": 18,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Gloria Inés Castro",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=120",
+      "rating": 4,
+      "date": "Hace 2 semanas",
+      "verifiedPurchase": true,
+      "comment": "Puntuales y camioneta amplia. Cumplieron con el valor pactado y sin retrasos.",
+      "likes": 7,
+      "isLiked": false
+    }
+  ],
+  "maestros": [
+    {
+      "id": 1,
+      "author": "Guillermo Borrero",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 1 semana",
+      "verifiedPurchase": true,
+      "comment": "Instalaron 45 m² de porcelanato en mi casa y el acabado quedó perfecto, bien nivelado y limpio. Muy responsable con los tiempos.",
+      "likes": 21,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Sonia Esperanza Trujillo",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 3 semanas",
+      "verifiedPurchase": true,
+      "comment": "Repararon una humedad y pañete exterior. Gran conocimiento y cotización justa.",
+      "likes": 9,
+      "isLiked": false
+    }
+  ],
+  "electricistas": [
+    {
+      "id": 1,
+      "author": "Roberto Sterling",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 5 días",
+      "verifiedPurchase": true,
+      "comment": "Solucionó un cortocircuito que nos dejó sin luz en la finca en media hora. Muy profesional y con herramientas adecuadas.",
+      "likes": 16,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "author": "Patricia Vargas",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120",
+      "rating": 5,
+      "date": "Hace 2 semanas",
+      "verifiedPurchase": true,
+      "comment": "Instalación de lámparas led y tomacorrientes en toda la casa. Todo funcionando impecable y seguro.",
+      "likes": 10,
+      "isLiked": false
+    }
+  ]
+}

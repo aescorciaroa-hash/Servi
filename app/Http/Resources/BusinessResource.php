@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\Business;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Datos de un negocio para los componentes Alpine (directorio, mapa, chat y carrito).
+ *
+ * @mixin Business
+ */
+class BusinessResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'name' => $this->name,
+            'description' => $this->description,
+            'category' => $this->category_label ?? $this->category?->label ?? 'Comercio Local',
+            'categoryId' => $this->category_id,
+            'rating' => number_format((float) $this->rating, 1),
+            'reviews' => (int) $this->reviews_count,
+            'location' => $this->location ?? 'Yaguará',
+            'address' => $this->address,
+            'phone' => $this->phone,
+            'distance' => $this->distance ?? '0.5 km',
+            'type' => $this->type,
+            'verified' => (bool) $this->verified,
+            'responseTime' => $this->response_time,
+            'image' => $this->cover_image ?: ($this->image_banner ?: $this->avatar),
+            'bannerImage' => $this->image_banner,
+            'avatar' => $this->avatar,
+            'highlights' => $this->highlights ?? [],
+            'isOpen' => (bool) $this->is_open,
+            'availabilityNote' => $this->availability_note ?: 'Atendiendo normalmente',
+            'url' => route('provider.show', $this->id),
+            'products' => $this->whenLoaded('products', fn () => $this->products->map(fn ($product) => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'category' => $product->category,
+                'price' => (float) $product->price,
+                'unit' => $product->unit ?? 'unidad',
+                'description' => $product->description,
+                'image' => $product->image,
+                'isAvailable' => (bool) $product->is_available,
+            ])->values(), []),
+        ];
+    }
+}
