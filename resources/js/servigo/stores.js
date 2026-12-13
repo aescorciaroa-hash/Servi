@@ -16,6 +16,17 @@ export default function registerStores(Alpine) {
     },
   });
 
+  // Modo claro (base) u oscuro: clase .dark en <html>, guardada en el navegador
+  Alpine.store('theme', {
+    dark: document.documentElement.classList.contains('dark'),
+
+    toggle() {
+      this.dark = !this.dark;
+      document.documentElement.classList.toggle('dark', this.dark);
+      localStorage.setItem('servigo-theme', this.dark ? 'dark' : 'light');
+    },
+  });
+
   // Carrito de compras (se guarda en la sesión de Laravel)
   Alpine.store('cart', {
     items: app.cart ?? [],

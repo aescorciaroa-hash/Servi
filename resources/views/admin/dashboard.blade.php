@@ -5,11 +5,11 @@
 @section('content')
 <div class="space-y-6 pb-12 font-sans" x-data="{ activeTab: @js($activeTab) }">
     {{-- Banner / Header --}}
-    <div class="bg-[#0f172a] rounded-[2rem] p-8 flex flex-col md:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-white/5">
+    <div class="bg-surface rounded-[2rem] p-8 flex flex-col md:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-white/5">
         <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
 
         <div class="flex items-center gap-6 relative z-10">
-            <div class="w-16 h-16 rounded-full bg-[#1e293b] border-2 border-[#ffb020] flex items-center justify-center shrink-0 shadow-lg">
+            <div class="w-16 h-16 rounded-full bg-field border-2 border-[#ffb020] flex items-center justify-center shrink-0 shadow-lg">
                 <x-lucide-shield-check class="w-8 h-8 text-[#ffb020]" />
             </div>
             <div>
@@ -27,25 +27,25 @@
 
     {{-- KPI Cards --}}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-        <div class="bg-white rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
             <h3 class="text-gray-400 font-bold text-xs uppercase tracking-wider mb-2">Verificaciones Pendientes</h3>
             <p class="text-4xl font-black text-[#ff6b00]">{{ $verifications->count() }}</p>
             <p class="text-sm text-gray-400 font-medium mt-2">En cola de revisión</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
             <h3 class="text-gray-400 font-bold text-xs uppercase tracking-wider mb-2">Chats Moderados</h3>
             <p class="text-4xl font-black text-red-600">{{ $flaggedChats->count() }}</p>
             <p class="text-sm text-gray-400 font-medium mt-2">Riesgo fuera de app</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
             <h3 class="text-gray-400 font-bold text-xs uppercase tracking-wider mb-2">Ventas Plataforma (GMV)</h3>
             <p class="text-4xl font-black text-black">${{ number_format($totalGMV, 0, ',', '.') }}</p>
             <p class="text-sm text-gray-400 font-medium mt-2">Total transaccionado</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
             <h3 class="text-gray-400 font-bold text-xs uppercase tracking-wider mb-2">Comisiones Recaudadas</h3>
             <p class="text-4xl font-black text-[#00a859]">${{ number_format($totalCommissions, 0, ',', '.') }}</p>
             <p class="text-sm text-gray-400 font-medium mt-2">5% tarifa de servicio</p>
@@ -120,7 +120,7 @@
         </div>
 
         {{-- Tab: Finanzas --}}
-        <div x-show="activeTab === 'finance'" x-cloak class="animate-in fade-in duration-300 bg-white rounded-[2rem] p-6 shadow-xl overflow-hidden">
+        <div x-show="activeTab === 'finance'" x-cloak class="animate-in fade-in duration-300 bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-hidden">
             @include('admin.partials.deals-table')
         </div>
 

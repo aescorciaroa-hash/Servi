@@ -18,16 +18,16 @@
                 :title="`Chatbot Vendedor - ${currentChat.name}`"
             >
                 <x-lucide-bot class="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
-                <span class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#141416] flex items-center justify-center">
-                    <span class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></span>
+                <span class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-surface flex items-center justify-center">
+                    <span class="w-1.5 h-1.5 bg-white keep-colors rounded-full animate-ping"></span>
                 </span>
             </button>
 
             {{-- Chat Window --}}
-            <div x-show="isOpen" x-cloak class="fixed bottom-6 right-6 w-full max-w-[410px] h-[610px] max-h-[85vh] bg-[#141416] rounded-3xl shadow-2xl border border-white/10 flex flex-col overflow-hidden z-50 animate-in slide-in-from-bottom-5 duration-300">
+            <div x-show="isOpen" x-cloak class="fixed bottom-6 right-6 w-full max-w-[410px] h-[610px] max-h-[85vh] bg-surface rounded-3xl shadow-2xl border border-white/10 flex flex-col overflow-hidden z-50 animate-in slide-in-from-bottom-5 duration-300">
 
                 {{-- Header --}}
-                <div class="p-4 border-b border-white/10 bg-[#1a1a1e] flex justify-between items-center z-10">
+                <div class="p-4 border-b border-white/10 bg-raised flex justify-between items-center z-10">
                     <div class="flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff6b00] to-[#ff4500] flex items-center justify-center text-white font-extrabold shadow-md shadow-[#ff6b00]/25 border border-white/15 overflow-hidden flex-shrink-0">
                             <img loading="lazy" decoding="async" x-show="currentChat.avatar" :src="currentChat.avatar" alt="Avatar" class="w-full h-full object-cover" />
@@ -80,7 +80,7 @@
                 </div>
 
                 {{-- Call Overlay --}}
-                <div x-show="isCalling" class="absolute inset-0 bg-[#141416]/95 backdrop-blur-md z-20 flex flex-col items-center justify-center animate-in fade-in p-6 text-center">
+                <div x-show="isCalling" class="absolute inset-0 bg-surface/95 backdrop-blur-md z-20 flex flex-col items-center justify-center animate-in fade-in p-6 text-center">
                     <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#ff6b00] to-[#ff4500] p-1 mb-5 animate-pulse shadow-2xl shadow-[#ff6b00]/30 flex items-center justify-center">
                         <x-lucide-store class="w-10 h-10 text-white" />
                     </div>
@@ -97,7 +97,7 @@
                 </div>
 
                 {{-- Category Filter Pills Bar --}}
-                <div x-show="productCategories.length > 2" class="px-3.5 py-2 bg-[#17171a] border-b border-white/10 flex items-center space-x-1.5 overflow-x-auto scrollbar-none">
+                <div x-show="productCategories.length > 2" class="px-3.5 py-2 bg-surface border-b border-white/10 flex items-center space-x-1.5 overflow-x-auto scrollbar-none">
                     <span class="text-[10px] text-gray-400 font-extrabold uppercase flex-shrink-0 flex items-center gap-1 mr-1">
                         <x-lucide-layers class="w-3 h-3 text-[#ff6b00]" /> Categorías:
                     </span>
@@ -107,7 +107,7 @@
                             @click="filterByCategory(cat)"
                             :class="selectedProductCategory === cat
                                 ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white shadow-md shadow-[#ff6b00]/25'
-                                : 'bg-[#1e1e24] text-gray-400 hover:text-white border border-white/5'"
+                                : 'bg-raised text-gray-400 hover:text-white border border-white/5'"
                             class="text-[11px] font-bold px-3 py-1 rounded-xl whitespace-nowrap transition-all flex-shrink-0"
                             x-text="cat"
                         ></button>
@@ -115,13 +115,13 @@
                 </div>
 
                 {{-- Quick Sales Action Chips --}}
-                <div class="px-3.5 py-2 bg-[#141416] border-b border-white/10">
+                <div class="px-3.5 py-2 bg-surface border-b border-white/10">
                     <div class="flex gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
                         <template x-for="(chip, idx) in quickChips" :key="idx">
                             <button
                                 type="button"
                                 @click="sendChip(chip)"
-                                class="text-[11px] whitespace-nowrap px-3 py-1.5 rounded-xl bg-[#1e1e24] hover:bg-[#ff6b00]/15 hover:border-[#ff6b00]/40 text-gray-300 hover:text-[#ff6b00] border border-white/5 transition-all font-semibold flex-shrink-0 shadow-sm"
+                                class="text-[11px] whitespace-nowrap px-3 py-1.5 rounded-xl bg-raised hover:bg-[#ff6b00]/15 hover:border-[#ff6b00]/40 text-gray-300 hover:text-[#ff6b00] border border-white/5 transition-all font-semibold flex-shrink-0 shadow-sm"
                                 x-text="chip.label"
                             ></button>
                         </template>
@@ -129,13 +129,13 @@
                 </div>
 
                 {{-- Messages Container --}}
-                <div x-ref="messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#121215]">
+                <div x-ref="messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-surface">
                     <template x-for="msg in messages" :key="msg.id">
                         <div :class="isMine(msg) ? 'justify-end' : 'justify-start'" class="flex">
 
                             {{-- 1. In-Chat Checkout Flow --}}
                             <template x-if="msg.inChatCheckout">
-                                <div class="w-full bg-[#18181d] border border-[#ff6b00]/40 p-4 rounded-2xl shadow-2xl space-y-3.5 text-xs animate-in zoom-in-95">
+                                <div class="w-full bg-surface border border-[#ff6b00]/40 p-4 rounded-2xl shadow-2xl space-y-3.5 text-xs animate-in zoom-in-95">
 
                                     {{-- Header del Cierre de Compra --}}
                                     <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
@@ -152,7 +152,7 @@
                                             En Vivo
                                         </span>
                                     </div>
-                                    <div class="space-y-1.5 bg-[#141416] p-2.5 rounded-xl border border-white/5">
+                                    <div class="space-y-1.5 bg-surface p-2.5 rounded-xl border border-white/5">
                                         <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Productos:</span>
                                         <template x-for="(item, idx) in msg.inChatCheckout.items" :key="idx">
                                             <div class="flex justify-between items-center text-xs">
@@ -195,7 +195,7 @@
                                             <button
                                                 type="button"
                                                 @click="toggleDeliveryOption(msg, 'pickup')"
-                                                :class="msg.inChatCheckout.deliveryOption === 'pickup' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/30' : 'bg-[#141416] border-white/5 hover:bg-white/5'"
+                                                :class="msg.inChatCheckout.deliveryOption === 'pickup' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/30' : 'bg-surface border-white/5 hover:bg-white/5'"
                                                 class="p-2 rounded-xl border text-left transition-all"
                                             >
                                                 <div class="flex items-center gap-1.5 mb-0.5">
@@ -207,7 +207,7 @@
                                             <button
                                                 type="button"
                                                 @click="toggleDeliveryOption(msg, 'delivery')"
-                                                :class="msg.inChatCheckout.deliveryOption === 'delivery' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/30' : 'bg-[#141416] border-white/5 hover:bg-white/5'"
+                                                :class="msg.inChatCheckout.deliveryOption === 'delivery' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/30' : 'bg-surface border-white/5 hover:bg-white/5'"
                                                 class="p-2 rounded-xl border text-left transition-all"
                                             >
                                                 <div class="flex items-center gap-1.5 mb-0.5">
@@ -220,7 +220,7 @@
                                     </div>
 
                                     {{-- Datos de Entrega Automáticos --}}
-                                    <div x-show="msg.inChatCheckout.deliveryOption === 'delivery'" class="bg-[#141416] p-2.5 rounded-xl border border-white/5 space-y-1">
+                                    <div x-show="msg.inChatCheckout.deliveryOption === 'delivery'" class="bg-surface p-2.5 rounded-xl border border-white/5 space-y-1">
                                         <div class="flex justify-between items-center">
                                             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Dirección de Domicilio:</span>
                                             <span class="text-[9px] text-[#ff6b00] bg-[#ff6b00]/10 px-1.5 py-0.2 rounded font-bold flex items-center gap-0.5">
@@ -236,7 +236,7 @@
                                             <span class="truncate" x-text="customerAddress"></span>
                                         </div>
                                     </div>
-                                    <div x-show="msg.inChatCheckout.deliveryOption !== 'delivery'" class="bg-[#141416] p-2.5 rounded-xl border border-green-500/20 space-y-1">
+                                    <div x-show="msg.inChatCheckout.deliveryOption !== 'delivery'" class="bg-surface p-2.5 rounded-xl border border-green-500/20 space-y-1">
                                         <div class="flex justify-between items-center">
                                             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Recogida en Tienda:</span>
                                             <span class="text-[9px] text-green-400 bg-green-500/10 px-1.5 py-0.2 rounded font-bold flex items-center gap-0.5">
@@ -265,7 +265,7 @@
                                                     @click="msg.inChatCheckout.selectedPayment = key"
                                                     :class="msg.inChatCheckout.selectedPayment === key
                                                         ? 'bg-[#ff6b00]/20 border-[#ff6b00] text-[#ff6b00]'
-                                                        : 'bg-[#141416] text-gray-400 border-white/5 hover:bg-white/5'"
+                                                        : 'bg-surface text-gray-400 border-white/5 hover:bg-white/5'"
                                                     class="p-2 rounded-xl border text-[11px] font-bold text-left transition-all flex items-center justify-between"
                                                 >
                                                     <span x-text="paymentInfo[key].name"></span>
@@ -276,7 +276,7 @@
                                     </div>
 
                                     {{-- Cuenta Oficial para Pago --}}
-                                    <div class="bg-[#141416] p-2.5 rounded-xl border border-white/5 flex items-center justify-between">
+                                    <div class="bg-surface p-2.5 rounded-xl border border-white/5 flex items-center justify-between">
                                         <div>
                                             <span class="text-[10px] text-gray-400 block" x-text="`${paymentInfo[msg.inChatCheckout.selectedPayment].type}:`"></span>
                                             <span class="text-xs font-mono font-bold text-white" x-text="paymentInfo[msg.inChatCheckout.selectedPayment].number"></span>
@@ -298,7 +298,7 @@
                                         <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block mb-1">
                                             Evidencia / Baucher de Pago:
                                         </span>
-                                        <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-xl p-2 flex items-center justify-between cursor-pointer bg-[#141416] transition-colors">
+                                        <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-xl p-2 flex items-center justify-between cursor-pointer bg-surface transition-colors">
                                             <div class="flex items-center space-x-2 truncate">
                                                 <template x-if="msg.inChatCheckout.voucher">
                                                     <span class="contents">
@@ -343,7 +343,7 @@
 
                             {{-- 3. Imagen / Baucher normal --}}
                             <template x-if="!msg.inChatCheckout && !msg.isClosedOrder && msg.isImage">
-                                <div :class="isMine(msg) ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white rounded-tr-xs' : 'bg-[#1e1e24] border border-white/10 text-gray-200 rounded-tl-xs'" class="max-w-[85%] p-2.5 rounded-2xl shadow-xl">
+                                <div :class="isMine(msg) ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white rounded-tr-xs' : 'bg-raised border border-white/10 text-gray-200 rounded-tl-xs'" class="max-w-[85%] p-2.5 rounded-2xl shadow-xl">
                                     <div
                                         @click="viewingImage = msg.imageUrl"
                                         class="cursor-pointer overflow-hidden rounded-xl border border-white/10 relative group bg-black/40"
@@ -363,7 +363,7 @@
                                 <div
                                     :class="isMine(msg)
                                         ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white rounded-tr-xs shadow-lg shadow-[#ff6b00]/15'
-                                        : 'bg-[#1e1e24] border border-white/10 text-gray-200 rounded-tl-xs'"
+                                        : 'bg-raised border border-white/10 text-gray-200 rounded-tl-xs'"
                                     class="max-w-[88%] p-3.5 rounded-2xl shadow-md"
                                 >
                                     <div x-show="msg.isBot" class="flex items-center space-x-1.5 mb-1.5 text-[10px] text-[#ff6b00] font-bold uppercase tracking-wider bg-[#ff6b00]/10 px-2 py-0.5 rounded-md inline-flex border border-[#ff6b00]/20">
@@ -379,7 +379,7 @@
                                             Productos Disponibles para Ordenar:
                                         </span>
                                         <template x-for="prod in (msg.products || [])" :key="prod.id">
-                                            <div class="bg-[#141416] p-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-2.5 hover:border-[#ff6b00]/40 transition-colors shadow-sm">
+                                            <div class="bg-surface p-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-2.5 hover:border-[#ff6b00]/40 transition-colors shadow-sm">
                                                 <img loading="lazy" decoding="async"
                                                     :src="prod.image"
                                                     :alt="prod.name"
@@ -430,7 +430,7 @@
                 </div>
 
                 {{-- Barra de Resumen de Pedido y Cierre de Compra --}}
-                <div x-show="$store.cart.items.length > 0" class="px-3.5 py-2.5 bg-[#18181d] border-t border-white/10 flex items-center justify-between">
+                <div x-show="$store.cart.items.length > 0" class="px-3.5 py-2.5 bg-surface border-t border-white/10 flex items-center justify-between">
                     <div
                         class="flex items-center space-x-2 min-w-0 cursor-pointer hover:bg-white/5 p-1 rounded-lg transition-colors"
                         @click="$store.cart.isOpen = true"
@@ -454,8 +454,8 @@
                 </div>
 
                 {{-- Input Area --}}
-                <div class="p-3 bg-[#1a1a1e] border-t border-white/10">
-                    <div class="flex items-center bg-[#141416] border border-white/10 focus-within:border-[#ff6b00] focus-within:ring-1 focus-within:ring-[#ff6b00]/30 rounded-2xl p-1.5 transition-all">
+                <div class="p-3 bg-raised border-t border-white/10">
+                    <div class="flex items-center bg-surface border border-white/10 focus-within:border-[#ff6b00] focus-within:ring-1 focus-within:ring-[#ff6b00]/30 rounded-2xl p-1.5 transition-all">
 
                         {{-- Attachment Button for Vouchers / Photos --}}
                         <button

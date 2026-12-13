@@ -7,7 +7,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto pb-16" x-data="registerBusiness({ step: @js($errors->any() ? 3 : 1) })">
     {{-- Header Banner --}}
-    <div class="bg-gradient-to-r from-[#1b120c] via-[#151515] to-[#121217] rounded-3xl border border-white/10 p-8 mb-8 shadow-2xl relative overflow-hidden">
+    <div class="bg-gradient-to-r from-surface via-surface to-surface rounded-3xl border border-white/10 p-8 mb-8 shadow-2xl relative overflow-hidden">
         <div class="absolute top-0 right-0 w-80 h-80 bg-[#ff6b00]/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
 
         <div class="relative z-10">
@@ -26,19 +26,19 @@
 
         {{-- Step Indicator --}}
         <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5">
-            <div :class="currentStep === 1 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-[#222]/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 1 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 1</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-store class="w-4 h-4 mr-1.5 hidden sm:inline" /> Datos del Negocio
                 </span>
             </div>
-            <div :class="currentStep === 2 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-[#222]/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 2 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 2</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-credit-card class="w-4 h-4 mr-1.5 hidden sm:inline" /> Métodos de Pago
                 </span>
             </div>
-            <div :class="currentStep === 3 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-[#222]/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 3 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 3</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-shield-check class="w-4 h-4 mr-1.5 hidden sm:inline" /> Documentación KYC
@@ -48,7 +48,7 @@
     </div>
 
     @if ($registered)
-        <div class="bg-[#151515] border border-green-500/30 rounded-3xl p-8 text-center shadow-2xl animate-in zoom-in-95">
+        <div class="bg-surface border border-green-500/30 rounded-3xl p-8 text-center shadow-2xl animate-in zoom-in-95">
             <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/30">
                 <x-lucide-check-circle-2 class="w-10 h-10" />
             </div>
@@ -57,7 +57,7 @@
                 Hemos recibido los datos de <strong class="text-white">{{ $registered['name'] }}</strong> junto con la documentación de seguridad.
             </p>
 
-            <div class="bg-[#222] border border-white/5 rounded-2xl p-4 max-w-md mx-auto text-left mb-8 space-y-2 text-xs text-gray-400">
+            <div class="bg-field border border-white/5 rounded-2xl p-4 max-w-md mx-auto text-left mb-8 space-y-2 text-xs text-gray-400">
                 <div class="flex items-center text-green-400 font-semibold mb-1">
                     <x-lucide-shield-check class="w-4 h-4 mr-2" /> Protocolo de Verificación Activo
                 </div>
@@ -86,7 +86,7 @@
             @endif
 
             {{-- STEP 1: Datos del Negocio --}}
-            <div x-show="currentStep === 1" class="mb-0! bg-[#151515] border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
+            <div x-show="currentStep === 1" class="mb-0! bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
                 <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
                         <h2 class="text-xl font-bold text-white">1. Información del Establecimiento</h2>
@@ -104,7 +104,7 @@
                             required
                             value="{{ old('businessName') }}"
                             placeholder="Ej. Asadero El Buen Sabor"
-                            class="w-full bg-[#222] border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                         />
                     </div>
 
@@ -116,7 +116,7 @@
                             required
                             value="{{ old('nit') }}"
                             placeholder="Ej. 901.234.567-8"
-                            class="w-full bg-[#222] border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                         />
                     </div>
 
@@ -124,7 +124,7 @@
                         <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Categoría *</label>
                         <select
                             name="category"
-                            class="w-full bg-[#222] border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                         >
                             @foreach ($categories as $category)
                                 <option value="{{ $category }}" @selected(old('category') === $category)>{{ $category }}</option>
@@ -142,7 +142,7 @@
                                 required
                                 value="{{ old('phone') }}"
                                 placeholder="Ej. 315 123 4567"
-                                class="w-full bg-[#222] border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                             />
                         </div>
                     </div>
@@ -157,7 +157,7 @@
                                 required
                                 value="{{ old('address') }}"
                                 placeholder="Ej. Carrera 5 # 4-20, Parque Principal, Yaguará"
-                                class="w-full bg-[#222] border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                             />
                         </div>
                     </div>
@@ -171,7 +171,7 @@
                                 name="schedule"
                                 value="{{ old('schedule', 'Lunes a Domingo: 8:00 AM - 8:00 PM') }}"
                                 placeholder="Ej. Lunes a Sábado de 7:00 AM a 7:00 PM"
-                                class="w-full bg-[#222] border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                             />
                         </div>
                     </div>
@@ -182,7 +182,7 @@
                             rows="3"
                             name="description"
                             placeholder="Describe los productos, servicios o especialidades que ofreces..."
-                            class="w-full bg-[#222] border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                         >{{ old('description') }}</textarea>
                     </div>
                 </div>
@@ -199,7 +199,7 @@
             </div>
 
             {{-- STEP 2: Métodos de Pago --}}
-            <div x-show="currentStep === 2" x-cloak class="mb-0! bg-[#151515] border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
+            <div x-show="currentStep === 2" x-cloak class="mb-0! bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
                 <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
                         <h2 class="text-xl font-bold text-white">2. Canales de Cobro y Pagos</h2>
@@ -254,7 +254,7 @@
             </div>
 
             {{-- STEP 3: Documentación KYC y Seguridad --}}
-            <div x-show="currentStep === 3" x-cloak class="bg-[#151515] border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
+            <div x-show="currentStep === 3" x-cloak class="bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
                 <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
                         <h2 class="text-xl font-bold text-white flex items-center gap-2">
@@ -280,7 +280,7 @@
                 {{-- Document List Uploaders --}}
                 <div class="space-y-4">
                     @foreach ($documents as $doc)
-                        <div class="p-4 bg-[#222] border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-colors">
+                        <div class="p-4 bg-field border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-colors">
                             <div class="flex-1">
                                 <div class="flex items-center space-x-2">
                                     <x-lucide-file-text class="w-4 h-4 text-[#ff6b00]" />
@@ -298,7 +298,7 @@
                             </div>
 
                             <div class="flex-shrink-0">
-                                <label class="cursor-pointer inline-flex items-center px-4 py-2 bg-[#151515] hover:bg-white/10 text-xs font-bold text-white rounded-xl border border-white/10 transition-colors">
+                                <label class="cursor-pointer inline-flex items-center px-4 py-2 bg-surface hover:bg-white/10 text-xs font-bold text-white rounded-xl border border-white/10 transition-colors">
                                     <x-lucide-upload-cloud class="w-4 h-4 mr-1.5 text-[#ff6b00]" />
                                     <span x-text="uploaded['{{ $doc['id'] }}'] ? 'Reemplazar Archivo' : 'Cargar Documento'"></span>
                                     <input

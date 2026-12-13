@@ -19,10 +19,10 @@
         clientId: @js($client?->id),
         isProvider: @js($isProvider),
     })"
-    class="max-w-4xl mx-auto h-[600px] bg-[#151515] rounded-3xl shadow-2xl border border-white/5 flex flex-col overflow-hidden"
+    class="max-w-4xl mx-auto h-[600px] bg-surface rounded-3xl shadow-2xl border border-white/5 flex flex-col overflow-hidden"
 >
     {{-- Chat Header --}}
-    <div class="p-4 border-b border-white/5 flex justify-between items-center bg-[#222]">
+    <div class="p-4 border-b border-white/5 flex justify-between items-center bg-field">
         <div class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-full bg-[#ff6b00]/20 flex items-center justify-center text-[#ff6b00] font-bold">
                 {{ $isProvider ? 'C' : 'P' }}
@@ -50,7 +50,7 @@
                 type="number"
                 placeholder="Valor acordado (COP)"
                 x-model="dealAmount"
-                class="flex-1 p-2.5 rounded-xl bg-[#222] text-white border border-white/10 focus:outline-none focus:border-[#ff6b00]/50"
+                class="flex-1 p-2.5 rounded-xl bg-field text-white border border-white/10 focus:outline-none focus:border-[#ff6b00]/50"
             />
             <button @click="sendDeal()" class="bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white font-bold py-2 px-5 rounded-xl">
                 Enviar al Cliente
@@ -60,7 +60,7 @@
     </div>
 
     {{-- Messages --}}
-    <div x-ref="messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#0f0f11]">
+    <div x-ref="messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-surface">
         <template x-for="msg in messages" :key="msg.id">
             <div :class="isMine(msg) ? 'justify-end' : 'justify-start'" class="flex">
                 <template x-if="msg.isDeal">
@@ -95,7 +95,7 @@
                     </div>
                 </template>
                 <template x-if="!msg.isDeal">
-                    <div :class="isMine(msg) ? 'bg-[#ff6b00] text-white rounded-br-none' : 'bg-[#222] border border-white/5 text-gray-200 rounded-bl-none'" class="max-w-[70%] p-3.5 rounded-2xl">
+                    <div :class="isMine(msg) ? 'bg-[#ff6b00] text-white rounded-br-none' : 'bg-field border border-white/5 text-gray-200 rounded-bl-none'" class="max-w-[70%] p-3.5 rounded-2xl">
                         <p class="text-sm whitespace-pre-wrap leading-relaxed" x-text="msg.text"></p>
                         <span :class="isMine(msg) ? 'text-white/70' : 'text-gray-500'" class="text-[10px] block mt-1.5" x-text="msg.time"></span>
                     </div>
@@ -105,7 +105,7 @@
     </div>
 
     {{-- Input --}}
-    <div class="p-4 bg-[#151515] border-t border-white/5">
+    <div class="p-4 bg-surface border-t border-white/5">
         <p x-show="errorMessage" x-cloak class="text-xs text-red-400 font-semibold mb-2" x-text="errorMessage"></p>
         <div class="flex space-x-2">
             <input
@@ -113,7 +113,7 @@
                 placeholder="Escribe un mensaje..."
                 x-model="newMessage"
                 @keydown.enter="send()"
-                class="flex-1 bg-[#222] text-white border border-white/10 rounded-full px-5 py-3 focus:outline-none focus:border-[#ff6b00]/50"
+                class="flex-1 bg-field text-white border border-white/10 rounded-full px-5 py-3 focus:outline-none focus:border-[#ff6b00]/50"
             />
             <button
                 @click="send()"

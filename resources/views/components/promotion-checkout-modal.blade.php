@@ -6,10 +6,10 @@
     x-cloak
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
 >
-    <div class="relative w-full max-w-2xl bg-[#0d121c] border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden my-8">
+    <div class="relative w-full max-w-2xl bg-surface border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden my-8">
 
         {{-- Modal Header --}}
-        <div class="relative p-6 sm:p-7 border-b border-white/[0.08] flex items-center justify-between bg-gradient-to-r from-[#111827] to-[#0d121c]">
+        <div class="relative p-6 sm:p-7 border-b border-white/[0.08] flex items-center justify-between bg-gradient-to-r from-surface to-surface">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-[#ff6b00]/15 border border-[#ff6b00]/30 flex items-center justify-center text-[#ff6b00] shadow-[0_0_20px_rgba(255,107,0,0.25)]">
                     <x-lucide-megaphone class="w-5 h-5 stroke-[2.5]" />
@@ -38,7 +38,7 @@
         </div>
 
         {{-- Pricing Sticky Highlight --}}
-        <div class="bg-[#121927] px-6 sm:px-7 py-3.5 border-b border-white/[0.06] flex items-center justify-between">
+        <div class="bg-surface px-6 sm:px-7 py-3.5 border-b border-white/[0.06] flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <x-lucide-sparkles class="w-4 h-4 text-[#ff6b00]" />
                 <span class="text-xs text-zinc-300 font-medium">
@@ -59,7 +59,7 @@
             {{-- STEP 1: FORM --}}
             <div x-show="step === 'form'" class="mb-0! space-y-6 animate-in fade-in">
                 {{-- Info banner --}}
-                <div class="bg-[#141d2c] border border-[#ff6b00]/20 rounded-2xl p-4 flex items-start gap-3">
+                <div class="bg-raised border border-[#ff6b00]/20 rounded-2xl p-4 flex items-start gap-3">
                     <x-lucide-shield-check class="w-5 h-5 text-[#ff6b00] shrink-0 mt-0.5" />
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                         Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas desde el momento del pago.
@@ -78,7 +78,7 @@
                                 type="text"
                                 x-model="providerName"
                                 placeholder="Ej. Restaurante Chino Jinlong, Tatuajes Diablo..."
-                                class="w-full bg-[#131b26] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                                 required
                             />
                         </div>
@@ -92,7 +92,7 @@
                             type="text"
                             x-model="title"
                             placeholder="Ej. ¡Descuento en Chop Suey! o ¡2x1 en Hamburguesas!"
-                            class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                             maxlength="45"
                             required
                         />
@@ -105,7 +105,7 @@
                         <textarea
                             x-model="description"
                             placeholder="Describe la oferta, condiciones o llamado a la acción..."
-                            class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00] h-20 resize-none"
+                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00] h-20 resize-none"
                             maxlength="130"
                             required
                         ></textarea>
@@ -119,7 +119,7 @@
                             </label>
                             <select
                                 x-model="promoType"
-                                class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                             >
                                 <option value="fixed">Precio Especial Fijo ($)</option>
                                 <option value="percentage">Porcentaje de Descuento (%)</option>
@@ -133,7 +133,7 @@
                                 x-show="promoType === 'fixed'"
                                 x-model="price"
                                 placeholder="15000"
-                                class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                                 min="1"
                             />
                             <input
@@ -141,7 +141,7 @@
                                 x-show="promoType !== 'fixed'"
                                 x-model="discountPercentage"
                                 placeholder="20"
-                                class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                                 min="1"
                             />
                         </div>
@@ -155,7 +155,7 @@
                             </label>
                             <select
                                 x-model="categoryIcon"
-                                class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
                             >
                                 <option value="Utensils">Comida / Restaurante</option>
                                 <option value="ShoppingBag">Comercio / Tienda</option>
@@ -187,7 +187,7 @@
                             <input type="file" accept="image/*" @change="onImage($event)" id="promo-photo-upload" class="hidden" />
                             <label
                                 for="promo-photo-upload"
-                                class="cursor-pointer flex items-center gap-2 px-4 py-2.5 bg-[#131b26] hover:bg-[#1a2433] border border-white/10 rounded-xl text-xs font-bold text-white transition-colors"
+                                class="cursor-pointer flex items-center gap-2 px-4 py-2.5 bg-raised hover:bg-field border border-white/10 rounded-xl text-xs font-bold text-white transition-colors"
                             >
                                 <x-lucide-upload class="w-4 h-4 text-[#ff6b00]" />
                                 <span>Subir foto desde dispositivo</span>
@@ -219,7 +219,7 @@
                             </div>
                             <h4 class="font-black text-lg sm:text-xl leading-tight mb-2 text-white drop-shadow-md" x-text="title || 'Título de tu promoción'"></h4>
                             <p class="text-xs text-white/90 leading-relaxed font-normal mb-3 line-clamp-2" x-text="description || 'Descripción breve...'"></p>
-                            <div class="text-xs font-bold bg-white text-zinc-950 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-md">
+                            <div class="text-xs font-bold bg-white keep-colors text-zinc-950 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-md">
                                 <x-lucide-clock class="w-3.5 h-3.5 text-zinc-950" />
                                 <span>Quedan 24 horas</span>
                             </div>
@@ -275,7 +275,7 @@
                     <button
                         type="button"
                         @click="paymentMethod = 'wompi'"
-                        :class="paymentMethod === 'wompi' ? 'bg-[#182338] border-[#ff6b00] text-white shadow-lg' : 'bg-[#131b26] border-white/10 text-zinc-400 hover:text-white'"
+                        :class="paymentMethod === 'wompi' ? 'bg-field border-[#ff6b00] text-white shadow-lg' : 'bg-raised border-white/10 text-zinc-400 hover:text-white'"
                         class="p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 transition-all"
                     >
                         <x-lucide-credit-card class="w-6 h-6 text-[#ff6b00]" />
@@ -286,7 +286,7 @@
                     <button
                         type="button"
                         @click="paymentMethod = 'nequi'"
-                        :class="paymentMethod === 'nequi' ? 'bg-[#182338] border-[#ff6b00] text-white shadow-lg' : 'bg-[#131b26] border-white/10 text-zinc-400 hover:text-white'"
+                        :class="paymentMethod === 'nequi' ? 'bg-field border-[#ff6b00] text-white shadow-lg' : 'bg-raised border-white/10 text-zinc-400 hover:text-white'"
                         class="p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 transition-all"
                     >
                         <div class="w-6 h-6 rounded-lg bg-pink-600 flex items-center justify-center text-white font-black text-xs">
@@ -298,7 +298,7 @@
                 </div>
 
                 {{-- Wompi Option Details --}}
-                <div x-show="paymentMethod === 'wompi'" class="mb-0! bg-[#121927] p-5 rounded-2xl border border-white/[0.08] space-y-4">
+                <div x-show="paymentMethod === 'wompi'" class="mb-0! bg-surface p-5 rounded-2xl border border-white/[0.08] space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
                             <x-lucide-credit-card class="w-5 h-5" />
@@ -309,7 +309,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-[#0b1017] p-3 rounded-xl border border-white/5 space-y-1.5 text-xs text-zinc-300">
+                    <div class="bg-surface p-3 rounded-xl border border-white/5 space-y-1.5 text-xs text-zinc-300">
                         <div class="flex justify-between">
                             <span class="text-zinc-500">Concepto:</span>
                             <span class="font-semibold text-white">Publicidad Destacada (24 Horas)</span>
@@ -335,7 +335,7 @@
                 </div>
 
                 {{-- Nequi / Daviplata Option Details --}}
-                <form x-show="paymentMethod === 'nequi'" @submit.prevent="payManually()" class="bg-[#121927] p-5 rounded-2xl border border-white/[0.08] space-y-4">
+                <form x-show="paymentMethod === 'nequi'" @submit.prevent="payManually()" class="bg-surface p-5 rounded-2xl border border-white/[0.08] space-y-4">
                     <div class="flex items-center justify-between">
                         <div>
                             <h4 class="text-sm font-bold text-white">Transferencia Nequi / Daviplata</h4>
@@ -347,7 +347,7 @@
                     </div>
 
                     {{-- Account Box --}}
-                    <div class="bg-[#0b1017] p-4 rounded-xl border border-white/5 space-y-2">
+                    <div class="bg-surface p-4 rounded-xl border border-white/5 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs text-zinc-400">Número de Cuenta Nequi:</span>
                             <div class="flex items-center gap-2">
@@ -382,7 +382,7 @@
                             type="file"
                             accept="image/*"
                             @change="voucherFile = $event.target.files[0]"
-                            class="w-full bg-[#131b26] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-300 file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#ff6b00]/20 file:text-[#ff6b00] hover:file:bg-[#ff6b00]/30"
+                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-300 file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#ff6b00]/20 file:text-[#ff6b00] hover:file:bg-[#ff6b00]/30"
                         />
                     </div>
 
@@ -422,7 +422,7 @@
                 </div>
 
                 {{-- Receipt Summary --}}
-                <div class="w-full bg-[#111827] border border-white/10 rounded-2xl p-4 text-xs space-y-2 text-left">
+                <div class="w-full bg-surface border border-white/10 rounded-2xl p-4 text-xs space-y-2 text-left">
                     <div class="flex justify-between pb-2 border-b border-white/5">
                         <span class="text-zinc-400">Referencia:</span>
                         <span class="font-mono font-bold text-white" x-text="reference"></span>

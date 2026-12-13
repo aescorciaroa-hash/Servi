@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        {{-- Aplica el tema guardado (claro/oscuro) antes de pintar para evitar parpadeos --}}
-        <script>
-            if (localStorage.getItem('servigo-auth-theme') === 'light') document.documentElement.classList.add('theme-light');
-        </script>
         @include('layouts.partials.head')
     </head>
     <body class="antialiased">
@@ -15,8 +11,8 @@
         @endphp
 
         <div
-            x-data="{ light: document.documentElement.classList.contains('theme-light'), toggleTheme() { this.light = ! this.light; document.documentElement.classList.toggle('theme-light', this.light); localStorage.setItem('servigo-auth-theme', this.light ? 'light' : 'dark'); } }"
-            class="auth-page relative min-h-screen bg-[#0a0a0a] light:bg-zinc-100 transition-colors duration-300 flex items-start sm:items-center justify-center px-4 py-6 sm:py-10 md:px-8 md:py-24 overflow-hidden"
+            x-data="{ get light() { return ! $store.theme.dark }, toggleTheme() { $store.theme.toggle() } }"
+            class="auth-page keep-colors relative min-h-screen bg-black light:bg-zinc-100 transition-colors duration-300 flex items-start sm:items-center justify-center px-4 py-6 sm:py-10 md:px-8 md:py-24 overflow-hidden"
         >
             {{-- Fondo: puntos sutiles y brillo naranja --}}
             <x-glow-background />
@@ -33,12 +29,12 @@
                 <x-lucide-moon class="h-6 w-6" x-show="light" x-cloak />
             </button>
 
-            <div class="relative w-full max-w-md md:max-w-5xl xl:max-w-6xl overflow-hidden rounded-[2.25rem] border border-white/[0.06] light:border-zinc-200 bg-[#161616] light:bg-white shadow-2xl shadow-black/60 light:shadow-zinc-300/60 transition-colors duration-300 md:grid md:grid-cols-2 md:min-h-[680px]">
+            <div class="relative w-full max-w-md md:max-w-5xl xl:max-w-6xl overflow-hidden rounded-[2.25rem] border border-white/[0.06] light:border-zinc-200 bg-[#0b0b0c] light:bg-white shadow-2xl shadow-black/60 light:shadow-zinc-300/60 transition-colors duration-300 md:grid md:grid-cols-2 md:min-h-[680px]">
 
                 {{-- ===== Celular: portada con imagen ===== --}}
                 <div class="relative {{ $coverHeight ?? 'h-60' }} overflow-hidden md:hidden">
                     <img src="{{ asset($cover) }}" alt="" class="absolute inset-0 h-full w-full object-cover" decoding="async">
-                    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-[#161616] light:to-black/70"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-[#0b0b0c] light:to-black/70"></div>
 
                     <button
                         type="button"

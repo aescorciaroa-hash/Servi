@@ -23,7 +23,7 @@
             x-bind:type="show ? 'text' : 'password'"
             type="password"
             {{ $attributes->class([
-                'block h-14 w-full rounded-full border bg-[#1d1d1d] light:bg-zinc-50 pl-14 pr-14 text-[15px] text-white light:text-zinc-900 placeholder:text-zinc-500 light:placeholder:text-zinc-400 outline-none transition focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/25',
+                'block h-14 w-full rounded-full border bg-[#161618] light:bg-zinc-50 pl-14 pr-14 text-[15px] text-white light:text-zinc-900 placeholder:text-zinc-500 light:placeholder:text-zinc-400 outline-none transition focus:border-[#ff6b00] focus:ring-2 focus:ring-[#ff6b00]/25',
                 'border-red-500/60' => $errors->has($name),
                 'border-white/[0.08] light:border-zinc-200' => ! $errors->has($name),
             ]) }}

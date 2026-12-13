@@ -117,7 +117,7 @@
         <button
             type="button"
             @click="downloadPdf()"
-            class="flex-1 py-1.5 px-2 rounded-md bg-[#1a1a1e] hover:bg-[#222] border border-white/10 text-white font-bold transition-colors flex items-center justify-center gap-1.5 shadow"
+            class="flex-1 py-1.5 px-2 rounded-md bg-raised hover:bg-field border border-white/10 text-white font-bold transition-colors flex items-center justify-center gap-1.5 shadow"
         >
             <x-lucide-download class="w-3.5 h-3.5" />
             <span x-text="isDownloading ? '...' : 'PDF'"></span>
@@ -126,7 +126,7 @@
         <button
             type="button"
             @click="copyCufe()"
-            class="py-1.5 px-2 rounded-md bg-[#1a1a1e] hover:bg-[#222] border border-white/10 text-white font-bold transition-colors flex items-center justify-center gap-1 shadow"
+            class="py-1.5 px-2 rounded-md bg-raised hover:bg-field border border-white/10 text-white font-bold transition-colors flex items-center justify-center gap-1 shadow"
         >
             <x-lucide-check class="w-3.5 h-3.5 text-green-400" x-show="copiedCufe" />
             <x-lucide-copy class="w-3.5 h-3.5" x-show="!copiedCufe" />

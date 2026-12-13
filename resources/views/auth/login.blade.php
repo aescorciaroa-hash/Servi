@@ -78,7 +78,7 @@
                 name="remember"
                 value="1"
                 @checked(old('remember', true))
-                class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-[#1d1d1d] light:bg-zinc-50 transition checked:border-[#ff6b00] checked:bg-[#ff6b00] auth-check focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40"
+                class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-[#161618] light:bg-zinc-50 transition checked:border-[#ff6b00] checked:bg-[#ff6b00] auth-check focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40"
             >
             Recordar mi sesión en este equipo
         </label>

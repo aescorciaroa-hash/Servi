@@ -6,7 +6,7 @@
     <body class="antialiased">
         @php($role = auth()->user()?->roleName())
 
-        <div class="relative min-h-screen bg-[#0a0a0a]">
+        <div class="relative min-h-screen bg-canvas">
             {{-- Fondo con puntos y brillo naranja (solo en las páginas que lo piden, p. ej. el inicio) --}}
             @hasSection('glow-background')
                 <x-glow-background fixed class="z-0" />

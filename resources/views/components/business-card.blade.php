@@ -2,7 +2,7 @@
 <div
     @click="window.location.href = business.url"
     x-data="{ isFavorite: false }"
-    class="relative rounded-[1.5rem] overflow-hidden border border-white/10 hover:border-white/20 transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
+    class="dark relative rounded-[1.5rem] overflow-hidden border border-white/10 hover:border-white/20 transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
 >
     {{-- Type Badge: Servicio vs Comercio --}}
     <div class="absolute top-4 left-4 z-20">
@@ -40,7 +40,7 @@
     </button>
 
     {{-- Full Background Image --}}
-    <div class="absolute inset-0 w-full h-full bg-[#111]">
+    <div class="absolute inset-0 w-full h-full bg-surface">
         <img loading="lazy" decoding="async"
             :src="business.image"
             :alt="business.name"
@@ -57,7 +57,7 @@
         {{-- Avatar at top --}}
         <div class="mb-2 relative w-max">
             <div class="absolute inset-0 rounded-full bg-gradient-to-b from-[#b38728] to-[#fdc536] p-[2px]">
-                <div class="w-full h-full bg-[#111] rounded-full"></div>
+                <div class="w-full h-full bg-surface rounded-full"></div>
             </div>
             <img loading="lazy" decoding="async"
                 :src="business.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100'"
@@ -97,7 +97,7 @@
 
             {{-- Bottom Action Buttons --}}
             <div :class="canChat ? 'grid-cols-2' : 'grid-cols-1'" class="grid gap-1.5 mt-1">
-                <button class="bg-[#2a2a2a]/80 backdrop-blur-sm hover:bg-[#333] text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-colors border border-white/10">
+                <button class="bg-field/80 backdrop-blur-sm hover:bg-field text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-colors border border-white/10">
                     <span x-text="business.categoryId === 'comidas_tipicas' ? 'Ver Menú' : business.type === 'commerce' ? 'Ver Catálogo' : 'Ver Perfil'"></span><x-lucide-arrow-right class="w-4 h-4 ml-1" />
                 </button>
                 <button

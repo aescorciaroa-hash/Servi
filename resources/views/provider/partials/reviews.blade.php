@@ -1,7 +1,7 @@
 {{-- Pestaña de reseñas del perfil (usa el estado de providerProfile) --}}
 
 {{-- Summary Ratings Hero Box --}}
-<div class="bg-[#151515] border border-white/10 rounded-3xl p-6 sm:p-8">
+<div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
 
         {{-- Overall Score --}}
@@ -48,7 +48,7 @@
         <button
             type="button"
             @click="filterStars = 0"
-            :class="filterStars === 0 ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-[#1f1f24] text-gray-400 border-white/10 hover:text-white'"
+            :class="filterStars === 0 ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
             class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all"
             x-text="`Todas (${reviews.length})`"
         ></button>
@@ -57,7 +57,7 @@
                 x-show="countFor(s) > 0"
                 type="button"
                 @click="filterStars = s"
-                :class="filterStars === s ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-[#1f1f24] text-gray-400 border-white/10 hover:text-white'"
+                :class="filterStars === s ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
                 class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all flex items-center gap-1"
             >
                 <span x-text="s"></span>
@@ -69,7 +69,7 @@
 </div>
 
 {{-- Formulario para Agregar Reseña --}}
-<div class="bg-[#151515] border border-white/10 rounded-3xl p-6 sm:p-8">
+<div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8">
     <div class="flex items-center space-x-3 mb-4">
         <div class="w-10 h-10 rounded-2xl bg-[#ff6b00]/20 flex items-center justify-center text-[#ff6b00]">
             <x-lucide-message-square-plus class="w-5 h-5" />
@@ -129,7 +129,7 @@
                 name="comment"
                 x-model="newComment"
                 placeholder="Cuéntanos cómo te pareció la calidad del producto/servicio, la puntualidad, la atención y el empaque..."
-                class="w-full bg-[#202024] border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00]/30 transition-all"
+                class="w-full bg-raised border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00]/30 transition-all"
             ></textarea>
         </div>
 
@@ -162,19 +162,19 @@
         </span>
     </div>
 
-    <div x-show="filteredReviews.length === 0" class="mb-0! bg-[#151515] border border-white/5 rounded-3xl p-10 text-center text-gray-500">
+    <div x-show="filteredReviews.length === 0" class="mb-0! bg-surface border border-white/5 rounded-3xl p-10 text-center text-gray-500">
         No hay reseñas que coincidan con el filtro seleccionado.
     </div>
 
     <template x-for="rev in filteredReviews" :key="rev.id">
-        <div class="bg-[#151515] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-3.5 hover:border-white/20 transition-colors shadow-sm">
+        <div class="bg-surface border border-white/10 rounded-3xl p-5 sm:p-6 space-y-3.5 hover:border-white/20 transition-colors shadow-sm">
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center space-x-3">
                     <img loading="lazy" decoding="async"
                         :src="rev.avatar"
                         :alt="rev.author"
                         x-on:error="$event.target.src = `https://i.pravatar.cc/100?img=${(rev.id % 60) + 1}`"
-                        class="w-11 h-11 rounded-2xl object-cover border border-white/10 bg-[#222]"
+                        class="w-11 h-11 rounded-2xl object-cover border border-white/10 bg-field"
                     />
                     <div>
                         <div class="flex items-center space-x-2">
@@ -188,7 +188,7 @@
                 </div>
 
                 {{-- Star Rating Badge --}}
-                <div class="flex items-center space-x-1 bg-[#1c1c22] border border-white/10 px-2.5 py-1 rounded-xl flex-shrink-0">
+                <div class="flex items-center space-x-1 bg-raised border border-white/10 px-2.5 py-1 rounded-xl flex-shrink-0">
                     <x-lucide-star class="w-3.5 h-3.5 text-[#ffcc00] fill-[#ffcc00]" />
                     <span class="text-xs font-black text-white" x-text="`${rev.rating}.0`"></span>
                 </div>

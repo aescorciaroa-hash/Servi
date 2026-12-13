@@ -26,7 +26,7 @@
             <div class="flex justify-between items-center mb-2 px-4 sm:px-0">
                 <button
                     @click="isEditing = false"
-                    class="flex items-center space-x-2 text-sm font-bold text-gray-300 hover:text-white bg-[#222] px-4 py-2 rounded-full border border-white/5 transition-colors"
+                    class="flex items-center space-x-2 text-sm font-bold text-gray-300 hover:text-white bg-field px-4 py-2 rounded-full border border-white/5 transition-colors"
                 >
                     <x-lucide-arrow-left class="w-4 h-4" />
                     <span>Volver a vista de cliente</span>
@@ -42,7 +42,7 @@
             <div class="flex items-center space-x-2">
                 <a
                     href="{{ route('home') }}"
-                    class="flex items-center space-x-2 text-sm font-bold text-gray-300 hover:text-white bg-[#222] px-4 py-2 rounded-full border border-white/5 transition-colors"
+                    class="flex items-center space-x-2 text-sm font-bold text-gray-300 hover:text-white bg-field px-4 py-2 rounded-full border border-white/5 transition-colors"
                 >
                     <x-lucide-arrow-left class="w-4 h-4" />
                     <span>Volver</span>
@@ -94,7 +94,7 @@
                     @click="isFavorite = !isFavorite"
                     :class="isFavorite
                         ? 'bg-[#ff0055] text-white border border-[#ff0055]'
-                        : 'bg-[#151515] text-gray-400 border border-white/20 hover:border-[#ff0055]/50 hover:text-[#ff0055]'"
+                        : 'bg-surface text-gray-400 border border-white/20 hover:border-[#ff0055]/50 hover:text-[#ff0055]'"
                     class="w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all"
                     :title="isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'"
                 >
@@ -104,16 +104,16 @@
         </div>
 
         {{-- Main Profile Card --}}
-        <div class="bg-[#151515] rounded-3xl overflow-hidden shadow-2xl border border-white/5 relative">
+        <div class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-white/5 relative">
             {{-- Banner Area --}}
-            <div class="relative w-full bg-[#111] overflow-hidden min-h-[350px] max-h-[520px] flex items-center justify-center">
+            <div class="relative w-full bg-surface overflow-hidden min-h-[350px] max-h-[520px] flex items-center justify-center">
                 <img loading="lazy" decoding="async"
                     src="{{ $business->image_banner ?: $business->cover_image }}"
                     alt="Banner"
                     onerror="this.src='https://picsum.photos/seed/{{ $business->id }}/1200/400'"
                     class="w-full h-full object-cover object-top block"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/20 to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white border border-white/10 px-3.5 py-1.5 rounded-full flex items-center space-x-2 text-xs font-bold shadow-md">
                     <span :class="isOpen ? 'bg-green-400 animate-ping' : 'bg-red-500'" class="w-2.5 h-2.5 rounded-full"></span>
                     <span x-text="isOpen ? 'Atendiendo Hoy' : 'No Disponible Hoy / Cerrado'"></span>
@@ -129,7 +129,7 @@
                         src="{{ $business->avatar }}"
                         alt="Avatar"
                         onerror="this.src='https://i.pravatar.cc/150?img={{ ($business->id % 70) + 1 }}'"
-                        class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-[#151515] object-cover bg-[#222] shadow-xl z-20"
+                        class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-surface object-cover bg-field shadow-xl z-20"
                     />
                     <div class="flex-1 mt-4 md:mt-0 z-20">
                         <h1 class="text-3xl font-bold text-white leading-tight mb-2">
@@ -205,12 +205,12 @@
                                 </div>
                             @endif
                             @if (in_array('daviplata', $payments, true))
-                                <div class="bg-white border-2 border-[#ED1C24] px-3 py-2 rounded-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105">
+                                <div class="bg-white keep-colors border-2 border-[#ED1C24] px-3 py-2 rounded-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105">
                                     <img loading="lazy" decoding="async" src="https://cdn.worldvectorlogo.com/logos/daviplata.svg" alt="Daviplata" class="h-4 object-contain" style="min-width: 70px" />
                                 </div>
                             @endif
                             @if (in_array('bancos', $payments, true))
-                                <div class="bg-[#1a1f2e] border border-blue-500/30 px-3 py-2 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105">
+                                <div class="bg-raised border border-blue-500/30 px-3 py-2 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105">
                                     <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="h-4 object-contain" />
                                     <span class="text-gray-200 text-xs font-bold tracking-wide">Bancos</span>
                                 </div>
@@ -258,7 +258,7 @@
                                 <div class="text-white text-center md:text-left flex-1">
                                     <h4 class="font-black text-3xl leading-none mb-3 drop-shadow-md">{{ $promo->title }}</h4>
                                     <p class="text-sm text-white/90 leading-relaxed font-medium drop-shadow-sm mb-4 max-w-lg">{{ $promo->description }}</p>
-                                    <div class="text-xs font-bold bg-white text-black px-3 py-1.5 rounded-full inline-flex items-center gap-1 shadow-md">
+                                    <div class="text-xs font-bold bg-white keep-colors text-black px-3 py-1.5 rounded-full inline-flex items-center gap-1 shadow-md">
                                         ⏱️ Quedan {{ $promo->hoursLeft() }}h
                                     </div>
                                 </div>
@@ -267,7 +267,7 @@
                                     <div class="mt-4 md:mt-0 flex-shrink-0 relative z-10">
                                         <button
                                             @click="$store.chat.open({ ...business, openSalesBot: true, prefilledMessage: @js('¡Hola! Vengo por la promoción: '.$promo->title) })"
-                                            class="bg-white text-black hover:bg-gray-100 font-extrabold px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2 transition-transform hover:scale-105"
+                                            class="bg-white keep-colors text-black hover:bg-gray-100 font-extrabold px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2 transition-transform hover:scale-105"
                                         >
                                             <x-lucide-bot class="w-5 h-5" /> ¡Lo quiero!
                                         </button>
@@ -336,14 +336,14 @@
         <div x-show="activeTab === 'gallery'" x-cloak class="mb-0! space-y-6 animate-in fade-in duration-300">
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 @forelse ($business->gallery ?? [] as $index => $image)
-                    <div @click="selectedGalleryImage = @js($image)" class="aspect-square rounded-2xl overflow-hidden bg-[#222] border border-white/10 shadow-lg group relative cursor-pointer">
+                    <div @click="selectedGalleryImage = @js($image)" class="aspect-square rounded-2xl overflow-hidden bg-field border border-white/10 shadow-lg group relative cursor-pointer">
                         <img loading="lazy" decoding="async" src="{{ $image }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" alt="Galería {{ $index + 1 }}" />
                         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                             <span class="text-white font-bold bg-black/50 px-3 py-1 rounded-full border border-white/20 text-xs">Ver foto</span>
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full text-center py-12 bg-[#151515] rounded-3xl border border-white/5">
+                    <div class="col-span-full text-center py-12 bg-surface rounded-3xl border border-white/5">
                         <span class="text-4xl block mb-2">📸</span>
                         <h3 class="text-xl font-bold text-white mb-1">Sin fotos</h3>
                         <p class="text-gray-400">Este negocio aún no ha subido fotos a su galería.</p>
@@ -359,7 +359,7 @@
 
         {{-- QR Code Modal --}}
         <div x-show="isQrModalOpen" x-cloak class="mb-0! fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-            <div class="bg-[#151515] w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/10 relative text-center">
+            <div class="bg-surface w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/10 relative text-center">
                 <button
                     @click="isQrModalOpen = false"
                     class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors"
@@ -371,7 +371,7 @@
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">Compartir Perfil</h3>
                 <p class="text-sm text-gray-400 mb-6">Escanea este código para acceder directamente al catálogo de {{ $business->name }}.</p>
-                <div class="bg-white p-4 rounded-2xl mx-auto w-48 h-48 flex items-center justify-center">
+                <div class="bg-white keep-colors p-4 rounded-2xl mx-auto w-48 h-48 flex items-center justify-center">
                     <img loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ urlencode(route('provider.show', $business)) }}" alt="QR Code" class="w-full h-full" />
                 </div>
             </div>

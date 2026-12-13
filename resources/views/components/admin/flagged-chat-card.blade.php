@@ -1,5 +1,5 @@
 {{-- Alerta de chat marcado por evasión de comisiones --}}
-@props(['chat', 'cardClass' => 'bg-white rounded-[2rem] p-6 shadow-lg'])
+@props(['chat', 'cardClass' => 'bg-white keep-colors rounded-[2rem] p-6 shadow-lg'])
 
 @php
     // Resalta la palabra detectada dentro del fragmento
@@ -51,7 +51,7 @@
             <input type="hidden" name="status" value="resolved">
             <button
                 type="submit"
-                class="flex-1 py-3.5 bg-white border-2 border-slate-300 text-slate-700 rounded-full text-sm font-bold hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                class="flex-1 py-3.5 bg-white keep-colors border-2 border-slate-300 text-slate-700 rounded-full text-sm font-bold hover:bg-slate-50 hover:text-slate-900 transition-colors"
             >
                 Marcar como Falso Positivo
             </button>

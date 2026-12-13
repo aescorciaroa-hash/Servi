@@ -8,7 +8,7 @@
 
 {{-- "contents" evita que el contenedor de Alpine rompa el header sticky --}}
 <div class="contents" x-data="siteHeader">
-    <header class="sticky top-0 z-50 bg-[#090d16]/95 backdrop-blur-xl border-b border-white/[0.07] transition-all">
+    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl border-b border-white/[0.07] transition-all">
         <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 sm:h-[88px]">
 
@@ -26,7 +26,7 @@
                                 type="text"
                                 x-model="$store.directory.searchQuery"
                                 placeholder="¿Qué servicio o negocio estás buscando en Yaguará?"
-                                class="w-full bg-[#131b26]/90 border border-white/[0.1] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-[#ff6b00]/60 focus:ring-1 focus:ring-[#ff6b00]/30 hover:border-white/20 transition-all duration-200"
+                                class="w-full bg-raised/90 border border-white/[0.1] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-[#ff6b00]/60 focus:ring-1 focus:ring-[#ff6b00]/30 hover:border-white/20 transition-all duration-200"
                             />
                             <button
                                 type="button"
@@ -36,12 +36,12 @@
                                 title="Filtros de Servicios y Comercios"
                             >
                                 <x-lucide-sliders-horizontal class="w-4 h-4" />
-                                <span x-show="isFilterActive" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ff6b00] ring-2 ring-[#131b26] animate-pulse"></span>
+                                <span x-show="isFilterActive" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ff6b00] ring-2 ring-raised animate-pulse"></span>
                             </button>
                         </div>
 
                         {{-- Filter Popover Dropdown --}}
-                        <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-[#0d131c]/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
+                        <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-surface/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
                             <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10">
                                 <div class="flex items-center gap-2">
                                     <x-lucide-sliders-horizontal class="w-4 h-4 text-[#ff6b00]" />
@@ -68,7 +68,7 @@
                                             @click="$store.directory.businessType = 'all'"
                                             :class="$store.directory.businessType === 'all' || !$store.directory.businessType
                                                 ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white border-transparent shadow-[0_2px_10px_rgba(255,107,0,0.3)]'
-                                                : 'bg-[#151d29] text-zinc-300 border-white/5 hover:bg-[#1c2738] hover:text-white'"
+                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
                                             <span>Todos</span>
@@ -78,7 +78,7 @@
                                             @click="$store.directory.businessType = 'services'"
                                             :class="$store.directory.businessType === 'services' || $store.directory.businessType === 'service'
                                                 ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
-                                                : 'bg-[#151d29] text-zinc-300 border-white/5 hover:bg-[#1c2738] hover:text-white'"
+                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
                                             <div class="flex items-center gap-1">
@@ -91,7 +91,7 @@
                                             @click="$store.directory.businessType = 'commerce'"
                                             :class="$store.directory.businessType === 'commerce' || $store.directory.businessType === 'comercios'
                                                 ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-transparent shadow-[0_2px_10px_rgba(217,119,6,0.3)]'
-                                                : 'bg-[#151d29] text-zinc-300 border-white/5 hover:bg-[#1c2738] hover:text-white'"
+                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
                                             <div class="flex items-center gap-1">
@@ -124,7 +124,7 @@
                     @unless ($isDelivery)
                         <button
                             @click="showLocationSelector = true"
-                            class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-[#131b26] hover:bg-[#1a2433] px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
+                            class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                         >
                             <x-lucide-map-pin class="w-4 h-4 text-[#ff6b00]" />
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
@@ -132,12 +132,15 @@
                         </button>
                     @endunless
 
+                    {{-- Modo claro / oscuro --}}
+                    <x-theme-toggle class="w-10 h-10" />
+
                     {{-- Cart Button --}}
                     @unless ($isDelivery || $isAdmin)
                         <button
                             @click="$store.cart.toggle()"
                             data-cart-button
-                            class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#131b26] border border-white/[0.1] hover:bg-[#1a2433] hover:border-white/20 transition-all duration-200"
+                            class="relative flex items-center justify-center w-10 h-10 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 transition-all duration-200"
                         >
                             <x-lucide-shopping-cart class="w-4 h-4 text-zinc-300" />
                             <span

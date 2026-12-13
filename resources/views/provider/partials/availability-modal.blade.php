@@ -1,6 +1,6 @@
 {{-- Gestión de disponibilidad del negocio y del stock (solo el dueño) --}}
 <div x-show="isAvailabilityModalOpen" x-cloak class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in">
-    <div class="bg-[#151515] border border-white/10 w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative shadow-2xl space-y-6 max-h-[90vh] flex flex-col">
+    <div class="bg-surface border border-white/10 w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative shadow-2xl space-y-6 max-h-[90vh] flex flex-col">
 
         {{-- Close Button --}}
         <button
@@ -57,7 +57,7 @@
                         type="text"
                         x-model="noteDraft"
                         placeholder="Mensaje o motivo (ej. 'Hoy cerrado por mantenimiento, volvemos mañana')"
-                        class="flex-1 bg-[#1a1a1e] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                        class="flex-1 bg-raised border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                     />
                     <button
                         type="submit"
@@ -87,7 +87,7 @@
                 <div class="space-y-2.5">
                     @foreach ($business->products as $prod)
                         <div
-                            :class="productAvailability[{{ $prod->id }}] ? 'bg-[#1a1a1e] border-white/5 hover:border-white/15' : 'bg-red-950/20 border-red-500/20 opacity-90'"
+                            :class="productAvailability[{{ $prod->id }}] ? 'bg-raised border-white/5 hover:border-white/15' : 'bg-red-950/20 border-red-500/20 opacity-90'"
                             class="p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3"
                         >
                             <div class="flex items-center space-x-3 min-w-0">

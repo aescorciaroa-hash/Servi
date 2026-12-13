@@ -34,8 +34,8 @@
     </div>
 
     <div
-        :class="isInStock ? 'border-white/5 hover:border-[#ff6b00]/30' : 'border-red-500/20 bg-[#161314]'"
-        class="bg-[#151515] rounded-3xl border transition-all duration-300 shadow-lg relative overflow-hidden flex flex-col h-full hover:shadow-[0_0_20px_rgba(255,107,0,0.15)] hover:-translate-y-1"
+        :class="isInStock ? 'border-white/5 hover:border-[#ff6b00]/30' : 'border-red-500/20 bg-surface'"
+        class="bg-surface rounded-3xl border transition-all duration-300 shadow-lg relative overflow-hidden flex flex-col h-full hover:shadow-[0_0_20px_rgba(255,107,0,0.15)] hover:-translate-y-1"
     >
         {{-- Out of Stock Overlay Badge --}}
         <div x-show="!isInStock" x-cloak class="absolute top-3 left-3 z-10 bg-red-600 text-white font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1">
@@ -45,7 +45,7 @@
         {{-- Product Image --}}
         @if ($product->image)
             <div
-                class="w-full aspect-[4/3] sm:aspect-video bg-[#0a0a0a] relative overflow-hidden cursor-pointer group"
+                class="w-full aspect-[4/3] sm:aspect-video bg-canvas relative overflow-hidden cursor-pointer group"
                 @click="isViewingImage = true"
                 title="Clic para ver imagen completa"
             >
@@ -60,7 +60,7 @@
                 />
             </div>
         @else
-            <div class="w-full h-32 bg-[#111] flex items-center justify-center text-gray-600">
+            <div class="w-full h-32 bg-surface flex items-center justify-center text-gray-600">
                 <x-lucide-image class="w-8 h-8 opacity-50" />
             </div>
         @endif
@@ -76,7 +76,7 @@
                         <input
                             type="number"
                             x-model="editedPrice"
-                            class="bg-[#1f1f24] border border-white/10 rounded-lg px-2 py-1 text-[#ffcc00] font-bold text-lg w-28 focus:outline-none focus:border-[#ff6b00]"
+                            class="bg-raised border border-white/10 rounded-lg px-2 py-1 text-[#ffcc00] font-bold text-lg w-28 focus:outline-none focus:border-[#ff6b00]"
                             x-init="$el.focus()"
                         />
                         <span class="text-gray-500 text-xs ml-1 font-medium">/ {{ $product->unit ?? 'unidad' }}</span>
@@ -94,7 +94,7 @@
             @if ($canPurchase)
                 <div class="mt-auto flex justify-between items-center pt-4 border-t border-white/5">
                     {{-- Quantity Selector --}}
-                    <div :class="!isInStock ? 'opacity-40 pointer-events-none' : ''" class="flex items-center space-x-2 bg-[#0a0a0a] rounded-full border border-white/10 px-2 py-1.5">
+                    <div :class="!isInStock ? 'opacity-40 pointer-events-none' : ''" class="flex items-center space-x-2 bg-canvas rounded-full border border-white/10 px-2 py-1.5">
                         <button @click="decrease()" class="text-gray-400 hover:text-white transition-colors p-1">
                             <x-lucide-minus class="w-3.5 h-3.5" />
                         </button>

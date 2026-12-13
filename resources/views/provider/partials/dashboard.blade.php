@@ -16,7 +16,7 @@
 <div class="max-w-5xl mx-auto space-y-6 pb-24 font-sans pt-4" x-data="providerDashboard({ businessId: @js((string) $business->id), businessName: @js($business->name) })">
 
     {{-- 1. Hero Banner Card --}}
-    <div class="bg-[#0b132c] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-white/5">
+    <div class="bg-surface rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-white/5">
         <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
 
         <div class="flex items-center gap-6 relative z-10 w-full sm:w-auto">
@@ -56,7 +56,7 @@
 
     {{-- 2. KPI Cards --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
+        <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Tratos Cerrados</span>
             <span class="text-3xl font-black text-black">{{ $dashboard['dealsCount'] }}</span>
             <span class="text-[11px] font-bold text-green-600 mt-1 flex items-center">
@@ -64,19 +64,19 @@
             </span>
         </div>
 
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
+        <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Ventas Totales (GMV)</span>
             <span class="text-3xl font-black text-black">{{ $money($dashboard['gmv']) }}</span>
             <span class="text-[11px] font-bold text-gray-500 mt-1">En pesos colombianos</span>
         </div>
 
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
+        <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Comisión Vecired (5%)</span>
             <span class="text-3xl font-black text-green-600">{{ $money($dashboard['commission']) }}</span>
             <span class="text-[11px] font-bold text-gray-500 mt-1">Deducida por trato cerrado</span>
         </div>
 
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
+        <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Tasa de Respuesta</span>
             <span class="text-3xl font-black text-black">100%</span>
             <span class="text-[11px] font-bold text-gray-500 mt-1">Tpo. prom ~8 min</span>
@@ -110,9 +110,9 @@
 
     {{-- PROMOTIONS TAB --}}
     <div x-show="activeTab === 'promotions'" class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-[#1a1a24] p-6 sm:p-7 rounded-3xl border border-white/5">
+        <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
             {{-- Pricing Highlight Banner --}}
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#121927] border border-[#ff6b00]/30 mb-6 shadow-inner">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-surface border border-[#ff6b00]/30 mb-6 shadow-inner">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#ff6b00]/20 border border-[#ff6b00]/40 flex items-center justify-center text-[#ff6b00] shrink-0">
                         <x-lucide-sparkles class="w-5 h-5" />
@@ -243,11 +243,11 @@
                                         Termina en: {{ $promo->hoursLeft() }}h
                                     </span>
                                     @if ($promo->promo_type === 'percentage')
-                                        <span class="text-xs font-black bg-white text-black px-2 py-1 rounded-md">
+                                        <span class="text-xs font-black bg-white keep-colors text-black px-2 py-1 rounded-md">
                                             -{{ $promo->discount_percentage }}% OFF
                                         </span>
                                     @else
-                                        <span class="text-xs font-black bg-white text-black px-2 py-1 rounded-md">
+                                        <span class="text-xs font-black bg-white keep-colors text-black px-2 py-1 rounded-md">
                                             {{ $money($promo->price) }}
                                         </span>
                                     @endif
@@ -275,7 +275,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             @foreach ($business->products as $product)
-                <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-start gap-4 mb-2">
                             <h3 class="font-bold text-black text-sm">{{ $product->name }}</h3>
@@ -313,7 +313,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 flex flex-col">
+            <div class="bg-white keep-colors rounded-3xl p-4 shadow-sm border border-gray-100 flex flex-col">
                 <div class="h-40 rounded-2xl bg-gray-100 mb-3 overflow-hidden">
                     <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Evidencia" />
                 </div>
@@ -325,7 +325,7 @@
 
     {{-- COMMISSIONS TAB --}}
     <div x-show="activeTab === 'commissions'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-sm border border-gray-100">
             <div class="flex items-center gap-2 mb-2 text-[#00c853]">
                 <x-lucide-check-circle-2 class="w-5 h-5" />
                 <h3 class="font-bold text-base text-black">Libro de Tratos Cerrados & Comisiones Transparentes</h3>
@@ -353,7 +353,7 @@
 
     {{-- PROFILE TAB --}}
     <div x-show="activeTab === 'profile'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
+        <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
             <h3 class="font-bold text-lg text-black mb-1">Foto de Perfil & Imagen de Portada (B7)</h3>
             <p class="text-sm text-gray-500 mb-8">Personaliza la apariencia de tu negocio. Una foto clara genera 3x más confianza en los clientes.</p>
 
@@ -396,7 +396,7 @@
 
     {{-- SETTINGS TAB --}}
     <div x-show="activeTab === 'settings'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
+        <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
             <h3 class="font-bold text-lg text-black mb-1">Ajustes de Cuenta & Estado (B3)</h3>
             <p class="text-sm text-gray-500 mb-8">Configura los datos principales de tu comercio o servicio en VeciRed.</p>
 
@@ -432,7 +432,7 @@
                     </div>
                 </div>
 
-                <button class="bg-[#0f172a] hover:bg-black text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
+                <button class="bg-surface hover:bg-black text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
                     Guardar Configuración
                 </button>
             </div>

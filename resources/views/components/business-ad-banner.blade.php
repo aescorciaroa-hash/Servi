@@ -5,7 +5,7 @@
     <section
         x-data="businessAdBanner"
         aria-label="Vitrina Comercial y Anuncios de Negocios"
-        class="relative w-full rounded-2xl sm:rounded-3xl bg-[#090d16]/90 border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl group my-4 sm:my-6"
+        class="relative w-full rounded-2xl sm:rounded-3xl bg-surface/90 border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl group my-4 sm:my-6"
     >
         {{-- Top Bar: Live Status & Controls --}}
         <div class="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 border-b border-white/[0.06] bg-black/25">
@@ -61,8 +61,8 @@
 
         {{-- Marquee Track Container with Gradient Edge Vignettes --}}
         <div class="relative w-full py-4 sm:py-5 overflow-hidden">
-            <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#090d16] via-[#090d16]/80 to-transparent z-20" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#090d16] via-[#090d16]/80 to-transparent z-20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-surface via-surface/80 to-transparent z-20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-surface via-surface/80 to-transparent z-20" aria-hidden="true"></div>
 
             {{-- Continuous Marquee Track (Double set for seamless infinite 0% -> -50% loop) --}}
             <div
@@ -74,7 +74,7 @@
                 @foreach ([...$ads, ...$ads] as $ad)
                     <a
                         href="{{ $ad['link'] }}"
-                        class="group/card relative shrink-0 w-[290px] sm:w-[350px] p-3.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 bg-gradient-to-br from-[#121924] via-[#0e141e] to-[#0a0f16] border {{ $ad['cardBorder'] }} {{ $ad['glowShadow'] }} hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] block"
+                        class="group/card relative shrink-0 w-[290px] sm:w-[350px] p-3.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 bg-gradient-to-br from-surface via-surface to-surface border {{ $ad['cardBorder'] }} {{ $ad['glowShadow'] }} hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b00] block"
                     >
                         {{-- Card Top: Badges & Rating --}}
                         <div class="flex items-center justify-between mb-2.5">

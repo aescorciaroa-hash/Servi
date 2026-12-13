@@ -3,10 +3,10 @@
 <div x-data="cartDrawer({ deliveryFee: {{ $deliveryFee }}, distanceKm: {{ \App\Http\Controllers\OrderController::DELIVERY_DISTANCE_KM }} })" x-show="$store.cart.isOpen" x-cloak>
     <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] transition-opacity" @click="close()"></div>
 
-    <div class="fixed inset-y-0 right-0 z-[60] w-full max-w-md bg-[#141416] shadow-2xl border-l border-white/10 flex flex-col animate-in slide-in-from-right duration-300">
+    <div class="fixed inset-y-0 right-0 z-[60] w-full max-w-md bg-surface shadow-2xl border-l border-white/10 flex flex-col animate-in slide-in-from-right duration-300">
 
         {{-- Header --}}
-        <div class="flex justify-between items-center p-5 border-b border-white/10 bg-[#1a1a1e]">
+        <div class="flex justify-between items-center p-5 border-b border-white/10 bg-raised">
             <div class="flex items-center space-x-2">
                 <button
                     x-show="step === 'checkout'"
@@ -50,7 +50,7 @@
                     </template>
 
                     <template x-for="item in $store.cart.items" :key="item.id">
-                        <div class="flex space-x-4 bg-[#1e1e24] p-3.5 rounded-2xl border border-white/5 hover:border-white/10 transition-all">
+                        <div class="flex space-x-4 bg-raised p-3.5 rounded-2xl border border-white/5 hover:border-white/10 transition-all">
                             <img loading="lazy" decoding="async"
                                 :src="item.image"
                                 :alt="item.name"
@@ -67,7 +67,7 @@
                                 <span class="text-[11px] text-gray-400 block truncate" x-text="`$${money(item.price)} c/u`"></span>
                                 <div class="mt-2 flex justify-between items-center">
                                     <span class="font-extrabold text-[#ff6b00] text-sm" x-text="`$${money(item.price * item.quantity)}`"></span>
-                                    <div class="flex items-center space-x-2 bg-[#121215] rounded-full border border-white/10 px-2 py-1">
+                                    <div class="flex items-center space-x-2 bg-surface rounded-full border border-white/10 px-2 py-1">
                                         <button @click="$store.cart.setQuantity(item.id, item.quantity - 1)" class="text-gray-400 hover:text-white px-1 font-bold">-</button>
                                         <span class="text-xs font-bold w-4 text-center text-white" x-text="item.quantity"></span>
                                         <button @click="$store.cart.setQuantity(item.id, item.quantity + 1)" class="text-gray-400 hover:text-white px-1 font-bold">+</button>
@@ -78,7 +78,7 @@
                     </template>
                 </div>
 
-                <div x-show="$store.cart.items.length > 0" class="border-t border-white/10 p-5 bg-[#17171a] space-y-4">
+                <div x-show="$store.cart.items.length > 0" class="border-t border-white/10 p-5 bg-surface space-y-4">
 
                     {{-- Toggle Domicilio vs Recoger en Tienda --}}
                     <div>
@@ -89,7 +89,7 @@
                             <button
                                 type="button"
                                 @click="deliveryMode = 'pickup'"
-                                :class="deliveryMode === 'pickup' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/40' : 'bg-[#1e1e24] border-white/5 hover:bg-[#25252b]'"
+                                :class="deliveryMode === 'pickup' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/40' : 'bg-raised border-white/5 hover:bg-field'"
                                 class="p-3 rounded-xl border text-left transition-all"
                             >
                                 <div class="flex items-center gap-2 mb-1">
@@ -101,7 +101,7 @@
                             <button
                                 type="button"
                                 @click="deliveryMode = 'delivery'"
-                                :class="deliveryMode === 'delivery' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/40' : 'bg-[#1e1e24] border-white/5 hover:bg-[#25252b]'"
+                                :class="deliveryMode === 'delivery' ? 'bg-[#ff6b00]/15 border-[#ff6b00] ring-1 ring-[#ff6b00]/40' : 'bg-raised border-white/5 hover:bg-field'"
                                 class="p-3 rounded-xl border text-left transition-all"
                             >
                                 <div class="flex items-center gap-2 mb-1">
@@ -149,7 +149,7 @@
                 <div class="space-y-5">
 
                     {{-- Resumen Superior y Lista de Productos --}}
-                    <div class="bg-[#1e1e24] rounded-2xl border border-white/5 overflow-hidden">
+                    <div class="bg-raised rounded-2xl border border-white/5 overflow-hidden">
                         <div class="p-3.5 flex items-center justify-between border-b border-white/5">
                             <div>
                                 <span class="text-[10px] text-gray-400 block uppercase font-bold tracking-wider">Subtotal Productos</span>
@@ -160,7 +160,7 @@
                                 <span :class="deliveryMode === 'delivery' ? 'text-[#ff6b00]' : 'text-green-400'" class="text-sm font-extrabold" x-text="deliveryMode === 'delivery' ? `+$${money(deliveryFee)}` : 'Gratis'"></span>
                             </div>
                         </div>
-                        <div class="p-3.5 flex items-center justify-between border-b border-white/5 bg-[#17171a]">
+                        <div class="p-3.5 flex items-center justify-between border-b border-white/5 bg-surface">
                             <div>
                                 <span class="text-[10px] text-[#ff6b00] block uppercase font-black tracking-wider">Total del Pedido</span>
                                 <span class="text-xl font-extrabold text-[#ff6b00]" x-text="`$${money(total)} COP`"></span>
@@ -196,7 +196,7 @@
                             </span>
                         </div>
 
-                        <div class="bg-[#1e1e24] p-3 rounded-2xl border border-white/10 space-y-1.5">
+                        <div class="bg-raised p-3 rounded-2xl border border-white/10 space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-white" x-text="customerName"></span>
                                 <span class="text-xs font-mono font-bold text-[#ff6b00]" x-text="customerPhone"></span>
@@ -227,7 +227,7 @@
                                     type="text"
                                     x-model="deliveryAddress"
                                     placeholder="Ej. Calle 7 # 3-10, Barrio San Pedro..."
-                                    class="w-full bg-[#18181d] border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                    class="w-full bg-surface border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
                                 />
                             </div>
                         </div>
@@ -243,7 +243,7 @@
                                 <button
                                     type="button"
                                     @click="selectedPayment = method.id"
-                                    :class="selectedPayment === method.id ? `${method.bg} ${method.text} ${method.border} ring-1 ring-[#ff6b00]` : 'bg-[#1e1e24] text-gray-400 border-white/5 hover:bg-[#25252b]'"
+                                    :class="selectedPayment === method.id ? `${method.bg} ${method.text} ${method.border} ring-1 ring-[#ff6b00]` : 'bg-raised text-gray-400 border-white/5 hover:bg-field'"
                                     class="p-2.5 rounded-xl border text-xs font-bold text-left transition-all"
                                 >
                                     <div class="flex items-center justify-between">
@@ -256,7 +256,7 @@
                     </div>
 
                     {{-- Datos de Cuenta y Transferencia del Negocio --}}
-                    <div class="p-3.5 bg-[#18181d] rounded-2xl border border-white/10 space-y-2">
+                    <div class="p-3.5 bg-surface rounded-2xl border border-white/10 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] text-gray-400 font-medium">Cuenta para realizar el pago:</span>
                             <span class="text-[10px] text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20 font-bold">Oficial</span>
@@ -287,7 +287,7 @@
                             <x-lucide-camera class="w-3.5 h-3.5 mr-1.5 text-[#ff6b00]" /> Evidencia de Pago / Baucher
                         </span>
 
-                        <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-2xl p-3 flex items-center justify-between cursor-pointer bg-[#18181d] transition-colors">
+                        <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-2xl p-3 flex items-center justify-between cursor-pointer bg-surface transition-colors">
                             <div class="flex items-center space-x-3 truncate">
                                 <template x-if="voucherPreview">
                                     <span class="contents">
@@ -355,7 +355,7 @@
                     <x-factura-card data="confirmedOrder" />
 
                     {{-- Botón Opcional para dialogar con el vendedor o chatbot --}}
-                    <div class="p-3.5 bg-[#18181d] rounded-2xl border border-white/5 text-left flex items-center justify-between">
+                    <div class="p-3.5 bg-surface rounded-2xl border border-white/5 text-left flex items-center justify-between">
                         <div>
                             <span class="text-xs font-bold text-white block">¿Deseas hablar con el vendedor?</span>
                             <span class="text-[10px] text-gray-400 block">Inicia un diálogo o consulta al chatbot</span>
@@ -373,7 +373,7 @@
                 <div class="w-full pt-4 border-t border-white/10">
                     <button
                         @click="close()"
-                        class="w-full bg-[#222] hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs transition-colors"
+                        class="w-full bg-field hover:bg-white/10 text-white font-bold py-3 rounded-xl text-xs transition-colors"
                     >
                         Seguir Comprando en el Directorio
                     </button>

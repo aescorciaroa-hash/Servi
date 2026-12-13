@@ -1,4 +1,8 @@
 <meta charset="utf-8">
+{{-- Tema: claro por defecto; el oscuro se aplica antes de pintar para evitar parpadeos --}}
+<script>
+    if (localStorage.getItem('servigo-theme') === 'dark') document.documentElement.classList.add('dark');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 

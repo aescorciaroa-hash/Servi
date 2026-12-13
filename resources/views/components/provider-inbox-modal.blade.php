@@ -2,10 +2,10 @@
 
 {{-- Bandeja de entrada del proveedor: mensajes y pedidos recibidos. "open" es la variable Alpine que lo muestra --}}
 <div x-show="{{ $open }}" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-    <div class="bg-[#111] w-full max-w-md rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden flex flex-col max-h-[80vh]">
+    <div class="bg-surface w-full max-w-md rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden flex flex-col max-h-[80vh]">
 
         {{-- Header --}}
-        <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#151515]">
+        <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-surface">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-[#00c853]/20 text-[#00c853] flex items-center justify-center">
                     <x-lucide-message-square class="w-5 h-5" />
@@ -33,11 +33,11 @@
                     <div class="relative shrink-0">
                         <img loading="lazy" decoding="async" src="{{ $item['avatar'] }}" alt="{{ $item['customer'] }}" class="w-12 h-12 rounded-full object-cover bg-gray-800" />
                         @if ($item['type'] === 'order')
-                            <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-[#ff6b00] rounded-full border-2 border-[#111] flex items-center justify-center text-white">
+                            <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-[#ff6b00] rounded-full border-2 border-surface flex items-center justify-center text-white">
                                 <x-lucide-shopping-bag class="w-2.5 h-2.5" />
                             </div>
                         @else
-                            <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-blue-500 rounded-full border-2 border-[#111] flex items-center justify-center text-white">
+                            <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-blue-500 rounded-full border-2 border-surface flex items-center justify-center text-white">
                                 <x-lucide-message-square class="w-2.5 h-2.5" />
                             </div>
                         @endif

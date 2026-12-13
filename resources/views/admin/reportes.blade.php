@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <div class="bg-[#0f172a] rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden flex flex-col md:flex-row justify-between md:items-center">
+    <div class="bg-surface rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden flex flex-col md:flex-row justify-between md:items-center">
         <div class="absolute top-0 left-0 w-64 h-64 bg-green-500/10 rounded-full blur-3xl -ml-20 -mt-20"></div>
         <div class="relative z-10 mb-6 md:mb-0">
             <h1 class="text-3xl font-extrabold text-white tracking-tight mb-2">Reportes y Finanzas</h1>
@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div class="bg-white rounded-[2rem] p-6 shadow-xl overflow-hidden">
+    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-hidden">
         @include('admin.partials.deals-table')
     </div>
 </div>

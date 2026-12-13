@@ -3,9 +3,9 @@
 @section('title', 'Panel Domiciliario · Servi-Go')
 
 @section('content')
-<div class="min-h-screen bg-[#0a0a0a] pb-24" x-data="deliveryPanel({ deliveries: @js($deliveries) })">
+<div class="min-h-screen bg-canvas pb-24" x-data="deliveryPanel({ deliveries: @js($deliveries) })">
     {{-- Top Banner / Hero --}}
-    <div class="bg-gradient-to-br from-[#1a1a24] via-[#11111a] to-[#0a0a0a] border-b border-white/10 pt-8 pb-12 px-4 relative overflow-hidden">
+    <div class="bg-gradient-to-br from-raised via-surface to-canvas border-b border-white/10 pt-8 pb-12 px-4 relative overflow-hidden">
         {{-- Abstract Background Shapes --}}
         <div class="absolute top-0 right-0 w-64 h-64 bg-[#ff6b00]/10 rounded-full blur-[80px] pointer-events-none"></div>
         <div class="absolute bottom-0 left-10 w-48 h-48 bg-blue-500/10 rounded-full blur-[60px] pointer-events-none"></div>
@@ -17,16 +17,16 @@
                 <div class="flex items-center gap-5">
                     <div class="relative group cursor-pointer">
                         <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-[#ff6b00] to-blue-500 group-hover:scale-105 transition-transform duration-300">
-                            <div class="w-full h-full rounded-full border-4 border-[#1a1a24] overflow-hidden bg-black">
+                            <div class="w-full h-full rounded-full border-4 border-raised overflow-hidden bg-black">
                                 <img loading="lazy" decoding="async" src="{{ $driver->avatar ?? 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=200' }}" alt="Driver" class="w-full h-full object-cover" />
                             </div>
                         </div>
                         <button
                             @click="isOnline = !isOnline"
                             :class="isOnline ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-600 hover:bg-gray-500'"
-                            class="absolute -bottom-2 -right-2 text-white text-[10px] font-bold px-3 py-1.5 rounded-full border-2 border-[#1a1a24] flex items-center gap-1.5 shadow-lg transition-colors"
+                            class="absolute -bottom-2 -right-2 text-white text-[10px] font-bold px-3 py-1.5 rounded-full border-2 border-raised flex items-center gap-1.5 shadow-lg transition-colors"
                         >
-                            <div :class="isOnline ? 'animate-pulse' : ''" class="w-2 h-2 rounded-full bg-white"></div>
+                            <div :class="isOnline ? 'animate-pulse' : ''" class="w-2 h-2 rounded-full bg-white keep-colors"></div>
                             <span x-text="isOnline ? 'Online' : 'Offline'"></span>
                         </button>
                     </div>
@@ -79,7 +79,7 @@
     <div class="max-w-4xl mx-auto px-4 -mt-6 relative z-20">
 
         {{-- Tabs --}}
-        <div class="flex bg-[#1f1f24] p-1 rounded-xl border border-white/10 mb-6 shadow-xl w-full max-w-sm mx-auto md:mx-0">
+        <div class="flex bg-raised p-1 rounded-xl border border-white/10 mb-6 shadow-xl w-full max-w-sm mx-auto md:mx-0">
             <button
                 @click="activeTab = 'active'"
                 :class="activeTab === 'active' ? 'bg-[#ff6b00] text-white shadow-md' : 'text-gray-400 hover:text-white'"
@@ -100,7 +100,7 @@
 
         {{-- Active Deliveries View --}}
         <div x-show="activeTab === 'active'" class="space-y-6">
-            <div x-show="activeDeliveries.length === 0" class="mb-0! bg-[#151515] rounded-3xl border border-white/5 p-12 text-center">
+            <div x-show="activeDeliveries.length === 0" class="mb-0! bg-surface rounded-3xl border border-white/5 p-12 text-center">
                 <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
                     <x-lucide-map class="w-10 h-10 text-gray-600" />
                 </div>
@@ -109,7 +109,7 @@
             </div>
 
             <template x-for="delivery in activeDeliveries" :key="delivery.id">
-                <div class="bg-[#151515] rounded-3xl border border-white/10 overflow-hidden shadow-2xl group hover:border-white/20 transition-colors relative">
+                <div class="bg-surface rounded-3xl border border-white/10 overflow-hidden shadow-2xl group hover:border-white/20 transition-colors relative">
 
                     {{-- Status Indicator Bar --}}
                     <div :class="delivery.deliveryStatus === 'in_transit' ? 'bg-blue-500' : 'bg-[#ff6b00]'" class="absolute top-0 left-0 w-1.5 h-full"></div>
@@ -132,7 +132,7 @@
                                     <x-lucide-store class="w-5 h-5 text-[#ff6b00]" /> Ir a recoger pedido
                                 </h3>
                             </div>
-                            <div class="bg-[#1f1f24] px-3 py-2 rounded-xl text-center border border-white/5">
+                            <div class="bg-raised px-3 py-2 rounded-xl text-center border border-white/5">
                                 <span class="block text-[10px] text-gray-500 uppercase font-bold mb-0.5">Distancia</span>
                                 <span class="text-sm font-black text-white" x-text="delivery.distance"></span>
                             </div>
@@ -145,7 +145,7 @@
 
                             {{-- Pickup Point --}}
                             <div class="relative mb-6">
-                                <div :class="delivery.deliveryStatus === 'pending_pickup' ? 'bg-[#ff6b00]' : 'bg-green-500'" class="absolute -left-8 top-0.5 w-5 h-5 rounded-full border-4 border-[#151515] flex items-center justify-center z-10">
+                                <div :class="delivery.deliveryStatus === 'pending_pickup' ? 'bg-[#ff6b00]' : 'bg-green-500'" class="absolute -left-8 top-0.5 w-5 h-5 rounded-full border-4 border-surface flex items-center justify-center z-10">
                                     <x-lucide-check-circle-2 class="w-3 h-3 text-white" x-show="delivery.deliveryStatus !== 'pending_pickup'" />
                                 </div>
                                 <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Punto de Recogida</h4>
@@ -163,7 +163,7 @@
 
                             {{-- Dropoff Point --}}
                             <div class="relative">
-                                <div :class="delivery.deliveryStatus === 'in_transit' ? 'bg-blue-500' : 'bg-gray-600'" class="absolute -left-8 top-0.5 w-5 h-5 rounded-full border-4 border-[#151515] flex items-center justify-center z-10"></div>
+                                <div :class="delivery.deliveryStatus === 'in_transit' ? 'bg-blue-500' : 'bg-gray-600'" class="absolute -left-8 top-0.5 w-5 h-5 rounded-full border-4 border-surface flex items-center justify-center z-10"></div>
                                 <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Punto de Entrega</h4>
                                 <div class="flex items-start justify-between gap-4">
                                     <div>
@@ -186,7 +186,7 @@
                         <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
 
                             {{-- Payment Details --}}
-                            <div class="flex items-center gap-4 w-full md:w-auto bg-[#1a1a24] p-4 rounded-2xl border border-white/5">
+                            <div class="flex items-center gap-4 w-full md:w-auto bg-raised p-4 rounded-2xl border border-white/5">
                                 <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center shrink-0">
                                     <x-lucide-banknote class="w-6 h-6 text-gray-300" />
                                 </div>
@@ -244,7 +244,7 @@
         <div x-show="activeTab === 'history'" x-cloak class="space-y-4">
             <p x-show="pastDeliveries.length === 0" class="mb-0! text-gray-500 text-center py-8">No hay entregas completadas hoy.</p>
             <template x-for="delivery in pastDeliveries" :key="delivery.id">
-                <div class="bg-[#151515] rounded-2xl border border-white/5 p-4 flex items-center justify-between">
+                <div class="bg-surface rounded-2xl border border-white/5 p-4 flex items-center justify-between">
                     <div class="flex items-center gap-4">
                         <div class="w-10 h-10 bg-green-500/10 rounded-full flex items-center justify-center shrink-0">
                             <x-lucide-check-circle-2 class="w-5 h-5 text-green-500" />
@@ -298,7 +298,7 @@
 
     {{-- Wallet Modal --}}
     <div x-show="showWallet" x-cloak class="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center">
-        <div class="bg-[#1a1a24] w-full max-w-md sm:rounded-[2rem] rounded-t-[2rem] p-6 border border-white/10 shadow-2xl animate-in slide-in-from-bottom-10">
+        <div class="bg-raised w-full max-w-md sm:rounded-[2rem] rounded-t-[2rem] p-6 border border-white/10 shadow-2xl animate-in slide-in-from-bottom-10">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="font-black text-white text-xl flex items-center gap-2">
                     <x-lucide-wallet class="w-6 h-6 text-green-400" /> Mi Billetera

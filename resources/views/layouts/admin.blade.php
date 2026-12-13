@@ -15,10 +15,10 @@
             ];
         @endphp
 
-        <div class="min-h-screen bg-[#0a0a0a] flex" x-data="{ sidebarOpen: false }">
+        <div class="min-h-screen bg-canvas flex" x-data="{ sidebarOpen: false }">
 
             {{-- Sidebar - Desktop --}}
-            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#0f0f14] border-r border-white/5 transform transition-transform duration-300 lg:translate-x-0 lg:static">
+            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-white/5 transform transition-transform duration-300 lg:translate-x-0 lg:static">
 
                 {{-- Sidebar Header --}}
                 <div class="flex items-center justify-between px-6 h-[88px] border-b border-white/5">
@@ -86,11 +86,12 @@
             {{-- Main Content --}}
             <div class="flex-1 flex flex-col min-h-screen">
                 {{-- Top Bar --}}
-                <header class="sticky top-0 z-30 h-[88px] bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 flex items-center px-4 sm:px-6 lg:px-8">
+                <header class="sticky top-0 z-30 h-[88px] bg-canvas/80 backdrop-blur-xl border-b border-white/5 flex items-center px-4 sm:px-6 lg:px-8">
                     <button @click="sidebarOpen = true" class="lg:hidden mr-4 text-gray-400 hover:text-white">
                         <x-lucide-menu class="w-5 h-5" />
                     </button>
                     <h1 class="text-lg font-bold text-white">Panel de Administración</h1>
+                    <x-theme-toggle class="ml-auto w-10 h-10" />
                 </header>
 
                 {{-- Page Content --}}

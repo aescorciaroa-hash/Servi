@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <div class="bg-[#0f172a] rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden">
+    <div class="bg-surface rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div class="relative z-10">
             <h1 class="text-3xl font-extrabold text-white tracking-tight mb-2">Ajustes del Sistema</h1>
@@ -12,7 +12,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('admin.ajustes.update') }}" class="bg-white rounded-[2rem] p-6 shadow-xl max-w-3xl">
+    <form method="POST" action="{{ route('admin.ajustes.update') }}" class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl max-w-3xl">
         @csrf
         @method('PUT')
 
@@ -33,7 +33,7 @@
                             name="commission"
                             step="0.1"
                             value="{{ old('commission', $commission) }}"
-                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] focus:border-transparent transition-all"
+                            class="w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] focus:border-transparent transition-all"
                         />
                         @error('commission')
                             <p class="text-xs text-red-500 font-semibold mt-1">{{ $message }}</p>

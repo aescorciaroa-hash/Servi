@@ -21,7 +21,7 @@
         ['image' => 'images/hero_parque_angel_maria_paredes.webp', 'alt' => 'Parque Ángel María Paredes al anochecer en Yaguará'],
         ['image' => 'images/hero_pozas_turquesas.webp', 'alt' => 'Pozas turquesas en la selva'],
     ];
-    $heroOverlay = 'linear-gradient(90deg, #00060c 0%, #00060c 28%, rgba(0, 6, 12, 0.96) 36%, rgba(0, 6, 12, 0.78) 44%, rgba(0, 6, 12, 0.5) 52%, rgba(0, 6, 12, 0.22) 62%, rgba(0, 6, 12, 0) 74%), linear-gradient(0deg, rgba(0, 6, 12, 0.88) 0%, rgba(0, 6, 12, 0) 23%)';
+    $heroOverlay = 'linear-gradient(90deg, rgb(var(--hero-fade)) 0%, rgb(var(--hero-fade)) 28%, rgb(var(--hero-fade) / 0.96) 36%, rgb(var(--hero-fade) / 0.78) 44%, rgb(var(--hero-fade) / 0.5) 52%, rgb(var(--hero-fade) / 0.22) 62%, rgb(var(--hero-fade) / 0) 74%), linear-gradient(0deg, rgb(var(--hero-fade) / 0.88) 0%, rgb(var(--hero-fade) / 0) 23%)';
     $heroSideMask = 'linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.22) 10%, rgba(0, 0, 0, 0.68) 24%, #000 42%)';
 
     // Accesos rápidos del hero: filtran el directorio de abajo
@@ -41,7 +41,7 @@
     {{-- Hero banner: el contenido permanece fijo y solo cambia la fotografía (lugares emblemáticos de Yaguará) --}}
     <div
         x-data="heroCarousel({{ count($heroSlides) }})"
-        class="group relative isolate flex min-h-[500px] w-full items-center overflow-hidden rounded-[2rem] border border-white/10 bg-[#00060c] shadow-2xl sm:min-h-[430px] xl:aspect-[2025/547] xl:min-h-0"
+        class="group relative isolate flex min-h-[500px] w-full items-center overflow-hidden rounded-[2rem] border border-white/10 bg-canvas shadow-2xl sm:min-h-[430px] xl:aspect-[2025/547] xl:min-h-0"
     >
         @foreach ($heroSlides as $index => $slide)
             <div
@@ -90,7 +90,7 @@
                             class="flex w-[68px] flex-col items-center gap-1.5 text-center text-[10px] font-semibold leading-tight text-white transition-transform hover:-translate-y-1 sm:w-[82px] sm:text-xs"
                             aria-label="{{ $shortcut['aria'] }}"
                         >
-                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#101b25] text-[#ff6b00] sm:h-14 sm:w-14">
+                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-[#ff6b00] sm:h-14 sm:w-14">
                                 <x-dynamic-component :component="$shortcut['icon']" class="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
                             </span>
                             <span>{!! $shortcut['label'] !!}</span>
@@ -103,7 +103,7 @@
                         href="{{ route('business.register') }}"
                         class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ff4d00] to-[#ff6b00] px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,107,0,0.5)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
                     >
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff6b00]">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-[#ff6b00]">
                             <x-lucide-plus class="h-4 w-4" aria-hidden="true" />
                         </span>
                         Registrar mi negocio
@@ -161,14 +161,14 @@
                     <div class="flex items-center gap-2">
                         <button
                             type="button"
-                            class="w-8 h-8 rounded-full bg-[#131b26] hover:bg-[#1a2433] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                            class="w-8 h-8 rounded-full bg-raised hover:bg-field border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
                             title="Anterior"
                         >
                             <x-lucide-chevron-left class="w-4 h-4" />
                         </button>
                         <button
                             type="button"
-                            class="w-8 h-8 rounded-full bg-[#131b26] hover:bg-[#1a2433] border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                            class="w-8 h-8 rounded-full bg-raised hover:bg-field border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
                             title="Siguiente"
                         >
                             <x-lucide-chevron-right class="w-4 h-4" />
@@ -182,7 +182,7 @@
                 @foreach ($promotions as $promo)
                     <a
                         href="{{ route('provider.show', $promo['providerId']) }}#{{ $promo['id'] }}"
-                        class="relative rounded-[1.75rem] overflow-hidden p-6 bg-gradient-to-br {{ $promo['color'] }} border {{ $promo['border'] ?: 'border-white/10' }} shadow-xl flex items-center justify-between group hover:scale-[1.02] transition-transform duration-200 min-h-[235px]"
+                        class="dark relative rounded-[1.75rem] overflow-hidden p-6 bg-gradient-to-br {{ $promo['color'] }} border {{ $promo['border'] ?: 'border-white/10' }} shadow-xl flex items-center justify-between group hover:scale-[1.02] transition-transform duration-200 min-h-[235px]"
                     >
                         {{-- Left Content --}}
                         <div class="relative z-10 w-[58%] pr-2 flex flex-col justify-between h-full">
@@ -206,7 +206,7 @@
 
                             {{-- Time Badge --}}
                             <div>
-                                <div class="text-xs font-bold bg-white text-zinc-950 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-md">
+                                <div class="text-xs font-bold bg-white keep-colors text-zinc-950 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-md">
                                     <x-lucide-clock class="w-3.5 h-3.5 text-zinc-950" />
                                     <span>Quedan {{ $promo['daysLeft'] ?: 2 }} {{ $promo['daysLeft'] === 1 ? 'día' : 'días' }}</span>
                                 </div>
@@ -230,7 +230,7 @@
 
     {{-- Directorio en mapa Section --}}
     <div class="w-full">
-        <div class="relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-[#090e16] min-h-[170px] flex items-stretch shadow-2xl">
+        <div class="relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-surface min-h-[170px] flex items-stretch shadow-2xl">
 
             {{-- Detailed Realistic Blueprint / Night Map Vector Background --}}
             <div class="absolute inset-0 z-0 pointer-events-none">
@@ -270,15 +270,15 @@
                 </svg>
 
                 {{-- Radial gradient vignette to keep text readable --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-[#090e16] via-[#090e16]/80 to-transparent w-[45%]"></div>
-                <div class="absolute inset-0 bg-gradient-to-l from-[#090e16] via-transparent to-transparent w-[30%]"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent w-[45%]"></div>
+                <div class="absolute inset-0 bg-gradient-to-l from-surface via-transparent to-transparent w-[30%]"></div>
 
                 {{-- Glowing Pins --}}
                 @foreach ([['32%', '48%'], ['86%', '38%'], ['88%', '50%'], ['34%', '79%'], ['88%', '74%']] as [$top, $left])
                     <div class="absolute -translate-x-1/2 -translate-y-1/2" style="top: {{ $top }}; left: {{ $left }}">
                         <div class="relative w-6 h-6 text-[#ff6b00] drop-shadow-[0_0_8px_rgba(255,107,0,0.85)]">
                             <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
-                            <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] bg-white rounded-full flex items-center justify-center">
+                            <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] bg-white keep-colors rounded-full flex items-center justify-center">
                                 <div class="w-1 h-1 bg-[#ff6b00] rounded-full"></div>
                             </div>
                         </div>
@@ -296,14 +296,14 @@
                         {{-- Main Pin Icon --}}
                         <div class="relative w-9 h-9 text-[#ff6b00] drop-shadow-[0_0_16px_rgba(255,107,0,1)] z-10">
                             <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
-                            <div class="absolute top-[41.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white rounded-full flex items-center justify-center shadow-inner">
+                            <div class="absolute top-[41.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white keep-colors rounded-full flex items-center justify-center shadow-inner">
                                 <div class="w-1.5 h-1.5 bg-[#ff6b00] rounded-full"></div>
                             </div>
                         </div>
                     </div>
 
                     {{-- Yaguará Tag --}}
-                    <div class="ml-3 bg-[#0d131c]/90 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15 text-white font-bold text-xs shadow-xl relative z-20 whitespace-nowrap">
+                    <div class="ml-3 bg-surface/90 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15 text-white font-bold text-xs shadow-xl relative z-20 whitespace-nowrap">
                         Yaguará
                     </div>
                 </div>
@@ -339,7 +339,7 @@
                 </div>
 
                 {{-- Right Column: Stats Box --}}
-                <div class="bg-[#0b1017]/90 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center min-w-[210px] shadow-2xl">
+                <div class="bg-surface/90 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center min-w-[210px] shadow-2xl">
                     <div class="flex items-center gap-1.5 text-xs text-zinc-300 font-semibold mb-1">
                         <x-lucide-target class="w-4 h-4 text-[#ff6b00]" stroke-width="2.5" />
                         <span>Negocios cerca de ti</span>
@@ -358,7 +358,7 @@
         {{-- Expanded Interactive Leaflet Map --}}
         <template x-if="showMap">
             <div class="mt-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div class="bg-[#111] p-2 rounded-[2rem] border border-white/5">
+                <div class="bg-surface p-2 rounded-[2rem] border border-white/5">
                     <x-interactive-map businesses="filteredBusinesses" closest="closestBusinessId" />
                 </div>
             </div>
@@ -404,7 +404,7 @@
         </div>
 
         {{-- Primary Filter Toolbar --}}
-        <div class="bg-[#0b1017] p-2.5 sm:p-3 rounded-2xl border border-white/[0.08] shadow-xl flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-surface p-2.5 sm:p-3 rounded-2xl border border-white/[0.08] shadow-xl flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
 
                 {{-- 1. Botón de Filtros Desplegable en Lista (Tipo) --}}
@@ -417,7 +417,7 @@
                             ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400/40 shadow-blue-500/25 scale-[1.02]'
                             : isCommerceActive
                             ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400/40 shadow-amber-500/25 scale-[1.02]'
-                            : 'bg-[#131b26] text-white border-white/10 hover:border-white/20'"
+                            : 'bg-raised text-white border-white/10 hover:border-white/20'"
                         class="flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                     >
                         <x-lucide-wrench class="w-4 h-4 text-blue-300" x-show="isServiceActive" />
@@ -432,7 +432,7 @@
                     <template x-if="isDirFilterOpen">
                         <div class="contents">
                             <div class="fixed inset-0 z-40" @click="isDirFilterOpen = false"></div>
-                            <div class="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-[#0d131c]/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                            <div class="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-surface/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                                 <div class="px-3 py-2 border-b border-white/10 flex items-center justify-between mb-1">
                                     <span class="text-[11px] font-black uppercase tracking-wider text-zinc-400">
                                         Seleccionar Filtro
@@ -533,7 +533,7 @@
                     @click="showCategoryDrawer = !showCategoryDrawer"
                     :class="showCategoryDrawer || activeCategory !== 'all'
                         ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white border-[#ff6b00]/50 shadow-[#ff6b00]/25 scale-[1.02]'
-                        : 'bg-[#131b26] text-white border-white/10 hover:border-white/20'"
+                        : 'bg-raised text-white border-white/10 hover:border-white/20'"
                     class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                 >
                     <x-lucide-sliders-horizontal class="w-4 h-4" x-bind:class="showCategoryDrawer || activeCategory !== 'all' ? 'text-white' : 'text-[#ff6b00]'" />
@@ -546,7 +546,7 @@
         </div>
 
         {{-- Collapsible Category Chips (Rubros) --}}
-        <div x-show="showCategoryDrawer" x-cloak class="bg-[#0e141f] border border-white/[0.08] rounded-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-300">
+        <div x-show="showCategoryDrawer" x-cloak class="bg-surface border border-white/[0.08] rounded-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-300">
             <div class="flex items-center justify-between mb-3 px-1 flex-wrap gap-2">
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider" x-text="isServiceActive ? 'Rubros de Servicios' : isCommerceActive ? 'Rubros de Comercio' : 'Seleccionar Rubro Específico'"></span>
@@ -569,7 +569,7 @@
                     @click="$store.directory.selectedCategory = null"
                     :class="activeCategory === 'all'
                         ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
-                        : 'bg-[#151d29] text-zinc-300 hover:bg-[#1c2738] hover:text-white border border-white/5'"
+                        : 'bg-raised text-zinc-300 hover:bg-field hover:text-white border border-white/5'"
                     class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                 >
                     <x-lucide-list class="w-4 h-4 mr-1.5" />
@@ -583,7 +583,7 @@
                         @click="$store.directory.selectedCategory = @js($category->id)"
                         :class="activeCategory === @js($category->id)
                             ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
-                            : 'bg-[#151d29] text-zinc-300 hover:bg-[#1c2738] hover:text-white border border-white/5'"
+                            : 'bg-raised text-zinc-300 hover:bg-field hover:text-white border border-white/5'"
                         class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                     >
                         <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-4 h-4 mr-1.5" />
@@ -638,7 +638,7 @@
             <x-business-card />
         </template>
     </div>
-    <div x-show="filteredBusinesses.length === 0" x-cloak class="text-center py-16 bg-[#131b26]/60 rounded-3xl border border-white/10 p-8">
+    <div x-show="filteredBusinesses.length === 0" x-cloak class="text-center py-16 bg-raised/60 rounded-3xl border border-white/10 p-8">
         <x-lucide-shield-check class="w-12 h-12 text-zinc-500 mx-auto mb-4" />
         <h3 class="text-xl font-bold text-white mb-2">No se encontraron establecimientos</h3>
         <p class="text-zinc-400 text-sm max-w-md mx-auto mb-6">

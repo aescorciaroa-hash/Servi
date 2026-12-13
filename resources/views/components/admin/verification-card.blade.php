@@ -1,5 +1,5 @@
 {{-- Solicitud de verificación KYC con botones de aprobar / rechazar --}}
-@props(['v', 'approveLabel' => 'Aprobar y Verificar', 'badgeClass' => 'bg-slate-200 text-slate-500', 'cardClass' => 'bg-white rounded-[2rem] p-5 shadow-lg', 'showNotes' => true])
+@props(['v', 'approveLabel' => 'Aprobar y Verificar', 'badgeClass' => 'bg-slate-200 text-slate-500', 'cardClass' => 'bg-white keep-colors rounded-[2rem] p-5 shadow-lg', 'showNotes' => true])
 
 <div class="{{ $cardClass }} flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center">
 
@@ -59,7 +59,7 @@
             <input type="hidden" name="notes" value="Rechazado manualmente">
             <button
                 type="submit"
-                class="flex-1 lg:flex-none px-6 py-3 bg-white border-2 border-red-500 hover:bg-red-50 text-red-500 rounded-full text-sm font-bold transition-all flex items-center justify-center gap-2"
+                class="flex-1 lg:flex-none px-6 py-3 bg-white keep-colors border-2 border-red-500 hover:bg-red-50 text-red-500 rounded-full text-sm font-bold transition-all flex items-center justify-center gap-2"
             >
                 <x-lucide-x-circle class="w-4 h-4" /> Rechazar
             </button>

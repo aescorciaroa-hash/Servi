@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './theme.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -8,8 +9,6 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Modo claro de las páginas de acceso (login/registro): clase theme-light en <html> */
-@custom-variant light (&:where(.theme-light, .theme-light *));
 
 /* Selector de fecha del registro: el ícono nativo ocupa la zona del ícono propio */
 .auth-date::-webkit-calendar-picker-indicator {
