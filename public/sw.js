@@ -4,7 +4,7 @@
 // - Si no hay internet, cualquier página muestra el inicio guardado (versión de invitado,
 //   para no dejar datos personales en la caché del dispositivo).
 
-const CACHE_VERSION = 'servigo-offline-v1'
+const CACHE_VERSION = 'servigo-offline-v2'
 const SHELL_CACHE = `${CACHE_VERSION}-shell`
 const IMAGES_CACHE = `${CACHE_VERSION}-images`
 const ASSETS_CACHE = `${CACHE_VERSION}-assets`

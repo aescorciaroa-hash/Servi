@@ -1,37 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
-  <title>Servi-Go · Directorio local</title>
-  <defs>
-    <linearGradient id="cover" x2="36%" y2="100%">
-      <stop stop-color="#ffbd39"/>
-      <stop offset=".42" stop-color="#ff9000"/>
-      <stop offset="1" stop-color="#ff7600"/>
-    </linearGradient>
-    <linearGradient id="spine">
-      <stop stop-color="#9b3000"/>
-      <stop offset=".52" stop-color="#e55a05"/>
-      <stop offset="1" stop-color="#b33b00"/>
-    </linearGradient>
-    <linearGradient id="paper" x2="0" y2="100%">
-      <stop stop-color="#9e9087"/>
-      <stop offset=".68" stop-color="#fff"/>
-      <stop offset="1" stop-color="#e3ddda"/>
-    </linearGradient>
-    <linearGradient id="tabs">
-      <stop stop-color="#b83b00"/>
-      <stop offset=".65" stop-color="#ff7600"/>
-      <stop offset="1" stop-color="#ff9200"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#tabs)">
-    <rect x="125" y="28" width="24" height="22" rx="6"/>
-    <rect x="125" y="58" width="24" height="22" rx="6"/>
-    <rect x="125" y="88" width="24" height="22" rx="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Servi-Go">
+  <rect width="100" height="100" rx="28" fill="#ff8422"/>
+  <g fill="none" stroke="#201711" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26" y="20" width="51" height="60" rx="8"/>
+    <path d="M20 34h12M20 50h12M20 66h12"/>
+    <path d="M53 66S40 54 40 46a13 13 0 0 1 26 0c0 8-13 20-13 20Z"/>
+    <circle cx="53" cy="46" r="3.8" fill="#201711" stroke="none"/>
   </g>
-  <path fill="url(#spine)" d="M11 133 18 36Q19 19 39 16L110 6Q132 5 132 28V132Q132 152 110 153L34 155Q11 155 11 133Z"/>
-  <path fill="url(#paper)" d="M30 131 111 126Q124 125 129 114V131Q129 148 110 149L31 151C16 151 16 131 30 131Z"/>
-  <path fill="none" stroke="#b9aea6" stroke-width="1.4" d="M28 138 110 136Q121 136 127 129M29 145 110 143Q122 143 128 136"/>
-  <path fill="#c44a00" d="M30 131 39 16 110 6Q131 5 131 28V108Q131 128 110 129Z"/>
-  <path fill="url(#cover)" d="M31 127 39 16 108 6Q130 3 130 26V105Q130 124 110 125Z"/>
-  <path fill="#fff" d="M81 112 55 77a32 32 0 1 1 52 0Z"/>
-  <path fill="#ff7600" d="M64 45h10l-2 16a7.5 7.5 0 0 1-15 0Zm12 0h10l2 16a7 7 0 0 1-14 0Zm12 0h10l7 16a7.5 7.5 0 0 1-15 0Z"/>
 </svg>
