@@ -254,47 +254,8 @@
     <div class="w-full">
         <div class="tone-green relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-surface min-h-[170px] flex items-stretch shadow-2xl">
 
-            {{-- Detailed Realistic Blueprint / Night Map Vector Background --}}
-            <div class="absolute inset-0 z-0 pointer-events-none">
-                <svg class="w-full h-full opacity-70" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {{-- Map Grid Roads (Thin Slate) --}}
-                    <g stroke="#131e2d" stroke-width="1.5" opacity="0.6">
-                        <line x1="0" y1="40" x2="1200" y2="40" />
-                        <line x1="0" y1="90" x2="1200" y2="90" />
-                        <line x1="0" y1="140" x2="1200" y2="140" />
-                        <line x1="0" y1="190" x2="1200" y2="190" />
-                        <line x1="0" y1="240" x2="1200" y2="240" />
-                        <line x1="0" y1="290" x2="1200" y2="290" />
-                        <line x1="100" y1="0" x2="100" y2="320" />
-                        <line x1="220" y1="0" x2="220" y2="320" />
-                        <line x1="340" y1="0" x2="340" y2="320" />
-                        <line x1="460" y1="0" x2="460" y2="320" />
-                        <line x1="580" y1="0" x2="580" y2="320" />
-                        <line x1="700" y1="0" x2="700" y2="320" />
-                        <line x1="820" y1="0" x2="820" y2="320" />
-                        <line x1="940" y1="0" x2="940" y2="320" />
-                        <line x1="1060" y1="0" x2="1060" y2="320" />
-                    </g>
-
-                    {{-- Major Arterial Roads (Angled & Curved) --}}
-                    <g stroke="#1d2c40" stroke-width="2.5" opacity="0.8">
-                        <path d="M0,80 Q250,120 500,70 T1000,110 T1200,90" fill="none" />
-                        <path d="M0,230 Q300,180 600,220 T1100,190 T1200,200" fill="none" />
-                        <path d="M200,0 L420,180 L520,320" fill="none" />
-                        <path d="M780,0 L660,160 L800,320" fill="none" />
-                        <path d="M920,0 L880,180 L1020,320" fill="none" />
-                    </g>
-
-                    {{-- Winding Blue River --}}
-                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#023b6b" stroke-width="26" stroke-linecap="round" fill="none" />
-                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#0284c7" stroke-width="14" stroke-linecap="round" fill="none" />
-                    <path d="M620,-20 C640,60 580,120 570,180 C560,240 600,280 640,340" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.7" fill="none" />
-                </svg>
-
-                {{-- Radial gradient vignette to keep text readable --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent w-[45%]"></div>
-                <div class="absolute inset-0 bg-gradient-to-l from-surface via-transparent to-transparent w-[30%]"></div>
-
+            {{-- Fondo decorativo del directorio --}}
+            <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-surface via-field/60 to-gold/10" aria-hidden="true">
                 {{-- Glowing Pins --}}
                 @foreach ([['32%', '48%'], ['86%', '38%'], ['88%', '50%'], ['34%', '79%'], ['88%', '74%']] as [$top, $left])
                     <div class="absolute -translate-x-1/2 -translate-y-1/2" style="top: {{ $top }}; left: {{ $left }}">
