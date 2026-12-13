@@ -114,7 +114,7 @@ class BusinessSeeder extends Seeder
             'document_type' => 'Cédula de Ciudadanía',
             'document_number' => '1075333444',
             'distance' => '0.8 km',
-            'avatar' => '/images/servigo-icon.webp',
+            'avatar' => '/images/servigo-logo-2026.webp',
             'payment_methods' => ['efectivo'],
         ])->forceFill(['created_at' => now()->subDay()])->save();
     }

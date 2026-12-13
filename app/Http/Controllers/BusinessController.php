@@ -147,7 +147,7 @@ class BusinessController extends Controller
             'id_front_url' => $documents['id_document'] ?? null,
             'rut_doc_url' => $documents['rut'] ?? null,
             'kyc_documents' => $documents,
-            'avatar' => '/images/servigo-icon.webp',
+            'avatar' => '/images/servigo-logo-2026.webp',
             'payment_methods' => $paymentMethods ?: ['efectivo'],
         ]);
 

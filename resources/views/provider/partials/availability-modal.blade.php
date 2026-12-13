@@ -94,7 +94,7 @@
                                 <img loading="lazy" decoding="async"
                                     src="{{ $prod->image }}"
                                     alt="{{ $prod->name }}"
-                                    onerror="this.onerror=null; this.src='/images/servigo-icon.webp'"
+                                    onerror="this.onerror=null; this.src='/images/servigo-logo-2026.webp'"
                                     :class="!productAvailability[{{ $prod->id }}] ? 'grayscale-[50%] opacity-60' : ''"
                                     class="w-11 h-11 rounded-xl object-cover border border-white/10 flex-shrink-0"
                                 />

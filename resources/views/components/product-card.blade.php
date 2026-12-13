@@ -54,7 +54,7 @@
                 <img loading="lazy" decoding="async"
                     src="{{ $product->image }}"
                     alt="{{ $product->name }}"
-                    onerror="this.onerror=null; this.src='/images/servigo-icon.webp'"
+                    onerror="this.onerror=null; this.src='/images/servigo-logo-2026.webp'"
                     :class="!isInStock ? 'grayscale-[40%] opacity-60' : ''"
                     class="w-full h-full relative z-10 object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                 />
