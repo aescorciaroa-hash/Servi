@@ -9,7 +9,8 @@
 <title>@yield('title', config('app.name', 'Servi-Go'))</title>
 <link rel="icon" href="{{ asset('favicon.ico') }}?v=2026" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}?v=2026">
-<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2026">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2026b">
+<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2026b">
 <meta name="theme-color" content="#1d6ff2">
 
 <!-- Wompi Checkout Script -->
