@@ -9,7 +9,7 @@
 
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
-        <img src="{{ asset('images/servigo-logo.svg') }}?v=vector1" alt="" class="h-11 w-11 object-contain">
+        <x-servigo-icon aria-hidden="true" class="h-11 w-11 object-contain" />
         <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-primary">-Go</span></span>
     </a>
 

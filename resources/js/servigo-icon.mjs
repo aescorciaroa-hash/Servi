@@ -214,3 +214,10 @@ writeFileSync(new URL('servigo-icon.svg', output), icon(512, '0 0 512 512', back
 writeFileSync(new URL('servigo-logo.svg', output), icon(256, '29 35 454 454'));
 writeFileSync(new URL('servigo-favicon.svg', output), icon(64, '29 35 454 454'));
 writeFileSync(new URL('servigo-maskable.svg', output), icon(512, '0 0 512 512', backdrop, 'translate(51.2 51.2) scale(.8)'));
+
+// El componente Blade comparte los trazados del icono de instalación.
+// Cada instancia necesita sus propios identificadores para los degradados y las máscaras.
+const art = ['<defs>', defs, '</defs>', map, pin, markers, magnifier].join('\n')
+  .replace(/(id="|href="#|url\(#)/g, '$1{{ $prefix }}');
+writeFileSync(new URL('../views/components/servigo-art.blade.php', import.meta.url),
+  '{{-- Generado por resources/js/servigo-icon.mjs --}}\n' + art + '\n');
