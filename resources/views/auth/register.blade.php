@@ -3,9 +3,33 @@
     'coverIcon' => 'lucide-users',
     'coverTitle' => '¡Lo Local que <span class="text-[#ff6b00]">Conecta!</span>',
     'coverHeight' => 'h-48 sm:h-56',
+    'panelSide' => 'right',
 ])
 
 @section('title', 'Crear cuenta · Servi-Go')
+
+@section('panel')
+    <div class="flex flex-1 flex-col items-center justify-center text-center">
+        <div class="flex h-20 w-20 items-center justify-center rounded-full border border-[#ff6b00]/60 bg-[#ff6b00]/25 text-[#ff6b00] backdrop-blur-sm">
+            <x-lucide-users class="h-9 w-9" />
+        </div>
+        <h1 class="mt-8 text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">
+            ¡Lo Local que<br><span class="text-[#ff6b00]">Conecta!</span>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
+            Pide a los negocios de Yaguará en segundos y sigue tu pedido hasta tu puerta.
+        </p>
+
+        <ul class="mt-10 w-full max-w-md space-y-5 rounded-3xl border border-white/10 bg-white/[0.06] p-7 text-left backdrop-blur-md">
+            @foreach (['Pide rápido y fácil', 'Monitorea tu pedido', 'Ofertas exclusivas'] as $benefit)
+                <li class="flex items-center gap-4 text-lg font-bold text-white">
+                    <x-lucide-circle-check class="h-8 w-8 flex-shrink-0 text-[#ff6b00]" />
+                    {{ $benefit }}
+                </li>
+            @endforeach
+        </ul>
+    </div>
+@endsection
 
 @section('content')
     <div class="mt-10">
@@ -18,9 +42,10 @@
 
         <x-auth.field name="name" label="Nombre Completo" icon="lucide-user" placeholder="Ej: Laura Gutiérrez" autocomplete="name" maxlength="100" required autofocus />
 
-        <x-auth.field name="phone" type="tel" label="Teléfono" icon="lucide-phone" placeholder="312 000 0000" autocomplete="tel" inputmode="tel" maxlength="30" required />
-
-        <x-auth.field name="address" label="Dirección Yaguará" icon="lucide-map-pin" placeholder="Calle 5 # 4-12" autocomplete="street-address" maxlength="255" required />
+        <div class="grid gap-6 lg:grid-cols-2">
+            <x-auth.field name="phone" type="tel" label="Teléfono" icon="lucide-phone" placeholder="312 000 0000" autocomplete="tel" inputmode="tel" maxlength="30" required />
+            <x-auth.field name="address" label="Dirección Yaguará" icon="lucide-map-pin" placeholder="Calle 5 # 4-12" autocomplete="street-address" maxlength="255" required />
+        </div>
 
         <x-auth.field name="email" type="email" label="Correo Electrónico" icon="lucide-mail" placeholder="laura@ejemplo.com" autocomplete="email" inputmode="email" required />
 

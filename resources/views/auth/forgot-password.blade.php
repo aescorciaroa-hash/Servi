@@ -7,6 +7,18 @@
 
 @section('title', 'Recuperar contraseña · Servi-Go')
 
+@section('panel')
+    <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
+        <img src="{{ asset('uploads/servigo-icon.png') }}" alt="" class="h-11 w-11 object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.35)]">
+        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-[#ff6b00]">-Go</span></span>
+    </a>
+
+    <div class="flex flex-1 flex-col justify-center py-10">
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Recupera tu<br><span class="text-[#ff6b00]">Acceso</span></h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">Te ayudamos a volver a tu cuenta de Servi-Go en pocos pasos.</p>
+    </div>
+@endsection
+
 @section('content')
     <div class="mt-10">
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white light:text-zinc-900">¿Olvidaste tu contraseña?</h2>

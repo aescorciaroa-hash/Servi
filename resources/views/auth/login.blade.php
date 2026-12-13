@@ -3,9 +3,36 @@
     'coverIcon' => 'lucide-store',
     'coverTitle' => 'El Corazón de<br><span class="text-[#ff6b00]">Yaguará</span>',
     'coverHeight' => 'h-64 sm:h-72',
+    'panelSide' => 'left',
 ])
 
 @section('title', 'Iniciar sesión · Servi-Go')
+
+@section('panel')
+    <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
+        <img src="{{ asset('uploads/servigo-icon.png') }}" alt="" class="h-11 w-11 object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.35)]">
+        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-[#ff6b00]">-Go</span></span>
+    </a>
+
+    <div class="flex flex-1 flex-col justify-center py-10">
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">
+            El Corazón de<br><span class="text-[#ff6b00]">Yaguará</span>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
+            Encuentra comercios y servicios locales, haz tus pedidos y apoya el talento de tu pueblo, todo en un solo lugar.
+        </p>
+    </div>
+
+    <div class="flex items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+        <div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border border-[#ff6b00]/50 bg-[#ff6b00]/20 text-[#ff6b00]">
+            <x-lucide-lock class="h-6 w-6" />
+        </div>
+        <div>
+            <p class="text-lg font-bold text-white">Conexión Segura</p>
+            <p class="mt-0.5 text-sm text-zinc-300">Tus datos y tus pedidos están protegidos.</p>
+        </div>
+    </div>
+@endsection
 
 @section('content')
     <div class="mt-10">
@@ -51,7 +78,7 @@
                 name="remember"
                 value="1"
                 @checked(old('remember', true))
-                class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-[#1d1d1d] light:bg-zinc-50 transition checked:border-[#ff6b00] checked:bg-[#ff6b00] checked:[background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M20 6 9 17l-5-5%22/></svg>')] bg-center bg-no-repeat [background-size:70%] focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40"
+                class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-[#1d1d1d] light:bg-zinc-50 transition checked:border-[#ff6b00] checked:bg-[#ff6b00] auth-check focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40"
             >
             Recordar mi sesión en este equipo
         </label>
