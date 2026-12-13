@@ -15,7 +15,7 @@
         {{-- Top Header --}}
         <div class="text-center mb-3">
             <div class="flex flex-col items-center justify-center mb-2">
-                <img loading="lazy" decoding="async" src="/uploads/servigo-icon.png" alt="SERVI-GO" class="h-8 object-contain opacity-90 grayscale" />
+                <img loading="lazy" decoding="async" src="/images/servigo-icon.svg" alt="SERVI-GO" class="h-8 object-contain opacity-90 grayscale" />
                 <p class="text-[7px] font-bold tracking-widest mt-0.5">DIRECTORIO LOCAL</p>
             </div>
             <h2 class="font-bold text-sm uppercase mb-1" x-text="f.businessName"></h2>

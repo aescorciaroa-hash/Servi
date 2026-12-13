@@ -24,9 +24,9 @@
                 <div class="flex items-center justify-between px-6 h-[88px] border-b border-white/5">
                     <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
                         <img loading="lazy" decoding="async"
-                            src="/uploads/servigo-icon.png"
+                            src="/images/servigo-icon.svg"
                             alt="Logo"
-                            class="h-[76px] sm:h-[88px] w-auto object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.3)] group-hover:scale-105 transition-all duration-300"
+                            class="h-[76px] sm:h-[88px] w-auto object-contain group-hover:scale-105 transition-all duration-300"
                         />
                         <div class="flex flex-col justify-center">
                             <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] to-[#ff3b00] drop-shadow-md leading-none mb-1">

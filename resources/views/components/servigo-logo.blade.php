@@ -1,12 +1,8 @@
 @props(['class' => 'h-[76px] sm:h-[88px] w-auto', 'showText' => true])
 
 <div class="flex items-center space-x-3 group shrink-0 select-none">
-    <div class="relative shrink-0">
-        <img
-            src="/uploads/servigo-icon.png"
-            alt="Servi-Go"
-            class="{{ $class }} object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.3)] group-hover:drop-shadow-[0_4px_20px_rgba(255,0,0,0.6)] group-hover:scale-105 transition-all duration-300"
-        />
+    <div class="{{ $class }} aspect-square shrink-0 group-hover:scale-105 transition-all duration-300">
+        {!! file_get_contents(public_path('images/servigo-icon.svg')) !!}
     </div>
     @if ($showText)
         <div class="hidden sm:flex flex-col justify-center">

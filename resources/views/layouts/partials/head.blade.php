@@ -7,7 +7,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <title>@yield('title', config('app.name', 'Servi-Go'))</title>
-<link rel="icon" type="image/png" href="{{ asset('uploads/servigo-icon.png') }}">
+<link rel="icon" type="image/svg+xml" href="{{ asset('images/servigo-icon.svg') }}">
 
 <!-- Wompi Checkout Script -->
 <script src="https://checkout.wompi.co/widget.js" defer></script>
