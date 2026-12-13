@@ -6,15 +6,19 @@
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
 @endphp
 
-{{-- "contents" evita que el contenedor de Alpine rompa el header sticky --}}
+{{-- "contents" evita que el contenedor de Alpine rompa el header sticky (flotante) --}}
 <div class="contents" x-data="siteHeader">
-    <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl border-b border-white/[0.07] transition-all">
-        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 sm:h-[88px]">
+    {{-- Navbar flotante: barra redondeada separada de los bordes que acompaña el scroll --}}
+    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4" @scroll.window.passive="scrolled = window.scrollY > 8">
+        <div
+            class="max-w-screen-2xl mx-auto px-3 sm:px-5 rounded-[1.75rem] border border-white/[0.08] bg-surface/80 backdrop-blur-xl transition-shadow duration-300"
+            x-bind:class="scrolled ? 'shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)]' : 'shadow-[0_8px_30px_-16px_rgba(0,0,0,0.3)]'"
+        >
+            <div class="flex items-center justify-between h-[72px] sm:h-20">
 
                 {{-- Logo --}}
                 <a href="{{ $isDelivery ? route('delivery.index') : route('home') }}" class="shrink-0 focus:outline-none">
-                    <x-servigo-logo />
+                    <x-servigo-logo class="h-[60px] sm:h-[68px] w-auto" />
                 </a>
 
                 {{-- Search Bar - Desktop --}}

@@ -12,6 +12,7 @@ export function siteHeader() {
     showUserMenu: false,
     mobileMenuOpen: false,
     showFilterDropdown: false,
+    scrolled: window.scrollY > 8,
 
     get isFilterActive() {
       const dir = this.$store.directory;
