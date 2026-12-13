@@ -2,7 +2,7 @@
 <div
     @click="window.location.href = business.url"
     x-data="{ isFavorite: false }"
-    :class="business.featured ? 'border-gold/70 shadow-[0_0_30px_-8px_rgba(0,82,204,0.55)]' : 'border-white/10 hover:border-white/20'"
+    :class="business.featured ? 'border-gold/70 shadow-[0_0_30px_-8px_rgba(255,191,50,0.35)]' : 'border-white/10 hover:border-white/20'"
     class="dark relative rounded-[1.5rem] overflow-hidden border transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
 >
     {{-- Type Badge: Servicio vs Comercio --}}
@@ -30,8 +30,8 @@
 
     {{-- Destacado (pagado con saldo) --}}
     <div x-show="business.featured" class="absolute top-14 left-4 z-20">
-        <span class="px-2.5 py-1 rounded-full bg-brand text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
-            <x-lucide-star class="w-3 h-3 fill-white" /> Destacado
+        <span class="px-2.5 py-1 rounded-full bg-gold text-black text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
+            <x-lucide-star class="w-3 h-3 fill-current" /> Destacado
         </span>
     </div>
 
@@ -77,7 +77,7 @@
 
         {{-- Info Container --}}
         <div class="flex flex-col gap-1.5">
-            <h3 class="text-[16px] font-black text-primary leading-tight drop-shadow-md" x-text="business.name"></h3>
+            <h3 class="text-[16px] font-black text-white leading-tight drop-shadow-md" x-text="business.name"></h3>
 
             <p class="text-[13px] text-gray-300 font-medium drop-shadow-sm" x-text="`${business.category} • Yaguará`"></p>
 

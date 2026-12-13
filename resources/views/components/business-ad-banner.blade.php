@@ -5,7 +5,7 @@
     <section
         x-data="businessAdBanner"
         aria-label="Vitrina Comercial y Anuncios de Negocios"
-        class="relative w-full rounded-2xl sm:rounded-3xl bg-surface/90 border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl group my-4 sm:my-6"
+        class="tone-coral relative w-full rounded-2xl sm:rounded-3xl bg-surface/90 border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden backdrop-blur-xl group my-4 sm:my-6"
     >
         {{-- Top Bar: Live Status & Controls --}}
         <div class="flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 border-b border-white/[0.06] bg-black/25">
@@ -51,7 +51,7 @@
                 <button
                     type="button"
                     @click="$store.promo.open()"
-                    class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-white bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand shadow-[0_2px_10px_rgba(0,82,204,0.35)] transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    class="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-white bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand shadow-[0_2px_10px_rgba(191,60,50,0.35)] transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                     <x-lucide-sparkles class="w-3 h-3" />
                     <span>Pautar aquí</span>
@@ -80,7 +80,7 @@
                         <div class="flex items-center justify-between mb-2.5">
                             <div class="flex items-center gap-1.5 overflow-hidden">
                                 @if ($ad['isSponsored'])
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-brand to-brand-deep text-white shadow-[0_2px_8px_rgba(0,82,204,0.5)]">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-gradient-to-r from-brand to-brand-deep text-white shadow-[0_2px_8px_rgba(191,60,50,0.5)]">
                                         <x-lucide-flame class="w-3 h-3 fill-white" />
                                         <span>{{ $ad['badgeText'] }}</span>
                                     </span>

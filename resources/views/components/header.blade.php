@@ -4,11 +4,11 @@
     $isAdmin = $role === 'admin';
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
     $exploreLinks = [
-        ['label' => 'Directorio', 'description' => 'Negocios y servicios de Yaguará', 'icon' => 'lucide-store', 'url' => route('home').'#directorio'],
-        ['label' => 'Guía turística', 'description' => 'Hoteles, comida típica y eventos', 'icon' => 'lucide-palmtree', 'url' => route('tourism.index')],
-        ['label' => 'Clasificados', 'description' => 'Compra, vende o arrienda entre vecinos', 'icon' => 'lucide-tag', 'url' => route('classifieds.index')],
-        ['label' => 'Empleos', 'description' => 'Vacantes de los negocios del pueblo', 'icon' => 'lucide-briefcase', 'url' => route('jobs.index')],
-        ['label' => 'Anúnciate', 'description' => 'Haz que más gente te encuentre', 'icon' => 'lucide-megaphone', 'url' => route('advertise')],
+        ['label' => 'Directorio', 'description' => 'Negocios y servicios de Yaguará', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
+        ['label' => 'Guía turística', 'description' => 'Hoteles, comida típica y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
+        ['label' => 'Clasificados', 'description' => 'Compra, vende o arrienda entre vecinos', 'icon' => 'lucide-tag', 'tone' => 'tone-coral', 'url' => route('classifieds.index')],
+        ['label' => 'Empleos', 'description' => 'Vacantes de los negocios del pueblo', 'icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'url' => route('jobs.index')],
+        ['label' => 'Anúnciate', 'description' => 'Haz que más gente te encuentre', 'icon' => 'lucide-megaphone', 'tone' => 'tone-coral', 'url' => route('advertise')],
     ];
 @endphp
 
@@ -86,7 +86,7 @@
                                             type="button"
                                             @click="$store.directory.businessType = 'services'"
                                             :class="$store.directory.businessType === 'services' || $store.directory.businessType === 'service'
-                                                ? 'bg-gradient-to-r from-ocean to-brand text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
+                                                ? 'bg-gradient-to-r from-ocean to-teal-700 text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
                                                 : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
@@ -99,7 +99,7 @@
                                             type="button"
                                             @click="$store.directory.businessType = 'commerce'"
                                             :class="$store.directory.businessType === 'commerce' || $store.directory.businessType === 'comercios'
-                                                ? 'bg-gradient-to-r from-brand-deep to-brand text-white border-transparent shadow-[0_2px_10px_rgba(255,191,50,0.3)]'
+                                                ? 'bg-gradient-to-r from-amber-800 to-amber-700 text-white border-transparent shadow-[0_2px_10px_rgba(255,191,50,0.3)]'
                                                 : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
@@ -133,7 +133,7 @@
                             @click="showLocationSelector = true"
                             class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                         >
-                            <x-lucide-map-pin class="w-4 h-4 text-primary" />
+                            <x-lucide-map-pin class="tone-green w-4 h-4 text-primary" />
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
                             <x-lucide-chevron-down class="w-4 h-4 text-zinc-400" />
                         </button>
@@ -154,7 +154,7 @@
                         <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-72 bg-surface/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-2xl p-2 z-50">
                             @foreach ($exploreLinks as $link)
                                 <a href="{{ $link['url'] }}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors">
-                                    <span class="w-9 h-9 shrink-0 rounded-xl bg-brand/10 text-primary flex items-center justify-center">
+                                    <span class="{{ $link['tone'] }} w-9 h-9 shrink-0 rounded-xl bg-brand/10 text-primary flex items-center justify-center">
                                         <x-dynamic-component :component="$link['icon']" class="w-4 h-4" />
                                     </span>
                                     <span>
@@ -267,14 +267,14 @@
                         @click="showLocationSelector = true; mobileMenuOpen = false"
                         class="flex items-center space-x-2 text-sm font-bold text-zinc-300 hover:text-white w-full bg-white/[0.06] px-4 py-2.5 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                     >
-                        <x-lucide-map-pin class="w-4 h-4 text-primary" />
+                        <x-lucide-map-pin class="tone-green w-4 h-4 text-primary" />
                         <span x-text="$store.directory.location"></span>
                         <x-lucide-chevron-down class="w-3 h-3 ml-auto text-zinc-500" />
                     </button>
                     <nav class="grid grid-cols-2 gap-2">
                         @foreach ($exploreLinks as $link)
                             <a href="{{ $link['url'] }}" class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white">
-                                <x-dynamic-component :component="$link['icon']" class="w-4 h-4 text-primary" />
+                                <x-dynamic-component :component="$link['icon']" class="{{ $link['tone'] }} w-4 h-4 text-primary" />
                                 {{ $link['label'] }}
                             </a>
                         @endforeach

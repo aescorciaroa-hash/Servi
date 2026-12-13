@@ -138,8 +138,8 @@
                         </h1>
                         <div class="flex items-center flex-wrap gap-2 text-sm">
                             @if ($business->isFeatured())
-                                <div class="flex items-center px-2 py-0.5 rounded-full bg-brand text-white font-bold uppercase tracking-wider text-[10px]">
-                                    <x-lucide-star class="w-3 h-3 mr-1 fill-white" />
+                                <div class="flex items-center px-2 py-0.5 rounded-full bg-gold text-black font-bold uppercase tracking-wider text-[10px]">
+                                    <x-lucide-star class="w-3 h-3 mr-1 fill-current" />
                                     Destacado
                                 </div>
                             @endif
@@ -169,7 +169,7 @@
                         </button>
 
                         @if ($business->schedule)
-                            <div class="bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
+                            <div class="tone-teal bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
                                 <div class="flex items-center space-x-1 text-primary font-bold text-sm text-center">
                                     <x-lucide-clock class="w-4 h-4 shrink-0" />
                                     <span>{{ $business->schedule }}</span>
@@ -209,7 +209,7 @@
                         <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener"
                             x-contact="{ business: {{ $business->id }}, type: 'directions' }"
                             class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-field border border-white/10 hover:border-primary/40 text-white font-extrabold transition-colors">
-                            <x-lucide-navigation class="w-5 h-5 text-primary" /> Cómo llegar
+                            <x-lucide-navigation class="tone-green w-5 h-5 text-primary" /> Cómo llegar
                         </a>
                     </div>
                 @endunless
@@ -217,7 +217,7 @@
                 <div class="flex flex-col md:flex-row gap-4 mb-6">
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex items-center justify-between flex-1 gap-4">
                         <div class="flex items-center space-x-3">
-                            <x-lucide-map-pin class="w-5 h-5 text-primary flex-shrink-0" />
+                            <x-lucide-map-pin class="tone-green w-5 h-5 text-primary flex-shrink-0" />
                             <span class="text-sm text-gray-400"><span class="text-gray-300 font-medium">Ubicación:</span> {{ $fullAddress }}</span>
                         </div>
                         <a
@@ -276,7 +276,7 @@
         @if ($promotions->isNotEmpty())
             <div class="mb-6 animate-in fade-in slide-in-from-top-4">
                 <div class="flex items-center gap-2 mb-4">
-                    <div class="bg-brand/20 p-2 rounded-full">
+                    <div class="tone-coral bg-brand/20 p-2 rounded-full">
                         <x-lucide-megaphone class="w-5 h-5 text-primary" />
                     </div>
                     <h3 class="text-xl font-black text-white tracking-tight">Promociones Activas (24h)</h3>

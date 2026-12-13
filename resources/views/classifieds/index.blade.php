@@ -8,7 +8,7 @@
 @endphp
 
 @section('content')
-<div class="space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
+<div class="{{ $isJob ? 'tone-violet' : 'tone-coral' }} space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
     {{-- Encabezado --}}
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-7 sm:p-9 shadow-2xl">
         <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-brand/10 blur-3xl"></div>
@@ -81,7 +81,7 @@
     @else
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach ($items as $item)
-                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-primary/50 shadow-[0_0_30px_-10px_rgba(0,82,204,0.5)]' : 'border-white/5' }}">
+                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-primary/50 shadow-[0_0_30px_-10px_rgba(255,191,50,0.5)]' : 'border-white/5' }}">
                     @if ($item->image)
                         <img src="{{ $item->image }}" alt="{{ $item->title }}" loading="lazy" class="h-44 w-full object-cover" />
                     @endif
@@ -89,7 +89,7 @@
                         <div class="flex items-center gap-2 mb-2">
                             <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-zinc-400">{{ $item->categoryLabel() }}</span>
                             @if ($item->isFeatured())
-                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand text-white flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold text-black flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
                             @endif
                         </div>
                         <h3 class="text-lg font-extrabold text-white leading-tight">{{ $item->title }}</h3>
@@ -99,7 +99,7 @@
                                 @if ($isJob)
                                     <p class="text-sm font-black text-emerald-400">{{ $item->salary ?: 'Salario a convenir' }}</p>
                                 @else
-                                    <p class="text-lg font-black text-primary">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
+                                    <p class="tone-green text-lg font-black text-primary">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
                                 @endif
                                 <p class="text-[11px] text-zinc-500">{{ $item->created_at->diffForHumans() }}</p>
                             </div>

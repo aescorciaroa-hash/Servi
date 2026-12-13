@@ -7,14 +7,14 @@
 
         @php
             $navItems = [
-                ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'route' => 'admin.dashboard'],
-                ['label' => 'Negocios y sellos', 'icon' => 'lucide-store', 'route' => 'admin.negocios'],
-                ['label' => 'Recargas', 'icon' => 'lucide-wallet', 'route' => 'admin.recargas'],
-                ['label' => 'Patrocinios', 'icon' => 'lucide-handshake', 'route' => 'admin.patrocinios'],
-                ['label' => 'Eventos', 'icon' => 'lucide-calendar', 'route' => 'admin.eventos'],
-                ['label' => 'Usuarios', 'icon' => 'lucide-users', 'route' => 'admin.usuarios'],
-                ['label' => 'Ingresos', 'icon' => 'lucide-bar-chart-3', 'route' => 'admin.reportes'],
-                ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'route' => 'admin.ajustes'],
+                ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'tone' => 'tone-teal', 'route' => 'admin.dashboard'],
+                ['label' => 'Negocios y sellos', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'route' => 'admin.negocios'],
+                ['label' => 'Recargas', 'icon' => 'lucide-wallet', 'tone' => 'tone-green', 'route' => 'admin.recargas'],
+                ['label' => 'Patrocinios', 'icon' => 'lucide-handshake', 'tone' => 'tone-coral', 'route' => 'admin.patrocinios'],
+                ['label' => 'Eventos', 'icon' => 'lucide-calendar', 'tone' => 'tone-violet', 'route' => 'admin.eventos'],
+                ['label' => 'Usuarios', 'icon' => 'lucide-users', 'tone' => 'tone-teal', 'route' => 'admin.usuarios'],
+                ['label' => 'Ingresos', 'icon' => 'lucide-bar-chart-3', 'tone' => 'tone-green', 'route' => 'admin.reportes'],
+                ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'tone' => 'tone-violet', 'route' => 'admin.ajustes'],
             ];
         @endphp
 
@@ -59,9 +59,9 @@
                         @php($isActive = request()->routeIs($item['route']))
                         <a
                             href="{{ route($item['route']) }}"
-                            class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-brand/10 text-primary' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
+                            class="{{ $item['tone'] }} flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-brand/10 text-primary' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
                         >
-                            <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 {{ $isActive ? 'text-primary' : 'text-gray-600 group-hover:text-gray-300' }}" />
+                            <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 text-primary" />
                             <span>{{ $item['label'] }}</span>
                             @if ($isActive)
                                 <x-lucide-chevron-right class="w-3.5 h-3.5 ml-auto" />

@@ -3,7 +3,7 @@
 @section('title', 'Mi saldo · Servi-Go')
 
 @section('content')
-<div class="max-w-5xl mx-auto space-y-6 pb-12">
+<div class="tone-green max-w-5xl mx-auto space-y-6 pb-12">
     {{-- Saldo --}}
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-7 sm:p-9 shadow-2xl">
         <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl"></div>

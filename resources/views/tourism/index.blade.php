@@ -3,7 +3,7 @@
 @section('title', 'Guía turística de Yaguará · Servi-Go')
 
 @section('content')
-<div class="space-y-8 pb-12">
+<div class="tone-green space-y-8 pb-12">
     {{-- Portada --}}
     <div class="dark relative overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-950 min-h-[320px] flex items-end shadow-2xl">
         <img src="{{ asset('images/hero_muelle_puerto_yaguara.webp') }}" alt="Muelle de Puerto Yaguará" class="absolute inset-0 h-full w-full object-cover" />
@@ -33,7 +33,7 @@
                             <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
                                 <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-gold text-gold-ink" /> {{ $business->ratingLabel() }}</span>
                                 @if ($business->isFeatured())
-                                    <span class="px-2.5 py-1 rounded-full bg-brand text-white text-[10px] font-black uppercase">Destacado</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-gold text-black text-[10px] font-black uppercase">Destacado</span>
                                 @elseif ($business->verified)
                                     <span class="px-2.5 py-1 rounded-full bg-black/60 border border-gold/50 text-gold-ink text-[10px] font-black uppercase">Verificado</span>
                                 @endif
@@ -62,7 +62,7 @@
 
     {{-- Eventos --}}
     <section id="eventos" class="space-y-4 scroll-mt-28">
-        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-primary" /> Fiestas y eventos</h2>
+        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="tone-violet w-6 h-6 text-primary" /> Fiestas y eventos</h2>
         @if ($events->isEmpty())
             <div class="rounded-[1.75rem] border border-white/5 bg-surface py-12 text-center text-zinc-400 font-semibold">Pronto publicaremos los próximos eventos del municipio.</div>
         @else

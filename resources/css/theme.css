@@ -12,25 +12,25 @@
 @custom-variant light (&:where(html:not(.dark), html:not(.dark) *));
 
 @theme {
-  /* El azul de los botones mantiene contraste con blanco en ambos modos. */
+  /* El fondo de los botones mantiene contraste con blanco en ambos modos. */
   --color-brand: #0052cc;
   --color-brand-deep: #003798;
   --color-brand-hover: #0065db;
   --color-ocean: #006488;
-  --color-ice: #69e5ff;
   --color-gold: #ffbf32;
   --color-primary: #0046ad;
   --color-highlight: #006587;
   --color-gold-ink: #805000;
-  --color-canvas: #eff7ff;
+  --color-canvas: #f8f8f6;
   --color-surface: #ffffff;
-  --color-raised: #e4f1ff;
-  --color-field: #dcecff;
+  --color-raised: #f1f2f3;
+  --color-field: #e9eaed;
 }
 
-:root { --hero-fade: 239 247 255; }
+:root { --hero-fade: 248 248 246; }
 /* Las tarjetas blancas mantienen tinta oscura incluso en modo noche. */
 .keep-colors.bg-white {
+  color-scheme: light;
   --color-primary: #0046ad;
   --color-gold-ink: #805000;
 }
@@ -42,17 +42,17 @@
 }
 
 .dark {
-  --hero-fade: 4 19 41;
-  --color-canvas: #041329;
-  --color-surface: #091f3b;
-  --color-raised: #102c50;
-  --color-field: #16365b;
+  --hero-fade: 18 18 21;
+  --color-canvas: #121215;
+  --color-surface: #1c1c20;
+  --color-raised: #26262b;
+  --color-field: #303036;
   color-scheme: dark;
 }
 
 :root:not(.dark) {
   color-scheme: light;
-  --color-white: #0a2145;
+  --color-white: #212127;
   --color-black: #fff;
   --color-gray-50: oklch(13% 0.028 261.692);
   --color-gray-100: oklch(21% 0.034 264.665);
@@ -201,6 +201,7 @@
   [class~="from-brand"],
   [class~="from-gold"],
   [class~="from-ocean"],
+  [class~="from-amber-800"],
   [class~="from-amber-600"],
   [class~="from-blue-600"],
   [class~="from-green-600"]
@@ -325,4 +326,36 @@
   --color-rose-200: oklch(89.2% 0.058 10.001);
   --color-rose-300: oklch(81% 0.117 11.638);
   --color-rose-400: oklch(71.2% 0.194 13.428);
+}
+
+/* Cada sección comparte el acento entre iconos, botones y estados de foco.
+   El fondo sólido mantiene contraste con blanco en ambos modos. */
+.tone-teal {
+  --color-brand: #007368;
+  --color-primary: light-dark(#006459, #5eead4);
+}
+
+.tone-green {
+  --color-brand: #197342;
+  --color-primary: light-dark(#116239, #86efac);
+}
+
+.tone-coral {
+  --color-brand: #bf3c32;
+  --color-primary: light-dark(#a72b23, #ffa296);
+}
+
+.tone-violet {
+  --color-brand: #7140bf;
+  --color-primary: light-dark(#652bb1, #c9acff);
+}
+
+.tone-amber {
+  --color-brand: #a05408;
+  --color-primary: light-dark(#864300, #ffc261);
+}
+
+:is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {
+  --color-brand-deep: color-mix(in srgb, var(--color-brand), black 25%);
+  --color-brand-hover: color-mix(in srgb, var(--color-brand), black 10%);
 }

@@ -36,7 +36,7 @@
 
     {{-- Pendientes --}}
     <div class="grid lg:grid-cols-3 gap-4">
-        <a href="{{ route('admin.negocios') }}" class="bg-surface border border-white/5 rounded-3xl p-6 hover:border-primary/40 transition-colors">
+        <a href="{{ route('admin.negocios') }}" class="tone-amber bg-surface border border-white/5 rounded-3xl p-6 hover:border-primary/40 transition-colors">
             <x-lucide-store class="w-6 h-6 text-primary mb-3" />
             <p class="text-3xl font-black text-white">{{ $verifications->count() }}</p>
             <p class="text-sm font-bold text-gray-400">Negocios por aprobar</p>
