@@ -19,9 +19,7 @@
             class="auth-page relative min-h-screen bg-[#0a0a0a] light:bg-zinc-100 transition-colors duration-300 flex items-start sm:items-center justify-center px-4 py-6 sm:py-10 md:px-8 md:py-24 overflow-hidden"
         >
             {{-- Fondo: puntos sutiles y brillo naranja --}}
-            <div class="pointer-events-none absolute inset-0 opacity-60 light:opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] light:[background-image:radial-gradient(rgba(0,0,0,0.08)_1px,transparent_1px)] [background-size:22px_22px]"></div>
-            <div class="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[#ff6b00]/10 blur-3xl"></div>
-            <div class="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#ff6b00]/5 blur-3xl"></div>
+            <x-glow-background />
 
             {{-- Botón de tema en computador/tablet: esquina superior derecha de la página --}}
             <button

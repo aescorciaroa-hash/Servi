@@ -33,6 +33,8 @@
     ];
 @endphp
 
+@section('glow-background', true)
+
 @section('content')
 <div class="space-y-8" x-data="directory({ businesses: @js($businesses), categories: @js($categories) })">
 
