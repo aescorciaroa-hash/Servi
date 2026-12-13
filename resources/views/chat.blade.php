@@ -2,13 +2,7 @@
 
 @section('title', 'Chat · Servi-Go')
 
-@php
-    // Si aún no hay mensajes se muestra el saludo de ejemplo del prestador
-    $initialMessages = $messages->isNotEmpty() ? $messages : collect([
-        ['id' => 'demo-1', 'text' => 'Hola, me interesa el servicio de plomería.', 'sender' => 'client', 'time' => '10:00 AM'],
-        ['id' => 'demo-2', 'text' => '¡Hola! Claro, con gusto le colaboramos. ¿En qué barrio se encuentra?', 'sender' => 'provider', 'time' => '10:05 AM'],
-    ]);
-@endphp
+@php($initialMessages = $messages)
 
 @section('content')
 <div
@@ -35,6 +29,7 @@
 
     {{-- Messages --}}
     <div x-ref="messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-surface">
+        <p x-show="!messages.length" class="text-center text-sm text-gray-400 py-10">Aún no hay mensajes. Escribe el primero.</p>
         <template x-for="msg in messages" :key="msg.id">
             <div :class="isMine(msg) ? 'justify-end' : 'justify-start'" class="flex">
                 <template x-if="true">

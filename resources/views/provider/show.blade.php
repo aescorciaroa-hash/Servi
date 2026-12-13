@@ -128,7 +128,7 @@
                     <img loading="lazy" decoding="async"
                         src="{{ $business->avatar }}"
                         alt="Avatar"
-                        onerror="this.src='https://i.pravatar.cc/150?img={{ ($business->id % 70) + 1 }}'"
+                        onerror="this.src='/images/avatar.svg'"
                         class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-surface object-cover bg-field shadow-xl z-20"
                     />
                     <div class="flex-1 mt-4 md:mt-0 z-20">

@@ -1,0 +1,61 @@
+name: Crear super admin
+
+# Botón manual: Actions → "Crear super admin" → Run workflow.
+# La contraseña se guarda antes como secreto del repositorio
+# (Settings → Secrets and variables → Actions → SUPERADMIN_PASSWORD)
+# y nunca aparece en el registro.
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Nombre completo del dueño'
+        required: true
+      email:
+        description: 'Correo con el que va a iniciar sesión'
+        required: true
+      phone:
+        description: 'Celular (opcional)'
+        required: false
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  super-admin:
+    runs-on: ubuntu-latest
+    env:
+      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/servigo
+      PHP_BIN: ${{ secrets.HOSTINGER_PHP_BIN || 'php' }}
+      SUPERADMIN_PASSWORD: ${{ secrets.SUPERADMIN_PASSWORD }}
+      IN_NAME: ${{ inputs.name }}
+      IN_EMAIL: ${{ inputs.email }}
+      IN_PHONE: ${{ inputs.phone }}
+
+    steps:
+      - name: Revisar contraseña
+        run: |
+          if [ -z "$SUPERADMIN_PASSWORD" ]; then
+            echo "::error::Falta el secreto SUPERADMIN_PASSWORD (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - name: Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "[195.179.238.168]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeMImHIFq7n0N0RfkXdDiQTKMkEPdr6Omp43+E+zLtx" >> ~/.ssh/known_hosts
+
+      - name: Crear la cuenta en el servidor
+        run: |
+          # Los datos viajan por la entrada estándar (no quedan en la línea de comandos del servidor)
+          {
+            printf '%s\n' "$SUPERADMIN_PASSWORD"
+            printf '%s\n' "$IN_NAME" | base64 -w0; echo
+            printf '%s\n' "$IN_EMAIL" | base64 -w0; echo
+            printf '%s\n' "$IN_PHONE" | base64 -w0; echo
+          } | ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 -o BatchMode=yes \
+              ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} \
+              "cd ~/$APP_DIR && IFS= read -r SUPERADMIN_PASSWORD && read -r N && read -r E && read -r P && export SUPERADMIN_PASSWORD && $PHP_BIN artisan servigo:super-admin --no-interaction --name=\"\$(echo \$N | base64 -d)\" --email=\"\$(echo \$E | base64 -d)\" --phone=\"\$(echo \$P | base64 -d)\""

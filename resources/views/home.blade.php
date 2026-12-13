@@ -367,10 +367,10 @@
                         <span>Negocios cerca de ti</span>
                     </div>
                     <div class="text-[2.6rem] font-black text-[#ff6b00] leading-none tracking-tight my-1 drop-shadow-sm">
-                        +200
+                        {{ count($businesses) }}
                     </div>
                     <div class="text-xs text-zinc-400 font-medium">
-                        establecimientos
+                        {{ count($businesses) === 1 ? 'establecimiento' : 'establecimientos' }}
                     </div>
                 </div>
 

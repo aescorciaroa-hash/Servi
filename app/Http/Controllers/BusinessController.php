@@ -206,7 +206,7 @@ class BusinessController extends Controller
             ->unique('sender_id')
             ->map(fn (Message $message) => [
                 'customer' => $message->sender->name,
-                'avatar' => $message->sender->avatar ?? 'https://i.pravatar.cc/150?img='.(($message->sender_id % 70) + 1),
+                'avatar' => $message->sender->avatar ?? '/images/avatar.svg',
                 'preview' => $message->content,
                 'time' => self::timeLabel($message->created_at),
                 'unread' => ! $message->is_read,

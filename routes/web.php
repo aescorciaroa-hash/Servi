@@ -116,6 +116,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::put('/recargas/{transaction}', [RechargeController::class, 'update'])->name('recargas.update');
 
     Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios');
+    Route::post('/usuarios/super-admins', [UserController::class, 'store'])->name('usuarios.store');
 
     Route::get('/patrocinios', [SponsorController::class, 'index'])->name('patrocinios');
     Route::post('/patrocinios', [SponsorController::class, 'store'])->name('patrocinios.store');

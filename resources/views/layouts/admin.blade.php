@@ -49,7 +49,7 @@
                 <div class="px-6 py-4">
                     <div class="flex items-center space-x-2 bg-green-500/10 border border-green-500/20 rounded-xl px-3 py-2">
                         <x-lucide-shield-check class="w-4 h-4 text-green-400" />
-                        <span class="text-xs font-bold text-green-400">Administrador</span>
+                        <span class="text-xs font-bold text-green-400">Super admin</span>
                     </div>
                 </div>
 

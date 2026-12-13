@@ -11,6 +11,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // En producción solo se cargan los datos del sistema, nunca los de prueba
+        if (app()->isProduction()) {
+            $this->call([RoleSeeder::class, CategorySeeder::class]);
+
+            return;
+        }
+
         $this->call([
             RoleSeeder::class,
             CategorySeeder::class,

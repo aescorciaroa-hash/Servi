@@ -173,7 +173,7 @@
                     <img loading="lazy" decoding="async"
                         :src="rev.avatar"
                         :alt="rev.author"
-                        x-on:error="$event.target.src = `https://i.pravatar.cc/100?img=${(rev.id % 60) + 1}`"
+                        x-on:error="$event.target.src = `/images/avatar.svg`"
                         class="w-11 h-11 rounded-2xl object-cover border border-white/10 bg-field"
                     />
                     <div>

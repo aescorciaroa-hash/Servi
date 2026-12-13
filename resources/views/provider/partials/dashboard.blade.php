@@ -10,7 +10,7 @@
         ['id' => 'visibility', 'label' => 'Destacar y sello', 'icon' => 'lucide-star'],
         ['id' => 'promotions', 'label' => 'Pautas (24h)', 'icon' => 'lucide-megaphone'],
         ['id' => 'menu', 'label' => "Catálogo / Menú ({$productCount})", 'icon' => 'lucide-store'],
-        ['id' => 'gallery', 'label' => 'Galería (1)', 'icon' => 'lucide-image'],
+        ['id' => 'gallery', 'label' => 'Galería ('.count($business->gallery ?? []).')', 'icon' => 'lucide-image'],
         ['id' => 'profile', 'label' => 'Fotos y Perfil', 'icon' => 'lucide-image'],
         ['id' => 'settings', 'label' => 'Ajustes', 'icon' => 'lucide-store'],
     ];
@@ -26,7 +26,7 @@
             <img loading="lazy" decoding="async"
                 src="{{ $business->avatar }}"
                 alt="{{ $business->name }}"
-                onerror="this.src='https://i.pravatar.cc/150?img={{ ($business->id % 70) + 1 }}'"
+                onerror="this.src='/images/avatar.svg'"
                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover bg-black/50 border-2 border-white/10 shadow-xl"
             />
             <div>
@@ -403,13 +403,15 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div class="bg-white keep-colors rounded-3xl p-4 shadow-sm border border-gray-100 flex flex-col">
-                <div class="h-40 rounded-2xl bg-gray-100 mb-3 overflow-hidden">
-                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover" alt="Evidencia" />
+            @forelse ($business->gallery ?? [] as $image)
+                <div class="bg-white keep-colors rounded-3xl p-4 shadow-sm border border-gray-100">
+                    <div class="h-40 rounded-2xl bg-gray-100 overflow-hidden">
+                        <img loading="lazy" decoding="async" src="{{ $image }}" class="w-full h-full object-cover" alt="Foto de {{ $business->name }}" />
+                    </div>
                 </div>
-                <h4 class="font-bold text-sm text-black mb-1">Quesillos recién empacados en hoja</h4>
-                <span class="text-xs text-gray-500">2026-08-01</span>
-            </div>
+            @empty
+                <p class="sm:col-span-2 md:col-span-3 text-sm text-gray-400 text-center py-10">Aún no tienes fotos en tu galería.</p>
+            @endforelse
         </div>
     </div>
 

@@ -17,7 +17,7 @@ const generateCoords = (id) => {
 const avatarIcon = (avatarUrl) => L.divIcon({
   className: 'custom-avatar-marker',
   html: `<div style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 3px solid #ff6b00; box-shadow: 0 4px 10px rgba(0,0,0,0.5); background-color: #222;">
-      <img src="${avatarUrl || 'https://i.pravatar.cc/100'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://i.pravatar.cc/100'" />
+      <img src="${avatarUrl || '/images/avatar.svg'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/images/avatar.svg'" />
     </div>`,
   iconSize: [44, 44],
   iconAnchor: [22, 22],

@@ -3,12 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\Business;
+use App\Models\Category;
 use App\Models\Classified;
 use App\Models\ContactEvent;
 use App\Models\Message;
 use App\Models\Product;
 use App\Models\Promotion;
 use App\Models\Review;
+use App\Models\Role;
 use App\Models\Setting;
 use App\Models\Sponsor;
 use App\Models\User;
@@ -17,6 +19,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
@@ -549,6 +552,88 @@ class ServiGoFlowTest extends TestCase
             ->assertSee(route('chat', ['business' => 1, 'client' => 19]));
 
         $this->assertSame(2, Message::where('receiver_id', 2)->count());
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Arranque con datos reales y super admins
+    |--------------------------------------------------------------------------
+    */
+
+    public function test_purge_migration_removes_demo_data_but_keeps_system_data(): void
+    {
+        $migration = require database_path('migrations/2026_12_15_000000_purge_demo_data.php');
+        $migration->up();
+
+        $this->assertSame(0, User::count());
+        $this->assertSame(0, Business::count());
+        $this->assertSame(0, Review::count());
+        $this->assertSame(0, Promotion::count());
+        $this->assertSame(0, Sponsor::count());
+        $this->assertSame(0, Classified::count());
+        $this->assertSame(0, WalletTransaction::count());
+        $this->assertSame(3, Role::count());
+        $this->assertGreaterThan(10, Category::count());
+
+        $this->get('/')->assertOk()->assertSee('establecimientos');
+    }
+
+    public function test_production_seeder_only_loads_system_data(): void
+    {
+        $migration = require database_path('migrations/2026_12_15_000000_purge_demo_data.php');
+        $migration->up();
+
+        $this->app['env'] = 'production';
+        $this->app->make(DatabaseSeeder::class)->setContainer($this->app)->__invoke();
+        $this->app['env'] = 'testing';
+
+        $this->assertSame(0, User::count());
+        $this->assertSame(0, Business::count());
+        $this->assertSame(3, Role::count());
+    }
+
+    public function test_super_admin_command_creates_owner_with_env_password(): void
+    {
+        putenv('SUPERADMIN_PASSWORD=ClaveSegura2026');
+
+        $this->artisan('servigo:super-admin', ['--name' => 'Dueña Uno', '--email' => 'Duena@Ejemplo.com', '--no-interaction' => true])
+            ->assertSuccessful();
+
+        putenv('SUPERADMIN_PASSWORD');
+
+        $owner = $this->user('duena@ejemplo.com');
+        $this->assertTrue($owner->hasRole('admin'));
+        $this->assertTrue(Hash::check('ClaveSegura2026', $owner->password));
+
+        $this->post('/login', ['email' => 'duena@ejemplo.com', 'password' => 'ClaveSegura2026']);
+        $this->assertAuthenticatedAs($owner);
+        $this->get('/admin')->assertOk();
+    }
+
+    public function test_super_admin_command_rejects_weak_password(): void
+    {
+        putenv('SUPERADMIN_PASSWORD=corta');
+
+        $this->artisan('servigo:super-admin', ['--name' => 'X', '--email' => 'x@ejemplo.com', '--no-interaction' => true])
+            ->assertFailed();
+
+        putenv('SUPERADMIN_PASSWORD');
+        $this->assertNull(User::where('email', 'x@ejemplo.com')->first());
+    }
+
+    public function test_super_admin_can_add_another_owner_but_others_cannot(): void
+    {
+        $payload = ['name' => 'Socio Dos', 'email' => 'socio@ejemplo.com', 'password' => 'OtraClave2026', 'password_confirmation' => 'OtraClave2026'];
+
+        $this->actingAs($this->user('proveedor@servigo.com'))
+            ->post(route('admin.usuarios.store'), $payload)->assertRedirect();
+        $this->assertNull(User::where('email', 'socio@ejemplo.com')->first());
+
+        $this->actingAs($this->user('admin@servigo.com'))
+            ->post(route('admin.usuarios.store'), $payload)->assertSessionHasNoErrors();
+
+        $this->assertTrue($this->user('socio@ejemplo.com')->hasRole('admin'));
+        $this->get(route('admin.usuarios'))->assertOk()->assertSee('Socio Dos')->assertSee('Super admins');
     }
 
     /** @var array<string, array<string, mixed>> Transacciones simuladas de Wompi por ID */

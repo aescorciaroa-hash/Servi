@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
 {
     /**
      * Cuentas de prueba (todas con contraseña: password).
-     * Las cuatro primeras son las de los botones de "Accesos Rápidos Demo" del login.
+     * Solo para desarrollo local: en producción no se cargan.
      */
     public function run(): void
     {

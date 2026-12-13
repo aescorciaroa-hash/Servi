@@ -68,9 +68,9 @@
                 <div class="w-full h-full bg-surface rounded-full"></div>
             </div>
             <img loading="lazy" decoding="async"
-                :src="business.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100'"
+                :src="business.avatar || '/images/avatar.svg'"
                 alt="Avatar"
-                x-on:error="$event.target.src = `https://i.pravatar.cc/100?img=${Math.floor(Math.random() * 70) + 1}`"
+                x-on:error="$event.target.src = `/images/avatar.svg`"
                 class="relative w-[68px] h-[68px] rounded-full object-cover border-[3px] border-transparent shadow-[0_4px_15px_rgba(0,0,0,0.6)]"
             />
         </div>

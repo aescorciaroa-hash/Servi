@@ -13,7 +13,7 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            ['id' => Role::ADMIN, 'nombre' => 'admin', 'descripcion' => 'Administrador de la plataforma'],
+            ['id' => Role::ADMIN, 'nombre' => 'admin', 'descripcion' => 'Super admin: dueño del sistema'],
             ['id' => Role::PROVIDER, 'nombre' => 'provider', 'descripcion' => 'Proveedor / dueño de negocio'],
             ['id' => Role::CLIENT, 'nombre' => 'client', 'descripcion' => 'Persona que busca negocios y servicios'],
         ];
