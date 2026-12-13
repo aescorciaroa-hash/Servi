@@ -214,11 +214,19 @@ class BusinessController extends Controller
                 'type' => 'order',
                 'customer' => $order->customer_name,
                 'avatar' => $order->user?->avatar ?? 'https://i.pravatar.cc/150?img='.(($order->id % 70) + 1),
-                'preview' => 'Pedido Confirmado: '.$order->items->pluck('product_name')->join(' + ')
+                'preview' => 'Pedido '.$order->invoice_number.': '.$order->items->pluck('product_name')->join(' + ')
                     .($order->delivery_mode === 'delivery' ? ' + Domicilio' : ''),
                 'time' => $order->created_at,
-                'unread' => false,
+                'unread' => $order->payment_status === 'verifying',
                 'amount' => '$'.number_format($order->total_amount, 0, ',', '.'),
+                // Datos para que el dueño verifique el comprobante de la transferencia
+                'payment' => [
+                    'url' => route('provider.orders.payment', [$business, $order]),
+                    'status' => $order->payment_status,
+                    'label' => OrderController::PAYMENT_STATUS_LABELS[$order->payment_status] ?? 'Pendiente',
+                    'method' => $order->payment_method,
+                    'voucher' => $order->voucher_url,
+                ],
             ]);
 
         return $chats->concat($orders)

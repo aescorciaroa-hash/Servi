@@ -411,13 +411,14 @@
 
                 <div>
                     <span class="text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        ¡Publicidad Activa!
+                        <span x-text="isPendingReview ? 'Pago en verificación' : '¡Publicidad Activa!'"></span>
                     </span>
-                    <h3 class="text-2xl font-black text-white mt-2">
-                        ¡Promoción Publicada con Éxito!
-                    </h3>
-                    <p class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
+                    <h3 class="text-2xl font-black text-white mt-2" x-text="isPendingReview ? '¡Comprobante Recibido!' : '¡Promoción Publicada con Éxito!'"></h3>
+                    <p x-show="!isPendingReview" class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
                         Tu anuncio ya está visible en la página principal para todos los usuarios de Servi-Go durante las próximas <strong>24 horas</strong>.
+                    </p>
+                    <p x-show="isPendingReview" class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
+                        Verificaremos tu transferencia y, al confirmarla, tu anuncio se publicará en la página principal durante <strong>24 horas</strong>.
                     </p>
                 </div>
 

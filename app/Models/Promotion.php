@@ -31,6 +31,7 @@ class Promotion extends Model
         'payment_method',
         'payment_reference',
         'transaction_id',
+        'payment_voucher',
     ];
 
     protected function casts(): array

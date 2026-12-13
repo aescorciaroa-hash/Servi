@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BusinessVerificationController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FlaggedChatController;
+use App\Http\Controllers\Admin\PromotionPaymentController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\BusinessController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\Provider\AvailabilityController;
+use App\Http\Controllers\Provider\OrderPaymentController;
 use App\Http\Controllers\Provider\ProductController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
@@ -51,7 +53,7 @@ require __DIR__.'/auth.php';
 */
 
 Route::middleware('auth')->group(function () {
-    // Compras (carrito y chat de ventas) con factura electrónica
+    // Compras (carrito y chat de ventas) con comprobante de pedido
     Route::post('/orders', [OrderController::class, 'store'])->middleware('role:client,provider')->name('orders.store');
 
     // Reseñas de los negocios
@@ -75,6 +77,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:provider'])->prefix('provider/{business}')->name('provider.')->group(function () {
     Route::patch('/availability', [AvailabilityController::class, 'update'])->name('availability.update');
     Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+    Route::patch('/orders/{order}/payment', [OrderPaymentController::class, 'update'])->name('orders.payment');
 });
 
 /*
@@ -99,6 +102,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/negocios', [BusinessVerificationController::class, 'index'])->name('negocios');
     Route::put('/negocios/{business}', [BusinessVerificationController::class, 'update'])->name('negocios.update');
+    Route::put('/pautas/{promotion}', [PromotionPaymentController::class, 'update'])->name('pautas.update');
 
     Route::get('/usuarios', [FlaggedChatController::class, 'index'])->name('usuarios');
     Route::put('/usuarios/{flaggedChat}', [FlaggedChatController::class, 'update'])->name('usuarios.update');

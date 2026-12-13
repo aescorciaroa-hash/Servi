@@ -1,6 +1,6 @@
 @props(['data', 'compact' => false])
 
-{{-- Factura electrónica en formato de tirilla térmica. "data" es la variable Alpine con los datos de la factura --}}
+{{-- Comprobante de pedido en formato de tirilla térmica (NO es factura electrónica DIAN). "data" es la variable Alpine con los datos del pedido --}}
 <div
     x-data="facturaCard({{ $data }})"
     class="w-full max-w-[280px] mx-auto animate-in zoom-in-95 {{ $compact ? 'scale-90 origin-top mb-[-10%]' : 'my-2' }}"
@@ -19,9 +19,10 @@
                 <p class="text-[7px] font-bold tracking-widest mt-0.5">DIRECTORIO LOCAL</p>
             </div>
             <h2 class="font-bold text-sm uppercase mb-1" x-text="f.businessName"></h2>
-            <p x-text="`NIT: ${f.businessNit}`"></p>
-            <p x-text="`TEL: ${f.businessPhone}`"></p>
+            <p x-show="f.businessNit" x-text="`NIT: ${f.businessNit}`"></p>
+            <p x-show="f.businessPhone" x-text="`TEL: ${f.businessPhone}`"></p>
             <p>Yaguará, Huila</p>
+            <p class="mt-2 font-bold uppercase tracking-wider">Comprobante de Pedido</p>
             <p class="mt-2 text-gray-400">--------------------------------</p>
         </div>
 
@@ -32,8 +33,8 @@
                 <span x-text="f.time"></span>
             </div>
             <div class="flex justify-between">
-                <span>CAJA: 01</span>
-                <span x-text="`TICKET: #${f.orderNumber}`"></span>
+                <span>PEDIDO:</span>
+                <span x-text="f.orderId"></span>
             </div>
             <div class="flex justify-between mt-1">
                 <span>CLIENTE:</span>
@@ -82,10 +83,6 @@
                 <span x-text="`DSCTO (${f.discountPercentage}%):`"></span>
                 <span x-text="`-$${money(f.discountAmount)}`"></span>
             </div>
-            <div class="flex justify-between">
-                <span>IVA (INCL):</span>
-                <span x-text="`$${money(f.tax)}`"></span>
-            </div>
             <div x-show="f.deliveryFee > 0" class="flex justify-between">
                 <span>DOMICILIO:</span>
                 <span x-text="`$${money(f.deliveryFee)}`"></span>
@@ -99,16 +96,16 @@
         <div class="text-center mb-3">
             <p class="text-gray-400 mb-1">--------------------------------</p>
             <p x-text="`PAGO: ${(f.paymentMethod || '').toUpperCase()}`"></p>
-            <p x-text="`ESTADO: ${f.paymentId === 'efectivo' ? 'PENDIENTE' : 'PAGADO'}`"></p>
+            <p x-text="`ESTADO: ${(f.paymentStatusLabel || 'Pendiente').toUpperCase()}`"></p>
             <p x-text="`TIPO: ${f.deliveryMode === 'delivery' ? 'DOMICILIO' : 'RECOGER'}`"></p>
             <p class="mt-1 mb-2 text-gray-400">--------------------------------</p>
         </div>
 
-        {{-- CUFE / QR Code --}}
+        {{-- QR del pedido: el domiciliario lo escanea para confirmar la entrega --}}
         <div class="flex flex-col items-center">
             <canvas x-ref="qr" width="80" height="80"></canvas>
-            <p class="text-[6px] mt-2 text-center w-full break-all text-gray-500" x-text="`CUFE: ${f.cufe}`"></p>
-            <p class="text-[9px] mt-4 font-bold text-center">¡GRACIAS POR SU COMPRA!</p>
+            <p class="text-[7px] mt-2 text-center text-gray-500">Este documento no es una factura electrónica de venta.</p>
+            <p class="text-[9px] mt-3 font-bold text-center">¡GRACIAS POR SU COMPRA!</p>
         </div>
     </div>
 
@@ -125,12 +122,12 @@
 
         <button
             type="button"
-            @click="copyCufe()"
+            @click="copyOrderCode()"
             class="py-1.5 px-2 rounded-md bg-raised hover:bg-field border border-white/10 text-white font-bold transition-colors flex items-center justify-center gap-1 shadow"
         >
-            <x-lucide-check class="w-3.5 h-3.5 text-green-400" x-show="copiedCufe" />
-            <x-lucide-copy class="w-3.5 h-3.5" x-show="!copiedCufe" />
-            CUFE
+            <x-lucide-check class="w-3.5 h-3.5 text-green-400" x-show="copiedCode" />
+            <x-lucide-copy class="w-3.5 h-3.5" x-show="!copiedCode" />
+            N° Pedido
         </button>
 
         <button
@@ -139,7 +136,7 @@
             @click="$dispatch('view-image', f.voucher)"
             class="py-1.5 px-2 rounded-md bg-[#ff6b00] hover:bg-[#ff4500] text-white font-bold transition-colors flex items-center justify-center gap-1 shadow"
         >
-            <x-lucide-eye class="w-3.5 h-3.5" /> Baucher
+            <x-lucide-eye class="w-3.5 h-3.5" /> Comprobante
         </button>
     </div>
 

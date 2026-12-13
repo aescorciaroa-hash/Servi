@@ -1,4 +1,4 @@
-// Panel del domiciliario: recoge pedidos, confirma entregas y escanea el QR de la factura.
+// Panel del domiciliario: recoge pedidos, confirma entregas y escanea el QR del comprobante del pedido.
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import { http, money } from './http';
 
@@ -65,7 +65,7 @@ export default function deliveryPanel({ deliveries }) {
       this.scanner = null;
     },
 
-    // El QR de la factura contiene el CUFE; se confirma la entrega del pedido que se está cobrando
+    // El QR del comprobante es la URL del panel con ?orderId=; se confirma la entrega de ese pedido
     handleScan(text) {
       let orderId = null;
       try {

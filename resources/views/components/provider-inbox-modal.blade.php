@@ -55,7 +55,54 @@
                         <p class="text-xs truncate {{ $item['unread'] ? 'text-gray-300 font-medium' : 'text-gray-500' }}">
                             {{ $item['preview'] }}
                         </p>
-                        @if ($item['amount'])
+                        @if (! empty($item['payment']))
+                            {{-- Estado del pago del pedido; las transferencias se verifican con el comprobante --}}
+                            <div x-data="orderPaymentReview(@js($item['payment']))" @click.stop class="mt-2 cursor-default">
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                                    <span class="text-white">{{ $item['amount'] }}</span>
+                                    <span class="text-gray-500">·</span>
+                                    <span class="text-gray-400" x-text="method"></span>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full"
+                                        :class="{
+                                            'bg-[#00c853]/15 text-[#00c853]': status === 'paid',
+                                            'bg-amber-500/15 text-amber-500': status === 'verifying' || status === 'pending',
+                                            'bg-red-500/15 text-red-500': status === 'rejected',
+                                        }"
+                                        x-text="label"
+                                    ></span>
+                                </div>
+
+                                <div x-show="status === 'verifying'" class="mt-2 flex flex-wrap gap-2">
+                                    <a
+                                        x-show="voucher"
+                                        :href="voucher"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-gray-300 hover:text-white flex items-center gap-1"
+                                    >
+                                        <x-lucide-eye class="w-3 h-3" /> Ver comprobante
+                                    </a>
+                                    <button
+                                        type="button"
+                                        @click="review('paid')"
+                                        :disabled="isSaving"
+                                        class="token px-3 py-1.5 rounded-lg bg-[#00c853] text-white text-[11px] font-bold hover:bg-[#00a844] disabled:opacity-60 flex items-center gap-1"
+                                    >
+                                        <x-lucide-check class="w-3 h-3" /> Confirmar pago
+                                    </button>
+                                    <button
+                                        type="button"
+                                        @click="review('rejected')"
+                                        :disabled="isSaving"
+                                        class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-500 text-[11px] font-bold hover:bg-red-500/10 disabled:opacity-60"
+                                    >
+                                        Rechazar
+                                    </button>
+                                </div>
+                                <p x-show="feedback" x-cloak class="mt-1.5 text-[11px] text-gray-400" x-text="feedback"></p>
+                            </div>
+                        @elseif ($item['amount'])
                             <div class="mt-1.5 flex items-center gap-1 text-[11px] font-bold text-[#00c853]">
                                 <x-lucide-check-circle-2 class="w-3 h-3" /> Trato cerrado: {{ $item['amount'] }}
                             </div>

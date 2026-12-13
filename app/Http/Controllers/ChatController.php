@@ -72,6 +72,7 @@ class ChatController extends Controller
             'isDeal' => $message->type === 'deal',
             'status' => $message->deal_status,
             'amount' => $message->amount,
+            'paymentReference' => $message->type === 'deal' ? MessageController::paymentReference($message) : null,
             'commission' => $message->amount ? round($message->amount * 0.05) : null,
             'time' => $message->created_at->format('h:i a'),
         ];

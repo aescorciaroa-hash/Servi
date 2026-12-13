@@ -51,8 +51,9 @@ class DeliveryController extends Controller
         $order->delivery_user_id = $user->id;
         $order->status = $validated['status'];
 
-        // Al entregar, el pago contra entrega queda cobrado
-        if ($validated['status'] === 'delivered') {
+        // Al entregar, el pago contra entrega queda cobrado. Las transferencias
+        // solo las confirma el negocio al revisar el comprobante.
+        if ($validated['status'] === 'delivered' && $order->payment_status === 'pending') {
             $order->payment_status = 'paid';
         }
 
@@ -77,7 +78,11 @@ class DeliveryController extends Controller
             'businessAddress' => $order->business?->address ?? 'Yaguará, Centro',
             'total' => (float) $order->total_amount,
             'paymentMethod' => $isCash ? 'Efectivo' : $order->payment_method,
-            'paymentStatus' => $order->payment_status === 'paid' ? 'Pagado' : 'Pendiente',
+            'paymentStatus' => match ($order->payment_status) {
+                'paid' => 'Pagado',
+                'verifying' => 'Por verificar',
+                default => 'Pendiente',
+            },
             'deliveryStatus' => match ($order->status) {
                 'in_transit' => 'in_transit',
                 'delivered' => 'delivered',

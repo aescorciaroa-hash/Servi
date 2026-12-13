@@ -199,3 +199,29 @@ export function providerDashboard({ businessId, businessName }) {
     },
   };
 }
+
+// Bandeja del dueño: confirma o rechaza el comprobante de una transferencia (PATCH .../payment)
+export function orderPaymentReview(payment) {
+  return {
+    ...payment,
+    isSaving: false,
+    feedback: '',
+
+    async review(status) {
+      if (this.isSaving) return;
+      if (status === 'rejected' && !confirm('¿Rechazar el pago? El pedido se cancelará.')) return;
+
+      this.isSaving = true;
+      try {
+        const response = await http.patch(this.url, { status });
+        this.status = response.paymentStatus;
+        this.label = response.paymentStatusLabel;
+        this.feedback = response.message;
+      } catch (error) {
+        this.feedback = error.message;
+      } finally {
+        this.isSaving = false;
+      }
+    },
+  };
+}

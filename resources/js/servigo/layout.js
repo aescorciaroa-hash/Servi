@@ -1,4 +1,4 @@
-// Componentes del layout: header, selector de ubicación, carrito y factura.
+// Componentes del layout: header, selector de ubicación, carrito y comprobante del pedido.
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
@@ -123,9 +123,13 @@ export function cartDrawer({ deliveryFee, distanceKm }) {
       setTimeout(() => (this.copied = false), 2000);
     },
 
-    // POST /orders: crea el pedido en Laravel y recibe la factura electrónica
+    // POST /orders: crea el pedido en Laravel y recibe el comprobante del pedido
     async pay() {
       if (this.$store.cart.items.length === 0 || this.isSubmitting) return;
+      if (this.selectedPayment !== 'efectivo' && !this.voucherFile) {
+        this.errorMessage = 'Adjunta la captura del comprobante de tu transferencia para que el negocio pueda verificar el pago.';
+        return;
+      }
       this.isSubmitting = true;
       this.errorMessage = '';
 
@@ -151,7 +155,7 @@ export function cartDrawer({ deliveryFee, distanceKm }) {
       if (this.confirmedOrder?.provider) {
         this.$store.chat.open({
           ...this.confirmedOrder.provider,
-          initialMessage: `¡Hola! Acabo de pagar directamente por el carrito el pedido #${this.confirmedOrder.orderId} ($${money(this.confirmedOrder.total)} COP). ¿Podrían confirmarme el tiempo estimado de entrega?`,
+          initialMessage: `¡Hola! Acabo de hacer por el carrito el pedido #${this.confirmedOrder.orderId} ($${money(this.confirmedOrder.total)} COP). ¿Podrían confirmarme el tiempo estimado de entrega?`,
         });
         this.close();
       }
@@ -172,16 +176,16 @@ export function facturaCard(factura) {
   return {
     money,
     f: factura,
-    copiedCufe: false,
+    copiedCode: false,
     isDownloading: false,
 
     init() {
-      QRCode.toCanvas(this.$refs.qr, this.f.cufe, { width: 80, margin: 0, errorCorrectionLevel: 'L' });
+      QRCode.toCanvas(this.$refs.qr, this.f.qrValue || this.f.orderId, { width: 80, margin: 0, errorCorrectionLevel: 'L' });
     },
-    copyCufe() {
-      navigator.clipboard?.writeText(this.f.cufe);
-      this.copiedCufe = true;
-      setTimeout(() => (this.copiedCufe = false), 2000);
+    copyOrderCode() {
+      navigator.clipboard?.writeText(this.f.orderId);
+      this.copiedCode = true;
+      setTimeout(() => (this.copiedCode = false), 2000);
     },
     async downloadPdf() {
       this.isDownloading = true;
@@ -197,7 +201,7 @@ export function facturaCard(factura) {
           format: [img.width, img.height],
         });
         pdf.addImage(dataUrl, 'PNG', 0, 0, img.width, img.height);
-        pdf.save(`Factura_${this.f.orderId}.pdf`);
+        pdf.save(`Pedido_${this.f.orderId}.pdf`);
       } catch (error) {
         alert(`Hubo un error al descargar el PDF: ${error.message || 'Error desconocido'}`);
       } finally {

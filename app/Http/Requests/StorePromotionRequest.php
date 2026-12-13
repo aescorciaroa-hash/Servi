@@ -32,8 +32,20 @@ class StorePromotionRequest extends FormRequest
             'image_url' => ['nullable', 'string', 'max:255'],
             'payment_method' => ['required', 'in:wompi,nequi,daviplata'],
             'payment_reference' => ['nullable', 'string', 'max:100'],
-            'transaction_id' => ['nullable', 'string', 'max:100'],
-            'voucher' => ['nullable', 'image', 'max:5120'],
+            'transaction_id' => ['required_if:payment_method,wompi', 'nullable', 'string', 'max:100'],
+            'voucher' => ['required_unless:payment_method,wompi', 'nullable', 'image', 'max:5120'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'transaction_id.required_if' => 'No recibimos la transacción de Wompi. Intenta pagar de nuevo.',
+            'voucher.required_unless' => 'Adjunta la captura del comprobante de tu transferencia.',
+            'voucher.image' => 'El comprobante debe ser una imagen (captura de pantalla).',
         ];
     }
 }

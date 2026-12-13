@@ -57,40 +57,40 @@ export default function chatView({ messages, businessId, businessName, clientId,
       }
     },
 
-    // El cliente paga la cotización con Wompi; al aprobarse se registra el trato en Laravel
+    // El cliente paga la cotización con Wompi. Laravel consulta la transacción en Wompi
+    // y solo la marca pagada si está aprobada por el monto exacto.
     pay(msg) {
+      if (!window.WidgetCheckout) {
+        this.errorMessage = 'La pasarela de pagos Wompi no cargó. Revisa tu conexión e intenta de nuevo.';
+        return;
+      }
+
       this.isPaying = true;
-      const confirm = async () => {
+      this.errorMessage = '';
+
+      const checkout = new window.WidgetCheckout({
+        currency: 'COP',
+        amountInCents: Math.round(msg.amount * 100),
+        reference: `${msg.paymentReference}${Date.now()}`,
+        publicKey: window.ServiGo.wompiPublicKey,
+        redirectUrl: '',
+      });
+
+      checkout.open(async (result) => {
+        const transaction = result?.transaction;
+        if (transaction?.status !== 'APPROVED') {
+          this.isPaying = false;
+          this.errorMessage = `El pago no fue aprobado (estado: ${transaction?.status || 'cancelado'}).`;
+          return;
+        }
+
         try {
-          const updated = await http.post(`/messages/${msg.id}/pay`);
+          const updated = await http.post(`/messages/${msg.id}/pay`, { transaction_id: transaction.id });
           Object.assign(msg, updated);
         } catch (error) {
           this.errorMessage = error.message;
         } finally {
           this.isPaying = false;
-        }
-      };
-
-      if (!window.WidgetCheckout) {
-        confirm();
-        return;
-      }
-
-      const checkout = new window.WidgetCheckout({
-        currency: 'COP',
-        amountInCents: msg.amount * 100,
-        reference: `SG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-        publicKey: 'pub_test_Q5yDA9xoKdePzhSGeZaQS1C8sBTIpIQG',
-        redirectUrl: '',
-      });
-
-      checkout.open((result) => {
-        const transaction = result.transaction;
-        if (transaction?.status === 'APPROVED') {
-          confirm();
-        } else {
-          this.isPaying = false;
-          alert('El pago no fue aprobado. Estado: ' + transaction?.status);
         }
       });
     },

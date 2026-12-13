@@ -64,6 +64,11 @@ class Order extends Model
         return $this->belongsTo(User::class, 'delivery_user_id');
     }
 
+    public function deals()
+    {
+        return $this->hasMany(Deal::class);
+    }
+
     public function items()
     {
         return $this->hasMany(OrderItem::class);

@@ -29,6 +29,7 @@
         ] : null,
         'cart' => \App\Http\Controllers\CartController::items(),
         'location' => session('location', 'Yaguará'),
+        'wompiPublicKey' => \App\Services\Wompi::publicKey(),
         'routes' => [
             'home' => route('home'),
             'login' => route('login'),

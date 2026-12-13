@@ -194,7 +194,7 @@
                                     <p class="text-xs font-bold text-gray-500 uppercase">Cobro al cliente</p>
                                     <div class="flex items-baseline gap-2">
                                         <span class="text-2xl font-black text-white" x-text="`$${money(delivery.total)}`"></span>
-                                        <span :class="delivery.paymentStatus === 'Pendiente' ? 'bg-amber-500/20 text-amber-400' : 'bg-green-500/20 text-green-400'" class="text-[10px] font-bold px-2 py-0.5 rounded-full" x-text="delivery.paymentMethod"></span>
+                                        <span :class="delivery.paymentStatus === 'Pagado' ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-400'" class="text-[10px] font-bold px-2 py-0.5 rounded-full" x-text="delivery.paymentStatus === 'Por verificar' ? `${delivery.paymentMethod} · Por verificar` : delivery.paymentMethod"></span>
                                     </div>
                                 </div>
                             </div>
@@ -269,7 +269,7 @@
 
         <div class="absolute top-0 inset-x-0 p-6 flex justify-between items-start z-10">
             <div class="bg-black/50 backdrop-blur-md rounded-2xl p-4 border border-white/10 max-w-[250px]">
-                <h3 class="font-black text-white text-lg leading-tight mb-1">Escanea la Factura</h3>
+                <h3 class="font-black text-white text-lg leading-tight mb-1">Escanea el Comprobante</h3>
                 <p class="text-xs text-gray-400 leading-tight">Alinea el código QR del cliente dentro del marco para confirmar pago en Efectivo.</p>
             </div>
             <button

@@ -293,10 +293,10 @@
                                         </button>
                                     </div>
 
-                                    {{-- Baucher / Comprobante Upload --}}
-                                    <div>
+                                    {{-- Comprobante de la transferencia (obligatorio) --}}
+                                    <div x-show="msg.inChatCheckout.selectedPayment !== 'efectivo'">
                                         <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider block mb-1">
-                                            Evidencia / Baucher de Pago:
+                                            Comprobante de Pago (obligatorio):
                                         </span>
                                         <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-xl p-2 flex items-center justify-between cursor-pointer bg-surface transition-colors">
                                             <div class="flex items-center space-x-2 truncate">
@@ -336,7 +336,7 @@
                                 </div>
                             </template>
 
-                            {{-- 2. Factura Electrónica de Venta Oficial DIAN --}}
+                            {{-- 2. Comprobante del pedido --}}
                             <template x-if="!msg.inChatCheckout && msg.isClosedOrder">
                                 <x-factura-card data="msg.closedOrderData" :compact="true" />
                             </template>

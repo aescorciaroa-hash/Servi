@@ -21,12 +21,12 @@
                     <h2 class="text-lg font-bold text-white leading-tight">
                         <span x-show="step === 'cart'">Tu Carrito de Compras</span>
                         <span x-show="step === 'checkout'">Pagar Compra Directa</span>
-                        <span x-show="step === 'success'">¡Pedido Pagado y Confirmado!</span>
+                        <span x-show="step === 'success'">¡Pedido Registrado!</span>
                     </h2>
                     <span class="text-[10px] text-gray-400 block">
                         <span x-show="step === 'cart'" x-text="`${$store.cart.items.length} producto(s) añadidos`"></span>
                         <span x-show="step === 'checkout'">Pago seguro e independiente</span>
-                        <span x-show="step === 'success'">Transacción directa completada</span>
+                        <span x-show="step === 'success'" x-text="confirmedOrder?.paymentStatus === 'verifying' ? 'Pago por verificar' : 'Pago contra entrega'"></span>
                     </span>
                 </div>
             </div>
@@ -281,10 +281,10 @@
                         </div>
                     </div>
 
-                    {{-- Adjuntar Baucher o Comprobante de Pago --}}
-                    <div>
+                    {{-- Comprobante de la transferencia: obligatorio, el negocio lo verifica --}}
+                    <div x-show="currentPayment.id !== 'efectivo'">
                         <span class="text-xs text-gray-300 font-bold uppercase tracking-wider block mb-2 flex items-center">
-                            <x-lucide-camera class="w-3.5 h-3.5 mr-1.5 text-[#ff6b00]" /> Evidencia de Pago / Baucher
+                            <x-lucide-camera class="w-3.5 h-3.5 mr-1.5 text-[#ff6b00]" /> Comprobante de Pago <span class="ml-1 text-[#ff6b00] normal-case tracking-normal">(obligatorio)</span>
                         </span>
 
                         <label class="border border-dashed border-white/15 hover:border-[#ff6b00]/50 rounded-2xl p-3 flex items-center justify-between cursor-pointer bg-surface transition-colors">
@@ -330,28 +330,28 @@
                         <x-lucide-check-circle-2 class="w-5 h-5" />
                         <span x-text="`Confirmar y Pagar Pedido Directo ($${money(total)})`"></span>
                     </button>
-                    <p class="text-[10px] text-gray-500 text-center">
-                        El pago se procesa y registra directamente en el sistema de la tienda.
-                    </p>
+                    <p class="text-[10px] text-gray-500 text-center" x-text="currentPayment.id === 'efectivo'
+                        ? 'Pagas en efectivo al recibir o recoger tu pedido.'
+                        : 'El negocio verificará tu comprobante antes de despachar el pedido.'"></p>
                 </div>
             </form>
         </template>
 
-        {{-- STEP 3: Confirmación de Pago y Factura Electrónica Oficial --}}
+        {{-- STEP 3: Pedido registrado y comprobante del pedido --}}
         <template x-if="step === 'success' && confirmedOrder">
             <div class="flex-1 overflow-y-auto p-4 flex flex-col justify-between animate-in zoom-in-95">
                 <div class="space-y-4 my-auto w-full">
 
                     <div class="text-center">
                         <span class="text-[11px] font-bold text-green-400 uppercase tracking-widest bg-green-500/10 px-3 py-1 rounded-full border border-green-500/20">
-                            ¡Pago y Compra Exitosa!
+                            ¡Pedido Registrado!
                         </span>
-                        <p class="text-xs text-gray-400 mt-1">
-                            Tu factura electrónica ha sido generada y validada ante la DIAN.
-                        </p>
+                        <p class="text-xs text-gray-400 mt-1" x-text="confirmedOrder.paymentStatus === 'verifying'
+                            ? 'El negocio verificará tu comprobante de pago y te confirmará el pedido.'
+                            : 'Paga en efectivo al recibir o recoger tu pedido.'"></p>
                     </div>
 
-                    {{-- FACTURA ELECTRÓNICA OFICIAL --}}
+                    {{-- COMPROBANTE DEL PEDIDO --}}
                     <x-factura-card data="confirmedOrder" />
 
                     {{-- Botón Opcional para dialogar con el vendedor o chatbot --}}

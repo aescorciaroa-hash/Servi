@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateVerificationRequest;
 use App\Models\Business;
+use App\Models\Promotion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -17,6 +18,8 @@ class BusinessVerificationController extends Controller
     {
         return view('admin.negocios', [
             'verifications' => Business::with(['category', 'user'])->where('verification_status', 'pending')->latest()->get(),
+            // Pautas pagadas por transferencia que esperan la revisión del comprobante
+            'pendingPromotions' => Promotion::with('business')->where('status', 'pending')->latest()->get(),
         ]);
     }
 

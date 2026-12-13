@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    // Pasarela de pagos Wompi. Con una llave pub_test_ se usa el sandbox; con pub_prod_, producción.
+    'wompi' => [
+        'public_key' => env('WOMPI_PUBLIC_KEY', 'pub_test_Q5yDA9xoKdePzhSGeZaQS1C8sBTIpIQG'),
+    ],
+
 ];

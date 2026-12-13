@@ -18,6 +18,7 @@ class Message extends Model
         'image_url',
         'amount',
         'deal_status',
+        'payment_transaction_id',
         'is_read',
     ];
 

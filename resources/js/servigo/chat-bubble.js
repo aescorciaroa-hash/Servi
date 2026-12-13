@@ -1,5 +1,5 @@
 // Chat flotante con el "Vendedor IA" de cada negocio: muestra el catálogo, responde
-// preguntas frecuentes y cierra la compra dentro del chat (POST /orders con factura).
+// preguntas frecuentes y cierra la compra dentro del chat (POST /orders con comprobante del pedido).
 import { http, money, nowTime } from './http';
 
 const PAYMENT_INFO = {
@@ -49,6 +49,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
     viewingImage: null,
     copiedAccount: false,
     activeDiscount: null,
+    activeDiscountPromotionId: null,
     selectedProductCategory: 'Todas',
 
     get currentChat() {
@@ -105,6 +106,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
       const chat = this.$store.chat.activeChat;
       this.selectedProductCategory = 'Todas';
       this.activeDiscount = null;
+      this.activeDiscountPromotionId = null;
 
       if (!chat || !fromActiveChat) {
         this.messages = [
@@ -179,6 +181,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
           items,
           subtotal,
           discountPercentage: this.activeDiscount,
+          discountPromotionId: this.activeDiscountPromotionId,
           discountAmount,
           total: subtotal - discountAmount + this.deliveryFeeCalc,
           deliveryOption: 'delivery',
@@ -205,7 +208,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
       }
     },
 
-    // Cierra la compra: el pedido y la factura se registran en Laravel
+    // Cierra la compra: el pedido y su comprobante se registran en Laravel
     async finalizePurchase(msg) {
       if (!this.$store.auth.isAuthenticated) {
         this.$store.auth.open();
@@ -213,13 +216,18 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
       }
 
       const checkout = msg.inChatCheckout;
+      if (checkout.selectedPayment !== 'efectivo' && !checkout.voucherFile) {
+        this.messages.push(this.botMessage('📎 Adjunta la captura del comprobante de tu transferencia para que el negocio pueda verificar el pago.'));
+        return;
+      }
       const data = new FormData();
       data.append('source', 'chat');
       data.append('business_id', this.currentChat.id);
       data.append('delivery_mode', checkout.deliveryOption);
       data.append('payment_method', checkout.selectedPayment);
       data.append('address', this.customerAddress);
-      if (checkout.discountPercentage) data.append('discount_percentage', checkout.discountPercentage);
+      // Solo se envía la promoción: Laravel calcula el descuento con el porcentaje guardado
+      if (checkout.discountPromotionId) data.append('discount_promotion_id', checkout.discountPromotionId);
       if (checkout.voucherFile) data.append('voucher', checkout.voucherFile);
       checkout.items.forEach((item, index) => {
         if (item.promotionId) data.append(`items[${index}][promotion_id]`, item.promotionId);
@@ -237,7 +245,10 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
         msg.closedOrderData = invoice;
 
         setTimeout(() => {
-          this.messages.push(this.botMessage(`🏛️ *Factura Electrónica de Venta Emitida con Éxito.* He generado y transmitido la factura oficial *No. ${invoice.orderId}* con validación previa DIAN para tu compra en *${this.currentChat.name}*. Ya están preparando tu pedido. ¡Gracias por tu compra!`));
+          const paymentNote = invoice.paymentStatus === 'verifying'
+            ? ' *' + this.currentChat.name + '* revisará tu comprobante de pago para confirmar el pedido.'
+            : '';
+          this.messages.push(this.botMessage(`🧾 *Pedido registrado con éxito.* Tu comprobante de pedido es el *No. ${invoice.orderId}*.${paymentNote} ¡Gracias por tu compra!`));
         }, 600);
 
         if (checkout.deliveryOption === 'delivery') {
@@ -245,7 +256,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
           setTimeout(() => {
             const text = checkout.selectedPayment === 'efectivo'
               ? `🛵 *Servi-Go Logistics:* Un repartidor ha aceptado tu servicio y llevará el pedido a *${address}*.\n\n⚠️ *Pago Contra Entrega:* Como elegiste pagar al recibir, por favor ten el pago listo. Si vas a transferir al recibir, deberás subir la captura de pantalla usando el ícono del clip 📎 en este chat, y el domiciliario escaneará tu código QR para confirmar la entrega exitosa.`
-              : `🛵 *Servi-Go Logistics:* Un repartidor ha aceptado tu servicio y llevará el pedido a *${address}*.\n\n✅ *Pedido Pre-pagado:* Como pagaste por medio electrónico, el domiciliario simplemente te hará la entrega. No te pedirá confirmación con código QR ni cobros adicionales.`;
+              : `🛵 *Servi-Go Logistics:* Tu pedido irá a *${address}*.\n\n🔎 *Pago por transferencia:* El negocio verificará tu comprobante. Una vez confirmado, el domiciliario solo te hará la entrega, sin cobros adicionales.`;
             this.messages.push({ ...this.botMessage(text), sender: 'system' });
           }, 1500);
         }
@@ -341,6 +352,7 @@ export default function chatBubble({ defaultChat, promotions, deliveryFee, dista
         if (promo.promoType === 'percentage') {
           reply = `¡Claro que sí! He activado el descuento de la promoción: *${promo.title}* (-${promo.discountPercentage}% OFF). Este descuento se aplicará automáticamente al total de tu orden cuando decidas pagar. ¿Qué te gustaría pedir del catálogo?`;
           this.activeDiscount = promo.discountPercentage;
+          this.activeDiscountPromotionId = Number(String(promo.id).replace('promo-', ''));
           products = catalog.slice(0, 2);
         } else {
           reply = `¡Claro que sí! Aquí tienes nuestra promoción especial: *${promo.title}* por solo *$${promo.price ? money(promo.price) : 'Precio Especial'} COP*. ¿Deseas agregarla a tu orden?`;

@@ -27,6 +27,7 @@ export default function promotionCheckout() {
     errorMessage: '',
     reference: '',
     reloadOnClose: false,
+    isPendingReview: false,
 
     init() {
       // Al abrir, carga los datos que envía el panel del proveedor (si los hay)
@@ -84,12 +85,13 @@ export default function promotionCheckout() {
       else data.append('image_url', this.image);
       data.append('payment_method', payment.method);
       data.append('payment_reference', payment.reference);
-      data.append('transaction_id', payment.transactionId);
+      if (payment.transactionId) data.append('transaction_id', payment.transactionId);
       if (this.voucherFile) data.append('voucher', this.voucherFile);
 
       try {
         const response = await http.post(window.ServiGo.routes.promotions, data);
         this.reference = response.reference;
+        this.isPendingReview = response.status === 'pending';
         this.reloadOnClose = true;
         this.step = 'success';
       } catch (error) {
@@ -100,43 +102,43 @@ export default function promotionCheckout() {
       }
     },
 
+    // Wompi: Laravel consulta la transacción en Wompi antes de activar la pauta
     payWithWompi() {
       this.errorMessage = '';
-      const reference = `SG-PROMO-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
 
-      if (window.WidgetCheckout) {
-        try {
-          const checkout = new window.WidgetCheckout({
-            currency: 'COP',
-            amountInCents: 10000 * 100,
-            reference,
-            publicKey: 'pub_test_Q5yDA9xoKdePzhSGeZaQS1C8sBTIpIQG',
-            redirectUrl: '',
-          });
-
-          checkout.open((result) => {
-            const transaction = result?.transaction;
-            if (transaction?.status === 'APPROVED') {
-              this.activate({ method: 'wompi', reference: transaction.reference || reference, transactionId: transaction.id || `WPI-${Date.now()}` });
-            } else if (transaction?.status === 'DECLINED') {
-              this.errorMessage = 'La transacción fue rechazada por la entidad bancaria.';
-            }
-          });
-          return;
-        } catch (e) {
-          // Si el widget falla se simula el pago en modo de pruebas
-        }
+      if (!window.WidgetCheckout) {
+        this.errorMessage = 'La pasarela de pagos Wompi no cargó. Revisa tu conexión e intenta de nuevo.';
+        return;
       }
 
-      this.activate({ method: 'wompi', reference, transactionId: `WPI-TEST-${Date.now()}` });
+      const reference = `SG-PROMO-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
+      const checkout = new window.WidgetCheckout({
+        currency: 'COP',
+        amountInCents: 10000 * 100,
+        reference,
+        publicKey: window.ServiGo.wompiPublicKey,
+        redirectUrl: '',
+      });
+
+      checkout.open((result) => {
+        const transaction = result?.transaction;
+        if (transaction?.status === 'APPROVED') {
+          this.activate({ method: 'wompi', reference: transaction.reference || reference, transactionId: transaction.id });
+        } else if (transaction?.status === 'DECLINED') {
+          this.errorMessage = 'La transacción fue rechazada por la entidad bancaria.';
+        } else if (transaction) {
+          this.errorMessage = `El pago no fue aprobado (estado: ${transaction.status}).`;
+        }
+      });
     },
 
+    // Nequi / Daviplata: se envía el comprobante y la pauta queda pendiente de verificación
     payManually() {
-      this.activate({
-        method: 'nequi',
-        reference: `MANUAL-NEQUI-${Date.now()}`,
-        transactionId: `VOUCHER-${Math.floor(Math.random() * 900000 + 100000)}`,
-      });
+      if (!this.voucherFile) {
+        this.errorMessage = 'Adjunta la captura del comprobante de tu transferencia.';
+        return;
+      }
+      this.activate({ method: 'nequi', reference: `MANUAL-NEQUI-${Date.now()}` });
     },
 
     close(afterSuccess = false) {
