@@ -52,7 +52,7 @@
                 @unless ($isOwner)
                     <button
                         @click="$store.chat.open({ ...business })"
-                        class="flex items-center space-x-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 px-4 py-2 rounded-full border border-white/20 shadow-lg shadow-[#ff6b00]/25 transition-all"
+                        class="flex items-center space-x-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 px-4 py-2 rounded-full border border-white/20 shadow-lg shadow-brand/25 transition-all"
                     >
                         <x-lucide-bot class="w-4 h-4" />
                         <span>Preguntar al asistente</span>
@@ -72,7 +72,7 @@
                     </button>
                     <button
                         @click="isAvailabilityModalOpen = true"
-                        class="flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-[#ff6b00] bg-[#ff6b00]/10 hover:bg-[#ff6b00]/20 px-3.5 py-2 rounded-full border border-[#ff6b00]/30 shadow-md transition-all gap-1"
+                        class="flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-primary bg-brand/10 hover:bg-brand/20 px-3.5 py-2 rounded-full border border-primary/30 shadow-md transition-all gap-1"
                         title="Configurar si el negocio está disponible hoy y disponibilidad de platos o artículos"
                     >
                         <x-lucide-power class="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@
                         <span>Mi Panel</span>
                     </button>
                 @endif
-                <button @click="openQr()" class="flex items-center space-x-2 text-sm font-bold text-[#ff6b00] bg-[#ff6b00]/10 px-4 py-2 rounded-full border border-[#ff6b00]/20 hover:bg-[#ff6b00]/20 transition-colors">
+                <button @click="openQr()" class="flex items-center space-x-2 text-sm font-bold text-primary bg-brand/10 px-4 py-2 rounded-full border border-primary/20 hover:bg-brand/20 transition-colors">
                     <x-lucide-qr-code class="w-4 h-4" />
                     <span>QR</span>
                 </button>
@@ -138,14 +138,14 @@
                         </h1>
                         <div class="flex items-center flex-wrap gap-2 text-sm">
                             @if ($business->isFeatured())
-                                <div class="flex items-center px-2 py-0.5 rounded-full bg-[#ff6b00] text-white font-bold uppercase tracking-wider text-[10px]">
+                                <div class="flex items-center px-2 py-0.5 rounded-full bg-brand text-white font-bold uppercase tracking-wider text-[10px]">
                                     <x-lucide-star class="w-3 h-3 mr-1 fill-white" />
                                     Destacado
                                 </div>
                             @endif
                             @if ($business->verified)
-                                <div class="flex items-center px-2 py-0.5 rounded-full bg-[#cc9900]/20 border border-[#cc9900]/40 text-[#ffcc00] font-bold uppercase tracking-wider text-[10px]">
-                                    <x-lucide-shield-check class="w-3 h-3 mr-1 fill-[#ffcc00] text-black" />
+                                <div class="flex items-center px-2 py-0.5 rounded-full bg-gold-ink/20 border border-gold-ink/40 text-gold-ink font-bold uppercase tracking-wider text-[10px]">
+                                    <x-lucide-shield-check class="w-3 h-3 mr-1 fill-gold text-black" />
                                     Verificado
                                 </div>
                             @endif
@@ -158,23 +158,23 @@
                         <button
                             type="button"
                             @click="activeTab = 'reviews'"
-                            class="bg-black/50 hover:bg-black/80 border border-[#ffcc00]/30 hover:border-[#ffcc00] rounded-2xl p-3 flex flex-col items-center justify-center min-w-[95px] transition-all cursor-pointer group"
+                            class="bg-black/50 hover:bg-black/80 border border-gold/30 hover:border-gold rounded-2xl p-3 flex flex-col items-center justify-center min-w-[95px] transition-all cursor-pointer group"
                             title="Ver reseñas y calificaciones"
                         >
-                            <div class="flex items-center space-x-1 text-[#ffcc00] font-bold text-lg group-hover:scale-105 transition-transform">
-                                <x-lucide-star class="w-4 h-4 fill-[#ffcc00]" />
+                            <div class="flex items-center space-x-1 text-gold-ink font-bold text-lg group-hover:scale-105 transition-transform">
+                                <x-lucide-star class="w-4 h-4 fill-gold" />
                                 <span x-text="averageRating"></span>
                             </div>
                             <span class="text-[10px] text-gray-400 font-medium underline decoration-dotted" x-text="`(${reviews.length} opiniones)`"></span>
                         </button>
 
                         @if ($business->schedule)
-                            <div class="bg-[#ff6b00]/10 border border-[#ff6b00]/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
-                                <div class="flex items-center space-x-1 text-[#ff6b00] font-bold text-sm text-center">
+                            <div class="bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
+                                <div class="flex items-center space-x-1 text-primary font-bold text-sm text-center">
                                     <x-lucide-clock class="w-4 h-4 shrink-0" />
                                     <span>{{ $business->schedule }}</span>
                                 </div>
-                                <span class="text-[10px] text-[#ff6b00]/70">Horario</span>
+                                <span class="text-[10px] text-primary/70">Horario</span>
                             </div>
                         @endif
 
@@ -208,8 +208,8 @@
                         @endif
                         <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener"
                             x-contact="{ business: {{ $business->id }}, type: 'directions' }"
-                            class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-field border border-white/10 hover:border-[#ff6b00]/40 text-white font-extrabold transition-colors">
-                            <x-lucide-navigation class="w-5 h-5 text-[#ff6b00]" /> Cómo llegar
+                            class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-field border border-white/10 hover:border-primary/40 text-white font-extrabold transition-colors">
+                            <x-lucide-navigation class="w-5 h-5 text-primary" /> Cómo llegar
                         </a>
                     </div>
                 @endunless
@@ -217,12 +217,12 @@
                 <div class="flex flex-col md:flex-row gap-4 mb-6">
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex items-center justify-between flex-1 gap-4">
                         <div class="flex items-center space-x-3">
-                            <x-lucide-map-pin class="w-5 h-5 text-[#ff6b00] flex-shrink-0" />
+                            <x-lucide-map-pin class="w-5 h-5 text-primary flex-shrink-0" />
                             <span class="text-sm text-gray-400"><span class="text-gray-300 font-medium">Ubicación:</span> {{ $fullAddress }}</span>
                         </div>
                         <a
                             href="{{ route('map') }}"
-                            class="flex-shrink-0 bg-[#ff6b00]/10 hover:bg-[#ff6b00]/20 text-[#ff6b00] border border-[#ff6b00]/30 font-bold text-[10px] sm:text-xs px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
+                            class="flex-shrink-0 bg-brand/10 hover:bg-brand/20 text-primary border border-primary/30 font-bold text-[10px] sm:text-xs px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5"
                             title="Abrir mapa interactivo"
                         >
                             <x-lucide-map class="w-4 h-4" />
@@ -276,8 +276,8 @@
         @if ($promotions->isNotEmpty())
             <div class="mb-6 animate-in fade-in slide-in-from-top-4">
                 <div class="flex items-center gap-2 mb-4">
-                    <div class="bg-[#ff6b00]/20 p-2 rounded-full">
-                        <x-lucide-megaphone class="w-5 h-5 text-[#ff6b00]" />
+                    <div class="bg-brand/20 p-2 rounded-full">
+                        <x-lucide-megaphone class="w-5 h-5 text-primary" />
                     </div>
                     <h3 class="text-xl font-black text-white tracking-tight">Promociones Activas (24h)</h3>
                 </div>
@@ -321,29 +321,29 @@
         <div class="flex space-x-6 border-b border-white/5 pb-1 mt-4">
             <button
                 @click="activeTab = 'menu'"
-                :class="activeTab === 'menu' ? 'text-[#ffcc00] border-[#ffcc00]' : 'text-gray-500 border-transparent hover:text-gray-300'"
+                :class="activeTab === 'menu' ? 'text-gold-ink border-gold' : 'text-gray-500 border-transparent hover:text-gray-300'"
                 class="flex items-center space-x-2 pb-3 border-b-2 font-bold text-sm transition-all"
             >
-                <div :class="activeTab === 'menu' ? 'bg-[#ffcc00] text-black' : ''" class="px-4 py-1.5 rounded-full">
+                <div :class="activeTab === 'menu' ? 'bg-gold text-black' : ''" class="px-4 py-1.5 rounded-full">
                     {{ $catalogLabel }} ({{ $business->products->count() }})
                 </div>
             </button>
             <button
                 @click="activeTab = 'reviews'"
-                :class="activeTab === 'reviews' ? 'text-[#ff6b00] border-[#ff6b00]' : 'text-gray-500 border-transparent hover:text-gray-300'"
+                :class="activeTab === 'reviews' ? 'text-primary border-primary' : 'text-gray-500 border-transparent hover:text-gray-300'"
                 class="flex items-center space-x-2 pb-3 border-b-2 font-bold text-sm transition-all"
             >
-                <div :class="activeTab === 'reviews' ? 'bg-[#ff6b00] text-white shadow-md shadow-[#ff6b00]/25' : ''" class="px-4 py-1.5 rounded-full flex items-center gap-1.5">
-                    <x-lucide-star class="w-3.5 h-3.5" x-bind:class="activeTab === 'reviews' ? 'fill-white' : 'fill-[#ffcc00] text-[#ffcc00]'" />
+                <div :class="activeTab === 'reviews' ? 'bg-brand text-white shadow-md shadow-brand/25' : ''" class="px-4 py-1.5 rounded-full flex items-center gap-1.5">
+                    <x-lucide-star class="w-3.5 h-3.5" x-bind:class="activeTab === 'reviews' ? 'fill-white' : 'fill-gold text-gold-ink'" />
                     <span x-text="`Reseñas & Calificaciones (${reviews.length})`"></span>
                 </div>
             </button>
             <button
                 @click="activeTab = 'gallery'"
-                :class="activeTab === 'gallery' ? 'text-[#ff6b00] border-[#ff6b00]' : 'text-gray-500 border-transparent hover:text-gray-300'"
+                :class="activeTab === 'gallery' ? 'text-primary border-primary' : 'text-gray-500 border-transparent hover:text-gray-300'"
                 class="flex items-center space-x-2 pb-3 border-b-2 font-bold text-sm transition-all"
             >
-                <div :class="activeTab === 'gallery' ? 'bg-[#ff6b00] text-white shadow-md shadow-[#ff6b00]/25' : ''" class="px-4 py-1.5 rounded-full flex items-center gap-1.5">
+                <div :class="activeTab === 'gallery' ? 'bg-brand text-white shadow-md shadow-brand/25' : ''" class="px-4 py-1.5 rounded-full flex items-center gap-1.5">
                     <span>📸</span>
                     <span>Galería ({{ count($business->gallery ?? []) }})</span>
                 </div>
@@ -403,21 +403,21 @@
                 >
                     <x-lucide-x class="w-5 h-5" />
                 </button>
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#ff6b00]/20 flex items-center justify-center">
-                    <x-lucide-qr-code class="w-8 h-8 text-[#ff6b00]" />
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-brand/20 flex items-center justify-center">
+                    <x-lucide-qr-code class="w-8 h-8 text-primary" />
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">QR del perfil</h3>
                 <p class="text-sm text-gray-400 mb-6">Escanéalo para abrir el perfil de {{ $business->name }}. {{ $isOwner ? 'Descárgalo e imprímelo para tu local o tus volantes.' : '' }}</p>
                 <div class="bg-white keep-colors p-3 rounded-2xl mx-auto w-52 h-52 flex items-center justify-center">
                     <img x-show="qrDataUrl" :src="qrDataUrl" alt="Código QR del perfil" class="w-full h-full" />
-                    <div x-show="!qrDataUrl" class="w-8 h-8 border-4 border-zinc-200 border-t-[#ff6b00] rounded-full animate-spin"></div>
+                    <div x-show="!qrDataUrl" class="w-8 h-8 border-4 border-zinc-200 border-t-primary rounded-full animate-spin"></div>
                 </div>
                 <a :href="qrDataUrl" download="qr-{{ \Illuminate\Support\Str::slug($business->name) }}.png"
-                    class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff6b00] text-white text-sm font-bold">
+                    class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-bold">
                     <x-lucide-download class="w-4 h-4" /> Descargar QR
                 </a>
                 @if ($isOwner)
-                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-[#ff6b00] font-bold">Pídelos a Servi-Go</a>.</p>
+                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-primary font-bold">Pídelos a Servi-Go</a>.</p>
                 @endif
             </div>
         </div>

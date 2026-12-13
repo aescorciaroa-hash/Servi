@@ -2,7 +2,7 @@
 
 @section('title', 'Usuarios · Servi-Go')
 
-@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]')
+@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
@@ -15,13 +15,13 @@
 
     <div class="grid lg:grid-cols-2 gap-6">
         <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
-            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2"><x-lucide-crown class="w-5 h-5 text-[#ff6b00]" /> Super admins</h2>
+            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2"><x-lucide-crown class="w-5 h-5 text-primary" /> Super admins</h2>
             <p class="text-xs text-slate-500 mt-1 mb-4">Los dueños del sistema. Tienen acceso completo al panel.</p>
             <ul class="divide-y divide-slate-100">
                 @foreach ($owners as $owner)
                     <li class="py-2.5 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="font-bold text-slate-800 truncate">{{ $owner->name }} @if ($owner->is(auth()->user()))<span class="text-xs font-bold text-[#ff6b00]">(tú)</span>@endif</p>
+                            <p class="font-bold text-slate-800 truncate">{{ $owner->name }} @if ($owner->is(auth()->user()))<span class="text-xs font-bold text-primary">(tú)</span>@endif</p>
                             <p class="text-xs text-slate-500 truncate">{{ $owner->email }}</p>
                         </div>
                         <span class="text-xs text-slate-400 shrink-0">Desde {{ $owner->created_at?->format('d/m/Y') }}</span>
@@ -41,7 +41,7 @@
             <input name="phone" value="{{ old('phone') }}" placeholder="Celular (opcional)" class="{{ $field }} sm:col-span-2" />
             <input type="password" name="password" required autocomplete="new-password" placeholder="Contraseña (mín. 10, letras y números)" class="{{ $field }}" />
             <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Repite la contraseña" class="{{ $field }}" />
-            <button class="sm:col-span-2 bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold rounded-xl py-2.5 text-sm" onclick="return confirm('Esta persona tendrá acceso completo al sistema. ¿Continuar?')">Agregar super admin</button>
+            <button class="sm:col-span-2 bg-brand hover:bg-brand-deep text-white font-bold rounded-xl py-2.5 text-sm" onclick="return confirm('Esta persona tendrá acceso completo al sistema. ¿Continuar?')">Agregar super admin</button>
         </form>
     </div>
 

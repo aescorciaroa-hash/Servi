@@ -63,19 +63,19 @@
 
         <div class="pointer-events-none absolute inset-0 z-[15]" style="background-image: {{ $heroOverlay }}" aria-hidden="true"></div>
 
-        <div class="absolute right-0 top-0 z-20 flex h-16 w-16 items-start justify-end rounded-bl-[2rem] bg-[#ff6b00] p-3 sm:h-20 sm:w-20">
-            <x-lucide-map-pin class="h-6 w-6 fill-white text-white sm:h-8 sm:w-8" aria-hidden="true" />
+        <div class="absolute right-0 top-0 z-20 flex h-16 w-16 items-start justify-end rounded-bl-[2rem] bg-brand p-3 sm:h-20 sm:w-20">
+            <x-lucide-map-pin class="h-6 w-6 fill-gold text-gold sm:h-8 sm:w-8" aria-hidden="true" />
         </div>
 
         <div class="relative z-20 w-full px-4 py-10 sm:px-8 lg:px-10">
             <div class="max-w-[700px]">
-                <div class="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#ff6b00] sm:text-sm">
-                    <x-lucide-map-pin class="h-4 w-4 fill-[#ff6b00]" aria-hidden="true" />
+                <div class="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-primary sm:text-sm">
+                    <x-lucide-map-pin class="h-4 w-4 fill-primary" aria-hidden="true" />
                     <span>Descubre, apoya y conecta</span>
                 </div>
 
                 <h1 class="max-w-[680px] text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                    Servicios y comercios locales en <span class="text-[#ff6b00]" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
+                    Servicios y comercios locales en <span class="text-primary" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
                 </h1>
 
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-[15px]">
@@ -90,7 +90,7 @@
                             class="flex w-[68px] flex-col items-center gap-1.5 text-center text-[10px] font-semibold leading-tight text-white transition-transform hover:-translate-y-1 sm:w-[82px] sm:text-xs"
                             aria-label="{{ $shortcut['aria'] }}"
                         >
-                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-[#ff6b00] sm:h-14 sm:w-14">
+                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-primary sm:h-14 sm:w-14">
                                 <x-dynamic-component :component="$shortcut['icon']" class="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
                             </span>
                             <span>{!! $shortcut['label'] !!}</span>
@@ -101,9 +101,9 @@
 
                     <a
                         href="{{ route('business.register') }}"
-                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ff4d00] to-[#ff6b00] px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(255,107,0,0.35)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,107,0,0.5)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
+                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
                     >
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-[#ff6b00]">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-brand">
                             <x-lucide-plus class="h-4 w-4" aria-hidden="true" />
                         </span>
                         Registrar mi negocio
@@ -121,8 +121,8 @@
                     title="Ver diapositiva {{ $index + 1 }}"
                     aria-label="Ver diapositiva {{ $index + 1 }}"
                     x-bind:aria-current="current === {{ $index }} ? 'true' : null"
-                    @class(['h-2.5 rounded-full transition-all', 'w-6 bg-[#ff6b00]' => $index === 0, 'w-2.5 bg-white/60 hover:bg-white' => $index !== 0])
-                    x-bind:class="{ 'w-6 bg-[#ff6b00]': current === {{ $index }}, 'w-2.5 bg-white/60 hover:bg-white': current !== {{ $index }} }"
+                    @class(['h-2.5 rounded-full transition-all', 'w-6 bg-brand' => $index === 0, 'w-2.5 bg-white/60 hover:bg-white' => $index !== 0])
+                    x-bind:class="{ 'w-6 bg-brand': current === {{ $index }}, 'w-2.5 bg-white/60 hover:bg-white': current !== {{ $index }} }"
                 ></button>
             @endforeach
         </div>
@@ -142,7 +142,7 @@
                     @endif
                     <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
                     <div class="relative">
-                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-[#ffb020]">Patrocinador oficial</span>
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-gold-ink">Patrocinador oficial</span>
                         <h3 class="mt-1 text-2xl font-black text-white">{{ $sponsor->name }}</h3>
                         @if ($sponsor->tagline)
                             <p class="mt-1 max-w-md text-sm text-white/80">{{ $sponsor->tagline }}</p>
@@ -160,11 +160,11 @@
             {{-- Header --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
                 <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                    <x-lucide-megaphone class="w-6 h-6 text-[#ff6b00]" stroke-width="2.5" />
+                    <x-lucide-megaphone class="w-6 h-6 text-primary" stroke-width="2.5" />
                     <h3 class="text-2xl font-black text-white tracking-tight">
                         Promociones destacadas
                     </h3>
-                    <span class="inline-flex items-center gap-1.5 bg-[#ff6b00]/10 text-[#ff6b00] text-xs font-bold px-3 py-1 rounded-full border border-[#ff6b00]/30">
+                    <span class="inline-flex items-center gap-1.5 bg-brand/10 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30">
                         <x-lucide-clock class="w-3.5 h-3.5" /> Por tiempo limitado
                     </span>
                 </div>
@@ -174,7 +174,7 @@
                     <button
                         type="button"
                         @click="$store.auth.role === 'provider' ? $store.promo.open() : (window.location.href = @js(route('advertise')))"
-                        class="flex items-center gap-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] px-4 py-2 rounded-full shadow-[0_2px_12px_rgba(255,107,0,0.35)] transition-all hover:scale-105"
+                        class="flex items-center gap-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand px-4 py-2 rounded-full shadow-[0_2px_12px_rgba(0,82,204,0.35)] transition-all hover:scale-105"
                     >
                         <x-lucide-sparkles class="w-3.5 h-3.5" />
                         <span>Pautar mi negocio (${{ number_format(\App\Models\Setting::price('price_promotion'), 0, ',', '.') }} / 24h)</span>
@@ -298,10 +298,10 @@
                 {{-- Glowing Pins --}}
                 @foreach ([['32%', '48%'], ['86%', '38%'], ['88%', '50%'], ['34%', '79%'], ['88%', '74%']] as [$top, $left])
                     <div class="absolute -translate-x-1/2 -translate-y-1/2" style="top: {{ $top }}; left: {{ $left }}">
-                        <div class="relative w-6 h-6 text-[#ff6b00] drop-shadow-[0_0_8px_rgba(255,107,0,0.85)]">
-                            <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
+                        <div class="relative w-6 h-6 text-primary drop-shadow-[0_0_8px_rgba(0,82,204,0.85)]">
+                            <x-lucide-map-pin class="w-full h-full fill-primary" stroke="none" />
                             <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] bg-white keep-colors rounded-full flex items-center justify-center">
-                                <div class="w-1 h-1 bg-[#ff6b00] rounded-full"></div>
+                                <div class="w-1 h-1 bg-brand rounded-full"></div>
                             </div>
                         </div>
                     </div>
@@ -311,15 +311,15 @@
                 <div class="absolute top-[48%] left-[63%] -translate-x-1/2 -translate-y-1/2 flex items-center">
                     <div class="relative flex items-center justify-center">
                         {{-- Large outer glow rings --}}
-                        <div class="absolute w-28 h-28 bg-[#ff6b00]/25 rounded-full blur-xl animate-pulse"></div>
-                        <div class="absolute w-16 h-16 bg-[#ff6b00]/30 rounded-full blur-md"></div>
-                        <div class="absolute w-12 h-12 border-2 border-[#ff6b00]/70 rounded-full animate-ping"></div>
+                        <div class="absolute w-28 h-28 bg-brand/25 rounded-full blur-xl animate-pulse"></div>
+                        <div class="absolute w-16 h-16 bg-brand/30 rounded-full blur-md"></div>
+                        <div class="absolute w-12 h-12 border-2 border-primary/70 rounded-full animate-ping"></div>
 
                         {{-- Main Pin Icon --}}
-                        <div class="relative w-9 h-9 text-[#ff6b00] drop-shadow-[0_0_16px_rgba(255,107,0,1)] z-10">
-                            <x-lucide-map-pin class="w-full h-full fill-[#ff6b00]" stroke="none" />
+                        <div class="relative w-9 h-9 text-primary drop-shadow-[0_0_16px_rgba(0,82,204,1)] z-10">
+                            <x-lucide-map-pin class="w-full h-full fill-primary" stroke="none" />
                             <div class="absolute top-[41.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white keep-colors rounded-full flex items-center justify-center shadow-inner">
-                                <div class="w-1.5 h-1.5 bg-[#ff6b00] rounded-full"></div>
+                                <div class="w-1.5 h-1.5 bg-brand rounded-full"></div>
                             </div>
                         </div>
                     </div>
@@ -338,7 +338,7 @@
                 <div class="flex flex-col items-start gap-4">
                     <div class="flex items-start gap-3.5 text-left">
                         <div class="p-1 rounded-lg">
-                            <x-lucide-map class="w-8 h-8 text-[#ff6b00]" stroke-width="2.2" />
+                            <x-lucide-map class="w-8 h-8 text-primary" stroke-width="2.2" />
                         </div>
                         <div>
                             <h3 class="text-xl sm:text-2xl font-black text-white mb-1 tracking-tight leading-none">
@@ -352,7 +352,7 @@
 
                     <button
                         @click="showMap = !showMap"
-                        class="flex items-center justify-center bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-[0_4px_20px_rgba(255,107,0,0.4)] text-sm group"
+                        class="flex items-center justify-center bg-brand hover:bg-brand-deep text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-[0_4px_20px_rgba(0,82,204,0.4)] text-sm group"
                     >
                         <x-lucide-navigation class="w-4 h-4 mr-2 fill-white text-white group-hover:translate-x-0.5 transition-transform" />
                         <span x-text="showMap ? 'Ocultar mapa' : 'Explorar mapa'"></span>
@@ -363,10 +363,10 @@
                 {{-- Right Column: Stats Box --}}
                 <div class="bg-surface/90 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center min-w-[210px] shadow-2xl">
                     <div class="flex items-center gap-1.5 text-xs text-zinc-300 font-semibold mb-1">
-                        <x-lucide-target class="w-4 h-4 text-[#ff6b00]" stroke-width="2.5" />
+                        <x-lucide-target class="w-4 h-4 text-primary" stroke-width="2.5" />
                         <span>Negocios cerca de ti</span>
                     </div>
-                    <div class="text-[2.6rem] font-black text-[#ff6b00] leading-none tracking-tight my-1 drop-shadow-sm">
+                    <div class="text-[2.6rem] font-black text-primary leading-none tracking-tight my-1 drop-shadow-sm">
                         {{ count($businesses) }}
                     </div>
                     <div class="text-xs text-zinc-400 font-medium">
@@ -394,8 +394,8 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-white/[0.08]">
             <div>
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest bg-[#ff6b00]/15 text-[#ff6b00] border border-[#ff6b00]/30 shadow-sm">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#ff6b00] animate-pulse"></span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest bg-brand/15 text-primary border border-primary/30 shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
                         Directorio Oficial
                     </span>
                     <span class="text-zinc-600 text-xs font-semibold">•</span>
@@ -417,7 +417,7 @@
                     x-show="hasActiveFilters"
                     x-cloak
                     @click="resetFilters()"
-                    class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-2 rounded-full border border-white/10 transition-all hover:border-[#ff6b00]/40 group"
+                    class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-2 rounded-full border border-white/10 transition-all hover:border-primary/40 group"
                 >
                     <x-lucide-rotate-ccw class="w-3.5 h-3.5 group-hover:-rotate-90 transition-transform" />
                     <span>Restablecer filtros</span>
@@ -436,15 +436,15 @@
                         id="btn-filtro-tipo"
                         @click="isDirFilterOpen = !isDirFilterOpen"
                         :class="isServiceActive
-                            ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400/40 shadow-blue-500/25 scale-[1.02]'
+                            ? 'bg-gradient-to-r from-ocean to-brand text-white border-blue-400/40 shadow-blue-500/25 scale-[1.02]'
                             : isCommerceActive
-                            ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400/40 shadow-amber-500/25 scale-[1.02]'
+                            ? 'bg-gradient-to-r from-brand-deep to-brand text-white border-gold/60 shadow-gold/25 scale-[1.02]'
                             : 'bg-raised text-white border-white/10 hover:border-white/20'"
                         class="flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                     >
                         <x-lucide-wrench class="w-4 h-4 text-blue-300" x-show="isServiceActive" />
                         <x-lucide-store class="w-4 h-4 text-amber-300" x-show="isCommerceActive" />
-                        <x-lucide-filter class="w-4 h-4 text-[#ff6b00]" x-show="!isServiceActive && !isCommerceActive" />
+                        <x-lucide-filter class="w-4 h-4 text-primary" x-show="!isServiceActive && !isCommerceActive" />
                         <span x-text="isServiceActive ? 'Filtrar: Solo Servicios' : isCommerceActive ? 'Filtrar: Solo Comercio' : 'Filtrar: Todos'"></span>
                         <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="isServiceActive ? servicesCount : isCommerceActive ? commerceCount : totalCount"></span>
                         <x-lucide-chevron-down class="w-4 h-4 text-zinc-400 transition-transform duration-200" x-bind:class="isDirFilterOpen ? 'rotate-180 text-white' : ''" />
@@ -462,7 +462,7 @@
                                     <button
                                         x-show="$store.directory.businessType !== 'all'"
                                         @click="handleTypeChange('all')"
-                                        class="text-[11px] font-bold text-[#ff6b00] hover:underline flex items-center gap-1"
+                                        class="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
                                     >
                                         <x-lucide-rotate-ccw class="w-3 h-3" /> Ver Todos
                                     </button>
@@ -475,12 +475,12 @@
                                             type="button"
                                             @click="handleTypeChange('all')"
                                             :class="isAllActive
-                                                ? 'bg-gradient-to-r from-[#ff6b00]/20 to-[#ff4500]/10 border border-[#ff6b00]/40 text-white'
+                                                ? 'bg-gradient-to-r from-brand/20 to-brand-deep/10 border border-primary/40 text-white'
                                                 : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
                                             class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-left group"
                                         >
                                             <div class="flex items-center gap-3">
-                                                <div :class="isAllActive ? 'bg-[#ff6b00] text-white shadow-md shadow-[#ff6b00]/30' : 'bg-white/5 text-zinc-400 group-hover:text-white'" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                                                <div :class="isAllActive ? 'bg-brand text-white shadow-md shadow-brand/30' : 'bg-white/5 text-zinc-400 group-hover:text-white'" class="w-9 h-9 rounded-xl flex items-center justify-center">
                                                     <x-lucide-layout-grid class="w-4 h-4" />
                                                 </div>
                                                 <div>
@@ -491,7 +491,7 @@
                                                     <div class="text-xs text-zinc-400">Mostrar servicios y comercios</div>
                                                 </div>
                                             </div>
-                                            <x-lucide-check class="w-4 h-4 text-[#ff6b00]" x-show="isAllActive" />
+                                            <x-lucide-check class="w-4 h-4 text-primary" x-show="isAllActive" />
                                         </button>
                                     </li>
 
@@ -554,11 +554,11 @@
                     id="btn-filtrar-rubro"
                     @click="showCategoryDrawer = !showCategoryDrawer"
                     :class="showCategoryDrawer || activeCategory !== 'all'
-                        ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white border-[#ff6b00]/50 shadow-[#ff6b00]/25 scale-[1.02]'
+                        ? 'bg-gradient-to-r from-brand to-brand-deep text-white border-primary/50 shadow-brand/25 scale-[1.02]'
                         : 'bg-raised text-white border-white/10 hover:border-white/20'"
                     class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                 >
-                    <x-lucide-sliders-horizontal class="w-4 h-4" x-bind:class="showCategoryDrawer || activeCategory !== 'all' ? 'text-white' : 'text-[#ff6b00]'" />
+                    <x-lucide-sliders-horizontal class="w-4 h-4" x-bind:class="showCategoryDrawer || activeCategory !== 'all' ? 'text-white' : 'text-primary'" />
                     <span x-text="activeCategory !== 'all' ? `Rubro: ${categoryLabel(activeCategory)}` : 'Filtrar por Rubro'"></span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="availableCategoryCount"></span>
                     <x-lucide-chevron-down class="w-4 h-4 text-zinc-400 transition-transform duration-200" x-bind:class="showCategoryDrawer ? 'rotate-180 text-white' : ''" />
@@ -578,7 +578,7 @@
                 <button
                     x-show="activeCategory !== 'all'"
                     @click="$store.directory.selectedCategory = null"
-                    class="text-xs text-[#ff6b00] hover:underline font-bold flex items-center gap-1"
+                    class="text-xs text-primary hover:underline font-bold flex items-center gap-1"
                 >
                     <x-lucide-rotate-ccw class="w-3 h-3" />
                     <span x-text="isServiceActive ? 'Ver todos los servicios' : isCommerceActive ? 'Ver todos los comercios' : 'Ver todos los rubros'"></span>
@@ -590,7 +590,7 @@
                 <button
                     @click="$store.directory.selectedCategory = null"
                     :class="activeCategory === 'all'
-                        ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
+                        ? 'bg-brand text-white shadow-[0_2px_12px_rgba(0,82,204,0.35)] scale-105'
                         : 'bg-raised text-zinc-300 hover:bg-field hover:text-white border border-white/5'"
                     class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                 >
@@ -604,14 +604,14 @@
                         x-show="categoryCount(@js($category->id)) > 0"
                         @click="$store.directory.selectedCategory = @js($category->id)"
                         :class="activeCategory === @js($category->id)
-                            ? 'bg-[#ff6b00] text-white shadow-[0_2px_12px_rgba(255,107,0,0.35)] scale-105'
+                            ? 'bg-brand text-white shadow-[0_2px_12px_rgba(0,82,204,0.35)] scale-105'
                             : 'bg-raised text-zinc-300 hover:bg-field hover:text-white border border-white/5'"
                         class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                     >
                         <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-4 h-4 mr-1.5" />
                         <span>{{ $category->label }}</span>
                         @isset($categorySponsors[$category->id])
-                            <span class="text-[10px] font-semibold text-[#ffb020]" title="Categoría patrocinada">· {{ $categorySponsors[$category->id] }}</span>
+                            <span class="text-[10px] font-semibold text-gold-ink" title="Categoría patrocinada">· {{ $categorySponsors[$category->id] }}</span>
                         @endisset
                         <span :class="activeCategory === @js($category->id) ? 'bg-black/30 text-white' : 'bg-white/10 text-zinc-400'" class="text-[10px] px-1.5 py-0.5 rounded-full font-black" x-text="categoryCount(@js($category->id))"></span>
                     </button>
@@ -634,7 +634,7 @@
                 </button>
             </span>
 
-            <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/40 text-orange-200 font-semibold">
+            <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/15 border border-primary/40 text-orange-200 font-semibold">
                 <span x-text="`Rubro: ${categoryLabel(activeCategory)}`"></span>
                 <button @click="$store.directory.selectedCategory = null" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
                     <x-lucide-x class="w-3 h-3" />
@@ -671,7 +671,7 @@
         </p>
         <button
             @click="resetFilters()"
-            class="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold py-2.5 px-6 rounded-full text-sm transition-all shadow-[0_4px_16px_rgba(255,107,0,0.35)]"
+            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-deep text-white font-bold py-2.5 px-6 rounded-full text-sm transition-all shadow-[0_4px_16px_rgba(0,82,204,0.35)]"
         >
             <x-lucide-rotate-ccw class="w-4 h-4" />
             <span>Restablecer todos los filtros</span>
@@ -682,8 +682,8 @@
     @if ($nextEvents->isNotEmpty())
         <div class="space-y-4 pt-4">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-[#ff6b00]" /> Próximos eventos</h2>
-                <a href="{{ route('tourism.index') }}#eventos" class="text-sm font-bold text-[#ff6b00] hover:underline">Ver la guía turística</a>
+                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-primary" /> Próximos eventos</h2>
+                <a href="{{ route('tourism.index') }}#eventos" class="text-sm font-bold text-primary hover:underline">Ver la guía turística</a>
             </div>
             <div class="grid md:grid-cols-3 gap-4">
                 @foreach ($nextEvents as $event)

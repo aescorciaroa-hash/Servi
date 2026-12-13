@@ -87,17 +87,17 @@
         </div>
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Contactos</span>
-            <span class="text-3xl font-black text-[#ff6b00]">{{ number_format($stats['contacts'], 0, ',', '.') }}</span>
+            <span class="text-3xl font-black text-primary">{{ number_format($stats['contacts'], 0, ',', '.') }}</span>
             <span class="text-[11px] font-bold text-gray-500 mt-1">WhatsApp, llamadas y rutas</span>
         </div>
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Visibilidad</span>
             @if ($business->isFeatured())
-                <span class="text-xl font-black text-[#ff6b00]">Destacado</span>
+                <span class="text-xl font-black text-primary">Destacado</span>
                 <span class="text-[11px] font-bold text-gray-500 mt-1">Hasta el {{ $business->featured_until->format('d/m h:i a') }}</span>
             @else
                 <span class="text-xl font-black text-black">Normal</span>
-                <button type="button" @click="activeTab = 'visibility'" class="text-[11px] font-bold text-[#ff6b00] mt-1 text-left">Destacar desde {{ $money($dashboard['prices']['price_featured_day']) }} →</button>
+                <button type="button" @click="activeTab = 'visibility'" class="text-[11px] font-bold text-primary mt-1 text-left">Destacar desde {{ $money($dashboard['prices']['price_featured_day']) }} →</button>
             @endif
         </div>
         <a href="{{ route('wallet.index') }}" class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center hover:border-emerald-300 transition-colors">
@@ -141,14 +141,14 @@
                 @foreach ($stats['daily'] as $day)
                     <div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="{{ $day['label'] }}: {{ $day['contacts'] }} contactos">
                         <span class="text-[10px] font-bold text-gray-500">{{ $day['contacts'] ?: '' }}</span>
-                        <div class="w-full rounded-t-lg {{ $day['contacts'] ? 'bg-[#ff6b00]' : 'bg-gray-100' }}" style="height: {{ max(4, round($day['contacts'] / $maxDaily * 100)) }}%"></div>
+                        <div class="w-full rounded-t-lg {{ $day['contacts'] ? 'bg-brand' : 'bg-gray-100' }}" style="height: {{ max(4, round($day['contacts'] / $maxDaily * 100)) }}%"></div>
                         <span class="text-[9px] text-gray-400">{{ $day['label'] }}</span>
                     </div>
                 @endforeach
             </div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            @foreach (['whatsapp' => ['WhatsApp', 'lucide-message-circle', 'text-[#25D366]'], 'call' => ['Llamadas', 'lucide-phone', 'text-blue-600'], 'directions' => ['Cómo llegar', 'lucide-navigation', 'text-[#ff6b00]'], 'referral' => ['Reservas turísticas', 'lucide-ticket', 'text-purple-600']] as $type => [$label, $icon, $color])
+            @foreach (['whatsapp' => ['WhatsApp', 'lucide-message-circle', 'text-[#25D366]'], 'call' => ['Llamadas', 'lucide-phone', 'text-blue-600'], 'directions' => ['Cómo llegar', 'lucide-navigation', 'text-primary'], 'referral' => ['Reservas turísticas', 'lucide-ticket', 'text-purple-600']] as $type => [$label, $icon, $color])
                 <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100">
                     <x-dynamic-component :component="$icon" class="w-5 h-5 {{ $color }} mb-2" />
                     <span class="text-2xl font-black text-black block">{{ $stats['totals'][$type] }}</span>
@@ -161,8 +161,8 @@
     {{-- VISIBILITY TAB: destacado por días y sello verificado, pagados con saldo --}}
     <div x-show="activeTab === 'visibility'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
-            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-star class="w-5 h-5 text-[#ff6b00]" /> Destacar mi negocio</h2>
-            <p class="text-sm text-gray-400 mb-6">Sales primero en el directorio y en tu categoría, con la etiqueta <b class="text-[#ff6b00]">Destacado</b>. Pagas solo los días que quieras, sin mensualidades. Si ya estás destacado, los días se suman.</p>
+            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-star class="w-5 h-5 text-primary" /> Destacar mi negocio</h2>
+            <p class="text-sm text-gray-400 mb-6">Sales primero en el directorio y en tu categoría, con la etiqueta <b class="text-primary">Destacado</b>. Pagas solo los días que quieras, sin mensualidades. Si ya estás destacado, los días se suman.</p>
             @if ($business->verification_status !== 'approved')
                 <p class="text-sm font-semibold text-amber-400">Podrás destacar tu negocio cuando el administrador apruebe tu registro.</p>
             @else
@@ -173,7 +173,7 @@
                             <input type="hidden" name="plan" value="{{ $planKey }}" />
                             <span class="text-xs font-black uppercase tracking-wider text-zinc-400">{{ $plan['label'] }}</span>
                             <span class="text-3xl font-black text-white">{{ $money($dashboard['prices'][$plan['price']]) }}</span>
-                            <button class="mt-auto py-3 rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white font-extrabold text-sm">Destacar {{ $plan['label'] }}</button>
+                            <button class="mt-auto py-3 rounded-xl bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold text-sm">Destacar {{ $plan['label'] }}</button>
                         </form>
                     @endforeach
                 </div>
@@ -181,8 +181,8 @@
         </div>
 
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
-            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-badge-check class="w-5 h-5 text-[#ffcc00]" /> Sello de negocio verificado</h2>
-            <p class="text-sm text-gray-400 mb-5">Pago único. Revisamos tus documentos (cédula, RUT) y tu negocio muestra el sello <b class="text-[#ffcc00]">Verificado</b> para generar más confianza.</p>
+            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-badge-check class="w-5 h-5 text-gold-ink" /> Sello de negocio verificado</h2>
+            <p class="text-sm text-gray-400 mb-5">Pago único. Revisamos tus documentos (cédula, RUT) y tu negocio muestra el sello <b class="text-gold-ink">Verificado</b> para generar más confianza.</p>
             @if ($business->verified)
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 font-bold text-sm"><x-lucide-shield-check class="w-4 h-4" /> Tu negocio ya tiene el sello</span>
             @elseif ($business->seal_status === 'requested')
@@ -193,14 +193,14 @@
                 @endif
                 <form method="POST" action="{{ route('provider.seal', $business) }}">
                     @csrf
-                    <button class="px-6 py-3 rounded-xl bg-[#ffcc00] text-black font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
+                    <button class="px-6 py-3 rounded-xl bg-gold text-black font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
                 </form>
             @endif
         </div>
 
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h2 class="text-lg font-bold text-white flex items-center gap-2"><x-lucide-qr-code class="w-5 h-5 text-[#ff6b00]" /> Montaje de perfil y placas QR</h2>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2"><x-lucide-qr-code class="w-5 h-5 text-primary" /> Montaje de perfil y placas QR</h2>
                 <p class="text-sm text-gray-400">Te tomamos las fotos, armamos tu catálogo e imprimimos tu QR para el local.</p>
             </div>
             <a href="{{ route('advertise') }}#servicios" class="shrink-0 px-5 py-3 rounded-xl bg-white/10 text-white font-bold text-sm">Ver servicios</a>
@@ -211,9 +211,9 @@
     <div x-show="activeTab === 'promotions'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
             {{-- Pricing Highlight Banner --}}
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-surface border border-[#ff6b00]/30 mb-6 shadow-inner">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-surface border border-primary/30 mb-6 shadow-inner">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-[#ff6b00]/20 border border-[#ff6b00]/40 flex items-center justify-center text-[#ff6b00] shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-brand/20 border border-primary/40 flex items-center justify-center text-primary shrink-0">
                         <x-lucide-sparkles class="w-5 h-5" />
                     </div>
                     <div>
@@ -222,7 +222,7 @@
                     </div>
                 </div>
                 <div class="flex items-baseline gap-1.5 self-end sm:self-auto">
-                    <span class="text-2xl font-black text-[#ff6b00]">
+                    <span class="text-2xl font-black text-primary">
                         {{ $money($fee) }} COP
                     </span>
                     <span class="text-xs text-zinc-400 font-semibold">/ 24 horas</span>
@@ -230,7 +230,7 @@
             </div>
 
             <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                <x-lucide-megaphone class="w-5 h-5 text-[#ff6b00]" /> Crear Promoción Flash
+                <x-lucide-megaphone class="w-5 h-5 text-primary" /> Crear Promoción Flash
             </h2>
             <p class="text-sm text-gray-400 mb-6">
                 Esta promoción aparecerá en la vitrina de la página principal durante 24 horas. Se paga con tu saldo prepago y se publica al instante.
@@ -264,11 +264,11 @@
                     <label class="text-xs font-bold text-gray-300 block mb-2">Tipo de Promoción</label>
                     <div class="flex gap-4">
                         <label class="flex items-center gap-2 text-sm text-white cursor-pointer">
-                            <input type="radio" name="promoType" value="fixed" x-model="newPromo.promoType" class="accent-[#ff6b00]" />
+                            <input type="radio" name="promoType" value="fixed" x-model="newPromo.promoType" class="accent-brand" />
                             Producto / Combo (Precio Fijo)
                         </label>
                         <label class="flex items-center gap-2 text-sm text-white cursor-pointer">
-                            <input type="radio" name="promoType" value="percentage" x-model="newPromo.promoType" class="accent-[#ff6b00]" />
+                            <input type="radio" name="promoType" value="percentage" x-model="newPromo.promoType" class="accent-brand" />
                             Descuento Porcentual (%)
                         </label>
                     </div>
@@ -304,7 +304,7 @@
                             type="file"
                             accept="image/*"
                             @change="onPromoImage($event)"
-                            class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#ff6b00]/20 file:text-[#ff6b00] hover:file:bg-[#ff6b00]/30"
+                            class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2 text-white text-sm file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand/20 file:text-primary hover:file:bg-brand/30"
                         />
                     </div>
                 </div>
@@ -320,7 +320,7 @@
                 </div>
 
                 <div class="pt-2">
-                    <button type="submit" class="bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-7 rounded-xl transition-all shadow-lg shadow-[#ff6b00]/25 flex items-center gap-2">
+                    <button type="submit" class="bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-7 rounded-xl transition-all shadow-lg shadow-brand/25 flex items-center gap-2">
                         <x-lucide-wallet class="w-4 h-4" />
                         <span>Continuar y pagar con saldo ({{ $money($fee) }})</span>
                     </button>
@@ -439,7 +439,7 @@
                             <x-lucide-camera x-show="!productPreview" class="w-6 h-6 text-gray-400" />
                         </div>
                         <div class="text-sm">
-                            <span class="font-bold text-[#ff6b00]">Elegir foto</span>
+                            <span class="font-bold text-primary">Elegir foto</span>
                             <p class="text-xs text-gray-400 mt-0.5">JPG, PNG o WebP. Opcional.</p>
                         </div>
                         <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onProductImage($event)" />
@@ -450,25 +450,25 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-500 mb-1.5">Nombre *</label>
-                        <input name="name" x-model="productForm.name" required maxlength="150" placeholder="Ej. Mojarra frita" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                        <input name="name" x-model="productForm.name" required maxlength="150" placeholder="Ej. Mojarra frita" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-gray-500 mb-1.5">Precio *</label>
-                            <input type="number" name="price" x-model="productForm.price" required min="0" step="50" placeholder="25000" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                            <input type="number" name="price" x-model="productForm.price" required min="0" step="50" placeholder="25000" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-500 mb-1.5">Unidad</label>
-                            <input name="unit" x-model="productForm.unit" maxlength="50" placeholder="Ej. plato, hora, kg" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                            <input name="unit" x-model="productForm.unit" maxlength="50" placeholder="Ej. plato, hora, kg" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-500 mb-1.5">Sección</label>
-                        <input name="category" x-model="productForm.category" maxlength="100" placeholder="Ej. Almuerzos, Bebidas, Servicios" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                        <input name="category" x-model="productForm.category" maxlength="100" placeholder="Ej. Almuerzos, Bebidas, Servicios" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-500 mb-1.5">Descripción</label>
-                        <textarea name="description" x-model="productForm.description" rows="3" maxlength="1000" placeholder="Qué incluye, tamaño, ingredientes…" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] resize-none"></textarea>
+                        <textarea name="description" x-model="productForm.description" rows="3" maxlength="1000" placeholder="Qué incluye, tamaño, ingredientes…" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
                     </div>
                     <label class="flex items-center gap-2 text-sm font-bold text-gray-700">
                         <input type="hidden" name="is_available" value="0" />
@@ -549,7 +549,7 @@
                     <div class="w-20 h-20 rounded-2xl bg-gray-100 shrink-0 overflow-hidden border border-dashed border-gray-300">
                         <img :src="logo || '/images/avatar.svg'" alt="Logo" class="w-full h-full object-cover" />
                     </div>
-                    <span class="text-sm font-bold text-[#ff6b00]">Elegir logo</span>
+                    <span class="text-sm font-bold text-primary">Elegir logo</span>
                     <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="hidden" @change="logo = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : logo" />
                 </label>
             </div>
@@ -583,23 +583,23 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Nombre del negocio *</label>
-                    <input name="name" value="{{ old('name', $business->name) }}" required maxlength="150" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    <input name="name" value="{{ old('name', $business->name) }}" required maxlength="150" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Celular / WhatsApp *</label>
-                    <input name="phone" value="{{ old('phone', $business->phone) }}" required maxlength="30" inputmode="tel" placeholder="312 345 6789" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    <input name="phone" value="{{ old('phone', $business->phone) }}" required maxlength="30" inputmode="tel" placeholder="312 345 6789" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Dirección *</label>
-                    <input name="address" value="{{ old('address', $business->address) }}" required maxlength="200" placeholder="Calle, número y barrio" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    <input name="address" value="{{ old('address', $business->address) }}" required maxlength="200" placeholder="Calle, número y barrio" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Horario</label>
-                    <input name="schedule" value="{{ old('schedule', $business->schedule) }}" maxlength="255" placeholder="Lun a Sáb 7:00 a.m. – 7:00 p.m." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    <input name="schedule" value="{{ old('schedule', $business->schedule) }}" maxlength="255" placeholder="Lun a Sáb 7:00 a.m. – 7:00 p.m." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div class="sm:col-span-2">
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Presentación</label>
-                    <textarea name="description" rows="4" maxlength="2000" placeholder="Cuéntales a los clientes qué ofreces y por qué elegirte" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] resize-none">{{ old('description', $business->description) }}</textarea>
+                    <textarea name="description" rows="4" maxlength="2000" placeholder="Cuéntales a los clientes qué ofreces y por qué elegirte" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary resize-none">{{ old('description', $business->description) }}</textarea>
                 </div>
             </div>
 
@@ -608,7 +608,7 @@
                 @php($accepted = old('payment_methods', $business->payment_methods ?? []))
                 <div class="flex flex-wrap gap-2">
                     @foreach (['nequi' => 'Nequi', 'daviplata' => 'Daviplata', 'bancos' => 'Transferencia', 'efectivo' => 'Efectivo'] as $key => $name)
-                        <label class="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-700 cursor-pointer has-[:checked]:border-[#ff6b00] has-[:checked]:text-[#ff6b00]">
+                        <label class="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-700 cursor-pointer has-[:checked]:border-primary has-[:checked]:text-primary">
                             <input type="checkbox" name="payment_methods[]" value="{{ $key }}" @checked(in_array($key, $accepted, true)) class="rounded" /> {{ $name }}
                         </label>
                     @endforeach

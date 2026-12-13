@@ -9,7 +9,7 @@
             <span class="text-5xl sm:text-6xl font-black text-white tracking-tight block" x-text="averageRating"></span>
             <div class="flex justify-center items-center space-x-1 my-2">
                 @foreach ([1, 2, 3, 4, 5] as $s)
-                    <x-lucide-star class="w-5 h-5" x-bind:class="{{ $s }} <= Math.round(Number(averageRating)) ? 'text-[#ffcc00] fill-[#ffcc00]' : 'text-gray-600'" />
+                    <x-lucide-star class="w-5 h-5" x-bind:class="{{ $s }} <= Math.round(Number(averageRating)) ? 'text-gold-ink fill-gold' : 'text-gray-600'" />
                 @endforeach
             </div>
             <p class="text-xs text-gray-400 font-medium">
@@ -29,10 +29,10 @@
                 <div class="flex items-center space-x-3 text-xs">
                     <div class="flex items-center space-x-1 w-14 text-gray-300 font-medium flex-shrink-0">
                         <span x-text="row.stars"></span>
-                        <x-lucide-star class="w-3.5 h-3.5 text-[#ffcc00] fill-[#ffcc00]" />
+                        <x-lucide-star class="w-3.5 h-3.5 text-gold-ink fill-gold" />
                     </div>
                     <div class="flex-1 h-2.5 bg-white/5 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#ffcc00] to-[#ff6b00] rounded-full transition-all duration-500" :style="`width: ${row.percent}%`"></div>
+                        <div class="h-full bg-gradient-to-r from-gold to-amber-600 rounded-full transition-all duration-500" :style="`width: ${row.percent}%`"></div>
                     </div>
                     <span class="w-12 text-right text-gray-500 font-mono text-[11px]" x-text="`${row.count} (${row.percent}%)`"></span>
                 </div>
@@ -43,12 +43,12 @@
     {{-- Quick Filter Badges --}}
     <div class="mt-6 pt-6 border-t border-white/5 flex flex-wrap items-center gap-2">
         <span class="text-xs text-gray-400 font-bold uppercase tracking-wider mr-2 flex items-center gap-1">
-            <x-lucide-filter class="w-3.5 h-3.5 text-[#ff6b00]" /> Filtrar:
+            <x-lucide-filter class="w-3.5 h-3.5 text-primary" /> Filtrar:
         </span>
         <button
             type="button"
             @click="filterStars = 0"
-            :class="filterStars === 0 ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
+            :class="filterStars === 0 ? 'bg-brand text-white border-primary' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
             class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all"
             x-text="`Todas (${reviews.length})`"
         ></button>
@@ -57,7 +57,7 @@
                 x-show="countFor(s) > 0"
                 type="button"
                 @click="filterStars = s"
-                :class="filterStars === s ? 'bg-[#ff6b00] text-white border-[#ff6b00]' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
+                :class="filterStars === s ? 'bg-brand text-white border-primary' : 'bg-raised text-gray-400 border-white/10 hover:text-white'"
                 class="text-xs font-bold px-3 py-1.5 rounded-xl border transition-all flex items-center gap-1"
             >
                 <span x-text="s"></span>
@@ -71,7 +71,7 @@
 {{-- Formulario para Agregar Reseña --}}
 <div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8">
     <div class="flex items-center space-x-3 mb-4">
-        <div class="w-10 h-10 rounded-2xl bg-[#ff6b00]/20 flex items-center justify-center text-[#ff6b00]">
+        <div class="w-10 h-10 rounded-2xl bg-brand/20 flex items-center justify-center text-primary">
             <x-lucide-message-square-plus class="w-5 h-5" />
         </div>
         <div>
@@ -111,10 +111,10 @@
                         @click="newRating = {{ $starVal }}"
                         class="p-1 hover:scale-110 transition-transform focus:outline-none"
                     >
-                        <x-lucide-star class="w-7 h-7" x-bind:class="{{ $starVal }} <= newRating ? 'text-[#ffcc00] fill-[#ffcc00]' : 'text-gray-600 hover:text-gray-400'" />
+                        <x-lucide-star class="w-7 h-7" x-bind:class="{{ $starVal }} <= newRating ? 'text-gold-ink fill-gold' : 'text-gray-600 hover:text-gray-400'" />
                     </button>
                 @endforeach
-                <span class="ml-2 text-xs font-bold text-[#ffcc00] bg-[#ffcc00]/10 px-2.5 py-1 rounded-lg border border-[#ffcc00]/20" x-text="ratingLabel"></span>
+                <span class="ml-2 text-xs font-bold text-gold-ink bg-gold/10 px-2.5 py-1 rounded-lg border border-gold/20" x-text="ratingLabel"></span>
             </div>
         </div>
 
@@ -129,7 +129,7 @@
                 name="comment"
                 x-model="newComment"
                 placeholder="Cuéntanos cómo te pareció la calidad del producto/servicio, la puntualidad, la atención y el empaque..."
-                class="w-full bg-raised border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00]/30 transition-all"
+                class="w-full bg-raised border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
             ></textarea>
         </div>
 
@@ -141,7 +141,7 @@
             <button
                 type="submit"
                 :disabled="!newComment.trim() || isSubmitting"
-                class="bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-[#ff6b00]/25 flex items-center gap-1.5 transition-all"
+                class="bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-brand/25 flex items-center gap-1.5 transition-all"
             >
                 <x-lucide-send class="w-3.5 h-3.5" />
                 <span x-text="isSubmitting ? 'Publicando...' : 'Publicar Mi Reseña'"></span>
@@ -154,7 +154,7 @@
 <div class="space-y-4">
     <div class="flex items-center justify-between px-1">
         <h3 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
-            <x-lucide-award class="w-4 h-4 text-[#ff6b00]" />
+            <x-lucide-award class="w-4 h-4 text-primary" />
             <span x-text="`Opiniones de Clientes (${filteredReviews.length})`"></span>
         </h3>
         <span class="text-xs text-gray-500">
@@ -189,7 +189,7 @@
 
                 {{-- Star Rating Badge --}}
                 <div class="flex items-center space-x-1 bg-raised border border-white/10 px-2.5 py-1 rounded-xl flex-shrink-0">
-                    <x-lucide-star class="w-3.5 h-3.5 text-[#ffcc00] fill-[#ffcc00]" />
+                    <x-lucide-star class="w-3.5 h-3.5 text-gold-ink fill-gold" />
                     <span class="text-xs font-black text-white" x-text="`${rev.rating}.0`"></span>
                 </div>
             </div>
@@ -204,7 +204,7 @@
                     type="button"
                     @click="toggleLike(rev)"
                     :class="rev.isLiked
-                        ? 'bg-[#ff6b00]/10 border-[#ff6b00]/30 text-[#ff6b00]'
+                        ? 'bg-brand/10 border-primary/30 text-primary'
                         : 'bg-white/5 border-white/5 hover:bg-white/10 text-gray-400 hover:text-white'"
                     class="flex items-center space-x-1.5 px-3 py-1 rounded-lg border transition-all text-xs font-semibold"
                 >

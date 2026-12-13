@@ -2,7 +2,7 @@
 
 @section('title', 'Ajustes del Sistema · Servi-Go')
 
-@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] focus:border-transparent')
+@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
@@ -43,7 +43,7 @@
         </div>
 
         <div class="flex justify-end">
-            <button type="submit" class="flex items-center gap-2 px-6 py-3 bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white rounded-full font-bold shadow-lg shadow-[#ff6b00]/20 transition-all">
+            <button type="submit" class="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-deep text-white rounded-full font-bold shadow-lg shadow-brand/20 transition-all">
                 <x-lucide-save class="w-4 h-4" /> Guardar cambios
             </button>
         </div>

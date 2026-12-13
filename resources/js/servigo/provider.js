@@ -145,7 +145,7 @@ export function availabilityManager() {
 }
 
 export function providerDashboard({ businessId, businessName, initialTab = 'stats', productUrls = {} }) {
-  const emptyPromo = () => ({ title: '', description: '', promoType: 'fixed', price: '', discountPercentage: '', image: '', imageFile: null, color: 'from-[#ff5500] via-[#ff6a00] to-[#e64700]' });
+  const emptyPromo = () => ({ title: '', description: '', promoType: 'fixed', price: '', discountPercentage: '', image: '', imageFile: null, color: 'from-[#0052cc] via-[#0066ff] to-[#0040aa]' });
 
   const emptyProduct = () => ({ id: null, name: '', category: '', description: '', price: '', unit: '', image: null, isAvailable: true });
 
@@ -169,7 +169,7 @@ export function providerDashboard({ businessId, businessName, initialTab = 'stat
       this.productPreview = file ? URL.createObjectURL(file) : this.productForm.image;
     },
 
-    newPromo: { ...emptyPromo(), color: 'from-[#ff6b00] to-[#ff4500]' },
+    newPromo: emptyPromo(),
 
     onPromoImage(event) {
       const file = event.target.files[0];
@@ -196,7 +196,7 @@ export function providerDashboard({ businessId, businessName, initialTab = 'stat
         discountPercentage: promo.discountPercentage,
         image: promo.image,
         imageFile: promo.imageFile,
-        color: promo.color.includes('via-') ? promo.color : 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
+        color: promo.color || emptyPromo().color,
         directPayment: true,
       });
       this.newPromo = emptyPromo();

@@ -11,10 +11,10 @@
 <div class="space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
     {{-- Encabezado --}}
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-7 sm:p-9 shadow-2xl">
-        <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[#ff6b00]/10 blur-3xl"></div>
+        <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-brand/10 blur-3xl"></div>
         <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div>
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-[#ff6b00]">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-primary">
                     @if ($isJob)
                         <x-lucide-briefcase class="w-4 h-4" /> Bolsa de empleo local
                     @else
@@ -35,11 +35,11 @@
                     {{ $isJob ? 'Ver clasificados' : 'Ver empleos' }}
                 </a>
                 @if ($canPublish)
-                    <button @click="publishing = true" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white text-sm font-extrabold shadow-lg shadow-[#ff6b00]/25 flex items-center gap-2">
+                    <button @click="publishing = true" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand to-brand-deep text-white text-sm font-extrabold shadow-lg shadow-brand/25 flex items-center gap-2">
                         <x-lucide-plus class="w-4 h-4" /> {{ $isJob ? 'Publicar vacante' : 'Publicar gratis' }}
                     </button>
                 @elseif (! auth()->check())
-                    <a href="{{ route('login') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white text-sm font-extrabold shadow-lg shadow-[#ff6b00]/25">Inicia sesión para publicar</a>
+                    <a href="{{ route('login') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand to-brand-deep text-white text-sm font-extrabold shadow-lg shadow-brand/25">Inicia sesión para publicar</a>
                 @endif
             </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="relative flex-1">
             <x-lucide-search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
             <input type="text" name="q" value="{{ $search }}" placeholder="{{ $isJob ? 'Buscar vacantes…' : 'Buscar motos, arriendos, lotes…' }}"
-                class="w-full bg-surface border border-white/10 rounded-full pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ff6b00]/60" />
+                class="w-full bg-surface border border-white/10 rounded-full pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-primary/60" />
         </div>
         <select name="categoria" onchange="this.form.submit()" class="bg-surface border border-white/10 rounded-full px-4 py-3 text-sm text-white">
             <option value="">Todas las categorías</option>
@@ -81,7 +81,7 @@
     @else
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach ($items as $item)
-                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-[#ff6b00]/50 shadow-[0_0_30px_-10px_rgba(255,107,0,0.5)]' : 'border-white/5' }}">
+                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-primary/50 shadow-[0_0_30px_-10px_rgba(0,82,204,0.5)]' : 'border-white/5' }}">
                     @if ($item->image)
                         <img src="{{ $item->image }}" alt="{{ $item->title }}" loading="lazy" class="h-44 w-full object-cover" />
                     @endif
@@ -89,7 +89,7 @@
                         <div class="flex items-center gap-2 mb-2">
                             <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-zinc-400">{{ $item->categoryLabel() }}</span>
                             @if ($item->isFeatured())
-                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#ff6b00] text-white flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand text-white flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
                             @endif
                         </div>
                         <h3 class="text-lg font-extrabold text-white leading-tight">{{ $item->title }}</h3>
@@ -99,7 +99,7 @@
                                 @if ($isJob)
                                     <p class="text-sm font-black text-emerald-400">{{ $item->salary ?: 'Salario a convenir' }}</p>
                                 @else
-                                    <p class="text-lg font-black text-[#ff6b00]">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
+                                    <p class="text-lg font-black text-primary">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
                                 @endif
                                 <p class="text-[11px] text-zinc-500">{{ $item->created_at->diffForHumans() }}</p>
                             </div>
@@ -128,7 +128,7 @@
                                 @if (! $active)
                                     {{ $item->status === 'removed' ? 'Retirado' : 'Vencido' }}
                                 @elseif ($item->isFeatured())
-                                    <span class="text-[#ff6b00] font-bold">Destacado hasta el {{ $item->featured_until->format('d/m/Y') }}</span> · vence el {{ $item->expires_at->format('d/m/Y') }}
+                                    <span class="text-primary font-bold">Destacado hasta el {{ $item->featured_until->format('d/m/Y') }}</span> · vence el {{ $item->expires_at->format('d/m/Y') }}
                                 @else
                                     Publicado · vence el {{ $item->expires_at->format('d/m/Y') }}
                                 @endif
@@ -138,7 +138,7 @@
                             <div class="flex gap-2 shrink-0">
                                 <form method="POST" action="{{ route('classifieds.feature', $item) }}">
                                     @csrf
-                                    <button class="px-4 py-2 rounded-xl bg-[#ff6b00]/15 border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-extrabold flex items-center gap-1.5">
+                                    <button class="px-4 py-2 rounded-xl bg-brand/15 border border-primary/30 text-primary text-xs font-extrabold flex items-center gap-1.5">
                                         <x-lucide-star class="w-3.5 h-3.5" /> Destacar {{ $featureDays }} días · {{ $money($featurePrice) }}
                                     </button>
                                 </form>
@@ -191,8 +191,8 @@
                     @endif
                     <input name="phone" value="{{ old('phone', auth()->user()?->phone) }}" required placeholder="WhatsApp de contacto" class="bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500" />
                 </div>
-                <input type="file" name="image" accept="image/*" class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-300 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#ff6b00]/20 file:text-[#ff6b00]" />
-                <button class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white font-extrabold">
+                <input type="file" name="image" accept="image/*" class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-300 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand/20 file:text-primary" />
+                <button class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold">
                     {{ $isJob ? 'Publicar y pagar '.$money($jobPrice) : 'Publicar gratis' }}
                 </button>
             </form>

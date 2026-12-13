@@ -8,7 +8,7 @@ const DEFAULTS = {
   price: '15000',
   discountPercentage: '20',
   categoryIcon: 'ShoppingBag',
-  color: 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
+  color: 'from-[#0052cc] via-[#0066ff] to-[#0040aa]',
   image: '/images/chopsuey_promo.jpg',
 };
 

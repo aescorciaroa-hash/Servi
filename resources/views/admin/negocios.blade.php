@@ -51,10 +51,10 @@
             <tbody>
                 @foreach ($approved as $business)
                     <tr class="border-b border-slate-50">
-                        <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-[#ff6b00]">{{ $business->name }}</a></td>
+                        <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
                         <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
                         <td class="py-2.5 pr-4">{!! $business->verified ? '<span class="text-green-600 font-bold">Verificado</span>' : '<span class="text-slate-400">—</span>' !!}</td>
-                        <td class="py-2.5">{!! $business->isFeatured() ? '<span class="text-[#ff6b00] font-bold">Hasta '.e($business->featured_until->format('d/m h:i a')).'</span>' : '<span class="text-slate-400">—</span>' !!}</td>
+                        <td class="py-2.5">{!! $business->isFeatured() ? '<span class="text-primary font-bold">Hasta '.e($business->featured_until->format('d/m h:i a')).'</span>' : '<span class="text-slate-400">—</span>' !!}</td>
                     </tr>
                 @endforeach
             </tbody>

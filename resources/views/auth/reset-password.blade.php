@@ -1,7 +1,7 @@
 @extends('layouts.auth', [
     'cover' => 'images/hero_mirador_loma_panorama.webp',
     'coverIcon' => 'lucide-key-round',
-    'coverTitle' => 'Nueva <span class="text-[#ff6b00]">Contraseña</span>',
+    'coverTitle' => 'Nueva <span class="text-primary">Contraseña</span>',
     'coverHeight' => 'h-48 sm:h-56',
 ])
 
@@ -10,11 +10,11 @@
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
         <img src="{{ asset('images/servigo-icon.webp') }}" alt="" class="h-11 w-11 object-contain">
-        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-[#ff6b00]">-Go</span></span>
+        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-primary">-Go</span></span>
     </a>
 
     <div class="flex flex-1 flex-col justify-center py-10">
-        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Nueva<br><span class="text-[#ff6b00]">Contraseña</span></h1>
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Nueva<br><span class="text-primary">Contraseña</span></h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">Te ayudamos a volver a tu cuenta de Servi-Go en pocos pasos.</p>
     </div>
 @endsection
@@ -35,7 +35,7 @@
 
         <x-auth.password name="password_confirmation" label="Confirmar" confirms="password" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
 
-        <button type="submit" class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#ff6b00] text-lg font-bold text-white shadow-lg shadow-[#ff6b00]/25 transition hover:bg-[#ff7a1a] active:scale-[0.98]">
+        <button type="submit" class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]">
             Guardar contraseña
             <x-lucide-arrow-right class="h-5 w-5" />
         </button>

@@ -1,7 +1,7 @@
 @extends('layouts.auth', [
     'cover' => 'images/hero_muelle_puerto_yaguara.webp',
     'coverIcon' => 'lucide-users',
-    'coverTitle' => '¡Lo Local que <span class="text-[#ff6b00]">Conecta!</span>',
+    'coverTitle' => '¡Lo Local que <span class="text-primary">Conecta!</span>',
     'coverHeight' => 'h-48 sm:h-56',
     'panelSide' => 'right',
 ])
@@ -10,11 +10,11 @@
 
 @section('panel')
     <div class="flex flex-1 flex-col items-center justify-center text-center">
-        <div class="flex h-20 w-20 items-center justify-center rounded-full border border-[#ff6b00]/60 bg-[#ff6b00]/25 text-[#ff6b00] backdrop-blur-sm">
+        <div class="flex h-20 w-20 items-center justify-center rounded-full border border-primary/60 bg-brand/25 text-primary backdrop-blur-sm">
             <x-lucide-users class="h-9 w-9" />
         </div>
         <h1 class="mt-8 text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">
-            ¡Lo Local que<br><span class="text-[#ff6b00]">Conecta!</span>
+            ¡Lo Local que<br><span class="text-primary">Conecta!</span>
         </h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
             Encuentra los negocios de Yaguará en segundos y contáctalos directo por WhatsApp.
@@ -23,7 +23,7 @@
         <ul class="mt-10 w-full max-w-md space-y-5 rounded-3xl border border-white/10 bg-white/[0.06] p-7 text-left backdrop-blur-md">
             @foreach (['Encuentra rápido y fácil', 'Contacto directo por WhatsApp', 'Ofertas exclusivas'] as $benefit)
                 <li class="flex items-center gap-4 text-lg font-bold text-white">
-                    <x-lucide-circle-check class="h-8 w-8 flex-shrink-0 text-[#ff6b00]" />
+                    <x-lucide-circle-check class="h-8 w-8 flex-shrink-0 text-primary" />
                     {{ $benefit }}
                 </li>
             @endforeach
@@ -53,7 +53,7 @@
 
         <button
             type="submit"
-            class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#ff6b00] text-lg font-bold text-white shadow-lg shadow-[#ff6b00]/25 transition hover:bg-[#ff7a1a] active:scale-[0.98]"
+            class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]"
         >
             Completar Registro
             <x-lucide-user-plus class="h-5 w-5" />
@@ -62,6 +62,6 @@
 
     <p class="mt-10 text-center text-[15px] text-zinc-400 light:text-zinc-500">
         ¿Ya tienes una cuenta registrada?
-        <a href="{{ route('login') }}" class="font-bold text-white light:text-zinc-900 transition-colors hover:text-[#ff6b00]">Inicia sesión aquí</a>
+        <a href="{{ route('login') }}" class="font-bold text-white light:text-zinc-900 transition-colors hover:text-primary">Inicia sesión aquí</a>
     </p>
 @endsection

@@ -30,10 +30,10 @@
             @if ($v->id_front_url || $v->rut_doc_url)
                 <p class="text-xs font-bold mt-1 space-x-3">
                     @if ($v->id_front_url)
-                        <a href="{{ $v->id_front_url }}" target="_blank" class="text-[#ff6b00] hover:underline">Ver Cédula</a>
+                        <a href="{{ $v->id_front_url }}" target="_blank" class="text-primary hover:underline">Ver Cédula</a>
                     @endif
                     @if ($v->rut_doc_url)
-                        <a href="{{ $v->rut_doc_url }}" target="_blank" class="text-[#ff6b00] hover:underline">Ver RUT</a>
+                        <a href="{{ $v->rut_doc_url }}" target="_blank" class="text-primary hover:underline">Ver RUT</a>
                     @endif
                 </p>
             @endif

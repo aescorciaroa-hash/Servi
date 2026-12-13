@@ -13,7 +13,7 @@
 
         {{-- Modal Header --}}
         <div class="flex items-center space-x-3.5 pr-8">
-            <div class="w-12 h-12 rounded-2xl bg-[#ff6b00]/20 flex items-center justify-center text-[#ff6b00] flex-shrink-0">
+            <div class="w-12 h-12 rounded-2xl bg-brand/20 flex items-center justify-center text-primary flex-shrink-0">
                 <x-lucide-store class="w-6 h-6" />
             </div>
             <div>
@@ -57,7 +57,7 @@
                         type="text"
                         x-model="noteDraft"
                         placeholder="Mensaje o motivo (ej. 'Hoy cerrado por mantenimiento, volvemos mañana')"
-                        class="flex-1 bg-raised border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                        class="flex-1 bg-raised border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                     />
                     <button
                         type="submit"
@@ -72,7 +72,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                            <x-lucide-package class="w-4 h-4 text-[#ff6b00]" />
+                            <x-lucide-package class="w-4 h-4 text-primary" />
                             Disponibilidad de Platos y Artículos
                         </h3>
                         <p class="text-xs text-gray-400 mt-0.5">
@@ -105,7 +105,7 @@
                                             Agotado
                                         </span>
                                     </div>
-                                    <span class="text-xs font-bold text-[#ffcc00] block mt-0.5">
+                                    <span class="text-xs font-bold text-gold-ink block mt-0.5">
                                         ${{ number_format($prod->price, 0, ',', '.') }} COP
                                         <span class="text-[10px] font-normal text-gray-400 ml-1">/ {{ $prod->unit ?? 'unidad' }}</span>
                                     </span>
@@ -144,7 +144,7 @@
             <button
                 type="button"
                 @click="isAvailabilityModalOpen = false"
-                class="px-6 py-2.5 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-[#ff6b00]/25 transition-all"
+                class="px-6 py-2.5 bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-brand/25 transition-all"
             >
                 Listo / Guardar Cambios
             </button>

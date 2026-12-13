@@ -30,22 +30,22 @@
                 {{-- Search Bar - Desktop --}}
                     <form x-on:submit.prevent="search()" class="hidden md:flex flex-1 max-w-2xl mx-8 relative">
                         <div class="relative w-full group flex items-center">
-                            <x-lucide-search class="absolute left-4 w-4 h-4 text-zinc-400 group-focus-within:text-[#ff6b00] transition-colors duration-200 pointer-events-none" />
+                            <x-lucide-search class="absolute left-4 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
                             <input
                                 type="text"
                                 x-model="$store.directory.searchQuery"
                                 placeholder="¿Qué servicio o negocio estás buscando en Yaguará?"
-                                class="w-full bg-raised/90 border border-white/[0.1] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-[#ff6b00]/60 focus:ring-1 focus:ring-[#ff6b00]/30 hover:border-white/20 transition-all duration-200"
+                                class="w-full bg-raised/90 border border-white/[0.1] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 hover:border-white/20 transition-all duration-200"
                             />
                             <button
                                 type="button"
                                 @click="showFilterDropdown = !showFilterDropdown"
-                                :class="showFilterDropdown || isFilterActive ? 'text-[#ff6b00] bg-[#ff6b00]/10' : 'text-zinc-400 hover:text-white'"
+                                :class="showFilterDropdown || isFilterActive ? 'text-primary bg-brand/10' : 'text-zinc-400 hover:text-white'"
                                 class="absolute right-3.5 p-1 rounded-full transition-colors"
                                 title="Filtros de Servicios y Comercios"
                             >
                                 <x-lucide-sliders-horizontal class="w-4 h-4" />
-                                <span x-show="isFilterActive" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ff6b00] ring-2 ring-raised animate-pulse"></span>
+                                <span x-show="isFilterActive" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-brand ring-2 ring-raised animate-pulse"></span>
                             </button>
                         </div>
 
@@ -53,7 +53,7 @@
                         <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-surface/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
                             <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10">
                                 <div class="flex items-center gap-2">
-                                    <x-lucide-sliders-horizontal class="w-4 h-4 text-[#ff6b00]" />
+                                    <x-lucide-sliders-horizontal class="w-4 h-4 text-primary" />
                                     <span class="font-bold text-sm text-white">Filtrar Directorio</span>
                                 </div>
                                 <button
@@ -76,7 +76,7 @@
                                             type="button"
                                             @click="$store.directory.businessType = 'all'"
                                             :class="$store.directory.businessType === 'all' || !$store.directory.businessType
-                                                ? 'bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white border-transparent shadow-[0_2px_10px_rgba(255,107,0,0.3)]'
+                                                ? 'bg-gradient-to-r from-brand to-brand-deep text-white border-transparent shadow-[0_2px_10px_rgba(0,82,204,0.3)]'
                                                 : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
@@ -86,7 +86,7 @@
                                             type="button"
                                             @click="$store.directory.businessType = 'services'"
                                             :class="$store.directory.businessType === 'services' || $store.directory.businessType === 'service'
-                                                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
+                                                ? 'bg-gradient-to-r from-ocean to-brand text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
                                                 : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
@@ -99,7 +99,7 @@
                                             type="button"
                                             @click="$store.directory.businessType = 'commerce'"
                                             :class="$store.directory.businessType === 'commerce' || $store.directory.businessType === 'comercios'
-                                                ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border-transparent shadow-[0_2px_10px_rgba(217,119,6,0.3)]'
+                                                ? 'bg-gradient-to-r from-brand-deep to-brand text-white border-transparent shadow-[0_2px_10px_rgba(255,191,50,0.3)]'
                                                 : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
                                             class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
                                         >
@@ -115,7 +115,7 @@
                                     <button
                                         type="button"
                                         @click="showFilterDropdown = false; search()"
-                                        class="w-full bg-[#ff6b00] hover:bg-[#ff5500] text-white font-bold py-2 rounded-xl text-xs text-center transition-all shadow-[0_2px_10px_rgba(255,107,0,0.3)] flex items-center justify-center gap-1.5"
+                                        class="w-full bg-brand hover:bg-brand-deep text-white font-bold py-2 rounded-xl text-xs text-center transition-all shadow-[0_2px_10px_rgba(0,82,204,0.3)] flex items-center justify-center gap-1.5"
                                     >
                                         <span>Ver en el Directorio</span>
                                         <x-lucide-chevron-down class="w-3.5 h-3.5 -rotate-90" />
@@ -133,7 +133,7 @@
                             @click="showLocationSelector = true"
                             class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                         >
-                            <x-lucide-map-pin class="w-4 h-4 text-[#ff6b00]" />
+                            <x-lucide-map-pin class="w-4 h-4 text-primary" />
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
                             <x-lucide-chevron-down class="w-4 h-4 text-zinc-400" />
                         </button>
@@ -145,7 +145,7 @@
                     <div class="relative hidden md:block">
                         <button
                             @click="showExplore = !showExplore"
-                            :class="showExplore ? 'border-[#ff6b00]/40 text-[#ff6b00]' : 'text-zinc-300'"
+                            :class="showExplore ? 'border-primary/40 text-primary' : 'text-zinc-300'"
                             class="flex items-center gap-2 h-10 px-4 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 text-sm font-semibold transition-all duration-200"
                         >
                             <x-lucide-compass class="w-4 h-4" />
@@ -154,7 +154,7 @@
                         <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-72 bg-surface/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-2xl p-2 z-50">
                             @foreach ($exploreLinks as $link)
                                 <a href="{{ $link['url'] }}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors">
-                                    <span class="w-9 h-9 shrink-0 rounded-xl bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
+                                    <span class="w-9 h-9 shrink-0 rounded-xl bg-brand/10 text-primary flex items-center justify-center">
                                         <x-dynamic-component :component="$link['icon']" class="w-4 h-4" />
                                     </span>
                                     <span>
@@ -171,9 +171,9 @@
                         <div class="relative">
                             <button
                                 @click="showUserMenu = !showUserMenu"
-                                class="flex items-center space-x-2 text-sm font-bold text-white bg-white/[0.08] hover:bg-white/[0.15] px-3 py-2 rounded-full border border-white/[0.15] hover:border-[#ff6b00]/30 transition-all duration-200"
+                                class="flex items-center space-x-2 text-sm font-bold text-white bg-white/[0.08] hover:bg-white/[0.15] px-3 py-2 rounded-full border border-white/[0.15] hover:border-primary/30 transition-all duration-200"
                             >
-                                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-[#ff6b00] to-[#ff0055] flex items-center justify-center shadow-[0_2px_8px_rgba(255,107,0,0.3)]">
+                                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-brand to-brand-deep flex items-center justify-center shadow-[0_2px_8px_rgba(0,82,204,0.3)]">
                                     <x-lucide-user class="w-3.5 h-3.5 text-white" />
                                 </div>
                                 <span class="hidden sm:block max-w-[100px] truncate">{{ $user->name ?: 'Mi Cuenta' }}</span>
@@ -187,7 +187,7 @@
                                         href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}"
                                         class="flex items-center space-x-3 px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors duration-150"
                                     >
-                                        <x-lucide-store class="w-4 h-4 text-[#ff6b00]" />
+                                        <x-lucide-store class="w-4 h-4 text-primary" />
                                         <span class="font-semibold">Mi Dashboard</span>
                                     </a>
                                 @endif
@@ -224,7 +224,7 @@
                     @else
                         <a
                             href="{{ route('login') }}"
-                            class="flex items-center space-x-2 text-sm font-bold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff8533] hover:to-[#ff6b00] px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(255,107,0,0.3)] hover:shadow-[0_4px_25px_rgba(255,107,0,0.45)] transition-all duration-200 hover:scale-105"
+                            class="flex items-center space-x-2 text-sm font-bold text-white bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand px-5 py-2.5 rounded-full shadow-[0_4px_20px_rgba(0,82,204,0.3)] hover:shadow-[0_4px_25px_rgba(0,82,204,0.45)] transition-all duration-200 hover:scale-105"
                         >
                             <x-lucide-user class="w-4 h-4" />
                             <span class="hidden sm:inline">Iniciar sesión</span>
@@ -251,12 +251,12 @@
                             type="text"
                             x-model="$store.directory.searchQuery"
                             placeholder="Buscar negocios, servicios..."
-                            class="w-full bg-white/[0.06] border border-white/[0.12] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ff6b00]/50 focus:ring-2 focus:ring-[#ff6b00]/20 shadow-[inset_0_1px_4px_rgba(0,0,0,0.3)]"
+                            class="w-full bg-white/[0.06] border border-white/[0.12] rounded-full pl-11 pr-11 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 shadow-[inset_0_1px_4px_rgba(0,0,0,0.3)]"
                         />
                         <button
                             type="button"
                             @click="showFilterDropdown = !showFilterDropdown"
-                            :class="showFilterDropdown || isFilterActive ? 'text-[#ff6b00] bg-[#ff6b00]/10' : 'text-zinc-400 hover:text-white'"
+                            :class="showFilterDropdown || isFilterActive ? 'text-primary bg-brand/10' : 'text-zinc-400 hover:text-white'"
                             class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full transition-colors"
                             title="Filtros de Servicios y Comercios"
                         >
@@ -267,14 +267,14 @@
                         @click="showLocationSelector = true; mobileMenuOpen = false"
                         class="flex items-center space-x-2 text-sm font-bold text-zinc-300 hover:text-white w-full bg-white/[0.06] px-4 py-2.5 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                     >
-                        <x-lucide-map-pin class="w-4 h-4 text-[#ff6b00]" />
+                        <x-lucide-map-pin class="w-4 h-4 text-primary" />
                         <span x-text="$store.directory.location"></span>
                         <x-lucide-chevron-down class="w-3 h-3 ml-auto text-zinc-500" />
                     </button>
                     <nav class="grid grid-cols-2 gap-2">
                         @foreach ($exploreLinks as $link)
                             <a href="{{ $link['url'] }}" class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white">
-                                <x-dynamic-component :component="$link['icon']" class="w-4 h-4 text-[#ff6b00]" />
+                                <x-dynamic-component :component="$link['icon']" class="w-4 h-4 text-primary" />
                                 {{ $link['label'] }}
                             </a>
                         @endforeach

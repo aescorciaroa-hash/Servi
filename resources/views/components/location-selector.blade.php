@@ -12,7 +12,7 @@
             <button
                 @click="useGps()"
                 :disabled="isLocating"
-                class="w-full flex items-center justify-center space-x-2 bg-orange-50 hover:bg-orange-100 text-primary py-3 rounded-xl transition-colors font-medium disabled:opacity-70"
+                class="w-full flex items-center justify-center space-x-2 bg-brand/10 hover:bg-brand/15 text-primary py-3 rounded-xl transition-colors font-medium disabled:opacity-70"
             >
                 <div x-show="isLocating" class="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                 <x-lucide-navigation class="w-5 h-5" x-show="!isLocating" />

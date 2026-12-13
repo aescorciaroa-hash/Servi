@@ -10,7 +10,7 @@
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
-<meta name="theme-color" content="#1d6ff2">
+<meta name="theme-color" content="#0052cc">
 
 <!-- Wompi Checkout Script -->
 <script src="https://checkout.wompi.co/widget.js" defer></script>

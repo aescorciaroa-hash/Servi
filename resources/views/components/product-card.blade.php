@@ -34,8 +34,8 @@
     </div>
 
     <div
-        :class="isInStock ? 'border-white/5 hover:border-[#ff6b00]/30' : 'border-red-500/20 bg-surface'"
-        class="bg-surface rounded-3xl border transition-all duration-300 shadow-lg relative overflow-hidden flex flex-col h-full hover:shadow-[0_0_20px_rgba(255,107,0,0.15)] hover:-translate-y-1"
+        :class="isInStock ? 'border-white/5 hover:border-primary/30' : 'border-red-500/20 bg-surface'"
+        class="bg-surface rounded-3xl border transition-all duration-300 shadow-lg relative overflow-hidden flex flex-col h-full hover:shadow-[0_0_20px_rgba(0,82,204,0.15)] hover:-translate-y-1"
     >
         {{-- Out of Stock Overlay Badge --}}
         <div x-show="!isInStock" x-cloak class="absolute top-3 left-3 z-10 bg-red-600 text-white font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1">
@@ -76,7 +76,7 @@
                         <input
                             type="number"
                             x-model="editedPrice"
-                            class="bg-raised border border-white/10 rounded-lg px-2 py-1 text-[#ffcc00] font-bold text-lg w-28 focus:outline-none focus:border-[#ff6b00]"
+                            class="bg-raised border border-white/10 rounded-lg px-2 py-1 text-gold-ink font-bold text-lg w-28 focus:outline-none focus:border-primary"
                             x-init="$el.focus()"
                         />
                         <span class="text-gray-500 text-xs ml-1 font-medium">/ {{ $product->unit ?? 'unidad' }}</span>
@@ -84,7 +84,7 @@
                 </template>
                 <template x-if="!isEditingPrice">
                     <span class="contents">
-                        <span :class="isInStock ? 'text-[#ffcc00]' : 'text-gray-500 line-through'" class="font-bold text-lg" x-text="`$${money(product.price)} COP`"></span>
+                        <span :class="isInStock ? 'text-gold-ink' : 'text-gray-500 line-through'" class="font-bold text-lg" x-text="`$${money(product.price)} COP`"></span>
                         <span class="text-gray-500 text-xs ml-1 font-medium">/ {{ $product->unit ?? 'unidad' }}</span>
                     </span>
                 </template>
