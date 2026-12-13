@@ -1,4 +1,5 @@
 // Perfil del negocio: pestañas, reseñas, disponibilidad (dueño), tarjetas de producto y panel del proveedor.
+import QRCode from 'qrcode';
 import { http, money } from './http';
 
 const RATING_LABELS = {
@@ -30,6 +31,16 @@ export default function providerProfile({ business, reviews, isOpen, note, tab, 
     isSubmitting: false,
     // Disponibilidad de cada producto (la comparten las tarjetas y el modal de stock)
     productAvailability: Object.fromEntries((business.products || []).map((p) => [p.id, p.isAvailable])),
+
+    qrDataUrl: '',
+
+    // QR del perfil generado en el navegador (para imprimir en el local o compartir)
+    async openQr() {
+      this.isQrModalOpen = true;
+      if (!this.qrDataUrl) {
+        this.qrDataUrl = await QRCode.toDataURL(this.business.url, { width: 600, margin: 2, color: { dark: '#111111', light: '#ffffff' } });
+      }
+    },
 
     init() {
       // Si viene de un enlace a una promoción (#promo-1) se desplaza hasta ella
@@ -103,7 +114,6 @@ export function productCard({ product, updateUrl }) {
   return {
     money,
     product,
-    localQuantity: 1,
     isViewingImage: false,
     isEditingPrice: false,
     editedPrice: product.price,
@@ -112,35 +122,9 @@ export function productCard({ product, updateUrl }) {
     get isInStock() {
       return this.productAvailability ? this.productAvailability[this.product.id] !== false : this.product.isAvailable;
     },
-    get cartItem() {
-      return this.$store.cart.find(this.product.id);
-    },
-    get currentQuantity() {
-      return this.cartItem ? this.cartItem.quantity : this.localQuantity;
-    },
-
-    decrease() {
-      if (this.cartItem) {
-        if (this.currentQuantity > 1) this.$store.cart.setQuantity(this.product.id, this.currentQuantity - 1);
-        else this.$store.cart.remove(this.product.id);
-      } else if (this.localQuantity > 1) {
-        this.localQuantity--;
-      }
-    },
-    increase() {
-      if (this.cartItem) this.$store.cart.setQuantity(this.product.id, this.currentQuantity + 1);
-      else this.localQuantity++;
-    },
-    async add() {
-      if (this.cartItem) {
-        await this.$store.cart.setQuantity(this.product.id, this.currentQuantity);
-      } else {
-        await this.$store.cart.add(this.product.id, this.localQuantity);
-      }
-    },
-    // Abre el asistente de ventas preguntando por este producto
+    // Abre el asistente con la información de este producto
     ask() {
-      this.$store.chat.open({ ...this.business, initialProductToSell: { ...this.product, isAvailable: this.isInStock } });
+      this.$store.chat.open({ ...this.business, product: { ...this.product, isAvailable: this.isInStock } });
     },
     async savePrice() {
       this.isSaving = true;
@@ -164,7 +148,7 @@ export function providerDashboard({ businessId, businessName }) {
   const emptyPromo = () => ({ title: '', description: '', promoType: 'fixed', price: '', discountPercentage: '', image: '', imageFile: null, color: 'from-[#ff5500] via-[#ff6a00] to-[#e64700]' });
 
   return {
-    activeTab: 'promotions',
+    activeTab: 'stats',
     newPromo: { ...emptyPromo(), color: 'from-[#ff6b00] to-[#ff4500]' },
 
     onPromoImage(event) {
@@ -175,7 +159,7 @@ export function providerDashboard({ businessId, businessName }) {
       }
     },
 
-    // Abre el pago de $10.000 con los datos de la promoción
+    // Abre el pago de la pauta (con saldo) con los datos de la promoción
     createPromo() {
       const promo = this.newPromo;
       if (!promo.title || !promo.description) return;
@@ -196,32 +180,6 @@ export function providerDashboard({ businessId, businessName }) {
         directPayment: true,
       });
       this.newPromo = emptyPromo();
-    },
-  };
-}
-
-// Bandeja del dueño: confirma o rechaza el comprobante de una transferencia (PATCH .../payment)
-export function orderPaymentReview(payment) {
-  return {
-    ...payment,
-    isSaving: false,
-    feedback: '',
-
-    async review(status) {
-      if (this.isSaving) return;
-      if (status === 'rejected' && !confirm('¿Rechazar el pago? El pedido se cancelará.')) return;
-
-      this.isSaving = true;
-      try {
-        const response = await http.patch(this.url, { status });
-        this.status = response.paymentStatus;
-        this.label = response.paymentStatusLabel;
-        this.feedback = response.message;
-      } catch (error) {
-        this.feedback = error.message;
-      } finally {
-        this.isSaving = false;
-      }
     },
   };
 }

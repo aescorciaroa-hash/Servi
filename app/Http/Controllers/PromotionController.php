@@ -4,26 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePromotionRequest;
 use App\Models\Business;
-use App\Models\Message;
 use App\Models\Promotion;
-use App\Services\Wompi;
+use App\Models\Setting;
+use App\Services\Wallet;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class PromotionController extends Controller
 {
-    public const FEE = 10000;
-
     public const DURATION_HOURS = 24;
 
-    public const WOMPI_REFERENCE_PREFIX = 'SG-PROMO-';
-
     /**
-     * Pauta pagada del proveedor (24 horas en la portada).
-     *
-     * - Wompi: el servidor consulta la transacción en Wompi y la activa solo si está aprobada.
-     * - Nequi / Daviplata: se guarda el comprobante y queda pendiente hasta que el administrador
-     *   lo verifique (Admin → Negocios → Pautas por verificar).
+     * Pauta del negocio en la vitrina de la portada durante 24 horas. Se paga con el saldo
+     * prepago: si alcanza, se publica de inmediato.
      */
     public function store(StorePromotionRequest $request): JsonResponse
     {
@@ -38,6 +32,15 @@ class PromotionController extends Controller
             return response()->json(['message' => 'Solo puedes pautar promociones de tu propio negocio.'], 403);
         }
 
+        $fee = Setting::price('price_promotion');
+
+        if ($user->balance < $fee) {
+            return response()->json([
+                'message' => 'Tu saldo no alcanza para la pauta ($'.number_format($fee, 0, ',', '.').'). Recarga tu saldo y vuelve a intentarlo.',
+                'needsRecharge' => true,
+            ], 422);
+        }
+
         $image = $validated['image_url'] ?? '/images/chopsuey_promo.jpg';
         if ($request->hasFile('image')) {
             $fileName = 'media_promo_'.time().'_'.Str::random(6).'.'.$request->file('image')->getClientOriginalExtension();
@@ -45,58 +48,42 @@ class PromotionController extends Controller
             $image = '/uploads/'.$fileName;
         }
 
-        $isWompi = $validated['payment_method'] === 'wompi';
-        $transactionId = $validated['transaction_id'] ?? null;
-        $voucher = null;
+        $reference = 'SG-ADV-'.now()->timestamp;
 
-        if ($isWompi) {
-            $alreadyUsed = $transactionId && (
-                Promotion::where('transaction_id', $transactionId)->exists()
-                || Message::where('payment_transaction_id', $transactionId)->exists()
-            );
+        $promotion = DB::transaction(function () use ($validated, $business, $user, $fee, $image, $reference) {
+            $promotion = Promotion::create([
+                'business_id' => $business->id,
+                'plan' => 'destacado_24h',
+                'display_name' => $validated['display_name'],
+                'title' => $validated['title'],
+                'description' => $validated['description'],
+                'image' => $image,
+                'promo_type' => $validated['promo_type'],
+                'price' => $validated['promo_type'] === 'fixed' ? $validated['price'] : null,
+                'discount_percentage' => $validated['promo_type'] === 'percentage' ? $validated['discount_percentage'] : null,
+                'category_icon' => $validated['category_icon'],
+                'color' => $validated['color'],
+                'border' => 'border-white/10',
+                'days_left' => 1,
+                'amount' => $fee,
+                'duration_hours' => self::DURATION_HOURS,
+                'status' => 'active',
+                'starts_at' => now(),
+                'expires_at' => now()->addHours(self::DURATION_HOURS),
+                'payment_method' => 'saldo',
+                'payment_reference' => $reference,
+            ]);
 
-            if (! $transactionId || $alreadyUsed || ! Wompi::isApproved($transactionId, self::FEE * 100, self::WOMPI_REFERENCE_PREFIX)) {
-                return response()->json(['message' => 'No pudimos confirmar el pago con Wompi. Si se te descontó el dinero, comunícate con Servi-Go.'], 422);
-            }
-        } else {
-            $fileName = 'media_promo_voucher_'.time().'_'.Str::random(6).'.'.$request->file('voucher')->getClientOriginalExtension();
-            $request->file('voucher')->storeAs('', $fileName, 'uploads');
-            $voucher = '/uploads/'.$fileName;
-        }
+            Wallet::charge($user, $fee, 'pauta', 'Pauta 24 horas · '.$validated['title'], $promotion);
 
-        $reference = $validated['payment_reference'] ?? 'SG-ADV-'.now()->timestamp;
-
-        $promotion = Promotion::create([
-            'business_id' => $business->id,
-            'plan' => 'destacado_24h',
-            'display_name' => $validated['display_name'],
-            'title' => $validated['title'],
-            'description' => $validated['description'],
-            'image' => $image,
-            'promo_type' => $validated['promo_type'],
-            'price' => $validated['promo_type'] === 'fixed' ? $validated['price'] : null,
-            'discount_percentage' => $validated['promo_type'] === 'percentage' ? $validated['discount_percentage'] : null,
-            'category_icon' => $validated['category_icon'],
-            'color' => $validated['color'],
-            'border' => 'border-white/10',
-            'days_left' => 1,
-            'amount' => self::FEE,
-            'duration_hours' => self::DURATION_HOURS,
-            'status' => $isWompi ? 'active' : 'pending',
-            'starts_at' => $isWompi ? now() : null,
-            'expires_at' => $isWompi ? now()->addHours(self::DURATION_HOURS) : null,
-            'payment_method' => $validated['payment_method'],
-            'payment_reference' => $reference,
-            'transaction_id' => $isWompi ? $transactionId : null,
-            'payment_voucher' => $voucher,
-        ]);
+            return $promotion;
+        });
 
         return response()->json([
-            'message' => $isWompi
-                ? '¡Promoción Publicada con Éxito!'
-                : 'Recibimos tu comprobante. La promoción se publicará cuando verifiquemos el pago.',
+            'message' => '¡Promoción publicada con éxito!',
             'status' => $promotion->status,
             'reference' => $reference,
+            'balance' => $user->balance,
             'promotion' => $promotion->toCard(),
         ], 201);
     }

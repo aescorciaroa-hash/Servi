@@ -14,8 +14,7 @@
 
             <x-header />
 
-            @unless (in_array($role, ['delivery', 'admin'], true))
-                <x-cart-drawer />
+            @unless ($role === 'admin')
                 <x-chat-bubble />
             @endunless
 
@@ -24,9 +23,9 @@
             </main>
         </div>
 
-        @unless (in_array($role, ['delivery', 'admin'], true))
+        @if ($role === 'provider')
             <x-promotion-checkout-modal />
-        @endunless
+        @endif
 
         <x-logout-form />
     </body>

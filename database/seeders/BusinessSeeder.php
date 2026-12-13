@@ -57,7 +57,7 @@ class BusinessSeeder extends Seeder
                 'verified' => $data['verified'],
                 'verification_status' => 'approved',
                 'is_open' => true,
-                'availability_note' => $data['id'] === 'comidas_tipicas_0' ? 'Abierto y recibiendo pedidos normalmente' : null,
+                'availability_note' => $data['id'] === 'comidas_tipicas_0' ? 'Abierto y atendiendo normalmente' : null,
                 'avatar' => $data['avatar'],
                 'cover_image' => $data['image'],
                 'image_banner' => $data['bannerImage'] ?? null,

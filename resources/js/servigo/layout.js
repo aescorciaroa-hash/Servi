@@ -1,8 +1,4 @@
-// Componentes del layout: header, selector de ubicación, carrito y comprobante del pedido.
-import { toPng } from 'html-to-image';
-import { jsPDF } from 'jspdf';
-import QRCode from 'qrcode';
-import { http, money } from './http';
+// Componentes del layout: header, selector de ubicación y bloqueo por inactividad.
 
 const app = () => window.ServiGo;
 
@@ -10,6 +6,7 @@ export function siteHeader() {
   return {
     showLocationSelector: false,
     showUserMenu: false,
+    showExplore: false,
     mobileMenuOpen: false,
     showFilterDropdown: false,
     scrolled: window.scrollY > 8,
@@ -59,154 +56,6 @@ export function locationSelector() {
         this.isLocating = false;
         this.showLocationSelector = false;
       }, 1500);
-    },
-  };
-}
-
-const PAYMENT_METHODS = [
-  { id: 'nequi', name: 'Nequi', bg: 'bg-[#190445]', text: 'text-white', border: 'border-[#400B96]', accountType: 'Número Nequi', accountNumber: '315 892 3456', holder: 'Negocio Verificado Servi-Go' },
-  { id: 'daviplata', name: 'Daviplata', bg: 'bg-[#E70012]/15', text: 'text-[#E70012]', border: 'border-[#E70012]/40', accountType: 'Número Daviplata', accountNumber: '315 892 3456', holder: 'Negocio Verificado Servi-Go' },
-  { id: 'bancos', name: 'Bancos / PSE', bg: 'bg-blue-500/15', text: 'text-blue-400', border: 'border-blue-500/40', accountType: 'Bancolombia Ahorros', accountNumber: '982-748291-04', holder: 'Servi-Go Pagos Digitales' },
-  { id: 'efectivo', name: 'Efectivo Contra Entrega', bg: 'bg-green-500/15', text: 'text-green-400', border: 'border-green-500/40', accountType: 'Pago Físico', accountNumber: 'Pagas al recibir', holder: 'Entrega directa en tu domicilio' },
-];
-
-export function cartDrawer({ deliveryFee, distanceKm }) {
-  const user = app().user;
-
-  return {
-    money,
-    paymentMethods: PAYMENT_METHODS,
-    step: 'cart',
-    selectedPayment: 'nequi',
-    voucherFile: null,
-    voucherPreview: null,
-    copied: false,
-    deliveryMode: 'delivery',
-    deliveryFeeCalc: deliveryFee,
-    distanceKm,
-    deliveryAddress: user?.address || 'Carrera 4 # 5-20, Centro, Yaguará',
-    isCustomAddress: false,
-    customerName: user?.name || 'Carlos Mendoza',
-    customerPhone: user?.phone || '318 765 4321',
-    confirmedOrder: null,
-    isSubmitting: false,
-    errorMessage: '',
-
-    get deliveryFee() {
-      return this.deliveryMode === 'delivery' ? this.deliveryFeeCalc : 0;
-    },
-    get total() {
-      return this.$store.cart.subtotal + this.deliveryFee;
-    },
-    get currentPayment() {
-      return PAYMENT_METHODS.find((p) => p.id === this.selectedPayment) || PAYMENT_METHODS[0];
-    },
-
-    // Para pagar hay que iniciar sesión
-    proceed() {
-      if (this.$store.auth.isAuthenticated) {
-        this.step = 'checkout';
-      } else {
-        this.$store.auth.open();
-      }
-    },
-    onVoucher(event) {
-      const file = event.target.files[0];
-      if (file) {
-        this.voucherFile = file;
-        this.voucherPreview = URL.createObjectURL(file);
-      }
-    },
-    copyAccount(text) {
-      navigator.clipboard?.writeText(text);
-      this.copied = true;
-      setTimeout(() => (this.copied = false), 2000);
-    },
-
-    // POST /orders: crea el pedido en Laravel y recibe el comprobante del pedido
-    async pay() {
-      if (this.$store.cart.items.length === 0 || this.isSubmitting) return;
-      if (this.selectedPayment !== 'efectivo' && !this.voucherFile) {
-        this.errorMessage = 'Adjunta la captura del comprobante de tu transferencia para que el negocio pueda verificar el pago.';
-        return;
-      }
-      this.isSubmitting = true;
-      this.errorMessage = '';
-
-      const data = new FormData();
-      data.append('source', 'cart');
-      data.append('delivery_mode', this.deliveryMode);
-      data.append('payment_method', this.selectedPayment);
-      data.append('address', this.deliveryAddress);
-      if (this.voucherFile) data.append('voucher', this.voucherFile);
-
-      try {
-        const response = await http.post(app().routes.orders, data);
-        this.confirmedOrder = response.invoice;
-        this.$store.cart.clear();
-        this.step = 'success';
-      } catch (error) {
-        this.errorMessage = error.message;
-      } finally {
-        this.isSubmitting = false;
-      }
-    },
-    openChatWithSeller() {
-      if (this.confirmedOrder?.provider) {
-        this.$store.chat.open({
-          ...this.confirmedOrder.provider,
-          initialMessage: `¡Hola! Acabo de hacer por el carrito el pedido #${this.confirmedOrder.orderId} ($${money(this.confirmedOrder.total)} COP). ¿Podrían confirmarme el tiempo estimado de entrega?`,
-        });
-        this.close();
-      }
-    },
-    close() {
-      this.$store.cart.isOpen = false;
-      if (this.step === 'success') {
-        this.step = 'cart';
-        this.voucherFile = null;
-        this.voucherPreview = null;
-        this.confirmedOrder = null;
-      }
-    },
-  };
-}
-
-export function facturaCard(factura) {
-  return {
-    money,
-    f: factura,
-    copiedCode: false,
-    isDownloading: false,
-
-    init() {
-      QRCode.toCanvas(this.$refs.qr, this.f.qrValue || this.f.orderId, { width: 80, margin: 0, errorCorrectionLevel: 'L' });
-    },
-    copyOrderCode() {
-      navigator.clipboard?.writeText(this.f.orderId);
-      this.copiedCode = true;
-      setTimeout(() => (this.copiedCode = false), 2000);
-    },
-    async downloadPdf() {
-      this.isDownloading = true;
-      try {
-        const dataUrl = await toPng(this.$refs.factura, { quality: 1.0, backgroundColor: '#fdfdfd', pixelRatio: 2 });
-        const img = new Image();
-        img.src = dataUrl;
-        await new Promise((resolve) => (img.onload = resolve));
-
-        const pdf = new jsPDF({
-          orientation: img.width > img.height ? 'landscape' : 'portrait',
-          unit: 'px',
-          format: [img.width, img.height],
-        });
-        pdf.addImage(dataUrl, 'PNG', 0, 0, img.width, img.height);
-        pdf.save(`Pedido_${this.f.orderId}.pdf`);
-      } catch (error) {
-        alert(`Hubo un error al descargar el PDF: ${error.message || 'Error desconocido'}`);
-      } finally {
-        this.isDownloading = false;
-      }
     },
   };
 }

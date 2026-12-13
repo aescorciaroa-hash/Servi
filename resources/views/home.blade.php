@@ -131,6 +131,28 @@
     {{-- Animated Business Ad Banner (Vitrina Comercial Servi-Go) --}}
     <x-business-ad-banner :ads="$bannerAds" />
 
+    {{-- Patrocinadores de la portada (contratos con empresas de la región) --}}
+    @if ($homeSponsors->isNotEmpty())
+        <div class="grid gap-4 {{ $homeSponsors->count() > 1 ? 'md:grid-cols-2' : '' }}">
+            @foreach ($homeSponsors as $sponsor)
+                <a href="{{ $sponsor->url ?: '#' }}" @if ($sponsor->url) target="_blank" rel="noopener sponsored" @endif
+                    class="dark group relative flex min-h-[140px] items-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-950 p-6 shadow-xl">
+                    @if ($sponsor->image)
+                        <img src="{{ $sponsor->image }}" alt="{{ $sponsor->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
+                    @endif
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+                    <div class="relative">
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-[#ffb020]">Patrocinador oficial</span>
+                        <h3 class="mt-1 text-2xl font-black text-white">{{ $sponsor->name }}</h3>
+                        @if ($sponsor->tagline)
+                            <p class="mt-1 max-w-md text-sm text-white/80">{{ $sponsor->tagline }}</p>
+                        @endif
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    @endif
+
     {{-- Promociones destacadas Section --}}
     @if ($promotions->isNotEmpty())
         <div class="animate-in fade-in slide-in-from-top-4 duration-500">
@@ -151,11 +173,11 @@
                 <div class="flex items-center gap-3">
                     <button
                         type="button"
-                        @click="$store.promo.open()"
+                        @click="$store.auth.role === 'provider' ? $store.promo.open() : (window.location.href = @js(route('advertise')))"
                         class="flex items-center gap-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] px-4 py-2 rounded-full shadow-[0_2px_12px_rgba(255,107,0,0.35)] transition-all hover:scale-105"
                     >
                         <x-lucide-sparkles class="w-3.5 h-3.5" />
-                        <span>Pautar mi negocio ($10.000 / 24h)</span>
+                        <span>Pautar mi negocio (${{ number_format(\App\Models\Setting::price('price_promotion'), 0, ',', '.') }} / 24h)</span>
                     </button>
 
                     <div class="flex items-center gap-2">
@@ -588,6 +610,9 @@
                     >
                         <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-4 h-4 mr-1.5" />
                         <span>{{ $category->label }}</span>
+                        @isset($categorySponsors[$category->id])
+                            <span class="text-[10px] font-semibold text-[#ffb020]" title="Categoría patrocinada">· {{ $categorySponsors[$category->id] }}</span>
+                        @endisset
                         <span :class="activeCategory === @js($category->id) ? 'bg-black/30 text-white' : 'bg-white/10 text-zinc-400'" class="text-[10px] px-1.5 py-0.5 rounded-full font-black" x-text="categoryCount(@js($category->id))"></span>
                     </button>
                 @endforeach
@@ -652,5 +677,37 @@
             <span>Restablecer todos los filtros</span>
         </button>
     </div>
+
+    {{-- Próximos eventos del municipio --}}
+    @if ($nextEvents->isNotEmpty())
+        <div class="space-y-4 pt-4">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-[#ff6b00]" /> Próximos eventos</h2>
+                <a href="{{ route('tourism.index') }}#eventos" class="text-sm font-bold text-[#ff6b00] hover:underline">Ver la guía turística</a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+                @foreach ($nextEvents as $event)
+                    <x-event-card :event="$event" />
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    {{-- Aliados institucionales --}}
+    @if ($allies->isNotEmpty())
+        <div class="rounded-[1.75rem] border border-white/[0.08] bg-surface p-6">
+            <p class="text-center text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-4">Aliados de Servi-Go</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+                @foreach ($allies as $ally)
+                    <a href="{{ $ally->url ?: '#' }}" @if ($ally->url) target="_blank" rel="noopener" @endif class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">
+                        @if ($ally->image)
+                            <img src="{{ $ally->image }}" alt="{{ $ally->name }}" loading="lazy" class="h-10 w-auto max-w-[120px] object-contain" />
+                        @endif
+                        <span class="text-sm font-bold text-zinc-300">{{ $ally->name }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
 </div>
 @endsection

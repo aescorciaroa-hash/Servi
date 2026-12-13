@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Datos de un negocio para los componentes Alpine (directorio, mapa, chat y carrito).
+ * Datos de un negocio para los componentes Alpine (directorio, mapa y asistente).
  *
  * @mixin Business
  */
@@ -32,7 +32,13 @@ class BusinessResource extends JsonResource
             'distance' => $this->distance ?? '0.5 km',
             'type' => $this->type,
             'verified' => (bool) $this->verified,
+            'featured' => $this->isFeatured(),
+            'whatsappUrl' => $this->whatsappNumber() ? 'https://wa.me/'.$this->whatsappNumber() : null,
+            'callUrl' => $this->phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $this->phone) : null,
+            'directionsUrl' => $this->directionsUrl(),
             'responseTime' => $this->response_time,
+            'schedule' => $this->schedule,
+            'paymentMethods' => $this->payment_methods ?? [],
             'image' => $this->cover_image ?: ($this->image_banner ?: $this->avatar),
             'bannerImage' => $this->image_banner,
             'avatar' => $this->avatar,

@@ -8,9 +8,12 @@
         @php
             $navItems = [
                 ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'route' => 'admin.dashboard'],
-                ['label' => 'Negocios', 'icon' => 'lucide-store', 'route' => 'admin.negocios'],
+                ['label' => 'Negocios y sellos', 'icon' => 'lucide-store', 'route' => 'admin.negocios'],
+                ['label' => 'Recargas', 'icon' => 'lucide-wallet', 'route' => 'admin.recargas'],
+                ['label' => 'Patrocinios', 'icon' => 'lucide-handshake', 'route' => 'admin.patrocinios'],
+                ['label' => 'Eventos', 'icon' => 'lucide-calendar', 'route' => 'admin.eventos'],
                 ['label' => 'Usuarios', 'icon' => 'lucide-users', 'route' => 'admin.usuarios'],
-                ['label' => 'Reportes', 'icon' => 'lucide-bar-chart-3', 'route' => 'admin.reportes'],
+                ['label' => 'Ingresos', 'icon' => 'lucide-bar-chart-3', 'route' => 'admin.reportes'],
                 ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'route' => 'admin.ajustes'],
             ];
         @endphp
@@ -100,6 +103,13 @@
                         <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)" x-show="show" class="mb-6 p-3.5 rounded-2xl bg-green-500/10 border border-green-500/30 text-green-400 text-xs font-bold flex items-center gap-2">
                             <x-lucide-check-circle-2 class="w-4 h-4 flex-shrink-0" />
                             {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="mb-6 p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold flex items-center gap-2">
+                            <x-lucide-alert-circle class="w-4 h-4 flex-shrink-0" />
+                            {{ $errors->first() }}
                         </div>
                     @endif
 

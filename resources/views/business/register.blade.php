@@ -203,7 +203,7 @@
                 <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
                         <h2 class="text-xl font-bold text-white">2. Canales de Cobro y Pagos</h2>
-                        <p class="text-xs text-gray-400 mt-0.5">Selecciona los métodos que tus clientes podrán elegir en el carrito</p>
+                        <p class="text-xs text-gray-400 mt-0.5">Los métodos de pago que aceptas en tu negocio (se muestran en tu perfil)</p>
                     </div>
                     <x-lucide-credit-card class="w-6 h-6 text-[#ff6b00]" />
                 </div>
@@ -213,7 +213,7 @@
                         ['key' => 'nequi', 'label' => 'Nequi', 'sub' => 'Cobro rápido por celular y código QR', 'bg' => 'border-[#400B96]/40 bg-[#190445]/20'],
                         ['key' => 'daviplata', 'label' => 'Daviplata', 'sub' => 'Monedero digital Davivienda', 'bg' => 'border-[#E70012]/40 bg-[#E70012]/10'],
                         ['key' => 'bancos', 'label' => 'Transferencia Bancaria', 'sub' => 'Bancolombia, Banco de Bogotá, etc.', 'bg' => 'border-blue-500/40 bg-blue-500/10'],
-                        ['key' => 'efectivo', 'label' => 'Efectivo Contra Entrega', 'sub' => 'Pago al momento de recibir el pedido/servicio', 'bg' => 'border-green-500/40 bg-green-500/10'],
+                        ['key' => 'efectivo', 'label' => 'Efectivo', 'sub' => 'Pago en efectivo en el negocio o al recibir el servicio', 'bg' => 'border-green-500/40 bg-green-500/10'],
                     ] as $item)
                         <label
                             :class="payments.{{ $item['key'] }} ? 'ring-2 ring-[#ff6b00]' : 'opacity-60'"

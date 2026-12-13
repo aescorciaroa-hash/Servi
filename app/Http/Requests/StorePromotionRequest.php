@@ -12,7 +12,7 @@ class StorePromotionRequest extends FormRequest
     }
 
     /**
-     * Datos del anuncio y del pago de la pauta ($10.000 COP / 24h).
+     * Datos del anuncio de la pauta (se paga con el saldo prepago).
      *
      * @return array<string, mixed>
      */
@@ -30,22 +30,6 @@ class StorePromotionRequest extends FormRequest
             'color' => ['required', 'string', 'max:100'],
             'image' => ['nullable', 'image', 'max:5120'],
             'image_url' => ['nullable', 'string', 'max:255'],
-            'payment_method' => ['required', 'in:wompi,nequi,daviplata'],
-            'payment_reference' => ['nullable', 'string', 'max:100'],
-            'transaction_id' => ['required_if:payment_method,wompi', 'nullable', 'string', 'max:100'],
-            'voucher' => ['required_unless:payment_method,wompi', 'nullable', 'image', 'max:5120'],
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'transaction_id.required_if' => 'No recibimos la transacción de Wompi. Intenta pagar de nuevo.',
-            'voucher.required_unless' => 'Adjunta la captura del comprobante de tu transferencia.',
-            'voucher.image' => 'El comprobante debe ser una imagen (captura de pantalla).',
         ];
     }
 }

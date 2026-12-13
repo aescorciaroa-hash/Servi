@@ -18,9 +18,9 @@ class UserSeeder extends Seeder
         $users = [
             // Cuentas demo principales
             ['id' => 1, 'role_id' => Role::ADMIN, 'name' => 'Administrador General', 'email' => 'admin@servigo.com', 'phone' => '300 000 0000', 'address' => 'Sede Principal, Yaguará'],
-            ['id' => 2, 'role_id' => Role::PROVIDER, 'name' => 'Food Factory Propietario', 'email' => 'proveedor@servigo.com', 'phone' => '315 892 3456', 'address' => 'Calle 6 # 3-15, Yaguará'],
+            ['id' => 2, 'role_id' => Role::PROVIDER, 'name' => 'Food Factory Propietario', 'email' => 'proveedor@servigo.com', 'phone' => '315 892 3456', 'address' => 'Calle 6 # 3-15, Yaguará', 'balance' => 15000],
             ['id' => 3, 'role_id' => Role::CLIENT, 'name' => 'Carlos Mendoza', 'email' => 'cliente@servigo.com', 'phone' => '318 765 4321', 'address' => 'Carrera 4 # 5-20, Centro, Yaguará', 'avatar' => 'https://i.pravatar.cc/150?img=11'],
-            ['id' => 4, 'role_id' => Role::DELIVERY, 'name' => 'Juan Pérez', 'email' => 'repartidor@servigo.com', 'phone' => '320 987 6543', 'address' => 'Yaguará, Huila', 'vehicle' => 'Moto Honda CB125', 'plate' => 'ABC-12D', 'avatar' => 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=200'],
+            ['id' => 4, 'role_id' => Role::CLIENT, 'name' => 'Juan Pérez', 'email' => 'juan@servigo.com', 'phone' => '320 987 6543', 'address' => 'Yaguará, Huila', 'avatar' => 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&q=80&w=200'],
 
             // Dueños de los demás negocios del directorio
             ['id' => 5, 'role_id' => Role::PROVIDER, 'name' => 'Budaphone Soporte', 'email' => 'budaphone@servigo.com', 'phone' => '314 461 8379', 'address' => 'Parque Principal, Yaguará'],

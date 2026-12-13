@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Resources\BusinessResource;
 use App\Models\Business;
 use App\Models\Category;
+use App\Models\CommunityEvent;
 use App\Models\Promotion;
+use App\Models\Sponsor;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -18,8 +20,12 @@ class HomeController extends Controller
     {
         $businesses = Business::approved()
             ->with(['category', 'products'])
+            // Los destacados (pagados con saldo) salen primero
+            ->orderByRaw('CASE WHEN featured_until > ? THEN 0 ELSE 1 END', [now()])
             ->orderBy('id')
             ->get();
+
+        $sponsors = Sponsor::current()->with('category')->get();
 
         $categories = Category::orderBy('position')->get(['id', 'label', 'icon']);
 
@@ -31,6 +37,12 @@ class HomeController extends Controller
             'promotions' => $promotions->map->toCard()->values(),
             'bannerAds' => $this->bannerAds($promotions, $businesses),
             'location' => session('location', 'Yaguará'),
+            'homeSponsors' => $sponsors->where('placement', 'home')->values(),
+            'allies' => $sponsors->where('placement', 'ally')->values(),
+            // Patrocinador de cada categoría: "Categoría patrocinada por…"
+            'categorySponsors' => $sponsors->where('placement', 'category')->whereNotNull('category_id')
+                ->mapWithKeys(fn (Sponsor $sponsor) => [$sponsor->category_id => $sponsor->name]),
+            'nextEvents' => CommunityEvent::upcoming()->limit(3)->get(),
         ]);
     }
 
@@ -55,7 +67,21 @@ class HomeController extends Controller
             'glowShadow' => 'shadow-[0_0_20px_rgba(255,107,0,0.18)]',
         ]);
 
-        $verified = $businesses->where('verified', true)->take(8)->map(fn (Business $business) => [
+        $featured = $businesses->filter->isFeatured()->map(fn (Business $business) => [
+            'id' => 'featured-'.$business->id,
+            'link' => route('provider.show', $business),
+            'businessName' => $business->name,
+            'category' => $business->category_label ?? $business->category?->label,
+            'phrase' => $business->description ?: 'Calidad garantizada y atención personalizada en Yaguará.',
+            'image' => $business->avatar ?: ($business->cover_image ?: '/uploads/food_factory_cover.jpg'),
+            'isSponsored' => true,
+            'rating' => number_format((float) $business->rating, 1),
+            'badgeText' => '⭐ DESTACADO',
+            'cardBorder' => 'border-[#ff6b00]/40 hover:border-[#ff6b00]',
+            'glowShadow' => 'shadow-[0_0_20px_rgba(255,107,0,0.18)]',
+        ]);
+
+        $verified = $businesses->where('verified', true)->reject->isFeatured()->take(8)->map(fn (Business $business) => [
             'id' => (string) $business->id,
             'link' => route('provider.show', $business),
             'businessName' => $business->name,
@@ -69,7 +95,7 @@ class HomeController extends Controller
             'glowShadow' => 'shadow-lg hover:shadow-[0_4px_20px_rgba(255,107,0,0.15)]',
         ]);
 
-        $ads = $sponsored->concat($verified)->values()->all();
+        $ads = $sponsored->concat($featured)->concat($verified)->values()->all();
 
         // Con pocos anuncios se duplica la lista para que el carrusel no quede vacío
         return count($ads) < 5 ? array_merge($ads, $ads) : $ads;

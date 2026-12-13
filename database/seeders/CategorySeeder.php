@@ -30,8 +30,14 @@ class CategorySeeder extends Seeder
             ['id' => 'maestros', 'label' => 'Maestros de Obra', 'icon' => 'hard-hat'],
         ];
 
+        // Rubros que aparecen en la guía turística
+        $tourism = ['comidas_tipicas', 'hoteles'];
+
         foreach ($categories as $position => $category) {
-            Category::updateOrCreate(['id' => $category['id']], $category + ['position' => $position + 1]);
+            Category::updateOrCreate(['id' => $category['id']], $category + [
+                'position' => $position + 1,
+                'is_tourism' => in_array($category['id'], $tourism, true),
+            ]);
         }
     }
 }

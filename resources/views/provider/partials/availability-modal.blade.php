@@ -36,8 +36,8 @@
                             <span class="text-sm font-black uppercase tracking-wider text-white" x-text="isOpen ? 'Negocio Abierto y Atendiendo Hoy' : 'Negocio No Disponible / Cerrado Hoy'"></span>
                         </div>
                         <p class="text-xs text-gray-300 mt-1" x-text="isOpen
-                            ? 'Los clientes y el chatbot pueden consultar y cerrar pedidos normalmente.'
-                            : 'Los clientes verán tu negocio como &quot;No disponible hoy&quot; y los pedidos quedarán pausados.'"></p>
+                            ? 'Los clientes verán tu negocio como abierto y podrán contactarte.'
+                            : 'Los clientes verán tu negocio como &quot;No disponible hoy&quot; hasta que vuelvas a abrir.'"></p>
                     </div>
 
                     <button

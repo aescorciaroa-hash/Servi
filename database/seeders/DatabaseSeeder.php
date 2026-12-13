@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             BusinessSeeder::class,
             PromotionSeeder::class,
-            OrderSeeder::class,
-            ModerationSeeder::class,
+            MessageSeeder::class,
+            RevenueSeeder::class,
         ]);
     }
 }

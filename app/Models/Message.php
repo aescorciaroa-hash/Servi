@@ -16,9 +16,6 @@ class Message extends Model
         'type',
         'content',
         'image_url',
-        'amount',
-        'deal_status',
-        'payment_transaction_id',
         'is_read',
     ];
 
@@ -26,7 +23,6 @@ class Message extends Model
     {
         return [
             'is_read' => 'boolean',
-            'amount' => 'float',
         ];
     }
 

@@ -1,31 +1,41 @@
 @extends('layouts.admin')
 
-@section('title', 'Moderación de Usuarios · Servi-Go')
+@section('title', 'Usuarios · Servi-Go')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <div class="bg-surface rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div class="relative z-10">
-            <h1 class="text-3xl font-extrabold text-white tracking-tight mb-2">Moderación de Usuarios</h1>
-            <p class="text-gray-400 font-medium">Revisa las conversaciones marcadas automáticamente por evasión de comisiones.</p>
+    <x-admin.page-header title="Usuarios" subtitle="Personas registradas, su rol y el saldo prepago que tienen disponible.">
+        <div class="bg-emerald-500/15 px-6 py-3 rounded-2xl border border-emerald-500/30 text-center">
+            <p class="text-emerald-400 text-xs font-bold uppercase mb-1">Saldo en cuentas</p>
+            <p class="text-2xl font-black text-emerald-400">${{ number_format($totalBalance, 0, ',', '.') }}</p>
         </div>
-    </div>
+    </x-admin.page-header>
 
-    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-6">Alertas Pendientes ({{ $flaggedChats->count() }})</h2>
-        @if ($flaggedChats->isEmpty())
-            <div class="text-center py-16 bg-slate-50 rounded-3xl border border-slate-100">
-                <x-lucide-check-circle-2 class="w-16 h-16 text-green-500 mx-auto mb-4" />
-                <p class="text-slate-500 font-bold text-lg">No hay alertas de chat pendientes.</p>
-            </div>
-        @else
-            <div class="space-y-4">
-                @foreach ($flaggedChats as $chat)
-                    <x-admin.flagged-chat-card :chat="$chat" card-class="bg-white keep-colors rounded-[2rem] p-6 border border-slate-200 shadow-sm" />
+    <form method="GET" class="max-w-md">
+        <input type="text" name="q" value="{{ $search }}" placeholder="Buscar por nombre o correo…" class="w-full bg-surface border border-white/10 rounded-full px-5 py-3 text-sm text-white placeholder-zinc-500" />
+    </form>
+
+    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Rol</th><th class="py-2 pr-4">Negocios</th><th class="py-2 pr-4">Saldo</th><th class="py-2">Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($users as $user)
+                    <tr class="border-b border-slate-50">
+                        <td class="py-2.5 pr-4 font-bold text-slate-800">{{ $user->name }}</td>
+                        <td class="py-2.5 pr-4 text-slate-500">{{ $user->email }}</td>
+                        <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">{{ ['client' => 'Cliente', 'provider' => 'Negocio', 'admin' => 'Admin'][$user->roleName()] ?? $user->roleName() }}</span></td>
+                        <td class="py-2.5 pr-4 text-slate-500">{{ $user->businesses_count }}</td>
+                        <td class="py-2.5 pr-4 font-black text-emerald-600">${{ number_format($user->balance, 0, ',', '.') }}</td>
+                        <td class="py-2.5 text-slate-400">{{ $user->created_at?->format('d/m/Y') }}</td>
+                    </tr>
                 @endforeach
-            </div>
-        @endif
+            </tbody>
+        </table>
+        <div class="mt-4">{{ $users->links() }}</div>
     </div>
 </div>
 @endsection

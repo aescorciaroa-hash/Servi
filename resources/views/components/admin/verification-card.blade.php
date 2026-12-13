@@ -1,5 +1,6 @@
-{{-- Solicitud de verificación KYC con botones de aprobar / rechazar --}}
-@props(['v', 'approveLabel' => 'Aprobar y Verificar', 'badgeClass' => 'bg-slate-200 text-slate-500', 'cardClass' => 'bg-white keep-colors rounded-[2rem] p-5 shadow-lg', 'showNotes' => true])
+{{-- Solicitud (registro del negocio o sello verificado) con botones de aprobar / rechazar --}}
+@props(['v', 'approveLabel' => 'Aprobar', 'badgeClass' => 'bg-slate-200 text-slate-500', 'cardClass' => 'bg-white keep-colors rounded-[2rem] p-5 shadow-lg', 'showNotes' => true, 'action' => null, 'approveValue' => 'approved', 'badge' => 'Pendiente'])
+@php($action = $action ?: route('admin.negocios.update', $v))
 
 <div class="{{ $cardClass }} flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center">
 
@@ -13,7 +14,7 @@
         <div>
             <div class="flex items-center gap-3 mb-1">
                 <h4 class="font-extrabold text-lg text-slate-900">{{ $v->name }}</h4>
-                <span class="px-2 py-0.5 {{ $badgeClass }} text-[10px] rounded uppercase font-black tracking-widest">PENDING</span>
+                <span class="px-2 py-0.5 {{ $badgeClass }} text-[10px] rounded uppercase font-black tracking-widest">{{ $badge }}</span>
             </div>
             <p class="text-sm text-slate-500 font-medium mb-1">
                 Solicitante: <span class="text-slate-700">{{ $v->owner_name ?? $v->user?->name ?? 'Propietario' }}</span> • {{ $v->location ?? 'Yaguará' }} ({{ $v->category_label ?? $v->category?->label ?? 'General' }})
@@ -41,10 +42,10 @@
 
     {{-- Buttons --}}
     <div class="flex gap-3 w-full lg:w-auto mt-2 lg:mt-0 pt-4 lg:pt-0 border-t border-slate-100 lg:border-0 pl-0 lg:pl-4">
-        <form method="POST" action="{{ route('admin.negocios.update', $v) }}" class="contents">
+        <form method="POST" action="{{ $action }}" class="contents">
             @csrf
             @method('PUT')
-            <input type="hidden" name="status" value="approved">
+            <input type="hidden" name="status" value="{{ $approveValue }}">
             <button
                 type="submit"
                 class="flex-1 lg:flex-none px-6 py-3 bg-[#00a859] hover:bg-[#00a859]/90 text-white rounded-full text-sm font-bold shadow-lg shadow-[#00a859]/20 transition-all flex items-center justify-center gap-2"
@@ -52,7 +53,7 @@
                 <x-lucide-check-circle-2 class="w-4 h-4" /> {{ $approveLabel }}
             </button>
         </form>
-        <form method="POST" action="{{ route('admin.negocios.update', $v) }}" class="contents">
+        <form method="POST" action="{{ $action }}" class="contents">
             @csrf
             @method('PUT')
             <input type="hidden" name="status" value="rejected">

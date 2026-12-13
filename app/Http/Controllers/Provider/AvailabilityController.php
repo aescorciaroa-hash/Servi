@@ -27,14 +27,14 @@ class AvailabilityController extends Controller
             // Mensaje por defecto al cambiar el estado (igual que antes en el frontend)
             if (! array_key_exists('note', $validated)) {
                 $business->availability_note = $business->is_open
-                    ? 'Abierto y recibiendo pedidos normalmente'
-                    : 'No disponible por hoy. Volveremos pronto a recibir pedidos.';
+                    ? 'Abierto y atendiendo normalmente'
+                    : 'No disponible por hoy. Volveremos pronto.';
             }
         }
 
         if (array_key_exists('note', $validated)) {
             $business->availability_note = $validated['note']
-                ?: ($business->is_open ? 'Abierto y recibiendo pedidos' : 'No disponible hoy');
+                ?: ($business->is_open ? 'Abierto y atendiendo' : 'No disponible hoy');
         }
 
         $business->save();

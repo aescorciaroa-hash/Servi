@@ -19,7 +19,7 @@
             El Corazón de<br><span class="text-[#ff6b00]">Yaguará</span>
         </h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
-            Encuentra comercios y servicios locales, haz tus pedidos y apoya el talento de tu pueblo, todo en un solo lugar.
+            Encuentra comercios y servicios locales, contáctalos directo y apoya el talento de tu pueblo, todo en un solo lugar.
         </p>
     </div>
 
@@ -29,7 +29,7 @@
         </div>
         <div>
             <p class="text-lg font-bold text-white">Conexión Segura</p>
-            <p class="mt-0.5 text-sm text-zinc-300">Tus datos y tus pedidos están protegidos.</p>
+            <p class="mt-0.5 text-sm text-zinc-300">Tus datos y tu cuenta están protegidos.</p>
         </div>
     </div>
 @endsection

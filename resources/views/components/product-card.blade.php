@@ -1,4 +1,4 @@
-@props(['product', 'business', 'isOwner' => false, 'canPurchase' => true])
+@props(['product', 'business', 'isOwner' => false])
 
 @php
     $productData = [
@@ -90,50 +90,29 @@
                 </template>
             </div>
 
-            {{-- Footer actions: Hide if cannot purchase --}}
-            @if ($canPurchase)
-                <div class="mt-auto flex justify-between items-center pt-4 border-t border-white/5">
-                    {{-- Quantity Selector --}}
-                    <div :class="!isInStock ? 'opacity-40 pointer-events-none' : ''" class="flex items-center space-x-2 bg-canvas rounded-full border border-white/10 px-2 py-1.5">
-                        <button @click="decrease()" class="text-gray-400 hover:text-white transition-colors p-1">
-                            <x-lucide-minus class="w-3.5 h-3.5" />
-                        </button>
-                        <span class="font-bold text-sm w-4 text-center text-white" x-text="currentQuantity"></span>
-                        <button @click="increase()" class="text-gray-400 hover:text-white transition-colors p-1">
-                            <x-lucide-plus class="w-3.5 h-3.5" />
-                        </button>
-                    </div>
-
-                    <div class="flex space-x-2">
-                        {{-- Ask Button --}}
-                        <button
-                            @click="ask()"
-                            title="Preguntar disponibilidad por Chat"
-                            class="bg-white/5 hover:bg-white/10 text-white font-bold p-2.5 rounded-full transition-all shadow-lg"
+            {{-- Consultar el producto directo con el negocio (sin carrito: el trato es con el negocio) --}}
+            @unless ($isOwner)
+                <div class="mt-auto flex items-center gap-2 pt-4 border-t border-white/5">
+                    @if ($business->whatsappNumber())
+                        <a
+                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Me interesa: '.$product->name.'. Lo vi en Servi-Go.') }}"
+                            target="_blank"
+                            rel="noopener"
+                            x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"
+                            class="flex-1 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm transition-all shadow-lg flex items-center justify-center gap-1.5"
                         >
-                            <x-lucide-message-square class="w-4 h-4" />
-                        </button>
-
-                        {{-- Add Button --}}
-                        <button
-                            x-show="isInStock"
-                            @click="add()"
-                            class="me-0! bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm transition-all shadow-lg shadow-[#ff6b00]/20 flex items-center"
-                        >
-                            <x-lucide-plus class="w-4 h-4 mr-1.5" />
-                            <span x-text="cartItem ? 'Actualizar' : 'Añadir'"></span>
-                        </button>
-                        <button
-                            x-show="!isInStock"
-                            x-cloak
-                            disabled
-                            class="bg-red-500/20 border border-red-500/30 text-red-400 font-extrabold px-4 py-2.5 rounded-full text-xs cursor-not-allowed flex items-center"
-                        >
-                            Agotado
-                        </button>
-                    </div>
+                            <x-lucide-message-circle class="w-4 h-4" /> Preguntar
+                        </a>
+                    @endif
+                    <button
+                        @click="ask()"
+                        title="Ver con el asistente"
+                        class="bg-white/5 hover:bg-white/10 text-white font-bold p-2.5 rounded-full transition-all shadow-lg"
+                    >
+                        <x-lucide-bot class="w-4 h-4" />
+                    </button>
                 </div>
-            @endif
+            @endunless
 
             {{-- Owner Actions --}}
             @if ($isOwner)

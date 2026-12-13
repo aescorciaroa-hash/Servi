@@ -4,27 +4,29 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Business;
-use App\Models\Deal;
-use App\Models\FlaggedChat;
-use Illuminate\Http\Request;
+use App\Models\ContactEvent;
+use App\Models\Sponsor;
+use App\Models\WalletTransaction;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     /**
-     * Panel principal: verificaciones KYC, moderación de chats y métricas de comisiones.
+     * Panel principal: lo pendiente por revisar y los ingresos del mes.
      */
-    public function index(Request $request): View
+    public function index(): View
     {
-        $deals = Deal::latest()->get();
+        $monthStart = now()->startOfMonth();
 
         return view('admin.dashboard', [
-            'activeTab' => in_array($request->query('tab'), ['kyc', 'audit', 'finance'], true) ? $request->query('tab') : 'kyc',
             'verifications' => Business::with(['category', 'user'])->where('verification_status', 'pending')->latest()->get(),
-            'flaggedChats' => FlaggedChat::unresolved()->orderBy('id')->get(),
-            'deals' => $deals,
-            'totalGMV' => $deals->sum('amount'),
-            'totalCommissions' => $deals->sum('commission_amount'),
+            'seals' => Business::with('user')->where('seal_status', 'requested')->latest('updated_at')->get(),
+            'pendingRecharges' => WalletTransaction::pendingRecharges()->with('user')->latest()->get(),
+            'monthRevenue' => WalletTransaction::revenue()->where('created_at', '>=', $monthStart)->sum('amount'),
+            'monthSponsors' => Sponsor::current()->sum('monthly_amount'),
+            'monthContacts' => ContactEvent::contacts()->where('created_at', '>=', $monthStart)->count(),
+            'monthReferrals' => ContactEvent::where('type', 'referral')->where('created_at', '>=', $monthStart)->count(),
+            'latestCharges' => WalletTransaction::revenue()->with('user')->latest()->limit(8)->get(),
         ]);
     }
 }

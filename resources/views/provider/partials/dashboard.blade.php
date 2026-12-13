@@ -1,13 +1,16 @@
-{{-- Panel del proveedor: promociones, catálogo, comisiones y perfil --}}
+{{-- Panel del negocio: estadísticas, visibilidad (destacado/sello), pautas, catálogo y perfil --}}
 @php
     $money = fn ($value) => '$'.number_format((float) $value, 0, ',', '.');
-    $fee = \App\Http\Controllers\PromotionController::FEE;
+    $fee = $dashboard['prices']['price_promotion'];
+    $stats = $dashboard['stats'];
     $productCount = $business->products->count();
+    $maxDaily = max(1, collect($stats['daily'])->max('contacts'));
     $tabs = [
-        ['id' => 'promotions', 'label' => 'Promociones (24h)', 'icon' => 'lucide-megaphone'],
+        ['id' => 'stats', 'label' => 'Estadísticas', 'icon' => 'lucide-bar-chart-3'],
+        ['id' => 'visibility', 'label' => 'Destacar y sello', 'icon' => 'lucide-star'],
+        ['id' => 'promotions', 'label' => 'Pautas (24h)', 'icon' => 'lucide-megaphone'],
         ['id' => 'menu', 'label' => "Catálogo / Menú ({$productCount})", 'icon' => 'lucide-store'],
         ['id' => 'gallery', 'label' => 'Galería (1)', 'icon' => 'lucide-image'],
-        ['id' => 'commissions', 'label' => '$ Comisiones (5%)', 'icon' => null],
         ['id' => 'profile', 'label' => 'Fotos y Perfil', 'icon' => 'lucide-image'],
         ['id' => 'settings', 'label' => 'Ajustes', 'icon' => 'lucide-store'],
     ];
@@ -40,7 +43,7 @@
                     <x-lucide-shield-check class="w-4 h-4 mr-1.5" /> Verificado
                 </div>
             @endif
-            <button @click="isQrModalOpen = true; isEditing = false" class="flex items-center space-x-1.5 text-xs font-bold text-gray-300 bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-xl border border-white/10 transition-colors">
+            <button @click="openQr(); isEditing = false" class="flex items-center space-x-1.5 text-xs font-bold text-gray-300 bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-xl border border-white/10 transition-colors">
                 <x-lucide-qr-code class="w-4 h-4" />
                 <span>Mi Código QR</span>
             </button>
@@ -54,33 +57,45 @@
         </div>
     </div>
 
-    {{-- 2. KPI Cards --}}
+    @if (session('success'))
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold flex items-center gap-2">
+            <x-lucide-check-circle-2 class="w-4 h-4 shrink-0" /> {{ session('success') }}
+        </div>
+    @endif
+    @if ($errors->any())
+        <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-bold flex flex-wrap items-center gap-2">
+            <x-lucide-alert-circle class="w-4 h-4 shrink-0" /> {{ $errors->first() }}
+            @error('balance') <a href="{{ route('wallet.index') }}" class="underline">Recargar saldo</a> @enderror
+        </div>
+    @endif
+
+    {{-- 2. KPI: lo que Servi-Go le trae al negocio (últimos 30 días) --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Tratos Cerrados</span>
-            <span class="text-3xl font-black text-black">{{ $dashboard['dealsCount'] }}</span>
-            <span class="text-[11px] font-bold text-green-600 mt-1 flex items-center">
-                <x-lucide-trending-up class="w-3 h-3 mr-1" /> +12% este mes
-            </span>
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Visitas al perfil</span>
+            <span class="text-3xl font-black text-black">{{ number_format($stats['views'], 0, ',', '.') }}</span>
+            <span class="text-[11px] font-bold text-gray-500 mt-1">{{ $stats['period'] }}</span>
         </div>
-
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Ventas Totales (GMV)</span>
-            <span class="text-3xl font-black text-black">{{ $money($dashboard['gmv']) }}</span>
-            <span class="text-[11px] font-bold text-gray-500 mt-1">En pesos colombianos</span>
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Contactos</span>
+            <span class="text-3xl font-black text-[#ff6b00]">{{ number_format($stats['contacts'], 0, ',', '.') }}</span>
+            <span class="text-[11px] font-bold text-gray-500 mt-1">WhatsApp, llamadas y rutas</span>
         </div>
-
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Comisión Vecired (5%)</span>
-            <span class="text-3xl font-black text-green-600">{{ $money($dashboard['commission']) }}</span>
-            <span class="text-[11px] font-bold text-gray-500 mt-1">Deducida por trato cerrado</span>
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Visibilidad</span>
+            @if ($business->isFeatured())
+                <span class="text-xl font-black text-[#ff6b00]">Destacado</span>
+                <span class="text-[11px] font-bold text-gray-500 mt-1">Hasta el {{ $business->featured_until->format('d/m h:i a') }}</span>
+            @else
+                <span class="text-xl font-black text-black">Normal</span>
+                <button type="button" @click="activeTab = 'visibility'" class="text-[11px] font-bold text-[#ff6b00] mt-1 text-left">Destacar desde {{ $money($dashboard['prices']['price_featured_day']) }} →</button>
+            @endif
         </div>
-
-        <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Tasa de Respuesta</span>
-            <span class="text-3xl font-black text-black">100%</span>
-            <span class="text-[11px] font-bold text-gray-500 mt-1">Tpo. prom ~8 min</span>
-        </div>
+        <a href="{{ route('wallet.index') }}" class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center hover:border-emerald-300 transition-colors">
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Mi saldo</span>
+            <span class="text-3xl font-black text-emerald-600">{{ $money($dashboard['balance']) }}</span>
+            <span class="text-[11px] font-bold text-emerald-600 mt-1">Recargar →</span>
+        </a>
     </div>
 
     {{-- 3. Tabs Navigation --}}
@@ -108,8 +123,83 @@
         @endforeach
     </div>
 
+    {{-- STATS TAB --}}
+    <div x-show="activeTab === 'stats'" class="mb-0! space-y-6 animate-in fade-in">
+        <div class="bg-white keep-colors rounded-3xl p-6 shadow-sm border border-gray-100">
+            <h3 class="font-bold text-base text-black mb-1">Contactos de los últimos 14 días</h3>
+            <p class="text-sm text-gray-500 mb-6">Cada vez que alguien toca WhatsApp, Llamar o Cómo llegar en tu perfil lo contamos aquí.</p>
+            <div class="flex items-end gap-1.5 h-40">
+                @foreach ($stats['daily'] as $day)
+                    <div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="{{ $day['label'] }}: {{ $day['contacts'] }} contactos">
+                        <span class="text-[10px] font-bold text-gray-500">{{ $day['contacts'] ?: '' }}</span>
+                        <div class="w-full rounded-t-lg {{ $day['contacts'] ? 'bg-[#ff6b00]' : 'bg-gray-100' }}" style="height: {{ max(4, round($day['contacts'] / $maxDaily * 100)) }}%"></div>
+                        <span class="text-[9px] text-gray-400">{{ $day['label'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            @foreach (['whatsapp' => ['WhatsApp', 'lucide-message-circle', 'text-[#25D366]'], 'call' => ['Llamadas', 'lucide-phone', 'text-blue-600'], 'directions' => ['Cómo llegar', 'lucide-navigation', 'text-[#ff6b00]'], 'referral' => ['Reservas turísticas', 'lucide-ticket', 'text-purple-600']] as $type => [$label, $icon, $color])
+                <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100">
+                    <x-dynamic-component :component="$icon" class="w-5 h-5 {{ $color }} mb-2" />
+                    <span class="text-2xl font-black text-black block">{{ $stats['totals'][$type] }}</span>
+                    <span class="text-xs font-bold text-gray-500">{{ $label }}</span>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    {{-- VISIBILITY TAB: destacado por días y sello verificado, pagados con saldo --}}
+    <div x-show="activeTab === 'visibility'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
+        <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
+            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-star class="w-5 h-5 text-[#ff6b00]" /> Destacar mi negocio</h2>
+            <p class="text-sm text-gray-400 mb-6">Sales primero en el directorio y en tu categoría, con la etiqueta <b class="text-[#ff6b00]">Destacado</b>. Pagas solo los días que quieras, sin mensualidades. Si ya estás destacado, los días se suman.</p>
+            @if ($business->verification_status !== 'approved')
+                <p class="text-sm font-semibold text-amber-400">Podrás destacar tu negocio cuando el administrador apruebe tu registro.</p>
+            @else
+                <div class="grid sm:grid-cols-2 gap-4 max-w-2xl">
+                    @foreach (\App\Http\Controllers\Provider\FeatureController::PLANS as $planKey => $plan)
+                        <form method="POST" action="{{ route('provider.feature', $business) }}" class="bg-surface rounded-2xl border border-white/10 p-5 flex flex-col gap-3">
+                            @csrf
+                            <input type="hidden" name="plan" value="{{ $planKey }}" />
+                            <span class="text-xs font-black uppercase tracking-wider text-zinc-400">{{ $plan['label'] }}</span>
+                            <span class="text-3xl font-black text-white">{{ $money($dashboard['prices'][$plan['price']]) }}</span>
+                            <button class="mt-auto py-3 rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white font-extrabold text-sm">Destacar {{ $plan['label'] }}</button>
+                        </form>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
+            <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-badge-check class="w-5 h-5 text-[#ffcc00]" /> Sello de negocio verificado</h2>
+            <p class="text-sm text-gray-400 mb-5">Pago único. Revisamos tus documentos (cédula, RUT) y tu negocio muestra el sello <b class="text-[#ffcc00]">Verificado</b> para generar más confianza.</p>
+            @if ($business->verified)
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 font-bold text-sm"><x-lucide-shield-check class="w-4 h-4" /> Tu negocio ya tiene el sello</span>
+            @elseif ($business->seal_status === 'requested')
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-sm"><x-lucide-clock class="w-4 h-4" /> Solicitud en revisión</span>
+            @else
+                @if ($business->seal_status === 'rejected')
+                    <p class="text-sm text-red-400 font-semibold mb-3">Tu solicitud anterior fue rechazada{{ $business->admin_notes ? ': '.$business->admin_notes : '' }}. Puedes volver a solicitarlo.</p>
+                @endif
+                <form method="POST" action="{{ route('provider.seal', $business) }}">
+                    @csrf
+                    <button class="px-6 py-3 rounded-xl bg-[#ffcc00] text-black font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
+                </form>
+            @endif
+        </div>
+
+        <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2"><x-lucide-qr-code class="w-5 h-5 text-[#ff6b00]" /> Montaje de perfil y placas QR</h2>
+                <p class="text-sm text-gray-400">Te tomamos las fotos, armamos tu catálogo e imprimimos tu QR para el local.</p>
+            </div>
+            <a href="{{ route('advertise') }}#servicios" class="shrink-0 px-5 py-3 rounded-xl bg-white/10 text-white font-bold text-sm">Ver servicios</a>
+        </div>
+    </div>
+
     {{-- PROMOTIONS TAB --}}
-    <div x-show="activeTab === 'promotions'" class="mb-0! space-y-6 animate-in fade-in">
+    <div x-show="activeTab === 'promotions'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
             {{-- Pricing Highlight Banner --}}
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-surface border border-[#ff6b00]/30 mb-6 shadow-inner">
@@ -134,7 +224,7 @@
                 <x-lucide-megaphone class="w-5 h-5 text-[#ff6b00]" /> Crear Promoción Flash
             </h2>
             <p class="text-sm text-gray-400 mb-6">
-                Esta promoción aparecerá destacada en la página principal (Home) para todos los usuarios durante 24 horas continuas tras confirmar el pago.
+                Esta promoción aparecerá en la vitrina de la página principal durante 24 horas. Se paga con tu saldo prepago y se publica al instante.
             </p>
 
             <form @submit.prevent="createPromo()" class="space-y-4 max-w-xl">
@@ -222,8 +312,8 @@
 
                 <div class="pt-2">
                     <button type="submit" class="bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-7 rounded-xl transition-all shadow-lg shadow-[#ff6b00]/25 flex items-center gap-2">
-                        <x-lucide-credit-card class="w-4 h-4" />
-                        <span>Proceder al Pago y Publicar ({{ $money($fee) }} COP)</span>
+                        <x-lucide-wallet class="w-4 h-4" />
+                        <span>Continuar y pagar con saldo ({{ $money($fee) }})</span>
                     </button>
                 </div>
             </form>
@@ -266,7 +356,7 @@
     {{-- MENU TAB --}}
     <div x-show="activeTab === 'menu'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="flex items-center justify-between">
-            <p class="text-sm text-gray-400">Administra tus productos, tarifas o servicios para cotizar rápidamente en los chats.</p>
+            <p class="text-sm text-gray-400">Administra tus productos, tarifas o servicios. Los clientes te preguntan por ellos directo por WhatsApp.</p>
             <button class="flex items-center space-x-1.5 text-xs font-extrabold text-white bg-[#00c853] hover:bg-[#00e676] px-5 py-2.5 rounded-full shadow-lg transition-colors">
                 <x-lucide-plus class="w-4 h-4" />
                 <span>Añadir Producto</span>
@@ -323,34 +413,6 @@
         </div>
     </div>
 
-    {{-- COMMISSIONS TAB --}}
-    <div x-show="activeTab === 'commissions'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white keep-colors rounded-3xl p-6 shadow-sm border border-gray-100">
-            <div class="flex items-center gap-2 mb-2 text-[#00c853]">
-                <x-lucide-check-circle-2 class="w-5 h-5" />
-                <h3 class="font-bold text-base text-black">Libro de Tratos Cerrados & Comisiones Transparentes</h3>
-            </div>
-            <p class="text-sm text-gray-500 mb-6 pb-6 border-b border-gray-100">
-                VeciRed solo descuenta el <strong class="text-black">5% de comisión</strong> al momento en que un cliente o tú confirman un trato dentro del chat.
-            </p>
-
-            @forelse ($dashboard['deals'] as $deal)
-                <div class="flex items-center justify-between {{ $loop->last ? '' : 'mb-5' }}">
-                    <div>
-                        <h4 class="font-bold text-sm text-black">{{ $deal->title }}</h4>
-                        <p class="text-xs text-gray-400 mt-1">Cliente: {{ $deal->consumer_name }} • {{ $deal->created_at->format('Y-m-d H:i') }}</p>
-                    </div>
-                    <div class="text-right">
-                        <span class="font-black text-black text-sm block">{{ $money($deal->amount) }} COP</span>
-                        <span class="font-bold text-[#00c853] text-xs">Comisión ({{ round($deal->commission_rate * 100) }}%): -{{ $money($deal->commission_amount) }} COP</span>
-                    </div>
-                </div>
-            @empty
-                <p class="text-sm text-gray-400">Aún no tienes tratos cerrados.</p>
-            @endforelse
-        </div>
-    </div>
-
     {{-- PROFILE TAB --}}
     <div x-show="activeTab === 'profile'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
@@ -398,7 +460,7 @@
     <div x-show="activeTab === 'settings'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
             <h3 class="font-bold text-lg text-black mb-1">Ajustes de Cuenta & Estado (B3)</h3>
-            <p class="text-sm text-gray-500 mb-8">Configura los datos principales de tu comercio o servicio en VeciRed.</p>
+            <p class="text-sm text-gray-500 mb-8">Configura los datos principales de tu comercio o servicio en Servi-Go.</p>
 
             <div class="space-y-6">
                 {{-- Toggle Status --}}

@@ -17,8 +17,24 @@ class Category extends Model
         'id',
         'label',
         'icon',
+        'is_tourism',
         'position',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_tourism' => 'boolean',
+        ];
+    }
+
+    /**
+     * Categorías que aparecen en la guía turística.
+     */
+    public function scopeTourism($query)
+    {
+        return $query->where('is_tourism', true);
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -29,5 +45,10 @@ class Category extends Model
     public function businesses()
     {
         return $this->hasMany(Business::class);
+    }
+
+    public function sponsors()
+    {
+        return $this->hasMany(Sponsor::class);
     }
 }

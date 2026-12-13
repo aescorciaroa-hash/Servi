@@ -40,11 +40,6 @@ export default function directory({ businesses, categories }) {
       return this.dir.businessType !== 'all' || this.activeCategory !== 'all' || this.onlyVerified || !!this.dir.searchQuery;
     },
     // Solo los clientes (o invitados) pueden iniciar chats desde el directorio
-    get canChat() {
-      const role = this.$store.auth.role;
-      return role === 'guest' || role === 'client';
-    },
-
     // Cantidad de negocios de un rubro dentro del tipo seleccionado
     categoryCount(catId) {
       if (catId === 'all') {
@@ -113,19 +108,6 @@ export default function directory({ businesses, categories }) {
       this.dir.selectedCategory = null;
       this.dir.searchQuery = '';
       this.onlyVerified = false;
-    },
-
-    // Servicios → chat con el prestador; comercios → asistente de ventas
-    startChat(business) {
-      if (business.type === 'service') {
-        if (!this.$store.auth.isAuthenticated) {
-          this.$store.auth.open();
-          return;
-        }
-        window.location.href = `${window.ServiGo.routes.chat}?business=${business.id}`;
-      } else {
-        this.$store.chat.open(business);
-      }
     },
   };
 }

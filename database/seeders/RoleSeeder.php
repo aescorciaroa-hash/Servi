@@ -15,8 +15,7 @@ class RoleSeeder extends Seeder
         $roles = [
             ['id' => Role::ADMIN, 'nombre' => 'admin', 'descripcion' => 'Administrador de la plataforma'],
             ['id' => Role::PROVIDER, 'nombre' => 'provider', 'descripcion' => 'Proveedor / dueño de negocio'],
-            ['id' => Role::CLIENT, 'nombre' => 'client', 'descripcion' => 'Cliente que compra y contrata servicios'],
-            ['id' => Role::DELIVERY, 'nombre' => 'delivery', 'descripcion' => 'Domiciliario que entrega pedidos'],
+            ['id' => Role::CLIENT, 'nombre' => 'client', 'descripcion' => 'Persona que busca negocios y servicios'],
         ];
 
         foreach ($roles as $role) {

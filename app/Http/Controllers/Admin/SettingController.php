@@ -11,25 +11,36 @@ use Illuminate\View\View;
 class SettingController extends Controller
 {
     /**
-     * Ajustes del sistema: comisión base y alertas de moderación.
+     * Ajustes: precios de lo que vende Servi-Go y datos de contacto y de pago.
      */
     public function edit(): View
     {
         return view('admin.ajustes', [
-            'commission' => (float) Setting::get('commission_percentage', 5),
-            'notifications' => (bool) Setting::get('moderation_notifications', 1),
+            'prices' => Setting::prices(),
+            'labels' => collect(Setting::PRICES)->map(fn ($price) => $price['label']),
+            'whatsapp' => Setting::servigoWhatsapp(),
+            'account' => Setting::transferAccount(),
         ]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'commission' => ['required', 'numeric', 'min:0', 'max:50'],
-            'notifications' => ['nullable', 'boolean'],
+        $rules = collect(Setting::PRICES)->mapWithKeys(fn ($price, $key) => ["prices.{$key}" => ['required', 'integer', 'min:0', 'max:10000000']])->all();
+
+        $validated = $request->validate($rules + [
+            'whatsapp' => ['nullable', 'string', 'regex:/^[0-9 +()-]{7,20}$/'],
+            'account_number' => ['required', 'string', 'max:40'],
+            'account_holder' => ['required', 'string', 'max:80'],
+        ], [
+            'whatsapp.regex' => 'Escribe un número de WhatsApp válido.',
         ]);
 
-        Setting::put('commission_percentage', $validated['commission']);
-        Setting::put('moderation_notifications', $request->boolean('notifications') ? 1 : 0);
+        foreach (array_keys(Setting::PRICES) as $key) {
+            Setting::put($key, (int) $validated['prices'][$key]);
+        }
+        Setting::put('servigo_whatsapp', $validated['whatsapp'] ?? '');
+        Setting::put('transfer_account_number', $validated['account_number']);
+        Setting::put('transfer_account_holder', $validated['account_holder']);
 
         return back()->with('success', 'Ajustes guardados correctamente.');
     }

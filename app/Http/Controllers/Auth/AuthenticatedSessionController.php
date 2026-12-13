@@ -49,7 +49,6 @@ class AuthenticatedSessionController extends Controller
 
         return match ($user->roleName()) {
             'admin' => redirect()->route('admin.dashboard'),
-            'delivery' => redirect()->route('delivery.index'),
             'provider' => ($business = $user->businesses()->orderBy('id')->first())
                 ? redirect()->route('provider.show', $business)
                 : redirect()->route('business.register'),

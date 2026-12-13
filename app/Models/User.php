@@ -17,8 +17,7 @@ use Illuminate\Notifications\Notifiable;
     'password',
     'phone',
     'address',
-    'vehicle',
-    'plate',
+    'balance',
     'avatar',
     'estado',
 ])]
@@ -40,11 +39,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'balance' => 'integer',
         ];
     }
 
     /**
-     * Nombre del rol (admin, provider, client, delivery) que usa el frontend.
+     * Nombre del rol (admin, provider, client) que usa el frontend.
      */
     public function roleName(): string
     {
@@ -74,16 +74,16 @@ class User extends Authenticatable
         return $this->hasMany(Business::class);
     }
 
-    // Pedidos hechos como cliente
-    public function orders()
+    // Movimientos del saldo (recargas y compras de visibilidad)
+    public function walletTransactions()
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(WalletTransaction::class);
     }
 
-    // Pedidos asignados como domiciliario
-    public function deliveryOrders()
+    // Clasificados y empleos publicados
+    public function classifieds()
     {
-        return $this->hasMany(Order::class, 'delivery_user_id');
+        return $this->hasMany(Classified::class);
     }
 
     public function reviews()

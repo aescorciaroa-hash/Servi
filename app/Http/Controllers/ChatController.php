@@ -12,7 +12,7 @@ use Illuminate\View\View;
 class ChatController extends Controller
 {
     /**
-     * Chat entre un cliente y un prestador de servicios (con cotizaciones y pago Wompi).
+     * Chat entre un cliente y un negocio. Solo mensajes: los acuerdos se hacen directamente con el negocio.
      */
     public function show(Request $request): View
     {
@@ -69,11 +69,6 @@ class ChatController extends Controller
             'id' => $message->id,
             'text' => $message->content,
             'sender' => $senderIsProvider ? 'provider' : 'client',
-            'isDeal' => $message->type === 'deal',
-            'status' => $message->deal_status,
-            'amount' => $message->amount,
-            'paymentReference' => $message->type === 'deal' ? MessageController::paymentReference($message) : null,
-            'commission' => $message->amount ? round($message->amount * 0.05) : null,
             'time' => $message->created_at->format('h:i a'),
         ];
     }

@@ -13,8 +13,6 @@ class Role extends Model
 
     public const CLIENT = 3;
 
-    public const DELIVERY = 4;
-
     protected $table = 'roles';
 
     protected $fillable = [

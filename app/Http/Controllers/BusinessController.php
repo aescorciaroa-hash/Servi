@@ -7,8 +7,8 @@ use App\Http\Resources\BusinessResource;
 use App\Models\Business;
 use App\Models\Category;
 use App\Models\Message;
-use App\Models\Order;
 use App\Models\Role;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -46,6 +46,7 @@ class BusinessController extends Controller
 
     /**
      * Perfil público del negocio (y panel del dueño cuando él lo visita).
+     * Cada visita de otra persona se cuenta una vez al día para las estadísticas.
      */
     public function show(Request $request, Business $business): View
     {
@@ -54,6 +55,10 @@ class BusinessController extends Controller
         $user = $request->user();
         $isOwner = $business->isOwnedBy($user);
         $likedReviews = session('liked_reviews', []);
+
+        if (! $isOwner) {
+            ContactController::recordView($request, $business);
+        }
 
         $reviews = $business->reviews->map(fn ($review) => [
             'id' => $review->id,
@@ -73,11 +78,9 @@ class BusinessController extends Controller
             'reviews' => $reviews,
             'promotions' => $business->promotions()->active()->latest('starts_at')->get(),
             'isOwner' => $isOwner,
-            // Pueden comprar los invitados, clientes y proveedores que no son dueños; nunca el admin
-            'canPurchase' => ! $isOwner && ! $user?->hasRole('admin', 'delivery'),
-            'dealsClosed' => $business->deals()->count() + $business->orders()->where('status', 'delivered')->count(),
+            'contactsCount' => $business->contactEvents()->contacts()->where('created_at', '>=', now()->subDays(30))->count(),
             'inbox' => $isOwner ? $this->inbox($business) : [],
-            'dashboard' => $isOwner ? $this->dashboard($business) : null,
+            'dashboard' => $isOwner ? $this->dashboard($business, $user) : null,
         ]);
     }
 
@@ -101,7 +104,13 @@ class BusinessController extends Controller
 
         $category = Category::firstOrCreate(
             ['id' => Str::slug($validated['category'], '_')],
-            ['label' => $validated['category'], 'icon' => 'store', 'position' => 100],
+            [
+                'label' => $validated['category'],
+                'icon' => 'store',
+                'position' => 100,
+                // Los hoteles y negocios turísticos salen en la guía turística
+                'is_tourism' => str_contains($validated['category'], 'Turismo'),
+            ],
         );
 
         $owner = $this->resolveOwner($request, $validated);
@@ -185,71 +194,38 @@ class BusinessController extends Controller
     }
 
     /**
-     * Bandeja del proveedor: últimos mensajes de clientes y pedidos recibidos.
+     * Bandeja del proveedor: últimos mensajes que le escribieron los clientes.
      */
     private function inbox(Business $business): array
     {
-        $chats = Message::with('sender')
+        return Message::with('sender')
             ->where('business_id', $business->id)
             ->where('receiver_id', $business->user_id)
             ->latest()
             ->get()
             ->unique('sender_id')
             ->map(fn (Message $message) => [
-                'type' => 'chat',
                 'customer' => $message->sender->name,
                 'avatar' => $message->sender->avatar ?? 'https://i.pravatar.cc/150?img='.(($message->sender_id % 70) + 1),
-                'preview' => $message->type === 'deal' ? 'Cotización enviada' : $message->content,
-                'time' => $message->created_at,
+                'preview' => $message->content,
+                'time' => self::timeLabel($message->created_at),
                 'unread' => ! $message->is_read,
-                'amount' => null,
-            ]);
-
-        $orders = Order::with(['user', 'items'])
-            ->where('business_id', $business->id)
-            ->latest()
-            ->take(10)
-            ->get()
-            ->map(fn (Order $order) => [
-                'type' => 'order',
-                'customer' => $order->customer_name,
-                'avatar' => $order->user?->avatar ?? 'https://i.pravatar.cc/150?img='.(($order->id % 70) + 1),
-                'preview' => 'Pedido '.$order->invoice_number.': '.$order->items->pluck('product_name')->join(' + ')
-                    .($order->delivery_mode === 'delivery' ? ' + Domicilio' : ''),
-                'time' => $order->created_at,
-                'unread' => $order->payment_status === 'verifying',
-                'amount' => '$'.number_format($order->total_amount, 0, ',', '.'),
-                // Datos para que el dueño verifique el comprobante de la transferencia
-                'payment' => [
-                    'url' => route('provider.orders.payment', [$business, $order]),
-                    'status' => $order->payment_status,
-                    'label' => OrderController::PAYMENT_STATUS_LABELS[$order->payment_status] ?? 'Pendiente',
-                    'method' => $order->payment_method,
-                    'voucher' => $order->voucher_url,
-                ],
-            ]);
-
-        return $chats->concat($orders)
-            ->sortByDesc('time')
+                'chatUrl' => route('chat', ['business' => $business->id, 'client' => $message->sender_id]),
+            ])
             ->values()
-            ->map(fn ($item) => ['time' => self::timeLabel($item['time'])] + $item)
             ->all();
     }
 
     /**
-     * Datos del panel del proveedor (promociones, catálogo y comisiones).
+     * Datos del panel del proveedor: estadísticas de contactos, visibilidad pagada y promociones.
      */
-    private function dashboard(Business $business): array
+    private function dashboard(Business $business, User $owner): array
     {
-        $deals = $business->deals()->latest()->get();
-        $gmv = $deals->sum('amount');
-
         return [
             'promotions' => $business->promotions()->active()->latest('starts_at')->get(),
-            'deals' => $deals,
-            'dealsCount' => $deals->count(),
-            'gmv' => $gmv,
-            'commission' => $deals->sum('commission_amount'),
+            'stats' => ContactController::statsFor($business),
+            'balance' => $owner->balance,
+            'prices' => Setting::prices(),
         ];
     }
 

@@ -1,7 +1,8 @@
-@php($fee = \App\Http\Controllers\PromotionController::FEE)
+@php($fee = \App\Models\Setting::price('price_promotion'))
+@php($feeLabel = '$'.number_format($fee, 0, ',', '.'))
 
 <div
-    x-data="promotionCheckout"
+    x-data="promotionCheckout({ fee: {{ $fee }} })"
     x-show="$store.promo.isOpen"
     x-cloak
     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
@@ -62,7 +63,7 @@
                 <div class="bg-raised border border-[#ff6b00]/20 rounded-2xl p-4 flex items-start gap-3">
                     <x-lucide-shield-check class="w-5 h-5 text-[#ff6b00] shrink-0 mt-0.5" />
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                        Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas desde el momento del pago.
+                        Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas. Se paga con tu saldo prepago y se publica de inmediato.
                     </p>
                 </div>
 
@@ -243,7 +244,7 @@
                         :disabled="!title.trim() || !description.trim()"
                         class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-[0_4px_25px_rgba(255,107,0,0.4)] transition-all disabled:opacity-50"
                     >
-                        <span>Continuar al Pago ($10.000 COP)</span>
+                        <span>Continuar al pago ({{ $feeLabel }})</span>
                         <x-lucide-arrow-right class="w-5 h-5" />
                     </button>
                 </div>
@@ -261,7 +262,7 @@
                     </button>
                     <div class="text-right">
                         <span class="text-[11px] text-zinc-400 block">Total a pagar:</span>
-                        <span class="text-xl font-black text-[#ff6b00]">$10.000 COP</span>
+                        <span class="text-xl font-black text-[#ff6b00]">{{ $feeLabel }} COP</span>
                     </div>
                 </div>
 
@@ -270,136 +271,57 @@
                     <span x-text="errorMessage"></span>
                 </div>
 
-                {{-- Payment Tabs --}}
-                <div class="grid grid-cols-2 gap-3">
-                    <button
-                        type="button"
-                        @click="paymentMethod = 'wompi'"
-                        :class="paymentMethod === 'wompi' ? 'bg-field border-[#ff6b00] text-white shadow-lg' : 'bg-raised border-white/10 text-zinc-400 hover:text-white'"
-                        class="p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 transition-all"
-                    >
-                        <x-lucide-credit-card class="w-6 h-6 text-[#ff6b00]" />
-                        <span class="font-extrabold text-sm">Wompi Online</span>
-                        <span class="text-[10px] text-zinc-400">PSE, Tarjetas, Bancolombia</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        @click="paymentMethod = 'nequi'"
-                        :class="paymentMethod === 'nequi' ? 'bg-field border-[#ff6b00] text-white shadow-lg' : 'bg-raised border-white/10 text-zinc-400 hover:text-white'"
-                        class="p-4 rounded-2xl border flex flex-col items-center justify-center gap-2 transition-all"
-                    >
-                        <div class="w-6 h-6 rounded-lg bg-pink-600 flex items-center justify-center text-white font-black text-xs">
-                            N
-                        </div>
-                        <span class="font-extrabold text-sm">Nequi / Daviplata</span>
-                        <span class="text-[10px] text-zinc-400">Transferencia Directa</span>
-                    </button>
-                </div>
-
-                {{-- Wompi Option Details --}}
-                <div x-show="paymentMethod === 'wompi'" class="mb-0! bg-surface p-5 rounded-2xl border border-white/[0.08] space-y-4">
+                {{-- Pago con el saldo prepago --}}
+                <div class="bg-raised p-5 rounded-2xl border border-white/[0.08] space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                            <x-lucide-credit-card class="w-5 h-5" />
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <x-lucide-wallet class="w-5 h-5" />
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Pasarela Wompi Bancolombia</h4>
-                            <p class="text-xs text-zinc-400">Pago instantáneo protegido con cifrado bancario.</p>
+                            <h4 class="text-sm font-bold text-white">Pagar con mi saldo</h4>
+                            <p class="text-xs text-zinc-400">Sin mensualidades: solo pagas las pautas que publicas.</p>
                         </div>
                     </div>
 
                     <div class="bg-surface p-3 rounded-xl border border-white/5 space-y-1.5 text-xs text-zinc-300">
                         <div class="flex justify-between">
-                            <span class="text-zinc-500">Concepto:</span>
-                            <span class="font-semibold text-white">Publicidad Destacada (24 Horas)</span>
+                            <span class="text-zinc-500">Tu saldo:</span>
+                            <span class="font-bold" :class="balance >= fee ? 'text-emerald-400' : 'text-red-400'" x-text="money(balance)"></span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-zinc-500">Monto exacto:</span>
-                            <span class="font-bold text-[#ff6b00]">$10.000 COP</span>
+                            <span class="text-zinc-500">Valor de la pauta:</span>
+                            <span class="font-bold text-[#ff6b00]">{{ $feeLabel }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-zinc-500">Activación:</span>
-                            <span class="text-emerald-400 font-semibold">Inmediata al aprobar</span>
+                            <span class="text-emerald-400 font-semibold">Inmediata</span>
                         </div>
                     </div>
 
                     <button
                         type="button"
-                        @click="payWithWompi()"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
-                    >
-                        <x-lucide-credit-card class="w-5 h-5" />
-                        <span>Pagar $10.000 con Wompi</span>
-                    </button>
-                </div>
-
-                {{-- Nequi / Daviplata Option Details --}}
-                <form x-show="paymentMethod === 'nequi'" @submit.prevent="payManually()" class="bg-surface p-5 rounded-2xl border border-white/[0.08] space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h4 class="text-sm font-bold text-white">Transferencia Nequi / Daviplata</h4>
-                            <p class="text-xs text-zinc-400">Transfiere y adjunta tu comprobante.</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-[10px] font-bold">
-                            Aprobación Express
-                        </span>
-                    </div>
-
-                    {{-- Account Box --}}
-                    <div class="bg-surface p-4 rounded-xl border border-white/5 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs text-zinc-400">Número de Cuenta Nequi:</span>
-                            <div class="flex items-center gap-2">
-                                <span class="font-mono font-bold text-white text-sm">312 456 7890</span>
-                                <button
-                                    type="button"
-                                    @click="copyAccount('3124567890')"
-                                    class="p-1 rounded bg-white/10 hover:bg-white/20 text-zinc-300"
-                                    title="Copiar número"
-                                >
-                                    <x-lucide-check class="w-3.5 h-3.5 text-emerald-400" x-show="copiedAccount" />
-                                    <x-lucide-copy class="w-3.5 h-3.5" x-show="!copiedAccount" />
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-zinc-500">Titular:</span>
-                            <span class="text-zinc-300">Servi-Go Publicidad SAS</span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-zinc-500">Valor a transferir:</span>
-                            <span class="font-bold text-[#ff6b00]">$10.000 COP</span>
-                        </div>
-                    </div>
-
-                    {{-- Voucher Upload --}}
-                    <div>
-                        <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">
-                            Comprobante de Pago (Captura de pantalla)
-                        </label>
-                        <input
-                            type="file"
-                            accept="image/*"
-                            @change="voucherFile = $event.target.files[0]"
-                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-xs text-zinc-300 file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#ff6b00]/20 file:text-[#ff6b00] hover:file:bg-[#ff6b00]/30"
-                        />
-                    </div>
-
-                    <button
-                        type="submit"
+                        x-show="balance >= fee"
+                        @click="activate()"
                         class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
                     >
                         <x-lucide-check-circle-2 class="w-5 h-5" />
-                        <span>Confirmar Pago de Publicidad ($10.000 COP)</span>
+                        <span>Publicar y pagar {{ $feeLabel }}</span>
                     </button>
-                </form>
+                    <a
+                        x-show="balance < fee"
+                        href="{{ route('wallet.index') }}"
+                        class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
+                    >
+                        <x-lucide-wallet class="w-5 h-5" />
+                        <span>Recargar saldo</span>
+                    </a>
+                </div>
             </div>
 
             {{-- STEP 3: PROCESSING --}}
             <div x-show="step === 'processing'" class="mb-0! py-12 flex flex-col items-center justify-center text-center space-y-4">
                 <div class="w-14 h-14 border-4 border-[#ff6b00]/30 border-t-[#ff6b00] rounded-full animate-spin"></div>
-                <h3 class="text-lg font-bold text-white">Validando transacción y activando anuncio...</h3>
+                <h3 class="text-lg font-bold text-white">Publicando tu anuncio...</h3>
                 <p class="text-xs text-zinc-400">Por favor espera un momento mientras Servi-Go procesa tu pauta publicitaria.</p>
             </div>
 
@@ -411,15 +333,13 @@
 
                 <div>
                     <span class="text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        <span x-text="isPendingReview ? 'Pago en verificación' : '¡Publicidad Activa!'"></span>
+                        <span>¡Publicidad Activa!</span>
                     </span>
-                    <h3 class="text-2xl font-black text-white mt-2" x-text="isPendingReview ? '¡Comprobante Recibido!' : '¡Promoción Publicada con Éxito!'"></h3>
-                    <p x-show="!isPendingReview" class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
+                    <h3 class="text-2xl font-black text-white mt-2">¡Promoción Publicada con Éxito!</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
                         Tu anuncio ya está visible en la página principal para todos los usuarios de Servi-Go durante las próximas <strong>24 horas</strong>.
                     </p>
-                    <p x-show="isPendingReview" class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
-                        Verificaremos tu transferencia y, al confirmarla, tu anuncio se publicará en la página principal durante <strong>24 horas</strong>.
-                    </p>
+
                 </div>
 
                 {{-- Receipt Summary --}}
@@ -434,7 +354,7 @@
                     </div>
                     <div class="flex justify-between pb-2 border-b border-white/5">
                         <span class="text-zinc-400">Valor Pagado:</span>
-                        <span class="font-bold text-[#ff6b00]">${{ number_format($fee, 0, ',', '.') }} COP</span>
+                        <span class="font-bold text-[#ff6b00]">{{ $feeLabel }} COP (saldo)</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-zinc-400">Vigencia:</span>

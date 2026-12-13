@@ -2,7 +2,8 @@
 <div
     @click="window.location.href = business.url"
     x-data="{ isFavorite: false }"
-    class="dark relative rounded-[1.5rem] overflow-hidden border border-white/10 hover:border-white/20 transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
+    :class="business.featured ? 'border-[#ff6b00]/60 shadow-[0_0_30px_-8px_rgba(255,107,0,0.55)]' : 'border-white/10 hover:border-white/20'"
+    class="dark relative rounded-[1.5rem] overflow-hidden border transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
 >
     {{-- Type Badge: Servicio vs Comercio --}}
     <div class="absolute top-4 left-4 z-20">
@@ -24,6 +25,13 @@
                     <span>Comercio</span>
                 </span>
             </template>
+        </span>
+    </div>
+
+    {{-- Destacado (pagado con saldo) --}}
+    <div x-show="business.featured" class="absolute top-14 left-4 z-20">
+        <span class="px-2.5 py-1 rounded-full bg-[#ff6b00] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
+            <x-lucide-star class="w-3 h-3 fill-white" /> Destacado
         </span>
     </div>
 
@@ -95,18 +103,22 @@
                 </div>
             </div>
 
-            {{-- Bottom Action Buttons --}}
-            <div :class="canChat ? 'grid-cols-2' : 'grid-cols-1'" class="grid gap-1.5 mt-1">
+            {{-- Botones: ver perfil y contacto directo (cada toque se mide para el negocio) --}}
+            <div :class="business.whatsappUrl ? 'grid-cols-2' : 'grid-cols-1'" class="grid gap-1.5 mt-1">
                 <button class="bg-field/80 backdrop-blur-sm hover:bg-field text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-colors border border-white/10">
                     <span x-text="business.categoryId === 'comidas_tipicas' ? 'Ver Menú' : business.type === 'commerce' ? 'Ver Catálogo' : 'Ver Perfil'"></span><x-lucide-arrow-right class="w-4 h-4 ml-1" />
                 </button>
-                <button
-                    x-show="canChat"
-                    @click.stop="startChat(business)"
-                    class="bg-gradient-to-r from-[#ff6b00] to-[#ff8c00] hover:opacity-90 text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-all shadow-[0_0_20px_rgba(255,107,0,0.3)]"
+                <a
+                    x-show="business.whatsappUrl"
+                    :href="business.whatsappUrl"
+                    target="_blank"
+                    rel="noopener"
+                    @click.stop
+                    x-contact="{ business: business.id, type: 'whatsapp' }"
+                    class="bg-[#25D366] hover:bg-[#1ebe5b] text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-all shadow-[0_0_20px_rgba(37,211,102,0.35)]"
                 >
-                    <x-lucide-message-square class="w-4 h-4 mr-1" /> Iniciar Chat
-                </button>
+                    <x-lucide-message-circle class="w-4 h-4 mr-1" /> WhatsApp
+                </a>
             </div>
         </div>
     </div>

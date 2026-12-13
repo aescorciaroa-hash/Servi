@@ -1,45 +1,58 @@
 <?php
 
 use App\Http\Controllers\Admin\BusinessVerificationController;
+use App\Http\Controllers\Admin\CommunityEventController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\FlaggedChatController;
-use App\Http\Controllers\Admin\PromotionPaymentController;
+use App\Http\Controllers\Admin\RechargeController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SealController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SponsorController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\AdvertiseController;
 use App\Http\Controllers\BusinessController;
-use App\Http\Controllers\CartController;
 use App\Http\Controllers\ChatController;
-use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\ClassifiedController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\MessageController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\Provider\AvailabilityController;
-use App\Http\Controllers\Provider\OrderPaymentController;
+use App\Http\Controllers\Provider\FeatureController;
 use App\Http\Controllers\Provider\ProductController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\TourismController;
+use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| DIRECTORIO PÚBLICO (invitados, clientes y proveedores)
+| DIRECTORIO PÚBLICO (invitados, clientes y negocios)
 |--------------------------------------------------------------------------
+| Servi-Go no vende ni cobra por las compras: conecta a la gente con los
+| negocios (WhatsApp, llamada, cómo llegar) y mide esos contactos.
 */
 
-Route::middleware('not.delivery')->group(function () {
-    Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/map', [MapController::class, 'index'])->name('map');
-    Route::get('/provider/{business}', [BusinessController::class, 'show'])->name('provider.show');
-    Route::get('/register-business', [BusinessController::class, 'create'])->name('business.register');
-    Route::post('/register-business', [BusinessController::class, 'store'])->name('business.store');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/map', [MapController::class, 'index'])->name('map');
+Route::get('/provider/{business}', [BusinessController::class, 'show'])->name('provider.show');
+Route::get('/register-business', [BusinessController::class, 'create'])->name('business.register');
+Route::post('/register-business', [BusinessController::class, 'store'])->name('business.store');
 
-// Carrito de compras (guardado en la sesión)
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::post('/cart', [CartController::class, 'store'])->name('cart.store');
-Route::patch('/cart/{product}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+// Medición de contactos (WhatsApp, llamada, cómo llegar)
+Route::post('/contact/{business}', [ContactController::class, 'store'])->middleware('throttle:60,1')->name('contact.store');
+
+// Guía turística: reservar por WhatsApp con código de referido
+Route::get('/turismo', [TourismController::class, 'index'])->name('tourism.index');
+Route::get('/turismo/{business}/reservar', [ContactController::class, 'referral'])->middleware('throttle:30,1')->name('tourism.referral');
+
+// Clasificados y empleos
+Route::get('/clasificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
+Route::get('/empleos', [ClassifiedController::class, 'jobs'])->name('jobs.index');
+
+// Planes para anunciarse en Servi-Go
+Route::get('/anunciate', [AdvertiseController::class, 'index'])->name('advertise');
 
 // "¿Te fue útil?" en las reseñas (se recuerda en la sesión)
 Route::post('/reviews/{review}/like', [ReviewController::class, 'like'])->name('reviews.like');
@@ -53,42 +66,37 @@ require __DIR__.'/auth.php';
 */
 
 Route::middleware('auth')->group(function () {
-    // Compras (carrito y chat de ventas) con comprobante de pedido
-    Route::post('/orders', [OrderController::class, 'store'])->middleware('role:client,provider')->name('orders.store');
-
     // Reseñas de los negocios
     Route::post('/provider/{business}/reviews', [ReviewController::class, 'store'])->middleware('role:client,provider')->name('reviews.store');
 
-    // Chat con prestadores de servicios
+    // Chat con los negocios (solo mensajes)
     Route::get('/chat', [ChatController::class, 'show'])->middleware('role:client,provider')->name('chat');
     Route::post('/messages', [MessageController::class, 'store'])->middleware('role:client,provider')->name('messages.store');
-    Route::post('/messages/{message}/pay', [MessageController::class, 'pay'])->middleware('role:client')->name('messages.pay');
 
-    // Pautas publicitarias ($10.000 / 24h)
+    // Saldo prepago: se recarga y con él se pagan destacados, pautas, sello y clasificados
+    Route::get('/saldo', [WalletController::class, 'index'])->middleware('role:client,provider')->name('wallet.index');
+    Route::post('/saldo/recargas', [WalletController::class, 'store'])->middleware('role:client,provider')->name('wallet.recharge');
+
+    // Pautas en la portada (se pagan con saldo)
     Route::post('/promotions', [PromotionController::class, 'store'])->middleware('role:provider')->name('promotions.store');
+
+    // Clasificados y empleos publicados por la comunidad
+    Route::post('/clasificados', [ClassifiedController::class, 'store'])->middleware('role:client,provider')->name('classifieds.store');
+    Route::post('/clasificados/{classified}/destacar', [ClassifiedController::class, 'feature'])->middleware('role:client,provider')->name('classifieds.feature');
+    Route::delete('/clasificados/{classified}', [ClassifiedController::class, 'destroy'])->name('classifieds.destroy');
 });
 
 /*
 |--------------------------------------------------------------------------
-| PANEL DEL PROVEEDOR (dueño del negocio)
+| PANEL DEL NEGOCIO (dueño)
 |--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth', 'role:provider'])->prefix('provider/{business}')->name('provider.')->group(function () {
     Route::patch('/availability', [AvailabilityController::class, 'update'])->name('availability.update');
     Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
-    Route::patch('/orders/{order}/payment', [OrderPaymentController::class, 'update'])->name('orders.payment');
-});
-
-/*
-|--------------------------------------------------------------------------
-| PANEL DEL DOMICILIARIO
-|--------------------------------------------------------------------------
-*/
-
-Route::middleware(['auth', 'role:delivery'])->group(function () {
-    Route::get('/delivery', [DeliveryController::class, 'index'])->name('delivery.index');
-    Route::patch('/delivery/orders/{order}', [DeliveryController::class, 'update'])->name('delivery.update');
+    Route::post('/destacar', [FeatureController::class, 'feature'])->name('feature');
+    Route::post('/sello', [FeatureController::class, 'seal'])->name('seal');
 });
 
 /*
@@ -102,10 +110,21 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/negocios', [BusinessVerificationController::class, 'index'])->name('negocios');
     Route::put('/negocios/{business}', [BusinessVerificationController::class, 'update'])->name('negocios.update');
-    Route::put('/pautas/{promotion}', [PromotionPaymentController::class, 'update'])->name('pautas.update');
+    Route::put('/sellos/{business}', [SealController::class, 'update'])->name('sellos.update');
 
-    Route::get('/usuarios', [FlaggedChatController::class, 'index'])->name('usuarios');
-    Route::put('/usuarios/{flaggedChat}', [FlaggedChatController::class, 'update'])->name('usuarios.update');
+    Route::get('/recargas', [RechargeController::class, 'index'])->name('recargas');
+    Route::put('/recargas/{transaction}', [RechargeController::class, 'update'])->name('recargas.update');
+
+    Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios');
+
+    Route::get('/patrocinios', [SponsorController::class, 'index'])->name('patrocinios');
+    Route::post('/patrocinios', [SponsorController::class, 'store'])->name('patrocinios.store');
+    Route::put('/patrocinios/{sponsor}', [SponsorController::class, 'update'])->name('patrocinios.update');
+    Route::delete('/patrocinios/{sponsor}', [SponsorController::class, 'destroy'])->name('patrocinios.destroy');
+
+    Route::get('/eventos', [CommunityEventController::class, 'index'])->name('eventos');
+    Route::post('/eventos', [CommunityEventController::class, 'store'])->name('eventos.store');
+    Route::delete('/eventos/{event}', [CommunityEventController::class, 'destroy'])->name('eventos.destroy');
 
     Route::get('/reportes', [ReportController::class, 'index'])->name('reportes');
 

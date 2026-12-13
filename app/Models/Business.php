@@ -31,6 +31,8 @@ class Business extends Model
         'rut_doc_url',
         'kyc_documents',
         'verified',
+        'featured_until',
+        'seal_status',
         'verification_status',
         'admin_notes',
         'is_open',
@@ -48,6 +50,7 @@ class Business extends Model
     {
         return [
             'verified' => 'boolean',
+            'featured_until' => 'datetime',
             'is_open' => 'boolean',
             'rating' => 'decimal:2',
             'reviews_count' => 'integer',
@@ -64,6 +67,43 @@ class Business extends Model
     public function scopeApproved($query)
     {
         return $query->where('verification_status', 'approved');
+    }
+
+    /**
+     * Negocios que pagaron por aparecer primero (destacado vigente).
+     */
+    public function scopeFeatured($query)
+    {
+        return $query->where('featured_until', '>', now());
+    }
+
+    public function isFeatured(): bool
+    {
+        return $this->featured_until !== null && $this->featured_until->isFuture();
+    }
+
+    /**
+     * Número de WhatsApp en formato internacional (57 + celular) o null si no hay teléfono.
+     */
+    public function whatsappNumber(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->phone);
+
+        if ($digits === '') {
+            return null;
+        }
+
+        return str_starts_with($digits, '57') && strlen($digits) > 10 ? $digits : '57'.$digits;
+    }
+
+    /**
+     * Enlace de Google Maps con la dirección del negocio.
+     */
+    public function directionsUrl(): string
+    {
+        $query = trim(($this->address ?: $this->name).', '.($this->location ?: 'Yaguará').', Huila, Colombia');
+
+        return 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($query);
     }
 
     public function isOwnedBy(?User $user): bool
@@ -88,11 +128,6 @@ class Business extends Model
     | RELACIONES
     |--------------------------------------------------------------------------
     */
-
-    public function deals()
-    {
-        return $this->hasMany(Deal::class);
-    }
 
     public function user()
     {
@@ -119,9 +154,9 @@ class Business extends Model
         return $this->hasMany(Promotion::class);
     }
 
-    public function orders()
+    public function contactEvents()
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(ContactEvent::class);
     }
 
     public function messages()

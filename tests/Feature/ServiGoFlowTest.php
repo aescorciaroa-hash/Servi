@@ -3,21 +3,23 @@
 namespace Tests\Feature;
 
 use App\Models\Business;
-use App\Models\Deal;
-use App\Models\FlaggedChat;
+use App\Models\Classified;
+use App\Models\ContactEvent;
 use App\Models\Message;
-use App\Models\Order;
 use App\Models\Product;
 use App\Models\Promotion;
 use App\Models\Review;
 use App\Models\Setting;
+use App\Models\Sponsor;
 use App\Models\User;
+use App\Models\WalletTransaction;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -60,9 +62,6 @@ class ServiGoFlowTest extends TestCase
     public function test_each_role_is_redirected_to_its_panel_after_login(): void
     {
         $this->post('/login', ['email' => 'admin@servigo.com', 'password' => 'password'])->assertRedirect(route('admin.dashboard'));
-        $this->post('/logout');
-
-        $this->post('/login', ['email' => 'repartidor@servigo.com', 'password' => 'password'])->assertRedirect(route('delivery.index'));
         $this->post('/logout');
 
         $this->post('/login', ['email' => 'proveedor@servigo.com', 'password' => 'password'])->assertRedirect(route('provider.show', 1));
@@ -166,8 +165,8 @@ class ServiGoFlowTest extends TestCase
     public function test_roles_are_protected(): void
     {
         $this->actingAs($this->user('cliente@servigo.com'))->get('/admin')->assertRedirect(route('home'));
-        $this->actingAs($this->user('repartidor@servigo.com'))->get('/')->assertRedirect(route('delivery.index'));
-        $this->get('/delivery')->assertOk();
+        $this->actingAs($this->user('cliente@servigo.com'))->postJson('/promotions', [])->assertForbidden();
+        $this->post('/provider/1/destacar', ['plan' => 'day'])->assertRedirect(route('home'));
     }
 
     public function test_guests_are_sent_to_login_for_private_pages(): void
@@ -176,177 +175,300 @@ class ServiGoFlowTest extends TestCase
         $this->get('/login')->assertOk();
     }
 
+    public function test_sales_are_gone_from_the_platform(): void
+    {
+        foreach (['/cart', '/orders', '/delivery'] as $url) {
+            $this->get($url)->assertNotFound();
+        }
+
+        $this->get('/provider/1')
+            ->assertOk()
+            ->assertDontSee('$store.cart', false)
+            ->assertDontSee('Comprar con Asistente')
+            ->assertSee('WhatsApp')
+            ->assertSee('Cómo llegar');
+
+        $this->assertFalse(Schema::hasTable('orders'));
+        $this->assertFalse(Schema::hasTable('deals'));
+    }
+
+    public function test_chat_only_sends_text_messages(): void
+    {
+        $this->actingAs($this->user('cliente@servigo.com'))
+            ->postJson('/messages', ['business_id' => 2, 'content' => '¿Hacen visitas a domicilio?', 'amount' => 80000])
+            ->assertCreated()
+            ->assertJsonPath('text', '¿Hacen visitas a domicilio?')
+            ->assertJsonMissingPath('amount');
+
+        $this->assertDatabaseHas('messages', ['business_id' => 2, 'type' => 'text', 'content' => '¿Hacen visitas a domicilio?']);
+        $this->postJson('/messages', ['business_id' => 2])->assertUnprocessable();
+    }
+
     /*
     |--------------------------------------------------------------------------
-    | Carrito, pedidos y comprobante de pedido
+    | Contactos medidos y guía turística
     |--------------------------------------------------------------------------
     */
 
-    public function test_cart_lives_in_the_session(): void
+    public function test_profile_visits_and_contacts_are_measured(): void
     {
-        $product = Product::where('business_id', 1)->first();
+        ContactEvent::query()->delete();
 
-        $this->postJson('/cart', ['product_id' => $product->id, 'quantity' => 2])
-            ->assertOk()
-            ->assertJsonPath('0.quantity', 2)
-            ->assertJsonPath('0.provider.name', 'Food Factory');
+        // Una visita por persona al día
+        $this->get('/provider/1');
+        $this->get('/provider/1');
+        $this->assertSame(1, ContactEvent::where('business_id', 1)->where('type', 'view')->count());
 
-        $this->patchJson("/cart/{$product->id}", ['quantity' => 3])->assertJsonPath('0.quantity', 3);
-        $this->deleteJson("/cart/{$product->id}")->assertExactJson([]);
+        // Toques en WhatsApp, Llamar y Cómo llegar (sin duplicar en 30 minutos)
+        $this->postJson('/contact/1', ['type' => 'whatsapp'])->assertOk();
+        $this->postJson('/contact/1', ['type' => 'whatsapp'])->assertOk();
+        $this->postJson('/contact/1', ['type' => 'call'])->assertOk();
+        $this->postJson('/contact/1', ['type' => 'directions'])->assertOk();
+        $this->postJson('/contact/1', ['type' => 'hackeo'])->assertUnprocessable();
+        $this->assertSame(3, ContactEvent::where('business_id', 1)->contacts()->count());
+
+        // Los clics del propio dueño no cuentan
+        $this->actingAs($this->user('proveedor@servigo.com'))->postJson('/contact/1', ['type' => 'call']);
+        $this->get('/provider/1')->assertOk()->assertSee('Contactos de los últimos 14 días');
+        $this->assertSame(3, ContactEvent::where('business_id', 1)->contacts()->count());
     }
 
-    public function test_client_checkout_creates_order_receipt_and_deal(): void
+    public function test_tourism_referral_opens_whatsapp_with_a_code(): void
     {
-        Storage::fake('uploads');
-        $product = Product::where('business_id', 1)->first();
-        $this->actingAs($this->user('cliente@servigo.com'));
+        $hotel = Business::where('category_id', 'hoteles')->approved()->firstOrFail();
+        $hotel->update(['phone' => '311 234 5678']);
 
-        $this->postJson('/cart', ['product_id' => $product->id, 'quantity' => 1]);
+        $this->get('/turismo')->assertOk()->assertSee($hotel->name)->assertSee('Torneo de pesca en la represa');
 
-        $response = $this->post('/orders', [
-            'source' => 'cart',
-            'delivery_mode' => 'delivery',
-            'payment_method' => 'nequi',
-            'address' => 'Carrera 4 # 5-20',
-            'voucher' => UploadedFile::fake()->image('comprobante.jpg'),
-        ], ['Accept' => 'application/json']);
+        $response = $this->get("/turismo/{$hotel->id}/reservar");
+        $event = ContactEvent::where('type', 'referral')->latest('id')->firstOrFail();
 
-        $response->assertCreated()
-            ->assertJsonPath('invoice.total', 22000)
-            ->assertJsonPath('invoice.businessName', 'Food Factory')
-            ->assertJsonPath('invoice.paymentStatus', 'verifying')
-            ->assertJsonMissingPath('invoice.cufe')
-            ->assertJsonMissingPath('invoice.tax');
-
-        $this->assertStringStartsWith('PED-', $response->json('invoice.orderId'));
-
-        // La transferencia no se da por pagada: el negocio debe verificar el comprobante
-        $this->assertDatabaseHas('orders', ['business_id' => 1, 'total_amount' => 22000, 'payment_status' => 'verifying', 'status' => 'pending', 'cufe' => null]);
-        $this->assertDatabaseHas('deals', ['business_id' => 1, 'amount' => 22000, 'commission_amount' => 1100]);
-        $this->getJson('/cart')->assertExactJson([]);
-    }
-
-    public function test_transfer_without_voucher_is_rejected(): void
-    {
-        $product = Product::where('business_id', 1)->first();
-
-        $this->actingAs($this->user('cliente@servigo.com'))
-            ->postJson('/orders', [
-                'source' => 'chat',
-                'business_id' => 1,
-                'delivery_mode' => 'pickup',
-                'payment_method' => 'nequi',
-                'items' => [['product_id' => $product->id, 'quantity' => 1]],
-            ])->assertUnprocessable()->assertJsonValidationErrors('voucher');
-
-        $this->assertDatabaseCount('orders', Order::count());
-    }
-
-    public function test_chat_checkout_applies_only_active_promotion_discount(): void
-    {
-        $product = Product::where('business_id', 1)->first();
-        $this->actingAs($this->user('cliente@servigo.com'));
-
-        $promotion = Promotion::create([
-            'business_id' => 1,
-            'display_name' => 'FOOD FACTORY',
-            'title' => '10% en todo',
-            'description' => 'Hoy',
-            'image' => '/images/chopsuey_promo.jpg',
-            'promo_type' => 'percentage',
-            'discount_percentage' => 10,
-            'category_icon' => 'Utensils',
-            'color' => 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
-            'amount' => 10000,
-            'duration_hours' => 24,
-            'status' => 'active',
-            'starts_at' => now(),
-            'expires_at' => now()->addDay(),
-        ]);
-
-        $payload = [
-            'source' => 'chat',
-            'business_id' => 1,
-            'delivery_mode' => 'pickup',
-            'payment_method' => 'efectivo',
-            'items' => [['product_id' => $product->id, 'quantity' => 2]],
-        ];
-
-        // Un porcentaje inventado por el navegador no tiene efecto
-        $this->postJson('/orders', $payload + ['discount_percentage' => 100])
-            ->assertCreated()->assertJsonPath('invoice.total', 36000);
-
-        // La promoción vigente del negocio aplica su propio porcentaje
-        $this->postJson('/orders', $payload + ['discount_promotion_id' => $promotion->id])
-            ->assertCreated()->assertJsonPath('invoice.total', 32400)->assertJsonPath('invoice.discountPercentage', 10);
-
-        // Vencida o de otro negocio ya no sirve
-        $promotion->update(['expires_at' => now()->subMinute()]);
-        $this->postJson('/orders', $payload + ['discount_promotion_id' => $promotion->id])->assertUnprocessable();
-
-        $this->assertDatabaseHas('orders', ['business_id' => 1, 'delivery_mode' => 'pickup', 'payment_status' => 'pending']);
-    }
-
-    public function test_owner_confirms_or_rejects_transfer_payment(): void
-    {
-        Storage::fake('uploads');
-        $product = Product::where('business_id', 1)->first();
-        $client = $this->user('cliente@servigo.com');
-
-        $order = function () use ($client, $product) {
-            $this->actingAs($client)->post('/orders', [
-                'source' => 'chat',
-                'business_id' => 1,
-                'delivery_mode' => 'pickup',
-                'payment_method' => 'daviplata',
-                'voucher' => UploadedFile::fake()->image('comprobante.jpg'),
-                'items' => [['product_id' => $product->id, 'quantity' => 1]],
-            ], ['Accept' => 'application/json'])->assertCreated();
-
-            return Order::latest('id')->first();
-        };
-
-        // El cliente no puede confirmar su propio pago
-        $first = $order();
-        $this->patchJson("/provider/1/orders/{$first->id}/payment", ['status' => 'paid'])->assertForbidden();
-
-        // El dueño confirma
-        $this->actingAs($this->user('proveedor@servigo.com'))
-            ->patchJson("/provider/1/orders/{$first->id}/payment", ['status' => 'paid'])
-            ->assertOk()->assertJsonPath('paymentStatus', 'paid');
-        $this->assertSame('paid', $first->fresh()->payment_status);
-
-        // Rechaza otro: el pedido se cancela y se anula el trato
-        $second = $order();
-        $this->assertDatabaseHas('deals', ['order_id' => $second->id]);
-        $this->actingAs($this->user('proveedor@servigo.com'))
-            ->patchJson("/provider/1/orders/{$second->id}/payment", ['status' => 'rejected'])
-            ->assertOk();
-        $this->assertSame('cancelled', $second->fresh()->status);
-        $this->assertDatabaseMissing('deals', ['order_id' => $second->id]);
-
-        // No puede tocar pedidos de otro negocio
-        $this->patchJson("/provider/3/orders/{$first->id}/payment", ['status' => 'paid'])->assertForbidden();
-    }
-
-    public function test_closed_business_does_not_receive_orders(): void
-    {
-        Business::find(1)->update(['is_open' => false]);
-        $product = Product::where('business_id', 1)->first();
-
-        $this->actingAs($this->user('cliente@servigo.com'))
-            ->postJson('/orders', [
-                'source' => 'chat',
-                'business_id' => 1,
-                'delivery_mode' => 'pickup',
-                'payment_method' => 'nequi',
-                'items' => [['product_id' => $product->id, 'quantity' => 1]],
-            ])->assertUnprocessable();
+        $this->assertMatchesRegularExpression('/^SG-[A-Z0-9]{6}$/', $event->referral_code);
+        $this->assertStringStartsWith('https://wa.me/573112345678?text=', $response->headers->get('Location'));
+        $this->assertStringContainsString($event->referral_code, urldecode($response->headers->get('Location')));
     }
 
     /*
     |--------------------------------------------------------------------------
-    | Reseñas, chat y promociones
+    | Saldo prepago: recargas, destacados, sello y pautas
+    |--------------------------------------------------------------------------
+    */
+
+    public function test_wompi_recharge_is_verified_by_the_server(): void
+    {
+        $client = $this->user('cliente@servigo.com');
+        $prefix = "SG-REC-{$client->id}-";
+        $this->actingAs($client);
+
+        $this->get('/saldo')->assertOk()->assertSee('Recargar saldo');
+
+        // Inventada, rechazada, por otro monto o con la referencia de otro usuario: no abona
+        $this->fakeWompi('tx-bad', 'DECLINED', 2000000, $prefix.'1');
+        $this->post('/saldo/recargas', ['amount' => 20000, 'payment_method' => 'wompi', 'transaction_id' => 'tx-bad'])->assertSessionHasErrors('payment');
+        $this->fakeWompi('tx-cheap', 'APPROVED', 1000000, $prefix.'1');
+        $this->post('/saldo/recargas', ['amount' => 20000, 'payment_method' => 'wompi', 'transaction_id' => 'tx-cheap'])->assertSessionHasErrors('payment');
+        $this->fakeWompi('tx-other', 'APPROVED', 2000000, 'SG-REC-999-1');
+        $this->post('/saldo/recargas', ['amount' => 20000, 'payment_method' => 'wompi', 'transaction_id' => 'tx-other'])->assertSessionHasErrors('payment');
+        $this->assertSame(0, $client->fresh()->balance);
+
+        $this->fakeWompi('tx-ok', 'APPROVED', 2000000, $prefix.'1700000000');
+        $this->post('/saldo/recargas', ['amount' => 20000, 'payment_method' => 'wompi', 'transaction_id' => 'tx-ok'])->assertSessionHas('success');
+        $this->assertSame(20000, $client->fresh()->balance);
+
+        // La misma transacción no se abona dos veces
+        $this->post('/saldo/recargas', ['amount' => 20000, 'payment_method' => 'wompi', 'transaction_id' => 'tx-ok'])->assertSessionHasErrors('payment');
+        $this->assertSame(20000, $client->fresh()->balance);
+    }
+
+    public function test_transfer_recharge_waits_for_the_admin(): void
+    {
+        Storage::fake('uploads');
+        $client = $this->user('cliente@servigo.com');
+
+        $this->actingAs($client)->post('/saldo/recargas', ['amount' => 5000, 'payment_method' => 'nequi', 'voucher' => UploadedFile::fake()->image('pago.jpg')])
+            ->assertSessionHasErrors('amount');
+        $this->post('/saldo/recargas', ['amount' => 30000, 'payment_method' => 'nequi'])->assertSessionHasErrors('voucher');
+        $this->post('/saldo/recargas', ['amount' => 30000, 'payment_method' => 'nequi', 'voucher' => UploadedFile::fake()->image('pago.jpg')])
+            ->assertSessionHas('success');
+
+        $recharge = WalletTransaction::pendingRecharges()->where('amount', 30000)->firstOrFail();
+        $this->assertSame(0, $client->fresh()->balance);
+
+        $admin = $this->user('admin@servigo.com');
+        $this->actingAs($admin)->get('/admin/recargas')->assertOk()->assertSee('$30.000');
+        $this->put("/admin/recargas/{$recharge->id}", ['status' => 'approved'])->assertSessionHas('success');
+        $this->assertSame(30000, $client->fresh()->balance);
+
+        // No se puede aprobar dos veces
+        $this->put("/admin/recargas/{$recharge->id}", ['status' => 'approved'])->assertStatus(422);
+        $this->assertSame(30000, $client->fresh()->balance);
+    }
+
+    public function test_business_is_featured_with_balance(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 12000]);
+        $this->actingAs($owner);
+
+        $this->post('/provider/1/destacar', ['plan' => 'week'])->assertSessionHas('success');
+        $business = Business::find(1);
+        $this->assertTrue($business->isFeatured());
+        $this->assertSame(2000, $owner->fresh()->balance);
+        $this->assertDatabaseHas('wallet_transactions', ['user_id' => $owner->id, 'type' => 'charge', 'concept' => 'destacado', 'amount' => 10000]);
+
+        // Sin saldo suficiente no se cobra nada
+        $until = $business->featured_until;
+        $this->post('/provider/1/destacar', ['plan' => 'day'])->assertSessionHasErrors('balance');
+        $this->assertSame(2000, $owner->fresh()->balance);
+        $this->assertTrue($until->equalTo(Business::find(1)->featured_until));
+
+        // Ni destacar un negocio ajeno
+        $this->post('/provider/3/destacar', ['plan' => 'day'])->assertForbidden();
+
+        // Los destacados salen primero en el directorio
+        $this->assertSame('1', $this->get('/')->viewData('businesses')[0]['id']);
+        $this->assertTrue($this->get('/')->viewData('businesses')[0]['featured']);
+    }
+
+    public function test_paid_seal_is_reviewed_by_the_admin(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 40000]);
+        Business::find(1)->update(['verified' => false, 'seal_status' => null]);
+
+        $this->actingAs($owner)->post('/provider/1/sello')->assertSessionHas('success');
+        $this->assertSame('requested', Business::find(1)->seal_status);
+        $this->assertSame(25000, $owner->fresh()->balance);
+
+        // Rechazado: se devuelve el valor al saldo
+        $admin = $this->user('admin@servigo.com');
+        $this->actingAs($admin)->get('/admin/negocios')->assertOk()->assertSee('Sello pagado');
+        $this->put('/admin/sellos/1', ['status' => 'rejected', 'notes' => 'RUT ilegible'])->assertSessionHas('success');
+        $this->assertSame(40000, $owner->fresh()->balance);
+        $this->assertFalse(Business::find(1)->verified);
+
+        // Otra vez, y esta vez se otorga
+        $this->actingAs($owner)->post('/provider/1/sello');
+        $this->actingAs($admin)->put('/admin/sellos/1', ['status' => 'granted'])->assertSessionHas('success');
+        $this->assertTrue(Business::find(1)->verified);
+        $this->assertSame(25000, $owner->fresh()->balance);
+    }
+
+    public function test_promotion_is_paid_with_balance_for_own_business_only(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 15000]);
+        $this->actingAs($owner);
+
+        $payload = [
+            'display_name' => 'FOOD FACTORY',
+            'title' => '¡2x1 en Hamburguesas!',
+            'description' => 'Solo hoy',
+            'promo_type' => 'fixed',
+            'price' => 15000,
+            'category_icon' => 'Utensils',
+            'color' => 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
+        ];
+
+        $this->postJson('/promotions', $payload + ['business_id' => 3])->assertForbidden();
+        $this->postJson('/promotions', $payload + ['business_id' => 1])->assertCreated()->assertJsonPath('balance', 5000);
+        $this->assertTrue(Promotion::active()->where('business_id', 1)->where('title', '¡2x1 en Hamburguesas!')->exists());
+
+        // Ya no alcanza el saldo
+        $this->postJson('/promotions', $payload + ['business_id' => 1])->assertUnprocessable()->assertJsonPath('needsRecharge', true);
+        $this->assertSame(1, Promotion::where('title', '¡2x1 en Hamburguesas!')->count());
+        $this->assertSame(5000, $owner->fresh()->balance);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Clasificados, empleos, patrocinios y administración
+    |--------------------------------------------------------------------------
+    */
+
+    public function test_classifieds_are_free_and_jobs_are_paid(): void
+    {
+        $client = $this->user('cliente@servigo.com');
+        $this->actingAs($client);
+
+        $this->get('/clasificados')->assertOk()->assertSee('Vendo moto Boxer 2019');
+        $this->get('/empleos')->assertOk()->assertSee('Se necesita auxiliar de cocina');
+
+        $this->post('/clasificados', [
+            'kind' => 'classified', 'category' => 'lotes', 'title' => 'Lote en la vereda', 'description' => 'Con agua y luz', 'price' => 30000000, 'phone' => '318 765 4321',
+        ])->assertSessionHas('success');
+        $this->assertDatabaseHas('classifieds', ['title' => 'Lote en la vereda', 'kind' => 'classified', 'status' => 'active']);
+
+        // Empleo sin saldo: no se publica
+        $this->post('/clasificados', [
+            'kind' => 'job', 'category' => 'campo', 'title' => 'Recolector de café', 'description' => 'Temporada', 'phone' => '318 765 4321',
+        ])->assertSessionHasErrors('balance');
+        $this->assertDatabaseMissing('classifieds', ['title' => 'Recolector de café']);
+
+        $client->update(['balance' => 10000]);
+        $this->post('/clasificados', [
+            'kind' => 'job', 'category' => 'campo', 'title' => 'Recolector de café', 'description' => 'Temporada', 'phone' => '318 765 4321',
+        ])->assertSessionHas('success');
+        $this->assertSame(5000, $client->fresh()->balance);
+
+        // Destacar el clasificado propio
+        $lote = Classified::where('title', 'Lote en la vereda')->firstOrFail();
+        $this->post("/clasificados/{$lote->id}/destacar")->assertSessionHas('success');
+        $this->assertTrue($lote->fresh()->isFeatured());
+        $this->assertSame(2000, $client->fresh()->balance);
+
+        // Uno ajeno no
+        $other = Classified::where('title', 'Se necesita auxiliar de cocina')->firstOrFail();
+        $this->post("/clasificados/{$other->id}/destacar")->assertForbidden();
+        $this->delete("/clasificados/{$other->id}")->assertForbidden();
+
+        $this->delete("/clasificados/{$lote->id}")->assertSessionHas('success');
+        $this->assertFalse($this->get('/clasificados')->viewData('items')->contains('id', $lote->id));
+    }
+
+    public function test_sponsors_events_and_advertise_page_are_shown(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Cooperativa del Huila (demo)')
+            ->assertSee('Alcaldía Municipal (demo)')
+            ->assertSee('Festival del Bambuco Yaguareño');
+
+        Sponsor::where('name', 'Cooperativa del Huila (demo)')->update(['ends_on' => today()->subDay()]);
+        $this->assertTrue($this->get('/')->viewData('homeSponsors')->isEmpty());
+
+        $this->get('/anunciate')->assertOk()->assertSee('Planes de visibilidad')->assertSee('$3.000 / día');
+    }
+
+    public function test_admin_pages_and_settings(): void
+    {
+        Storage::fake('uploads');
+        $this->actingAs($this->user('admin@servigo.com'));
+
+        foreach (['/admin', '/admin/negocios', '/admin/recargas', '/admin/patrocinios', '/admin/eventos', '/admin/usuarios', '/admin/reportes', '/admin/ajustes'] as $page) {
+            $this->get($page)->assertOk();
+        }
+        $this->get('/admin/reportes?meses=3')->assertOk()->assertSee('Negocio destacado');
+
+        $prices = Setting::prices();
+        $prices['price_featured_day'] = 4000;
+        $this->put('/admin/ajustes', ['prices' => $prices, 'whatsapp' => '300 123 4567', 'account_number' => '3001234567', 'account_holder' => 'Servi-Go'])
+            ->assertSessionHas('success');
+        $this->assertSame(4000, Setting::price('price_featured_day'));
+        $this->assertSame('https://wa.me/573001234567?text=Hola', Setting::servigoWhatsappUrl('Hola'));
+
+        $this->post('/admin/patrocinios', [
+            'name' => 'Ferretería Aliada', 'placement' => 'category', 'category_id' => 'ferreteria',
+            'starts_on' => today()->toDateString(), 'ends_on' => today()->addMonth()->toDateString(), 'monthly_amount' => 80000,
+        ])->assertSessionHas('success');
+        $this->assertDatabaseHas('sponsors', ['name' => 'Ferretería Aliada', 'category_id' => 'ferreteria']);
+
+        $this->post('/admin/eventos', ['title' => 'Feria ganadera', 'starts_at' => now()->addWeek()->format('Y-m-d\TH:i')])->assertSessionHas('success');
+        $this->get('/turismo')->assertSee('Feria ganadera');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reseñas y panel del negocio
     |--------------------------------------------------------------------------
     */
 
@@ -368,104 +490,6 @@ class ServiGoFlowTest extends TestCase
         $this->postJson("/reviews/{$review->id}/like")->assertJsonPath('likes', $likes + 1)->assertJsonPath('isLiked', true);
         $this->postJson("/reviews/{$review->id}/like")->assertJsonPath('likes', $likes)->assertJsonPath('isLiked', false);
     }
-
-    public function test_provider_quote_paid_by_client_registers_a_deal(): void
-    {
-        $client = $this->user('cliente@servigo.com');
-
-        // Cliente escribe al prestador (Josetovart, servicio)
-        $this->actingAs($client)->postJson('/messages', ['business_id' => 2, 'content' => 'Hola, quiero cotizar un tatuaje'])->assertCreated();
-
-        // El dueño responde con una cotización
-        $owner = Business::find(2)->user;
-        $quote = $this->actingAs($owner)
-            ->postJson('/messages', ['business_id' => 2, 'client_id' => $client->id, 'amount' => 80000])
-            ->assertCreated()
-            ->assertJsonPath('isDeal', true)
-            ->json();
-
-        $this->assertSame("SG-MSG-{$quote['id']}-", $quote['paymentReference']);
-
-        // Sin transacción, o con una que Wompi no aprueba, no se marca pagada
-        $this->fakeWompi('tx-declined', 'DECLINED', 8000000, "SG-MSG-{$quote['id']}-1");
-        $this->actingAs($client)->postJson("/messages/{$quote['id']}/pay")->assertUnprocessable();
-        $this->actingAs($client)->postJson("/messages/{$quote['id']}/pay", ['transaction_id' => 'tx-declined'])->assertUnprocessable();
-
-        // Aprobada pero por otro monto: tampoco
-        $this->fakeWompi('tx-cheap', 'APPROVED', 100000, "SG-MSG-{$quote['id']}-1");
-        $this->actingAs($client)->postJson("/messages/{$quote['id']}/pay", ['transaction_id' => 'tx-cheap'])->assertUnprocessable();
-        $this->assertDatabaseMissing('deals', ['business_id' => 2, 'title' => 'Servicio Acordado en Chat']);
-
-        // Aprobada por el monto exacto y la referencia de esta cotización
-        $this->fakeWompi('tx-ok', 'APPROVED', 8000000, "SG-MSG-{$quote['id']}-1700000000");
-        $this->actingAs($client)->postJson("/messages/{$quote['id']}/pay", ['transaction_id' => 'tx-ok'])->assertJsonPath('status', 'paid');
-
-        $this->assertDatabaseHas('deals', ['business_id' => 2, 'amount' => 80000, 'title' => 'Servicio Acordado en Chat']);
-    }
-
-    public function test_provider_pays_promotion_for_own_business_only(): void
-    {
-        $this->actingAs($this->user('proveedor@servigo.com'));
-
-        $payload = [
-            'display_name' => 'FOOD FACTORY',
-            'title' => '¡2x1 en Hamburguesas!',
-            'description' => 'Válido hoy',
-            'promo_type' => 'fixed',
-            'price' => 18000,
-            'category_icon' => 'Utensils',
-            'color' => 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
-            'payment_method' => 'wompi',
-        ];
-
-        // Un ID de transacción inventado no publica nada
-        $this->fakeWompi('tx-fake', 'DECLINED', 1000000, 'SG-PROMO-1');
-        $this->postJson('/promotions', $payload + ['business_id' => 1, 'transaction_id' => 'tx-fake'])->assertUnprocessable();
-
-        $this->fakeWompi('tx-promo', 'APPROVED', 1000000, 'SG-PROMO-1700000000-123');
-        $this->postJson('/promotions', $payload + ['business_id' => 1, 'transaction_id' => 'tx-promo'])->assertCreated();
-        $this->postJson('/promotions', $payload + ['business_id' => 3, 'transaction_id' => 'tx-promo'])->assertForbidden();
-
-        // La misma transacción no sirve para pagar dos pautas
-        $this->postJson('/promotions', $payload + ['business_id' => 1, 'transaction_id' => 'tx-promo'])->assertUnprocessable();
-
-        $this->assertTrue(Promotion::active()->where('business_id', 1)->where('title', '¡2x1 en Hamburguesas!')->exists());
-    }
-
-    public function test_promotion_paid_by_transfer_waits_for_admin_review(): void
-    {
-        Storage::fake('uploads');
-        $this->actingAs($this->user('proveedor@servigo.com'));
-
-        $this->post('/promotions', [
-            'business_id' => 1,
-            'display_name' => 'FOOD FACTORY',
-            'title' => 'Combo Nequi',
-            'description' => 'Válido hoy',
-            'promo_type' => 'fixed',
-            'price' => 15000,
-            'category_icon' => 'Utensils',
-            'color' => 'from-[#ff5500] via-[#ff6a00] to-[#e64700]',
-            'payment_method' => 'nequi',
-            'voucher' => UploadedFile::fake()->image('pago.jpg'),
-        ], ['Accept' => 'application/json'])->assertCreated()->assertJsonPath('status', 'pending');
-
-        $promotion = Promotion::where('title', 'Combo Nequi')->firstOrFail();
-        $this->assertFalse(Promotion::active()->whereKey($promotion->id)->exists());
-        $this->assertNotNull($promotion->payment_voucher);
-
-        $admin = $this->user('admin@servigo.com');
-        $this->actingAs($admin)->get('/admin/negocios')->assertOk()->assertSee('Combo Nequi');
-        $this->actingAs($admin)->put("/admin/pautas/{$promotion->id}", ['status' => 'approved'])->assertSessionHas('success');
-
-        $this->assertTrue(Promotion::active()->whereKey($promotion->id)->exists());
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Panel del proveedor
-    |--------------------------------------------------------------------------
-    */
 
     public function test_owner_manages_availability_and_prices(): void
     {
@@ -507,70 +531,22 @@ class ServiGoFlowTest extends TestCase
             ->put("/admin/negocios/{$business->id}", ['status' => 'approved'])
             ->assertSessionHas('success');
 
-        $this->assertTrue($business->fresh()->verified);
+        // Aprobar el registro no da el sello verificado: ese se paga aparte
+        $this->assertSame('approved', $business->fresh()->verification_status);
+        $this->assertFalse($business->fresh()->verified);
         $this->post('/logout');
         $this->get('/')->assertSee('Panadería La Espiga');
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Domiciliario y administración
-    |--------------------------------------------------------------------------
-    */
-
-    public function test_delivery_takes_and_delivers_an_order(): void
-    {
-        $order = Order::create([
-            'order_number' => 'ORD-TEST-1',
-            'user_id' => 3,
-            'business_id' => 1,
-            'customer_name' => 'Carlos',
-            'customer_phone' => '300',
-            'customer_address' => 'Centro',
-            'delivery_mode' => 'delivery',
-            'payment_method' => 'Efectivo Contra Entrega',
-            'subtotal' => 18000,
-            'total_amount' => 22000,
-            'status' => 'pending',
-        ]);
-
-        $driver = $this->user('repartidor@servigo.com');
-        $this->actingAs($driver)->get('/delivery')->assertOk()->assertSee('Juan Pérez');
-
-        $this->patchJson("/delivery/orders/{$order->id}", ['status' => 'in_transit'])->assertJsonPath('deliveryStatus', 'in_transit');
-        $this->patchJson("/delivery/orders/{$order->id}", ['status' => 'delivered'])->assertJsonPath('paymentStatus', 'Pagado');
-
-        $this->assertDatabaseHas('orders', ['id' => $order->id, 'delivery_user_id' => $driver->id, 'status' => 'delivered']);
-    }
-
-    public function test_admin_moderates_chats_and_updates_settings(): void
-    {
-        $this->actingAs($this->user('admin@servigo.com'));
-
-        foreach (['/admin', '/admin/negocios', '/admin/usuarios', '/admin/reportes', '/admin/ajustes'] as $page) {
-            $this->get($page)->assertOk();
-        }
-
-        $chat = FlaggedChat::first();
-        $this->put("/admin/usuarios/{$chat->id}", ['status' => 'warned'])->assertSessionHas('success');
-        $this->assertSame('warned', $chat->fresh()->status);
-
-        $this->put('/admin/ajustes', ['commission' => 7, 'notifications' => 0])->assertSessionHas('success');
-        $this->assertSame(0.07, Setting::commissionRate());
-
-        // La nueva comisión se aplica a los tratos siguientes
-        $deal = Deal::register(['business_id' => 1, 'provider_name' => 'Food Factory', 'consumer_name' => 'Test', 'title' => 'Prueba', 'amount' => 10000]);
-        $this->assertSame(700.0, $deal->commission_amount);
-    }
-
-    public function test_provider_inbox_shows_messages_and_orders(): void
+    public function test_provider_inbox_shows_client_messages(): void
     {
         $this->actingAs($this->user('proveedor@servigo.com'))
             ->get('/provider/1')
             ->assertOk()
             ->assertSee('Bandeja de Entrada')
             ->assertSee('Laura Morales')
-            ->assertSee('Hola, ¿tienen disponibilidad de Quesillo de kilo para hoy?');
+            ->assertSee('Hola, ¿tienen disponibilidad de Quesillo de kilo para hoy?')
+            ->assertSee(route('chat', ['business' => 1, 'client' => 19]));
 
         $this->assertSame(2, Message::where('receiver_id', 2)->count());
     }

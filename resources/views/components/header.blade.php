@@ -1,9 +1,15 @@
 @php
     $user = auth()->user();
     $role = $user?->roleName() ?? 'guest';
-    $isDelivery = $role === 'delivery';
     $isAdmin = $role === 'admin';
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
+    $exploreLinks = [
+        ['label' => 'Directorio', 'description' => 'Negocios y servicios de Yaguará', 'icon' => 'lucide-store', 'url' => route('home').'#directorio'],
+        ['label' => 'Guía turística', 'description' => 'Hoteles, comida típica y eventos', 'icon' => 'lucide-palmtree', 'url' => route('tourism.index')],
+        ['label' => 'Clasificados', 'description' => 'Compra, vende o arrienda entre vecinos', 'icon' => 'lucide-tag', 'url' => route('classifieds.index')],
+        ['label' => 'Empleos', 'description' => 'Vacantes de los negocios del pueblo', 'icon' => 'lucide-briefcase', 'url' => route('jobs.index')],
+        ['label' => 'Anúnciate', 'description' => 'Haz que más gente te encuentre', 'icon' => 'lucide-megaphone', 'url' => route('advertise')],
+    ];
 @endphp
 
 {{-- "contents" evita que el contenedor de Alpine rompa el header sticky (flotante) --}}
@@ -17,12 +23,11 @@
             <div class="flex items-center justify-between h-[72px] sm:h-20">
 
                 {{-- Logo --}}
-                <a href="{{ $isDelivery ? route('delivery.index') : route('home') }}" class="shrink-0 focus:outline-none">
+                <a href="{{ route('home') }}" class="shrink-0 focus:outline-none">
                     <x-servigo-logo class="h-[60px] sm:h-[68px] w-auto" />
                 </a>
 
                 {{-- Search Bar - Desktop --}}
-                @unless ($isDelivery)
                     <form x-on:submit.prevent="search()" class="hidden md:flex flex-1 max-w-2xl mx-8 relative">
                         <div class="relative w-full group flex items-center">
                             <x-lucide-search class="absolute left-4 w-4 h-4 text-zinc-400 group-focus-within:text-[#ff6b00] transition-colors duration-200 pointer-events-none" />
@@ -119,13 +124,11 @@
                             </div>
                         </div>
                     </form>
-                @endunless
 
                 {{-- Right Actions --}}
                 <div class="flex items-center space-x-2 sm:space-x-3">
 
                     {{-- Location Button --}}
-                    @unless ($isDelivery)
                         <button
                             @click="showLocationSelector = true"
                             class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
@@ -134,26 +137,34 @@
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
                             <x-lucide-chevron-down class="w-4 h-4 text-zinc-400" />
                         </button>
-                    @endunless
 
                     {{-- Modo claro / oscuro --}}
                     <x-theme-toggle class="w-10 h-10" />
 
-                    {{-- Cart Button --}}
-                    @unless ($isDelivery || $isAdmin)
+                    {{-- Explorar: directorio, turismo, clasificados, empleos y anúnciate --}}
+                    <div class="relative hidden md:block">
                         <button
-                            @click="$store.cart.toggle()"
-                            data-cart-button
-                            class="relative flex items-center justify-center w-10 h-10 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 transition-all duration-200"
+                            @click="showExplore = !showExplore"
+                            :class="showExplore ? 'border-[#ff6b00]/40 text-[#ff6b00]' : 'text-zinc-300'"
+                            class="flex items-center gap-2 h-10 px-4 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 text-sm font-semibold transition-all duration-200"
                         >
-                            <x-lucide-shopping-cart class="w-4 h-4 text-zinc-300" />
-                            <span
-                                x-show="$store.cart.items.length > 0"
-                                x-text="$store.cart.items.length"
-                                class="absolute -top-1 -right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-gradient-to-br from-[#ff6b00] to-[#ff4500] text-white text-[10px] font-bold rounded-full shadow-[0_2px_8px_rgba(255,107,0,0.4)]"
-                            ></span>
+                            <x-lucide-compass class="w-4 h-4" />
+                            <span class="hidden lg:inline">Explorar</span>
                         </button>
-                    @endunless
+                        <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-72 bg-surface/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-2xl p-2 z-50">
+                            @foreach ($exploreLinks as $link)
+                                <a href="{{ $link['url'] }}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors">
+                                    <span class="w-9 h-9 shrink-0 rounded-xl bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
+                                        <x-dynamic-component :component="$link['icon']" class="w-4 h-4" />
+                                    </span>
+                                    <span>
+                                        <span class="block text-sm font-bold text-white">{{ $link['label'] }}</span>
+                                        <span class="block text-xs text-zinc-400">{{ $link['description'] }}</span>
+                                    </span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
 
                     {{-- Auth Section --}}
                     @auth
@@ -180,15 +191,16 @@
                                         <span class="font-semibold">Mi Dashboard</span>
                                     </a>
                                 @endif
-                                @if ($role === 'delivery')
+                                @unless ($isAdmin)
                                     <a
-                                        href="{{ route('delivery.index') }}"
+                                        href="{{ route('wallet.index') }}"
                                         class="flex items-center space-x-3 px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors duration-150"
                                     >
-                                        <x-lucide-package class="w-4 h-4 text-blue-400" />
-                                        <span class="font-semibold">Panel Domiciliario</span>
+                                        <x-lucide-wallet class="w-4 h-4 text-emerald-400" />
+                                        <span class="font-semibold">Mi saldo</span>
+                                        <span class="ml-auto text-xs font-bold text-emerald-400">${{ number_format($user->balance, 0, ',', '.') }}</span>
                                     </a>
-                                @endif
+                                @endunless
                                 @if ($role === 'admin')
                                     <a
                                         href="{{ route('admin.dashboard') }}"
@@ -232,7 +244,6 @@
             </div>
 
             {{-- Mobile Search + Location --}}
-            @unless ($isDelivery)
                 <div x-show="mobileMenuOpen" class="md:hidden pb-4 pt-2 space-y-3 border-t border-white/[0.08] animate-in slide-in-from-top-2 duration-200">
                     <form x-on:submit.prevent="search()" class="relative">
                         <x-lucide-search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
@@ -260,8 +271,15 @@
                         <span x-text="$store.directory.location"></span>
                         <x-lucide-chevron-down class="w-3 h-3 ml-auto text-zinc-500" />
                     </button>
+                    <nav class="grid grid-cols-2 gap-2">
+                        @foreach ($exploreLinks as $link)
+                            <a href="{{ $link['url'] }}" class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white">
+                                <x-dynamic-component :component="$link['icon']" class="w-4 h-4 text-[#ff6b00]" />
+                                {{ $link['label'] }}
+                            </a>
+                        @endforeach
+                    </nav>
                 </div>
-            @endunless
         </div>
     </header>
 
@@ -272,6 +290,9 @@
 
     {{-- Click-away for filter dropdown --}}
     <div x-show="showFilterDropdown" class="fixed inset-0 z-40" @click="showFilterDropdown = false"></div>
+
+    {{-- Click-away for explore menu --}}
+    <div x-show="showExplore" class="fixed inset-0 z-40" @click="showExplore = false"></div>
 
     {{-- Click-away for user menu --}}
     <div x-show="showUserMenu" class="fixed inset-0 z-40" @click="showUserMenu = false"></div>

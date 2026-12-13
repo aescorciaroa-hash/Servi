@@ -48,15 +48,15 @@
                     <span>Volver</span>
                 </a>
 
-                @if ($canPurchase)
+                @unless ($isOwner)
                     <button
-                        @click="$store.chat.open({ ...business, openSalesBot: true })"
-                        class="flex items-center space-x-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 px-4 py-2 rounded-full border border-white/20 shadow-lg shadow-[#ff6b00]/25 transition-all gap-1.5"
+                        @click="$store.chat.open({ ...business })"
+                        class="flex items-center space-x-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 px-4 py-2 rounded-full border border-white/20 shadow-lg shadow-[#ff6b00]/25 transition-all"
                     >
                         <x-lucide-bot class="w-4 h-4" />
-                        <span>Comprar con Asistente IA 24/7</span>
+                        <span>Preguntar al asistente</span>
                     </button>
-                @endif
+                @endunless
             </div>
 
             <div class="flex items-center space-x-2">
@@ -83,10 +83,10 @@
                         class="flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-blue-400 bg-blue-400/10 hover:bg-blue-400/20 px-3.5 py-2 rounded-full border border-blue-400/30 shadow-md transition-all gap-1"
                     >
                         <x-lucide-store class="w-3.5 h-3.5" />
-                        <span>Mi Panel (Promociones)</span>
+                        <span>Mi Panel</span>
                     </button>
                 @endif
-                <button @click="isQrModalOpen = true" class="flex items-center space-x-2 text-sm font-bold text-[#ff6b00] bg-[#ff6b00]/10 px-4 py-2 rounded-full border border-[#ff6b00]/20 hover:bg-[#ff6b00]/20 transition-colors">
+                <button @click="openQr()" class="flex items-center space-x-2 text-sm font-bold text-[#ff6b00] bg-[#ff6b00]/10 px-4 py-2 rounded-full border border-[#ff6b00]/20 hover:bg-[#ff6b00]/20 transition-colors">
                     <x-lucide-qr-code class="w-4 h-4" />
                     <span>QR</span>
                 </button>
@@ -136,6 +136,12 @@
                             {{ $business->name }}
                         </h1>
                         <div class="flex items-center flex-wrap gap-2 text-sm">
+                            @if ($business->isFeatured())
+                                <div class="flex items-center px-2 py-0.5 rounded-full bg-[#ff6b00] text-white font-bold uppercase tracking-wider text-[10px]">
+                                    <x-lucide-star class="w-3 h-3 mr-1 fill-white" />
+                                    Destacado
+                                </div>
+                            @endif
                             @if ($business->verified)
                                 <div class="flex items-center px-2 py-0.5 rounded-full bg-[#cc9900]/20 border border-[#cc9900]/40 text-[#ffcc00] font-bold uppercase tracking-wider text-[10px]">
                                     <x-lucide-shield-check class="w-3 h-3 mr-1 fill-[#ffcc00] text-black" />
@@ -170,8 +176,8 @@
                         </div>
 
                         <div class="bg-black/50 border border-white/5 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px]">
-                            <span class="text-white font-bold text-lg">{{ $dealsClosed }}</span>
-                            <span class="text-[10px] text-gray-500">Tratos cerrados</span>
+                            <span class="text-white font-bold text-lg">{{ $contactsCount }}</span>
+                            <span class="text-[10px] text-gray-500">Contactos (30 días)</span>
                         </div>
                     </div>
                 </div>
@@ -179,6 +185,31 @@
                 <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6 max-w-4xl">
                     {{ $business->description }}
                 </p>
+
+                {{-- Contacto directo: Servi-Go no intermedia la venta, conecta y mide los contactos --}}
+                @unless ($isOwner)
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 max-w-3xl">
+                        @if ($business->whatsappNumber())
+                            <a href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Los encontré en Servi-Go.') }}" target="_blank" rel="noopener"
+                                x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"
+                                class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold shadow-lg shadow-[#25D366]/25 transition-colors">
+                                <x-lucide-message-circle class="w-5 h-5" /> WhatsApp
+                            </a>
+                        @endif
+                        @if ($business->phone)
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $business->phone) }}"
+                                x-contact="{ business: {{ $business->id }}, type: 'call' }"
+                                class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold shadow-lg shadow-blue-600/25 transition-colors">
+                                <x-lucide-phone class="w-5 h-5" /> Llamar
+                            </a>
+                        @endif
+                        <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener"
+                            x-contact="{ business: {{ $business->id }}, type: 'directions' }"
+                            class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-field border border-white/10 hover:border-[#ff6b00]/40 text-white font-extrabold transition-colors">
+                            <x-lucide-navigation class="w-5 h-5 text-[#ff6b00]" /> Cómo llegar
+                        </a>
+                    </div>
+                @endunless
 
                 <div class="flex flex-col md:flex-row gap-4 mb-6">
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex items-center justify-between flex-1 gap-4">
@@ -197,7 +228,7 @@
                     </div>
 
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex flex-col justify-center flex-1">
-                        <span class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-3 block">Medios de Pago Aceptados</span>
+                        <span class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-3 block">Medios de pago que recibe el negocio</span>
                         <div class="flex flex-wrap gap-3">
                             @if (in_array('nequi', $payments, true))
                                 <div class="bg-[#190445] border border-[#400B96] px-3 py-2 rounded-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105">
@@ -233,7 +264,7 @@
                     <span class="font-extrabold text-xs text-red-400 block uppercase tracking-wider">
                         Comercio no disponible por el día de hoy
                     </span>
-                    <p class="text-xs text-gray-300 mt-1 leading-relaxed" x-text="note || 'Este comercio o prestador ha pausado la atención hoy. Puedes consultar su catálogo o dejar un mensaje en el chat para cuando reanude servicio.'"></p>
+                    <p class="text-xs text-gray-300 mt-1 leading-relaxed" x-text="note || 'Este comercio o prestador ha pausado la atención hoy. Puedes consultar su catálogo o escribirle por WhatsApp para cuando reanude servicio.'"></p>
                 </div>
             </div>
         </div>
@@ -263,14 +294,17 @@
                                     </div>
                                 </div>
 
-                                @if ($canPurchase)
+                                @if (! $isOwner && $business->whatsappNumber())
                                     <div class="mt-4 md:mt-0 flex-shrink-0 relative z-10">
-                                        <button
-                                            @click="$store.chat.open({ ...business, openSalesBot: true, prefilledMessage: @js('¡Hola! Vengo por la promoción: '.$promo->title) })"
+                                        <a
+                                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Vengo por la promoción "'.$promo->title.'" que vi en Servi-Go.') }}"
+                                            target="_blank"
+                                            rel="noopener"
+                                            x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"
                                             class="bg-white keep-colors text-black hover:bg-gray-100 font-extrabold px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2 transition-transform hover:scale-105"
                                         >
-                                            <x-lucide-bot class="w-5 h-5" /> ¡Lo quiero!
-                                        </button>
+                                            <x-lucide-message-circle class="w-5 h-5 text-[#25D366]" /> ¡Lo quiero!
+                                        </a>
                                     </div>
                                 @endif
                             </div>
@@ -327,7 +361,7 @@
             @endif
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                 @foreach ($business->products as $product)
-                    <x-product-card :product="$product" :business="$business" :is-owner="$isOwner" :can-purchase="$canPurchase" />
+                    <x-product-card :product="$product" :business="$business" :is-owner="$isOwner" />
                 @endforeach
             </div>
         </div>
@@ -369,11 +403,19 @@
                 <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#ff6b00]/20 flex items-center justify-center">
                     <x-lucide-qr-code class="w-8 h-8 text-[#ff6b00]" />
                 </div>
-                <h3 class="text-xl font-bold text-white mb-2">Compartir Perfil</h3>
-                <p class="text-sm text-gray-400 mb-6">Escanea este código para acceder directamente al catálogo de {{ $business->name }}.</p>
-                <div class="bg-white keep-colors p-4 rounded-2xl mx-auto w-48 h-48 flex items-center justify-center">
-                    <img loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ urlencode(route('provider.show', $business)) }}" alt="QR Code" class="w-full h-full" />
+                <h3 class="text-xl font-bold text-white mb-2">QR del perfil</h3>
+                <p class="text-sm text-gray-400 mb-6">Escanéalo para abrir el perfil de {{ $business->name }}. {{ $isOwner ? 'Descárgalo e imprímelo para tu local o tus volantes.' : '' }}</p>
+                <div class="bg-white keep-colors p-3 rounded-2xl mx-auto w-52 h-52 flex items-center justify-center">
+                    <img x-show="qrDataUrl" :src="qrDataUrl" alt="Código QR del perfil" class="w-full h-full" />
+                    <div x-show="!qrDataUrl" class="w-8 h-8 border-4 border-zinc-200 border-t-[#ff6b00] rounded-full animate-spin"></div>
                 </div>
+                <a :href="qrDataUrl" download="qr-{{ \Illuminate\Support\Str::slug($business->name) }}.png"
+                    class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff6b00] text-white text-sm font-bold">
+                    <x-lucide-download class="w-4 h-4" /> Descargar QR
+                </a>
+                @if ($isOwner)
+                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-[#ff6b00] font-bold">Pídelos a Servi-Go</a>.</p>
+                @endif
             </div>
         </div>
 

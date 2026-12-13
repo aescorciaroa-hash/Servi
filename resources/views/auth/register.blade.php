@@ -17,11 +17,11 @@
             ¡Lo Local que<br><span class="text-[#ff6b00]">Conecta!</span>
         </h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
-            Pide a los negocios de Yaguará en segundos y sigue tu pedido hasta tu puerta.
+            Encuentra los negocios de Yaguará en segundos y contáctalos directo por WhatsApp.
         </p>
 
         <ul class="mt-10 w-full max-w-md space-y-5 rounded-3xl border border-white/10 bg-white/[0.06] p-7 text-left backdrop-blur-md">
-            @foreach (['Pide rápido y fácil', 'Monitorea tu pedido', 'Ofertas exclusivas'] as $benefit)
+            @foreach (['Encuentra rápido y fácil', 'Contacto directo por WhatsApp', 'Ofertas exclusivas'] as $benefit)
                 <li class="flex items-center gap-4 text-lg font-bold text-white">
                     <x-lucide-circle-check class="h-8 w-8 flex-shrink-0 text-[#ff6b00]" />
                     {{ $benefit }}

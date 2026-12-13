@@ -21,11 +21,9 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
             // El rol admin nunca se puede elegir desde el registro público
-            'role' => ['nullable', 'string', 'in:client,provider,delivery'],
+            'role' => ['nullable', 'string', 'in:client,provider'],
             'phone' => ['nullable', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:255'],
-            'vehicle' => ['nullable', 'string', 'max:100'],
-            'plate' => ['nullable', 'string', 'max:20'],
         ];
     }
 

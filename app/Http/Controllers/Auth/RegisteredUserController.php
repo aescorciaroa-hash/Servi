@@ -39,8 +39,6 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($validated['password']),
             'phone' => $validated['phone'] ?? null,
             'address' => $validated['address'] ?? null,
-            'vehicle' => $validated['vehicle'] ?? null,
-            'plate' => $validated['plate'] ?? null,
             'estado' => 'activo',
         ]);
 

@@ -28,10 +28,66 @@ class Setting extends Model
     }
 
     /**
-     * Comisión de la plataforma como fracción (5 % → 0.05).
+     * Precios de referencia de lo que vende Servi-Go (en pesos). El administrador los
+     * cambia en Ajustes; aquí están los valores iniciales.
      */
-    public static function commissionRate(): float
+    public const PRICES = [
+        'price_featured_day' => ['label' => 'Negocio destacado por 1 día', 'default' => 3000],
+        'price_featured_week' => ['label' => 'Negocio destacado por 7 días', 'default' => 10000],
+        'price_promotion' => ['label' => 'Pauta en la vitrina (24 horas)', 'default' => 10000],
+        'price_seal' => ['label' => 'Sello de negocio verificado (pago único)', 'default' => 15000],
+        'price_classified_feature' => ['label' => 'Destacar un clasificado (7 días)', 'default' => 3000],
+        'price_job' => ['label' => 'Publicar una vacante de empleo (30 días)', 'default' => 5000],
+        'price_referral' => ['label' => 'Comisión por reserva turística referida', 'default' => 10000],
+    ];
+
+    public static function price(string $key): int
     {
-        return ((float) static::get('commission_percentage', 5)) / 100;
+        return (int) static::get($key, self::PRICES[$key]['default']);
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public static function prices(): array
+    {
+        return collect(self::PRICES)->mapWithKeys(fn ($price, $key) => [$key => static::price($key)])->all();
+    }
+
+    /**
+     * WhatsApp de Servi-Go para servicios (montaje de perfil, placas QR, patrocinios).
+     */
+    public static function servigoWhatsapp(): string
+    {
+        return (string) static::get('servigo_whatsapp', '');
+    }
+
+    /**
+     * Cuenta Nequi / Daviplata donde se reciben las recargas por transferencia.
+     */
+    public static function transferAccount(): array
+    {
+        return [
+            'number' => (string) static::get('transfer_account_number', '3124567890'),
+            'holder' => (string) static::get('transfer_account_holder', 'Servi-Go'),
+        ];
+    }
+
+    /**
+     * Enlace de WhatsApp a Servi-Go con un mensaje ya escrito (o null si no está configurado).
+     */
+    public static function servigoWhatsappUrl(string $text): ?string
+    {
+        $number = preg_replace('/\D+/', '', static::servigoWhatsapp());
+
+        if (! $number) {
+            return null;
+        }
+
+        if (strlen($number) === 10) {
+            $number = '57'.$number;
+        }
+
+        return 'https://wa.me/'.$number.'?text='.rawurlencode($text);
     }
 }

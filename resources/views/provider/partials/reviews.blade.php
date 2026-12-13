@@ -180,7 +180,7 @@
                         <div class="flex items-center space-x-2">
                             <span class="font-bold text-white text-sm block" x-text="rev.author"></span>
                             <span x-show="rev.verifiedPurchase" class="inline-flex items-center text-[10px] text-green-400 font-bold bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">
-                                <x-lucide-shield-check class="w-3 h-3 mr-1" /> Compra Verificada
+                                <x-lucide-shield-check class="w-3 h-3 mr-1" /> Cliente verificado
                             </span>
                         </div>
                         <span class="text-[11px] text-gray-500 block mt-0.5" x-text="rev.date"></span>

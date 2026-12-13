@@ -12,7 +12,7 @@ class StoreMessageRequest extends FormRequest
     }
 
     /**
-     * Mensaje de texto o, si lo envía el proveedor, una cotización con valor.
+     * Mensaje de texto entre un cliente y un negocio.
      *
      * @return array<string, mixed>
      */
@@ -21,15 +21,7 @@ class StoreMessageRequest extends FormRequest
         return [
             'business_id' => ['required', 'integer', 'exists:businesses,id'],
             'client_id' => ['nullable', 'integer', 'exists:users,id'],
-            'content' => ['required_without:amount', 'nullable', 'string', 'max:2000'],
-            'amount' => ['nullable', 'integer', 'min:1000'],
-        ];
-    }
-
-    public function messages(): array
-    {
-        return [
-            'amount.min' => 'La cotización debe ser de al menos $1.000 COP.',
+            'content' => ['required', 'string', 'max:2000'],
         ];
     }
 }

@@ -11,7 +11,7 @@ class StoreBusinessRequest extends FormRequest
     public function authorize(): bool
     {
         // Solo invitados, clientes y proveedores registran negocios
-        return ! $this->user()?->hasRole('admin', 'delivery');
+        return ! $this->user()?->hasRole('admin');
     }
 
     /**
