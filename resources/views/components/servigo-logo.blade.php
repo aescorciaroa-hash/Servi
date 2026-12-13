@@ -3,9 +3,9 @@
 <div class="flex items-center space-x-3 group shrink-0 select-none">
     <div class="relative shrink-0">
         <img
-            src="/uploads/servigo-icon.png"
+            src="/images/servigo-icon.svg"
             alt="Servi-Go"
-            class="{{ $class }} object-contain drop-shadow-[0_4px_12px_rgba(255,0,0,0.3)] group-hover:drop-shadow-[0_4px_20px_rgba(255,0,0,0.6)] group-hover:scale-105 transition-all duration-300"
+            class="{{ $class }} object-contain group-hover:scale-105 transition-all duration-300"
         />
     </div>
     @if ($showText)
