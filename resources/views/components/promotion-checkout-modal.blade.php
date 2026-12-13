@@ -5,14 +5,14 @@
     x-data="promotionCheckout({ fee: {{ $fee }} })"
     x-show="$store.promo.isOpen"
     x-cloak
-    class="tone-coral fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
 >
     <div class="relative w-full max-w-2xl bg-surface border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden my-8">
 
         {{-- Modal Header --}}
         <div class="relative p-6 sm:p-7 border-b border-white/[0.08] flex items-center justify-between bg-gradient-to-r from-surface to-surface">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-brand/15 border border-primary/30 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(191,60,50,0.25)]">
+                <div class="w-11 h-11 rounded-2xl bg-brand/15 border border-primary/30 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(9,36,71,0.25)]">
                     <x-lucide-megaphone class="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
@@ -242,7 +242,7 @@
                         type="button"
                         @click="step = 'payment'"
                         :disabled="!title.trim() || !description.trim()"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-[0_4px_25px_rgba(191,60,50,0.4)] transition-all disabled:opacity-50"
+                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-[0_4px_25px_rgba(9,36,71,0.4)] transition-all disabled:opacity-50"
                     >
                         <span>Continuar al pago ({{ $feeLabel }})</span>
                         <x-lucide-arrow-right class="w-5 h-5" />

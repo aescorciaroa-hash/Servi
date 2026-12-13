@@ -3,18 +3,18 @@
     <head>
         @include('layouts.partials.head')
     </head>
-    <body class="antialiased">
+    <body class="sg-admin antialiased">
 
         @php
             $navItems = [
-                ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'tone' => 'tone-teal', 'route' => 'admin.dashboard'],
-                ['label' => 'Negocios y sellos', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'route' => 'admin.negocios'],
-                ['label' => 'Recargas', 'icon' => 'lucide-wallet', 'tone' => 'tone-green', 'route' => 'admin.recargas'],
-                ['label' => 'Patrocinios', 'icon' => 'lucide-handshake', 'tone' => 'tone-coral', 'route' => 'admin.patrocinios'],
-                ['label' => 'Eventos', 'icon' => 'lucide-calendar', 'tone' => 'tone-violet', 'route' => 'admin.eventos'],
-                ['label' => 'Usuarios', 'icon' => 'lucide-users', 'tone' => 'tone-teal', 'route' => 'admin.usuarios'],
-                ['label' => 'Ingresos', 'icon' => 'lucide-bar-chart-3', 'tone' => 'tone-green', 'route' => 'admin.reportes'],
-                ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'tone' => 'tone-violet', 'route' => 'admin.ajustes'],
+                ['label' => 'Dashboard', 'icon' => 'lucide-layout-dashboard', 'route' => 'admin.dashboard'],
+                ['label' => 'Negocios y sellos', 'icon' => 'lucide-store', 'route' => 'admin.negocios'],
+                ['label' => 'Recargas', 'icon' => 'lucide-wallet', 'route' => 'admin.recargas'],
+                ['label' => 'Patrocinios', 'icon' => 'lucide-handshake', 'route' => 'admin.patrocinios'],
+                ['label' => 'Eventos', 'icon' => 'lucide-calendar', 'route' => 'admin.eventos'],
+                ['label' => 'Usuarios', 'icon' => 'lucide-users', 'route' => 'admin.usuarios'],
+                ['label' => 'Ingresos', 'icon' => 'lucide-bar-chart-3', 'route' => 'admin.reportes'],
+                ['label' => 'Ajustes', 'icon' => 'lucide-settings', 'route' => 'admin.ajustes'],
             ];
         @endphp
 
@@ -32,10 +32,10 @@
                             class="h-[60px] w-auto object-contain drop-shadow-md group-hover:scale-105 transition-all duration-300"
                         />
                         <div class="flex flex-col justify-center">
-                            <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-highlight drop-shadow-md leading-none mb-1">
+                            <span class="font-serif text-2xl font-bold tracking-tight text-white leading-none mb-1">
                                 Servi-Go
                             </span>
-                            <span class="text-[10px] font-bold text-primary tracking-[0.15em] uppercase leading-none">
+                            <span class="text-[10px] font-bold text-gold-ink tracking-[0.15em] uppercase leading-none">
                                 Admin
                             </span>
                         </div>
@@ -59,7 +59,7 @@
                         @php($isActive = request()->routeIs($item['route']))
                         <a
                             href="{{ route($item['route']) }}"
-                            class="{{ $item['tone'] }} flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-brand/10 text-primary' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
+                            class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-brand/10 text-primary' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
                         >
                             <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 text-primary" />
                             <span>{{ $item['label'] }}</span>

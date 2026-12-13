@@ -1,4 +1,4 @@
-// Carrusel del hero del Home: cambia la fotografía cada 5 segundos.
+// Carrusel del hero del Home: cambia la fotografía cada 10 segundos.
 
 export default function heroCarousel(total) {
   return {
@@ -14,11 +14,11 @@ export default function heroCarousel(total) {
     },
 
     start() {
-      if (this.total < 2) return;
+      if (this.total < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       clearInterval(this.timer);
       this.timer = setInterval(() => {
         this.current = (this.current + 1) % this.total;
-      }, 5000);
+      }, 10000);
     },
     // Al elegir una diapositiva se reinicia el temporizador
     go(index) {

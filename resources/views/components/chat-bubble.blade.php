@@ -12,16 +12,18 @@
 
 {{-- Asistente flotante: información y contacto directo (sin ventas dentro de Servi-Go) --}}
 <div x-data="chatBubble({ promotions: @js($activePromotions), links: @js($assistantLinks) })">
+    @unless (request()->routeIs('home'))
     <button
         x-show="!isOpen && role !== 'provider'"
         @click="isOpen = true"
-        class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-brand to-brand-deep rounded-2xl shadow-2xl shadow-brand/35 flex items-center justify-center text-white hover:scale-105 transition-all z-50 group border border-white/20"
+        class="sg-chat fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-brand to-brand-deep rounded-2xl shadow-2xl shadow-brand/35 flex items-center justify-center text-white hover:scale-105 transition-all z-50 group border border-white/20"
         :title="business ? `Asistente de ${business.name}` : 'Asistente Servi-Go'"
     >
         <x-lucide-bot class="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
     </button>
+    @endunless
 
-    <div x-show="isOpen" x-cloak class="fixed bottom-6 right-6 left-6 sm:left-auto sm:w-[400px] h-[580px] max-h-[85vh] bg-surface rounded-3xl shadow-2xl border border-white/10 flex flex-col overflow-hidden z-50 animate-in slide-in-from-bottom-5 duration-300">
+    <div x-show="isOpen" x-cloak class="sg-assistant fixed bottom-6 right-6 left-6 sm:left-auto sm:w-[400px] h-[580px] max-h-[85vh] bg-surface rounded-3xl shadow-2xl border border-white/10 flex flex-col overflow-hidden z-50 animate-in slide-in-from-bottom-5 duration-300">
         {{-- Encabezado --}}
         <div class="p-4 border-b border-white/10 bg-raised flex justify-between items-center">
             <div class="flex items-center gap-3 min-w-0">
