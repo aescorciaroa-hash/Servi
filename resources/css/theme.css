@@ -12,26 +12,47 @@
 @custom-variant light (&:where(html:not(.dark), html:not(.dark) *));
 
 @theme {
-  --color-canvas: #f6f6f8;
+  /* El azul de los botones mantiene contraste con blanco en ambos modos. */
+  --color-brand: #0052cc;
+  --color-brand-deep: #003798;
+  --color-brand-hover: #0065db;
+  --color-ocean: #006488;
+  --color-ice: #69e5ff;
+  --color-gold: #ffbf32;
+  --color-primary: #0046ad;
+  --color-highlight: #006587;
+  --color-gold-ink: #805000;
+  --color-canvas: #eff7ff;
   --color-surface: #ffffff;
-  --color-raised: #f3f4f6;
-  --color-field: #eceef1;
+  --color-raised: #e4f1ff;
+  --color-field: #dcecff;
 }
 
-:root { --hero-fade: 246 246 248; }
-.dark { --hero-fade: 0 0 0; }
+:root { --hero-fade: 239 247 255; }
+/* Las tarjetas blancas mantienen tinta oscura incluso en modo noche. */
+.keep-colors.bg-white {
+  --color-primary: #0046ad;
+  --color-gold-ink: #805000;
+}
+
+.dark, .auth-cover {
+  --color-primary: #72dfff;
+  --color-highlight: #b3f4ff;
+  --color-gold-ink: var(--color-gold);
+}
 
 .dark {
-  --color-canvas: #000000;
-  --color-surface: #0b0b0c;
-  --color-raised: #141416;
-  --color-field: #1d1d20;
+  --hero-fade: 4 19 41;
+  --color-canvas: #041329;
+  --color-surface: #091f3b;
+  --color-raised: #102c50;
+  --color-field: #16365b;
   color-scheme: dark;
 }
 
 :root:not(.dark) {
   color-scheme: light;
-  --color-white: #111114;
+  --color-white: #0a2145;
   --color-black: #fff;
   --color-gray-50: oklch(13% 0.028 261.692);
   --color-gray-100: oklch(21% 0.034 264.665);
@@ -160,9 +181,8 @@
   [class~="bg-[#00c853]"],
   [class~="bg-[#190445]"],
   [class~="bg-[#ff0055]"],
-  [class~="bg-[#ff6b00]"],
-  [class~="bg-[#ffb020]"],
-  [class~="bg-[#ffcc00]"],
+  [class~="bg-brand"],
+  [class~="bg-gold"],
   [class~="bg-amber-600"],
   [class~="bg-blue-500"],
   [class~="bg-blue-600"],
@@ -175,10 +195,12 @@
   [class~="from-[#0052cc]"],
   [class~="from-[#059669]"],
   [class~="from-[#b38728]"],
-  [class~="from-[#ff4d00]"],
+  [class~="from-brand-deep"],
   [class~="from-[#ff5500]"],
   [class~="from-[#ff6b00]"],
-  [class~="from-[#ffcc00]"],
+  [class~="from-brand"],
+  [class~="from-gold"],
+  [class~="from-ocean"],
   [class~="from-amber-600"],
   [class~="from-blue-600"],
   [class~="from-green-600"]

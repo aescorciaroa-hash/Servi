@@ -2,7 +2,7 @@
 
 @section('title', 'Patrocinios · Servi-Go')
 
-@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]')
+@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12" x-data="{ placement: @js(old('placement', 'home')) }">
@@ -32,7 +32,7 @@
         <label class="text-xs font-bold text-slate-500">Valor mensual del contrato ($)<input type="number" name="monthly_amount" min="0" value="{{ old('monthly_amount', 0) }}" required class="{{ $field }} mt-1" /></label>
         <label class="text-xs font-bold text-slate-500">Imagen o logo<input type="file" name="image" accept="image/*" class="{{ $field }} mt-1" /></label>
         <div class="md:col-span-2 flex justify-end">
-            <button class="px-6 py-3 bg-[#ff6b00] text-white rounded-full font-bold shadow-lg shadow-[#ff6b00]/20">Guardar patrocinio</button>
+            <button class="px-6 py-3 bg-brand text-white rounded-full font-bold shadow-lg shadow-brand/20">Guardar patrocinio</button>
         </div>
     </form>
 

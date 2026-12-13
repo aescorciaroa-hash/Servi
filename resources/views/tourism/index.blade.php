@@ -9,7 +9,7 @@
         <img src="{{ asset('images/hero_muelle_puerto_yaguara.webp') }}" alt="Muelle de Puerto Yaguará" class="absolute inset-0 h-full w-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
         <div class="relative p-7 sm:p-10 max-w-2xl">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#ffb020]"><x-lucide-tree-palm class="w-4 h-4" /> Guía turística</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-gold-ink"><x-lucide-tree-palm class="w-4 h-4" /> Guía turística</span>
             <h1 class="mt-2 text-3xl sm:text-5xl font-black text-white tracking-tight">Vive Yaguará</h1>
             <p class="mt-3 text-sm sm:text-base text-white/85">La represa de Betania, el Yaguarasaurus, la Cueva Rica y la mejor comida típica del Huila. Reserva directo por WhatsApp con tu código Servi-Go.</p>
         </div>
@@ -21,21 +21,21 @@
         @continue($items->isEmpty())
         <section class="space-y-4">
             <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-                <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-6 h-6 text-[#ff6b00]" />
+                <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-6 h-6 text-primary" />
                 {{ $category->label }}
             </h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($items as $business)
-                    <article class="flex flex-col overflow-hidden rounded-[1.75rem] bg-surface border {{ $business->isFeatured() ? 'border-[#ff6b00]/50' : 'border-white/5' }} shadow-xl">
+                    <article class="flex flex-col overflow-hidden rounded-[1.75rem] bg-surface border {{ $business->isFeatured() ? 'border-primary/50' : 'border-white/5' }} shadow-xl">
                         <a href="{{ route('provider.show', $business) }}" class="dark relative block h-48 bg-zinc-900">
                             <img src="{{ $business->cover_image ?: $business->avatar }}" alt="{{ $business->name }}" loading="lazy" class="h-full w-full object-cover" />
                             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                             <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                                <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-[#ffcc00] text-[#ffcc00]" /> {{ $business->ratingLabel() }}</span>
+                                <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-gold text-gold-ink" /> {{ $business->ratingLabel() }}</span>
                                 @if ($business->isFeatured())
-                                    <span class="px-2.5 py-1 rounded-full bg-[#ff6b00] text-white text-[10px] font-black uppercase">Destacado</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-brand text-white text-[10px] font-black uppercase">Destacado</span>
                                 @elseif ($business->verified)
-                                    <span class="px-2.5 py-1 rounded-full bg-black/60 border border-[#ffcc00]/50 text-[#ffcc00] text-[10px] font-black uppercase">Verificado</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-black/60 border border-gold/50 text-gold-ink text-[10px] font-black uppercase">Verificado</span>
                                 @endif
                             </div>
                         </a>
@@ -50,7 +50,7 @@
                                     </a>
                                 @endif
                                 <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener" x-contact="{ business: {{ $business->id }}, type: 'directions' }" class="py-2.5 rounded-xl bg-field border border-white/10 text-white text-sm font-bold flex items-center justify-center gap-1.5 {{ $business->whatsappNumber() ? '' : 'col-span-2' }}">
-                                    <x-lucide-navigation class="w-4 h-4 text-[#ff6b00]" /> Cómo llegar
+                                    <x-lucide-navigation class="w-4 h-4 text-primary" /> Cómo llegar
                                 </a>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
 
     {{-- Eventos --}}
     <section id="eventos" class="space-y-4 scroll-mt-28">
-        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-[#ff6b00]" /> Fiestas y eventos</h2>
+        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-primary" /> Fiestas y eventos</h2>
         @if ($events->isEmpty())
             <div class="rounded-[1.75rem] border border-white/5 bg-surface py-12 text-center text-zinc-400 font-semibold">Pronto publicaremos los próximos eventos del municipio.</div>
         @else

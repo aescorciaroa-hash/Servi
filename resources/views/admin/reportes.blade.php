@@ -9,7 +9,7 @@
     <x-admin.page-header title="Ingresos" subtitle="Lo que gana Servi-Go sin cobrar comisiones por las ventas de los negocios." glow="bg-green-500/10">
         <form method="GET" class="flex gap-2">
             @foreach ([1 => 'Último mes', 3 => '3 meses', 6 => '6 meses', 12 => '12 meses'] as $value => $label)
-                <button name="meses" value="{{ $value }}" class="px-4 py-2 rounded-full text-xs font-bold {{ $months === $value ? 'bg-[#ff6b00] text-white' : 'bg-white/10 text-gray-300' }}">{{ $label }}</button>
+                <button name="meses" value="{{ $value }}" class="px-4 py-2 rounded-full text-xs font-bold {{ $months === $value ? 'bg-brand text-white' : 'bg-white/10 text-gray-300' }}">{{ $label }}</button>
             @endforeach
         </form>
     </x-admin.page-header>
@@ -55,7 +55,7 @@
             @forelse ($topBusinesses as $business)
                 <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-0 text-sm">
                     <span class="font-bold text-slate-800 truncate">{{ $business->name }}</span>
-                    <span class="text-slate-500 shrink-0"><b class="text-[#ff6b00]">{{ $business->contacts_count }}</b> contactos · {{ $business->views_count }} visitas</span>
+                    <span class="text-slate-500 shrink-0"><b class="text-primary">{{ $business->contacts_count }}</b> contactos · {{ $business->views_count }} visitas</span>
                 </div>
             @empty
                 <p class="text-sm text-slate-400">Sin datos todavía.</p>

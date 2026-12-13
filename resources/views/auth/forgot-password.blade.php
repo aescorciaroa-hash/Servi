@@ -1,7 +1,7 @@
 @extends('layouts.auth', [
     'cover' => 'images/hero_mirador_loma_panorama.webp',
     'coverIcon' => 'lucide-key-round',
-    'coverTitle' => 'Recupera tu <span class="text-[#ff6b00]">Acceso</span>',
+    'coverTitle' => 'Recupera tu <span class="text-primary">Acceso</span>',
     'coverHeight' => 'h-48 sm:h-56',
 ])
 
@@ -10,11 +10,11 @@
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
         <img src="{{ asset('images/servigo-logo-2026.webp') }}" alt="" class="h-11 w-11 object-contain">
-        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-[#ff6b00]">-Go</span></span>
+        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-primary">-Go</span></span>
     </a>
 
     <div class="flex flex-1 flex-col justify-center py-10">
-        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Recupera tu<br><span class="text-[#ff6b00]">Acceso</span></h1>
+        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Recupera tu<br><span class="text-primary">Acceso</span></h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">Te ayudamos a volver a tu cuenta de Servi-Go en pocos pasos.</p>
     </div>
 @endsection
@@ -34,7 +34,7 @@
 
         <x-auth.field name="email" type="email" label="Correo Electrónico" icon="lucide-mail" placeholder="ejemplo@correo.com" autocomplete="email" inputmode="email" required autofocus />
 
-        <button type="submit" class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-[#ff6b00] text-lg font-bold text-white shadow-lg shadow-[#ff6b00]/25 transition hover:bg-[#ff7a1a] active:scale-[0.98]">
+        <button type="submit" class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]">
             Enviar enlace
             <x-lucide-arrow-right class="h-5 w-5" />
         </button>
@@ -42,6 +42,6 @@
 
     <p class="mt-10 text-center text-[15px] text-zinc-400 light:text-zinc-500">
         ¿La recordaste?
-        <a href="{{ route('login') }}" class="font-bold text-white light:text-zinc-900 transition-colors hover:text-[#ff6b00]">Inicia sesión aquí</a>
+        <a href="{{ route('login') }}" class="font-bold text-white light:text-zinc-900 transition-colors hover:text-primary">Inicia sesión aquí</a>
     </p>
 @endsection

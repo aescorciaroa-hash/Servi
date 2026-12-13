@@ -5,7 +5,7 @@
         <img src="{{ $event->image }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-70" />
     @endif
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10"></div>
-    <div class="absolute top-4 left-4 rounded-2xl bg-[#ff6b00] px-3 py-2 text-center leading-none text-white shadow-lg">
+    <div class="absolute top-4 left-4 rounded-2xl bg-brand px-3 py-2 text-center leading-none text-white shadow-lg">
         <span class="block text-xl font-black">{{ $event->starts_at->format('d') }}</span>
         <span class="block text-[10px] font-bold uppercase">{{ $event->starts_at->translatedFormat('M') }}</span>
     </div>
@@ -19,7 +19,7 @@
             <p class="mt-2 text-xs text-white/70 line-clamp-2">{{ $event->description }}</p>
         @endif
         @if ($event->sponsor_name)
-            <p class="mt-2 text-[10px] font-black uppercase tracking-wider text-[#ffb020]">Patrocina: {{ $event->sponsor_name }}</p>
+            <p class="mt-2 text-[10px] font-black uppercase tracking-wider text-gold-ink">Patrocina: {{ $event->sponsor_name }}</p>
         @endif
     </div>
 </article>

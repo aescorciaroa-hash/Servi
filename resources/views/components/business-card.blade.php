@@ -2,7 +2,7 @@
 <div
     @click="window.location.href = business.url"
     x-data="{ isFavorite: false }"
-    :class="business.featured ? 'border-[#ff6b00]/60 shadow-[0_0_30px_-8px_rgba(255,107,0,0.55)]' : 'border-white/10 hover:border-white/20'"
+    :class="business.featured ? 'border-gold/70 shadow-[0_0_30px_-8px_rgba(0,82,204,0.55)]' : 'border-white/10 hover:border-white/20'"
     class="dark relative rounded-[1.5rem] overflow-hidden border transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
 >
     {{-- Type Badge: Servicio vs Comercio --}}
@@ -30,7 +30,7 @@
 
     {{-- Destacado (pagado con saldo) --}}
     <div x-show="business.featured" class="absolute top-14 left-4 z-20">
-        <span class="px-2.5 py-1 rounded-full bg-[#ff6b00] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
+        <span class="px-2.5 py-1 rounded-full bg-brand text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
             <x-lucide-star class="w-3 h-3 fill-white" /> Destacado
         </span>
     </div>
@@ -77,20 +77,20 @@
 
         {{-- Info Container --}}
         <div class="flex flex-col gap-1.5">
-            <h3 class="text-[16px] font-black text-[#ff8c00] leading-tight drop-shadow-md" x-text="business.name"></h3>
+            <h3 class="text-[16px] font-black text-primary leading-tight drop-shadow-md" x-text="business.name"></h3>
 
             <p class="text-[13px] text-gray-300 font-medium drop-shadow-sm" x-text="`${business.category} • Yaguará`"></p>
 
             {{-- Metrics --}}
             <div class="bg-black/40 backdrop-blur-md rounded-xl px-3.5 py-1.5 flex items-center justify-between border border-white/10 shadow-inner">
                 <div class="flex items-center">
-                    <x-lucide-star class="w-4 h-4 text-[#ffcc00] fill-[#ffcc00] mr-1.5 drop-shadow" />
+                    <x-lucide-star class="w-4 h-4 text-gold-ink fill-gold mr-1.5 drop-shadow" />
                     <span class="font-extrabold text-white text-[17px] drop-shadow" x-text="business.rating"></span>
                     <span class="text-gray-400 ml-1 font-medium text-[13px]" x-text="`(${business.reviews})`"></span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <div x-show="business.verified" class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-[#ffcc00]/50 text-[#ffcc00] text-[10px] font-black uppercase tracking-wider">
-                        <x-lucide-shield-check class="w-3 h-3 mr-1 fill-[#ffcc00] text-black" />
+                    <div x-show="business.verified" class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-gold/50 text-gold-ink text-[10px] font-black uppercase tracking-wider">
+                        <x-lucide-shield-check class="w-3 h-3 mr-1 fill-gold text-black" />
                         VERIFICADO
                     </div>
                     <div

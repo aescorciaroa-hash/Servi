@@ -63,8 +63,8 @@ class HomeController extends Controller
             'isSponsored' => true,
             'rating' => $promo->business?->ratingLabel() ?? 'Nuevo',
             'badgeText' => '⭐ PATROCINADO',
-            'cardBorder' => 'border-[#ff6b00]/40 hover:border-[#ff6b00]',
-            'glowShadow' => 'shadow-[0_0_20px_rgba(255,107,0,0.18)]',
+            'cardBorder' => 'border-primary/40 hover:border-primary',
+            'glowShadow' => 'shadow-[0_0_20px_rgba(0,82,204,0.18)]',
         ]);
 
         $featured = $businesses->filter->isFeatured()->map(fn (Business $business) => [
@@ -77,8 +77,8 @@ class HomeController extends Controller
             'isSponsored' => true,
             'rating' => $business->ratingLabel(),
             'badgeText' => '⭐ DESTACADO',
-            'cardBorder' => 'border-[#ff6b00]/40 hover:border-[#ff6b00]',
-            'glowShadow' => 'shadow-[0_0_20px_rgba(255,107,0,0.18)]',
+            'cardBorder' => 'border-primary/40 hover:border-primary',
+            'glowShadow' => 'shadow-[0_0_20px_rgba(0,82,204,0.18)]',
         ]);
 
         $verified = $businesses->where('verified', true)->reject->isFeatured()->take(8)->map(fn (Business $business) => [
@@ -91,8 +91,8 @@ class HomeController extends Controller
             'isSponsored' => false,
             'rating' => $business->ratingLabel(),
             'badgeText' => '✓ VERIFICADO',
-            'cardBorder' => 'border-white/10 hover:border-[#ff6b00]/50',
-            'glowShadow' => 'shadow-lg hover:shadow-[0_4px_20px_rgba(255,107,0,0.15)]',
+            'cardBorder' => 'border-white/10 hover:border-primary/50',
+            'glowShadow' => 'shadow-lg hover:shadow-[0_4px_20px_rgba(0,82,204,0.15)]',
         ]);
 
         $ads = $sponsored->concat($featured)->concat($verified)->values()->all();

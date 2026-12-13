@@ -12,16 +12,16 @@
         {{-- Modal Header --}}
         <div class="relative p-6 sm:p-7 border-b border-white/[0.08] flex items-center justify-between bg-gradient-to-r from-surface to-surface">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-[#ff6b00]/15 border border-[#ff6b00]/30 flex items-center justify-center text-[#ff6b00] shadow-[0_0_20px_rgba(255,107,0,0.25)]">
+                <div class="w-11 h-11 rounded-2xl bg-brand/15 border border-primary/30 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(0,82,204,0.25)]">
                     <x-lucide-megaphone class="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-[#ff6b00]/20 text-[#ff6b00] border border-[#ff6b00]/30">
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-brand/20 text-primary border border-primary/30">
                             Publicidad Servi-Go
                         </span>
                         <span class="text-[10px] font-bold text-zinc-400 flex items-center gap-1">
-                            <x-lucide-clock class="w-3 h-3 text-[#ff6b00]" /> 24 Horas
+                            <x-lucide-clock class="w-3 h-3 text-primary" /> 24 Horas
                         </span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-black text-white mt-1">
@@ -41,13 +41,13 @@
         {{-- Pricing Sticky Highlight --}}
         <div class="bg-surface px-6 sm:px-7 py-3.5 border-b border-white/[0.06] flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <x-lucide-sparkles class="w-4 h-4 text-[#ff6b00]" />
+                <x-lucide-sparkles class="w-4 h-4 text-primary" />
                 <span class="text-xs text-zinc-300 font-medium">
                     Tarifa única por pauta:
                 </span>
             </div>
             <div class="flex items-baseline gap-1.5">
-                <span class="text-xl sm:text-2xl font-black text-[#ff6b00]">
+                <span class="text-xl sm:text-2xl font-black text-primary">
                     ${{ number_format($fee, 0, ',', '.') }} COP
                 </span>
                 <span class="text-[11px] text-zinc-400 font-semibold">/ 24 horas</span>
@@ -60,8 +60,8 @@
             {{-- STEP 1: FORM --}}
             <div x-show="step === 'form'" class="mb-0! space-y-6 animate-in fade-in">
                 {{-- Info banner --}}
-                <div class="bg-raised border border-[#ff6b00]/20 rounded-2xl p-4 flex items-start gap-3">
-                    <x-lucide-shield-check class="w-5 h-5 text-[#ff6b00] shrink-0 mt-0.5" />
+                <div class="bg-raised border border-primary/20 rounded-2xl p-4 flex items-start gap-3">
+                    <x-lucide-shield-check class="w-5 h-5 text-primary shrink-0 mt-0.5" />
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                         Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas. Se paga con tu saldo prepago y se publica de inmediato.
                     </p>
@@ -79,7 +79,7 @@
                                 type="text"
                                 x-model="providerName"
                                 placeholder="Ej. Restaurante Chino Jinlong, Tatuajes Diablo..."
-                                class="w-full bg-raised border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                                 required
                             />
                         </div>
@@ -93,7 +93,7 @@
                             type="text"
                             x-model="title"
                             placeholder="Ej. ¡Descuento en Chop Suey! o ¡2x1 en Hamburguesas!"
-                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                             maxlength="45"
                             required
                         />
@@ -106,7 +106,7 @@
                         <textarea
                             x-model="description"
                             placeholder="Describe la oferta, condiciones o llamado a la acción..."
-                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00] h-20 resize-none"
+                            class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary h-20 resize-none"
                             maxlength="130"
                             required
                         ></textarea>
@@ -120,7 +120,7 @@
                             </label>
                             <select
                                 x-model="promoType"
-                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                             >
                                 <option value="fixed">Precio Especial Fijo ($)</option>
                                 <option value="percentage">Porcentaje de Descuento (%)</option>
@@ -134,7 +134,7 @@
                                 x-show="promoType === 'fixed'"
                                 x-model="price"
                                 placeholder="15000"
-                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                                 min="1"
                             />
                             <input
@@ -142,7 +142,7 @@
                                 x-show="promoType !== 'fixed'"
                                 x-model="discountPercentage"
                                 placeholder="20"
-                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                                 min="1"
                             />
                         </div>
@@ -156,7 +156,7 @@
                             </label>
                             <select
                                 x-model="categoryIcon"
-                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary"
                             >
                                 <option value="Utensils">Comida / Restaurante</option>
                                 <option value="ShoppingBag">Comercio / Tienda</option>
@@ -190,7 +190,7 @@
                                 for="promo-photo-upload"
                                 class="cursor-pointer flex items-center gap-2 px-4 py-2.5 bg-raised hover:bg-field border border-white/10 rounded-xl text-xs font-bold text-white transition-colors"
                             >
-                                <x-lucide-upload class="w-4 h-4 text-[#ff6b00]" />
+                                <x-lucide-upload class="w-4 h-4 text-primary" />
                                 <span>Subir foto desde dispositivo</span>
                             </label>
                             <span class="text-xs text-zinc-400">O mantén la imagen sugerida</span>
@@ -202,7 +202,7 @@
                 <div class="pt-2">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-zinc-400 flex items-center gap-1.5">
-                            <x-lucide-eye class="w-3.5 h-3.5 text-[#ff6b00]" /> Vista previa en el Home
+                            <x-lucide-eye class="w-3.5 h-3.5 text-primary" /> Vista previa en el Home
                         </span>
                         <span class="text-[11px] text-zinc-500">Cómo la verán los clientes</span>
                     </div>
@@ -242,7 +242,7 @@
                         type="button"
                         @click="step = 'payment'"
                         :disabled="!title.trim() || !description.trim()"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-[0_4px_25px_rgba(255,107,0,0.4)] transition-all disabled:opacity-50"
+                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-[0_4px_25px_rgba(0,82,204,0.4)] transition-all disabled:opacity-50"
                     >
                         <span>Continuar al pago ({{ $feeLabel }})</span>
                         <x-lucide-arrow-right class="w-5 h-5" />
@@ -262,7 +262,7 @@
                     </button>
                     <div class="text-right">
                         <span class="text-[11px] text-zinc-400 block">Total a pagar:</span>
-                        <span class="text-xl font-black text-[#ff6b00]">{{ $feeLabel }} COP</span>
+                        <span class="text-xl font-black text-primary">{{ $feeLabel }} COP</span>
                     </div>
                 </div>
 
@@ -290,7 +290,7 @@
                         </div>
                         <div class="flex justify-between">
                             <span class="text-zinc-500">Valor de la pauta:</span>
-                            <span class="font-bold text-[#ff6b00]">{{ $feeLabel }}</span>
+                            <span class="font-bold text-primary">{{ $feeLabel }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-zinc-500">Activación:</span>
@@ -302,7 +302,7 @@
                         type="button"
                         x-show="balance >= fee"
                         @click="activate()"
-                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:from-[#ff7700] hover:to-[#ff5500] text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
+                        class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
                     >
                         <x-lucide-check-circle-2 class="w-5 h-5" />
                         <span>Publicar y pagar {{ $feeLabel }}</span>
@@ -320,7 +320,7 @@
 
             {{-- STEP 3: PROCESSING --}}
             <div x-show="step === 'processing'" class="mb-0! py-12 flex flex-col items-center justify-center text-center space-y-4">
-                <div class="w-14 h-14 border-4 border-[#ff6b00]/30 border-t-[#ff6b00] rounded-full animate-spin"></div>
+                <div class="w-14 h-14 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
                 <h3 class="text-lg font-bold text-white">Publicando tu anuncio...</h3>
                 <p class="text-xs text-zinc-400">Por favor espera un momento mientras Servi-Go procesa tu pauta publicitaria.</p>
             </div>
@@ -354,7 +354,7 @@
                     </div>
                     <div class="flex justify-between pb-2 border-b border-white/5">
                         <span class="text-zinc-400">Valor Pagado:</span>
-                        <span class="font-bold text-[#ff6b00]">{{ $feeLabel }} COP (saldo)</span>
+                        <span class="font-bold text-primary">{{ $feeLabel }} COP (saldo)</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-zinc-400">Vigencia:</span>
@@ -371,7 +371,7 @@
                     </button>
                     <a
                         href="{{ route('home') }}"
-                        class="w-full py-3 px-6 rounded-xl font-bold text-sm bg-[#ff6b00] hover:bg-[#ff5500] text-white shadow-lg shadow-[#ff6b00]/30 transition-colors text-center"
+                        class="w-full py-3 px-6 rounded-xl font-bold text-sm bg-brand hover:bg-brand-deep text-white shadow-lg shadow-brand/30 transition-colors text-center"
                     >
                         Ver en Portada (Home)
                     </a>

@@ -32,10 +32,10 @@
                             class="h-[60px] w-auto object-contain drop-shadow-md group-hover:scale-105 transition-all duration-300"
                         />
                         <div class="flex flex-col justify-center">
-                            <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b00] to-[#ff3b00] drop-shadow-md leading-none mb-1">
+                            <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-highlight drop-shadow-md leading-none mb-1">
                                 Servi-Go
                             </span>
-                            <span class="text-[10px] font-bold text-[#ff6b00] tracking-[0.15em] uppercase leading-none">
+                            <span class="text-[10px] font-bold text-primary tracking-[0.15em] uppercase leading-none">
                                 Admin
                             </span>
                         </div>
@@ -59,9 +59,9 @@
                         @php($isActive = request()->routeIs($item['route']))
                         <a
                             href="{{ route($item['route']) }}"
-                            class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-[#ff6b00]/10 text-[#ff6b00]' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
+                            class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all group {{ $isActive ? 'bg-brand/10 text-primary' : 'text-gray-500 hover:text-white hover:bg-white/5' }}"
                         >
-                            <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 {{ $isActive ? 'text-[#ff6b00]' : 'text-gray-600 group-hover:text-gray-300' }}" />
+                            <x-dynamic-component :component="$item['icon']" class="w-4.5 h-4.5 {{ $isActive ? 'text-primary' : 'text-gray-600 group-hover:text-gray-300' }}" />
                             <span>{{ $item['label'] }}</span>
                             @if ($isActive)
                                 <x-lucide-chevron-right class="w-3.5 h-3.5 ml-auto" />

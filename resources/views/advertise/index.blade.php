@@ -23,19 +23,19 @@
 @section('content')
 <div class="space-y-10 pb-12">
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-8 sm:p-12 shadow-2xl text-center">
-        <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[32rem] h-72 rounded-full bg-[#ff6b00]/15 blur-3xl"></div>
+        <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[32rem] h-72 rounded-full bg-brand/15 blur-3xl"></div>
         <div class="relative max-w-3xl mx-auto">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#ff6b00]"><x-lucide-megaphone class="w-4 h-4" /> Anúnciate</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-primary"><x-lucide-megaphone class="w-4 h-4" /> Anúnciate</span>
             <h1 class="mt-3 text-3xl sm:text-5xl font-black text-white tracking-tight">Que más gente de Yaguará te encuentre</h1>
             <p class="mt-4 text-sm sm:text-base text-zinc-400">Aparecer en el directorio es gratis. Sin mensualidades ni comisiones por tus ventas: recargas saldo y pagas solo la visibilidad que quieras, cuando la necesites.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{{ $panelUrl }}" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff4500] text-white font-extrabold shadow-lg shadow-[#ff6b00]/25">{{ $providerBusiness ? 'Ir a mi panel' : 'Registrar mi negocio gratis' }}</a>
+                <a href="{{ $panelUrl }}" class="px-6 py-3 rounded-full bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold shadow-lg shadow-brand/25">{{ $providerBusiness ? 'Ir a mi panel' : 'Registrar mi negocio gratis' }}</a>
                 @auth
                     <a href="{{ route('wallet.index') }}" class="px-6 py-3 rounded-full bg-raised border border-white/10 text-white font-bold">Recargar saldo</a>
                 @endauth
             </div>
             @if ($contactsLastMonth > 0)
-                <p class="mt-6 text-sm font-bold text-zinc-300">En los últimos 30 días Servi-Go generó <span class="text-[#ff6b00]">{{ number_format($contactsLastMonth, 0, ',', '.') }} contactos</span> para los negocios del pueblo.</p>
+                <p class="mt-6 text-sm font-bold text-zinc-300">En los últimos 30 días Servi-Go generó <span class="text-primary">{{ number_format($contactsLastMonth, 0, ',', '.') }} contactos</span> para los negocios del pueblo.</p>
             @endif
         </div>
     </div>
@@ -45,12 +45,12 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach ($plans as $plan)
                 <div class="flex flex-col rounded-[1.75rem] border border-white/5 bg-surface p-6">
-                    <span class="w-11 h-11 rounded-2xl bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center"><x-dynamic-component :component="$plan['icon']" class="w-5 h-5" /></span>
+                    <span class="w-11 h-11 rounded-2xl bg-brand/10 text-primary flex items-center justify-center"><x-dynamic-component :component="$plan['icon']" class="w-5 h-5" /></span>
                     <h3 class="mt-4 text-lg font-extrabold text-white">{{ $plan['title'] }}</h3>
-                    <p class="mt-1 text-2xl font-black text-[#ff6b00]">{{ $plan['price'] }}</p>
+                    <p class="mt-1 text-2xl font-black text-primary">{{ $plan['price'] }}</p>
                     <p class="text-xs font-bold text-zinc-500">{{ $plan['extra'] }}</p>
                     <p class="mt-3 text-sm text-zinc-400 flex-1">{{ $plan['text'] }}</p>
-                    <a href="{{ $plan['url'] }}" class="mt-5 py-2.5 rounded-xl bg-raised border border-white/10 text-center text-sm font-bold text-white hover:border-[#ff6b00]/40">{{ $plan['cta'] }}</a>
+                    <a href="{{ $plan['url'] }}" class="mt-5 py-2.5 rounded-xl bg-raised border border-white/10 text-center text-sm font-bold text-white hover:border-primary/40">{{ $plan['cta'] }}</a>
                 </div>
             @endforeach
         </div>

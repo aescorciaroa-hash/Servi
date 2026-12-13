@@ -17,7 +17,7 @@
     {{-- Chat Header --}}
     <div class="p-4 border-b border-white/5 flex justify-between items-center bg-field">
         <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-[#ff6b00]/20 flex items-center justify-center text-[#ff6b00] font-bold">
+            <div class="w-10 h-10 rounded-full bg-brand/20 flex items-center justify-center text-primary font-bold">
                 {{ $isProvider ? 'C' : 'P' }}
             </div>
             <div>
@@ -33,7 +33,7 @@
         <template x-for="msg in messages" :key="msg.id">
             <div :class="isMine(msg) ? 'justify-end' : 'justify-start'" class="flex">
                 <template x-if="true">
-                    <div :class="isMine(msg) ? 'bg-[#ff6b00] text-white rounded-br-none' : 'bg-field border border-white/5 text-gray-200 rounded-bl-none'" class="max-w-[70%] p-3.5 rounded-2xl">
+                    <div :class="isMine(msg) ? 'bg-brand text-white rounded-br-none' : 'bg-field border border-white/5 text-gray-200 rounded-bl-none'" class="max-w-[70%] p-3.5 rounded-2xl">
                         <p class="text-sm whitespace-pre-wrap leading-relaxed" x-text="msg.text"></p>
                         <span :class="isMine(msg) ? 'text-white/70' : 'text-gray-500'" class="text-[10px] block mt-1.5" x-text="msg.time"></span>
                     </div>
@@ -51,11 +51,11 @@
                 placeholder="Escribe un mensaje..."
                 x-model="newMessage"
                 @keydown.enter="send()"
-                class="flex-1 bg-field text-white border border-white/10 rounded-full px-5 py-3 focus:outline-none focus:border-[#ff6b00]/50"
+                class="flex-1 bg-field text-white border border-white/10 rounded-full px-5 py-3 focus:outline-none focus:border-primary/50"
             />
             <button
                 @click="send()"
-                class="w-12 h-12 rounded-full bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white flex items-center justify-center transition-colors flex-shrink-0 shadow-lg shadow-[#ff6b00]/20"
+                class="w-12 h-12 rounded-full bg-brand hover:bg-brand-deep text-white flex items-center justify-center transition-colors flex-shrink-0 shadow-lg shadow-brand/20"
             >
                 <x-lucide-send class="w-5 h-5 ml-1" />
             </button>

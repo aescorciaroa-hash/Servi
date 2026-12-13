@@ -8,16 +8,16 @@
 <div class="max-w-4xl mx-auto pb-16" x-data="registerBusiness({ step: @js($errors->any() ? 3 : 1) })">
     {{-- Header Banner --}}
     <div class="bg-gradient-to-r from-surface via-surface to-surface rounded-3xl border border-white/10 p-8 mb-8 shadow-2xl relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-80 h-80 bg-[#ff6b00]/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
 
         <div class="relative z-10">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#ff6b00]/10 border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-bold uppercase tracking-wider mb-4">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider mb-4">
                 <x-lucide-shield-check class="w-4 h-4" />
                 <span>Registro con Verificación de Seguridad</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
-                Registra tu Negocio en <span class="text-[#ff6b00]">Servi-Go</span>
+                Registra tu Negocio en <span class="text-primary">Servi-Go</span>
             </h1>
             <p class="text-gray-400 text-sm sm:text-base max-w-2xl leading-relaxed">
                 Conecta con clientes de Yaguará y del departamento del Huila. Solicitamos documentación oficial para proteger a tu negocio de suplantaciones y otorgarte el distintivo de <strong class="text-white">Negocio Verificado</strong>.
@@ -26,19 +26,19 @@
 
         {{-- Step Indicator --}}
         <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5">
-            <div :class="currentStep === 1 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 1 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 1</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-store class="w-4 h-4 mr-1.5 hidden sm:inline" /> Datos del Negocio
                 </span>
             </div>
-            <div :class="currentStep === 2 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 2 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 2</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-credit-card class="w-4 h-4 mr-1.5 hidden sm:inline" /> Métodos de Pago
                 </span>
             </div>
-            <div :class="currentStep === 3 ? 'bg-[#ff6b00]/15 border-[#ff6b00]/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
+            <div :class="currentStep === 3 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
                 <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 3</span>
                 <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
                     <x-lucide-shield-check class="w-4 h-4 mr-1.5 hidden sm:inline" /> Documentación KYC
@@ -68,7 +68,7 @@
 
             <a
                 href="{{ $registered['url'] }}"
-                class="inline-flex items-center px-6 py-3 bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white font-bold rounded-full text-sm transition-all shadow-lg shadow-[#ff6b00]/20"
+                class="inline-flex items-center px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all shadow-lg shadow-brand/20"
             >
                 Ver Vista Previa de tu Perfil <x-lucide-arrow-right class="w-4 h-4 ml-2" />
             </a>
@@ -92,7 +92,7 @@
                         <h2 class="text-xl font-bold text-white">1. Información del Establecimiento</h2>
                         <p class="text-xs text-gray-400 mt-0.5">Datos públicos que verán los clientes en el directorio</p>
                     </div>
-                    <x-lucide-building-2 class="w-6 h-6 text-[#ff6b00]" />
+                    <x-lucide-building-2 class="w-6 h-6 text-primary" />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -104,7 +104,7 @@
                             required
                             value="{{ old('businessName') }}"
                             placeholder="Ej. Asadero El Buen Sabor"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                         />
                     </div>
 
@@ -116,7 +116,7 @@
                             required
                             value="{{ old('nit') }}"
                             placeholder="Ej. 901.234.567-8"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                         />
                     </div>
 
@@ -124,7 +124,7 @@
                         <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Categoría *</label>
                         <select
                             name="category"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-primary"
                         >
                             @foreach ($categories as $category)
                                 <option value="{{ $category }}" @selected(old('category') === $category)>{{ $category }}</option>
@@ -142,7 +142,7 @@
                                 required
                                 value="{{ old('phone') }}"
                                 placeholder="Ej. 315 123 4567"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                             />
                         </div>
                     </div>
@@ -157,7 +157,7 @@
                                 required
                                 value="{{ old('address') }}"
                                 placeholder="Ej. Carrera 5 # 4-20, Parque Principal, Yaguará"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                             />
                         </div>
                     </div>
@@ -171,7 +171,7 @@
                                 name="schedule"
                                 value="{{ old('schedule', 'Lunes a Domingo: 8:00 AM - 8:00 PM') }}"
                                 placeholder="Ej. Lunes a Sábado de 7:00 AM a 7:00 PM"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                             />
                         </div>
                     </div>
@@ -182,7 +182,7 @@
                             rows="3"
                             name="description"
                             placeholder="Describe los productos, servicios o especialidades que ofreces..."
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#ff6b00]"
+                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
                         >{{ old('description') }}</textarea>
                     </div>
                 </div>
@@ -191,7 +191,7 @@
                     <button
                         type="button"
                         @click="goTo(2)"
-                        class="px-6 py-3 bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white font-bold rounded-full text-sm transition-all flex items-center"
+                        class="px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all flex items-center"
                     >
                         Continuar a Métodos de Pago <x-lucide-arrow-right class="w-4 h-4 ml-2" />
                     </button>
@@ -205,7 +205,7 @@
                         <h2 class="text-xl font-bold text-white">2. Canales de Cobro y Pagos</h2>
                         <p class="text-xs text-gray-400 mt-0.5">Los métodos de pago que aceptas en tu negocio (se muestran en tu perfil)</p>
                     </div>
-                    <x-lucide-credit-card class="w-6 h-6 text-[#ff6b00]" />
+                    <x-lucide-credit-card class="w-6 h-6 text-primary" />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -216,7 +216,7 @@
                         ['key' => 'efectivo', 'label' => 'Efectivo', 'sub' => 'Pago en efectivo en el negocio o al recibir el servicio', 'bg' => 'border-green-500/40 bg-green-500/10'],
                     ] as $item)
                         <label
-                            :class="payments.{{ $item['key'] }} ? 'ring-2 ring-[#ff6b00]' : 'opacity-60'"
+                            :class="payments.{{ $item['key'] }} ? 'ring-2 ring-primary' : 'opacity-60'"
                             class="flex items-start space-x-3 p-4 rounded-2xl border cursor-pointer transition-all {{ $item['bg'] }}"
                         >
                             <input type="hidden" name="accept_{{ $item['key'] }}" value="0">
@@ -225,7 +225,7 @@
                                 name="accept_{{ $item['key'] }}"
                                 value="1"
                                 x-model="payments.{{ $item['key'] }}"
-                                class="mt-1 w-4 h-4 text-[#ff6b00] rounded focus:ring-0"
+                                class="mt-1 w-4 h-4 text-primary rounded focus:ring-0"
                             />
                             <div>
                                 <span class="font-bold text-white text-sm block">{{ $item['label'] }}</span>
@@ -246,7 +246,7 @@
                     <button
                         type="button"
                         @click="goTo(3)"
-                        class="px-6 py-3 bg-[#ff6b00] hover:bg-[#ff6b00]/90 text-white font-bold rounded-full text-sm transition-all flex items-center"
+                        class="px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all flex items-center"
                     >
                         Continuar a Documentación <x-lucide-arrow-right class="w-4 h-4 ml-2" />
                     </button>
@@ -283,7 +283,7 @@
                         <div class="p-4 bg-field border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-colors">
                             <div class="flex-1">
                                 <div class="flex items-center space-x-2">
-                                    <x-lucide-file-text class="w-4 h-4 text-[#ff6b00]" />
+                                    <x-lucide-file-text class="w-4 h-4 text-primary" />
                                     <h4 class="font-bold text-white text-sm">{{ $doc['title'] }}</h4>
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border {{ $doc['required'] ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-blue-500/10 text-blue-400 border-blue-500/20' }}">
                                         {{ $doc['badge'] }}
@@ -299,7 +299,7 @@
 
                             <div class="flex-shrink-0">
                                 <label class="cursor-pointer inline-flex items-center px-4 py-2 bg-surface hover:bg-white/10 text-xs font-bold text-white rounded-xl border border-white/10 transition-colors">
-                                    <x-lucide-upload-cloud class="w-4 h-4 mr-1.5 text-[#ff6b00]" />
+                                    <x-lucide-upload-cloud class="w-4 h-4 mr-1.5 text-primary" />
                                     <span x-text="uploaded['{{ $doc['id'] }}'] ? 'Reemplazar Archivo' : 'Cargar Documento'"></span>
                                     <input
                                         type="file"
@@ -325,7 +325,7 @@
                     <button
                         type="submit"
                         :disabled="submitting"
-                        class="px-8 py-3.5 bg-gradient-to-r from-[#ff6b00] to-[#ff4500] hover:opacity-95 text-white font-extrabold rounded-full text-sm transition-all shadow-xl shadow-[#ff6b00]/25 flex items-center"
+                        class="px-8 py-3.5 bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 text-white font-extrabold rounded-full text-sm transition-all shadow-xl shadow-brand/25 flex items-center"
                     >
                         <x-lucide-file-check class="w-4 h-4 mr-2" /> Enviar Negocio a Verificación
                     </button>

@@ -2,7 +2,7 @@
 
 @section('title', 'Eventos · Servi-Go')
 
-@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]')
+@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
@@ -18,7 +18,7 @@
         <textarea name="description" rows="3" placeholder="Descripción (opcional)" class="{{ $field }} md:col-span-2 resize-none">{{ old('description') }}</textarea>
         <input type="file" name="image" accept="image/*" class="{{ $field }}" />
         <div class="flex justify-end items-center">
-            <button class="px-6 py-3 bg-[#ff6b00] text-white rounded-full font-bold shadow-lg shadow-[#ff6b00]/20">Publicar evento</button>
+            <button class="px-6 py-3 bg-brand text-white rounded-full font-bold shadow-lg shadow-brand/20">Publicar evento</button>
         </div>
     </form>
 
@@ -26,7 +26,7 @@
         <h2 class="text-xl font-extrabold text-slate-900 mb-4">Eventos ({{ $events->count() }})</h2>
         @forelse ($events as $event)
             <div class="flex items-center gap-4 py-3 border-b border-slate-100 last:border-0">
-                <div class="w-14 text-center shrink-0 rounded-xl {{ $event->starts_at->isPast() ? 'bg-slate-100 text-slate-400' : 'bg-[#ff6b00] text-white' }} py-2">
+                <div class="w-14 text-center shrink-0 rounded-xl {{ $event->starts_at->isPast() ? 'bg-slate-100 text-slate-400' : 'bg-brand text-white' }} py-2">
                     <span class="block text-lg font-black leading-none">{{ $event->starts_at->format('d') }}</span>
                     <span class="block text-[10px] font-bold uppercase">{{ $event->starts_at->translatedFormat('M') }}</span>
                 </div>

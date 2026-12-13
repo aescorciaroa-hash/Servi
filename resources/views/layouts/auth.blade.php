@@ -7,14 +7,14 @@
         @php
             // Celular: portada arriba. Computador/tablet: panel de imagen a un lado ('left' o 'right').
             $panelSide = $panelSide ?? 'left';
-            $themeButton = 'flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/40 text-[#ff6b00] backdrop-blur-sm transition hover:bg-black/60';
+            $themeButton = 'flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/40 text-primary backdrop-blur-sm transition hover:bg-black/60';
         @endphp
 
         <div
             x-data="{ get light() { return ! $store.theme.dark }, toggleTheme() { $store.theme.toggle() } }"
-            class="auth-page keep-colors relative min-h-screen bg-black light:bg-zinc-100 transition-colors duration-300 flex items-start sm:items-center justify-center px-4 py-6 sm:py-10 md:px-8 md:py-24 overflow-hidden"
+            class="auth-page keep-colors relative min-h-screen bg-canvas transition-colors duration-300 flex items-start sm:items-center justify-center px-4 py-6 sm:py-10 md:px-8 md:py-24 overflow-hidden"
         >
-            {{-- Fondo: puntos sutiles y brillo naranja --}}
+            {{-- Fondo: puntos sutiles y brillo azul --}}
             <x-glow-background />
 
             {{-- Botón de tema en computador/tablet: esquina superior derecha de la página --}}
@@ -29,12 +29,12 @@
                 <x-lucide-moon class="h-6 w-6" x-show="light" x-cloak />
             </button>
 
-            <div class="relative w-full max-w-md md:max-w-5xl xl:max-w-6xl overflow-hidden rounded-[2.25rem] border border-white/[0.06] light:border-zinc-200 bg-[#0b0b0c] light:bg-white shadow-2xl shadow-black/60 light:shadow-zinc-300/60 transition-colors duration-300 md:grid md:grid-cols-2 md:min-h-[680px]">
+            <div class="relative w-full max-w-md md:max-w-5xl xl:max-w-6xl overflow-hidden rounded-[2.25rem] border border-white/[0.06] light:border-zinc-200 bg-surface shadow-2xl shadow-black/60 light:shadow-zinc-300/60 transition-colors duration-300 md:grid md:grid-cols-2 md:min-h-[680px]">
 
                 {{-- ===== Celular: portada con imagen ===== --}}
-                <div class="relative {{ $coverHeight ?? 'h-60' }} overflow-hidden md:hidden">
+                <div class="auth-cover relative {{ $coverHeight ?? 'h-60' }} overflow-hidden md:hidden">
                     <img src="{{ asset($cover) }}" alt="" class="absolute inset-0 h-full w-full object-cover" decoding="async">
-                    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-[#0b0b0c] light:to-black/70"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-surface light:to-black/70"></div>
 
                     <button
                         type="button"
@@ -48,7 +48,7 @@
                     </button>
 
                     <div class="pointer-events-none relative flex h-full flex-col items-center justify-center px-6 pt-2 text-center">
-                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#ff6b00]/60 bg-[#ff6b00]/25 text-[#ff6b00] backdrop-blur-sm">
+                        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-primary/60 bg-brand/25 text-primary backdrop-blur-sm">
                             <x-dynamic-component :component="$coverIcon" class="h-7 w-7" />
                         </div>
                         <h1 class="text-3xl sm:text-4xl font-black leading-tight text-white drop-shadow-lg">
@@ -59,7 +59,7 @@
 
                 {{-- ===== Computador/tablet: panel de imagen lateral ===== --}}
                 <aside @class([
-                    'relative hidden md:flex flex-col overflow-hidden bg-[#0b0b0b] p-10 lg:p-14',
+                    'auth-cover relative hidden md:flex flex-col overflow-hidden bg-surface p-10 lg:p-14',
                     'md:order-1' => $panelSide === 'left',
                     'md:order-2' => $panelSide === 'right',
                 ])>
