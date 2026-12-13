@@ -1,7 +1,7 @@
 @props(['class' => 'h-[76px] sm:h-[88px] w-auto', 'showText' => true])
 
 <div class="flex items-center space-x-3 group shrink-0 select-none">
-    <img src="{{ asset('images/servigo-logo.svg') }}" alt="Servi-Go" width="256" height="256"
+    <img src="{{ asset('images/servigo-logo.svg') }}?v=vector1" alt="Servi-Go" width="256" height="256"
         class="{{ $class }} aspect-square object-contain shrink-0 drop-shadow-md group-hover:scale-105 transition-all duration-300" />
     @if ($showText)
         <div class="hidden sm:flex flex-col justify-center">

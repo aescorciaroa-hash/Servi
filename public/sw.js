@@ -63,8 +63,8 @@ self.addEventListener('install', (event) => {
     const base = getBasePath()
     const images = await caches.open(IMAGES_CACHE)
     await images.addAll([
-      `${base}/images/servigo-logo-2026.webp`,
-      `${base}/uploads/servigo-logo-new.png`,
+      `${base}/images/servigo-logo.svg?v=vector1`,
+      `${base}/images/servigo-favicon.svg?v=vector1`,
     ].map((path) => new Request(new URL(path, self.location.origin), { cache: 'reload' })))
     await cacheShell().catch(() => {})
     await self.skipWaiting()

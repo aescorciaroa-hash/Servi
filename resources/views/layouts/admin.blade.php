@@ -27,7 +27,7 @@
                 <div class="flex items-center justify-between px-6 h-[88px] border-b border-white/5">
                     <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
                         <img loading="lazy" decoding="async"
-                            src="/images/servigo-logo.svg"
+                            src="/images/servigo-logo.svg?v=vector1"
                             alt="Logo"
                             class="h-[60px] w-auto object-contain drop-shadow-md group-hover:scale-105 transition-all duration-300"
                         />
