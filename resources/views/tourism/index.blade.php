@@ -31,7 +31,7 @@
                             <img src="{{ $business->cover_image ?: $business->avatar }}" alt="{{ $business->name }}" loading="lazy" class="h-full w-full object-cover" />
                             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                             <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                                <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-[#ffcc00] text-[#ffcc00]" /> {{ number_format((float) $business->rating, 1) }}</span>
+                                <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-[#ffcc00] text-[#ffcc00]" /> {{ $business->ratingLabel() }}</span>
                                 @if ($business->isFeatured())
                                     <span class="px-2.5 py-1 rounded-full bg-[#ff6b00] text-white text-[10px] font-black uppercase">Destacado</span>
                                 @elseif ($business->verified)

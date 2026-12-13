@@ -136,6 +136,8 @@ class BusinessController extends Controller
             'phone' => $validated['phone'],
             'schedule' => $validated['schedule'] ?? null,
             'response_time' => 'Pendiente',
+            'rating' => 0,
+            'reviews_count' => 0,
             'verified' => false,
             'verification_status' => 'pending',
             'nit' => $validated['nit'],

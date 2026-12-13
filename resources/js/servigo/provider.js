@@ -10,7 +10,7 @@ const RATING_LABELS = {
   1: 'Pésimo servicio (1/5)',
 };
 
-export default function providerProfile({ business, reviews, isOpen, note, tab, availabilityUrl }) {
+export default function providerProfile({ business, reviews, isOpen, note, tab, availabilityUrl, editing = false }) {
   return {
     business,
     reviews,
@@ -19,7 +19,7 @@ export default function providerProfile({ business, reviews, isOpen, note, tab, 
     note,
     noteDraft: note || '',
     savedNote: false,
-    isEditing: false,
+    isEditing: editing,
     isQrModalOpen: false,
     isAvailabilityModalOpen: false,
     isInboxOpen: false,
@@ -51,7 +51,7 @@ export default function providerProfile({ business, reviews, isOpen, note, tab, 
     },
 
     get averageRating() {
-      if (this.reviews.length === 0) return this.business.rating;
+      if (this.reviews.length === 0) return 'Nuevo';
       return (this.reviews.reduce((acc, r) => acc + r.rating, 0) / this.reviews.length).toFixed(1);
     },
     get starCounts() {
@@ -144,11 +144,31 @@ export function availabilityManager() {
   return {};
 }
 
-export function providerDashboard({ businessId, businessName }) {
+export function providerDashboard({ businessId, businessName, initialTab = 'stats', productUrls = {} }) {
   const emptyPromo = () => ({ title: '', description: '', promoType: 'fixed', price: '', discountPercentage: '', image: '', imageFile: null, color: 'from-[#ff5500] via-[#ff6a00] to-[#e64700]' });
 
+  const emptyProduct = () => ({ id: null, name: '', category: '', description: '', price: '', unit: '', image: null, isAvailable: true });
+
   return {
-    activeTab: 'stats',
+    activeTab: initialTab,
+    productForm: null,
+    productPreview: null,
+
+    // Abre el formulario de producto: vacío para crear o con los datos para editar
+    openProduct(product = null) {
+      this.productForm = product ? { ...emptyProduct(), ...product } : emptyProduct();
+      this.productPreview = this.productForm.image;
+    },
+
+    productAction() {
+      return this.productForm?.id ? productUrls.save.replace('__ID__', this.productForm.id) : productUrls.store;
+    },
+
+    onProductImage(event) {
+      const file = event.target.files[0];
+      this.productPreview = file ? URL.createObjectURL(file) : this.productForm.image;
+    },
+
     newPromo: { ...emptyPromo(), color: 'from-[#ff6b00] to-[#ff4500]' },
 
     onPromoImage(event) {

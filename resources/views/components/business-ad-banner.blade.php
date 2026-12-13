@@ -111,7 +111,7 @@
                                     alt="{{ $ad['businessName'] }}"
                                     class="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-300"
                                     loading="lazy"
-                                    onerror="this.onerror=null; this.src='/uploads/food_factory_cover.jpg';"
+                                    onerror="this.onerror=null; this.src='/images/hero_mirador_loma_panorama.webp';"
                                 />
                                 @if ($ad['isSponsored'])
                                     <div class="absolute inset-0 ring-1 ring-inset ring-[#ff6b00]/30 rounded-xl pointer-events-none"></div>

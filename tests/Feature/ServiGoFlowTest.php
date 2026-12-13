@@ -636,6 +636,146 @@ class ServiGoFlowTest extends TestCase
         $this->get(route('admin.usuarios'))->assertOk()->assertSee('Socio Dos')->assertSee('Super admins');
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Panel del negocio: catálogo, fotos, galería y datos
+    |--------------------------------------------------------------------------
+    */
+
+    public function test_owner_manages_products_with_photos(): void
+    {
+        Storage::fake('uploads');
+        $owner = $this->user('proveedor@servigo.com');
+        $business = Business::findOrFail(1);
+        $before = $business->products()->count();
+
+        $this->actingAs($owner)->post(route('provider.products.store', $business), [
+            'name' => 'Mojarra frita',
+            'price' => 25000,
+            'unit' => 'plato',
+            'category' => 'Almuerzos',
+            'description' => 'Con patacón y arroz',
+            'is_available' => '1',
+            'image' => UploadedFile::fake()->image('mojarra.jpg', 2400, 1600),
+        ])->assertRedirect(route('provider.show', ['business' => $business, 'panel' => 'menu']));
+
+        $product = $business->products()->latest('id')->first();
+        $this->assertSame($before + 1, $business->products()->count());
+        $this->assertSame('Mojarra frita', $product->name);
+        $this->assertStringStartsWith('/uploads/media_producto_', $product->image);
+        Storage::disk('uploads')->assertExists(basename($product->image));
+
+        $oldImage = basename($product->image);
+        $this->post(route('provider.products.save', [$business, $product]), [
+            'name' => 'Mojarra frita grande',
+            'price' => 30000,
+            'is_available' => '0',
+            'remove_image' => '1',
+        ])->assertSessionHasNoErrors();
+
+        $product->refresh();
+        $this->assertSame('Mojarra frita grande', $product->name);
+        $this->assertSame(30000.0, $product->price);
+        $this->assertFalse($product->is_available);
+        $this->assertNull($product->image);
+        Storage::disk('uploads')->assertMissing($oldImage);
+
+        $this->get(route('provider.show', ['business' => $business, 'panel' => 'menu']))
+            ->assertOk()->assertSee('Mojarra frita grande')->assertSee('Producto actualizado.');
+
+        $this->delete(route('provider.products.destroy', [$business, $product]))->assertRedirect();
+        $this->assertModelMissing($product);
+    }
+
+    public function test_only_the_owner_can_manage_the_catalog(): void
+    {
+        $business = Business::findOrFail(1);
+        $product = $business->products()->firstOrFail();
+
+        $this->actingAs($this->user('cliente@servigo.com'))
+            ->post(route('provider.products.store', $business), ['name' => 'X', 'price' => 1])
+            ->assertRedirect();
+
+        $otherProvider = User::factory()->create(['role_id' => Role::PROVIDER]);
+        $this->actingAs($otherProvider)
+            ->delete(route('provider.products.destroy', [$business, $product]))->assertForbidden();
+        $this->actingAs($otherProvider)
+            ->put(route('provider.profile.update', $business), ['name' => 'Hack', 'address' => 'x', 'phone' => '3120000000'])->assertForbidden();
+
+        $this->assertModelExists($product);
+        $this->assertNotSame('Hack', $business->fresh()->name);
+    }
+
+    public function test_owner_updates_photos_gallery_and_business_data(): void
+    {
+        Storage::fake('uploads');
+        $owner = $this->user('proveedor@servigo.com');
+        $business = Business::findOrFail(1);
+        $business->update(['gallery' => []]);
+
+        $this->actingAs($owner)->post(route('provider.photos.update', $business), [
+            'avatar' => UploadedFile::fake()->image('logo.png', 800, 800),
+            'cover' => UploadedFile::fake()->image('portada.jpg', 1920, 1080),
+        ])->assertSessionHasNoErrors();
+
+        $business->refresh();
+        $this->assertStringStartsWith('/uploads/media_logo_', $business->avatar);
+        $this->assertStringStartsWith('/uploads/media_portada_', $business->cover_image);
+        $this->assertSame($business->cover_image, $business->image_banner);
+
+        $this->post(route('provider.gallery.store', $business), [
+            'photos' => [UploadedFile::fake()->image('a.jpg'), UploadedFile::fake()->image('b.jpg')],
+        ])->assertSessionHasNoErrors();
+        $this->assertCount(2, $business->fresh()->gallery);
+
+        $first = $business->fresh()->gallery[0];
+        $this->delete(route('provider.gallery.destroy', $business), ['photo' => $first])->assertSessionHasNoErrors();
+        $this->assertSame([$business->fresh()->gallery[0]], array_values(array_diff($business->fresh()->gallery, [$first])));
+        $this->assertCount(1, $business->fresh()->gallery);
+        Storage::disk('uploads')->assertMissing(basename($first));
+
+        $this->post(route('provider.gallery.store', $business), [
+            'photos' => array_map(fn ($i) => UploadedFile::fake()->image("f{$i}.jpg"), range(1, 12)),
+        ])->assertSessionHasErrors('photos');
+
+        $this->put(route('provider.profile.update', $business), [
+            'name' => 'Food Factory Yaguará',
+            'phone' => '312 555 0000',
+            'address' => 'Calle 3 # 4-10, Centro',
+            'schedule' => 'Lun a Sáb 11 a.m. – 9 p.m.',
+            'description' => 'Comidas rápidas',
+            'payment_methods' => ['nequi', 'efectivo'],
+        ])->assertRedirect(route('provider.show', ['business' => $business, 'panel' => 'settings']));
+
+        $business->refresh();
+        $this->assertSame('Food Factory Yaguará', $business->name);
+        $this->assertSame('312 555 0000', $business->phone);
+        $this->assertSame(['nequi', 'efectivo'], $business->payment_methods);
+
+        $this->put(route('provider.profile.update', $business), ['name' => 'X', 'address' => 'Y', 'phone' => 'llámame'])
+            ->assertSessionHasErrors('phone');
+    }
+
+    public function test_rating_is_the_real_average_and_new_businesses_show_nuevo(): void
+    {
+        $business = Business::findOrFail(1);
+        $business->reviews()->delete();
+        $business->update(['rating' => 0, 'reviews_count' => 0]);
+        $this->assertSame('Nuevo', $business->fresh()->ratingLabel());
+
+        foreach ([5, 2] as $stars) {
+            $client = User::factory()->create(['role_id' => Role::CLIENT]);
+            $this->actingAs($client)->post(route('reviews.store', $business), [
+                'rating' => $stars,
+                'comment' => 'Opinión real del cliente número '.$stars,
+            ])->assertSessionHasNoErrors();
+        }
+
+        $business->refresh();
+        $this->assertSame(2, $business->reviews_count);
+        $this->assertSame('3.5', $business->ratingLabel());
+    }
+
     /** @var array<string, array<string, mixed>> Transacciones simuladas de Wompi por ID */
     private array $wompiTransactions = [];
 

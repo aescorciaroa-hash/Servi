@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Fotos que suben los negocios (solo viven en el servidor)
+/public/uploads/media_*

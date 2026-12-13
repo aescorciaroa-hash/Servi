@@ -27,8 +27,10 @@ class ReviewController extends Controller
             'verified_purchase' => true,
         ]);
 
+        // Promedio real de las reseñas publicadas
         $business->update([
-            'reviews_count' => $business->reviews_count + 1,
+            'reviews_count' => $business->reviews()->count(),
+            'rating' => round((float) $business->reviews()->avg('rating'), 2),
         ]);
 
         return redirect()

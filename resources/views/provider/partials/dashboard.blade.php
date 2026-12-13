@@ -16,7 +16,16 @@
     ];
 @endphp
 
-<div class="max-w-5xl mx-auto space-y-6 pb-24 font-sans pt-4" x-data="providerDashboard({ businessId: @js((string) $business->id), businessName: @js($business->name) })">
+<div class="max-w-5xl mx-auto space-y-6 pb-24 font-sans pt-4" x-data="providerDashboard({
+    businessId: @js((string) $business->id),
+    businessName: @js($business->name),
+    initialTab: @js(in_array(request('panel'), collect($tabs)->pluck('id')->all(), true) ? request('panel') : 'stats'),
+    productUrls: {
+        store: @js(route('provider.products.store', $business)),
+        save: @js(route('provider.products.save', [$business, '__ID__'])),
+    },
+})">
+
 
     {{-- 1. Hero Banner Card --}}
     <div class="bg-surface rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-white/5">
@@ -355,151 +364,260 @@
 
     {{-- MENU TAB --}}
     <div x-show="activeTab === 'menu'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="flex items-center justify-between">
-            <p class="text-sm text-gray-400">Administra tus productos, tarifas o servicios. Los clientes te preguntan por ellos directo por WhatsApp.</p>
-            <button class="flex items-center space-x-1.5 text-xs font-extrabold text-white bg-[#00c853] hover:bg-[#00e676] px-5 py-2.5 rounded-full shadow-lg transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm text-gray-400">Tus productos, tarifas o servicios. Los clientes te preguntan por ellos directo por WhatsApp.</p>
+            <button type="button" @click="openProduct()" class="shrink-0 flex items-center justify-center space-x-1.5 text-xs font-extrabold text-white bg-[#00c853] hover:bg-[#00e676] px-5 py-2.5 rounded-full shadow-lg transition-colors">
                 <x-lucide-plus class="w-4 h-4" />
-                <span>Añadir Producto</span>
+                <span>Añadir producto</span>
             </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            @foreach ($business->products as $product)
-                <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start gap-4 mb-2">
-                            <h3 class="font-bold text-black text-sm">{{ $product->name }}</h3>
-                            <span class="font-black text-[#00c853] text-sm shrink-0">{{ $money($product->price) }}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 leading-relaxed mb-6">{{ $product->description }}</p>
+            @forelse ($business->products as $product)
+                <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex gap-4">
+                    <div class="w-20 h-20 rounded-2xl bg-gray-100 shrink-0 overflow-hidden flex items-center justify-center">
+                        @if ($product->image)
+                            <img loading="lazy" decoding="async" src="{{ $product->image }}" alt="{{ $product->name }}" class="w-full h-full object-cover" />
+                        @else
+                            <x-lucide-image class="w-6 h-6 text-gray-300" />
+                        @endif
                     </div>
-
-                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
-                        <div class="flex items-center px-3 py-1 rounded-full bg-green-50 text-[#00c853] font-bold text-xs gap-1.5">
-                            <x-lucide-eye class="w-3.5 h-3.5" /> Disponible
+                    <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="flex justify-between items-start gap-3">
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-black text-sm truncate">{{ $product->name }}</h3>
+                                @if ($product->category)<p class="text-[11px] font-bold text-gray-400">{{ $product->category }}</p>@endif
+                            </div>
+                            <span class="font-black text-[#00c853] text-sm shrink-0">{{ $money($product->price) }}@if ($product->unit)<span class="text-[11px] font-bold text-gray-400"> / {{ $product->unit }}</span>@endif</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-black transition-colors">
-                                <x-lucide-edit class="w-3.5 h-3.5" />
-                            </button>
-                            <button class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
-                                <x-lucide-trash-2 class="w-3.5 h-3.5" />
-                            </button>
+                        <p class="text-xs text-gray-500 leading-relaxed mt-1 line-clamp-2">{{ $product->description }}</p>
+                        <div class="flex items-center justify-between mt-auto pt-3">
+                            @if ($product->is_available)
+                                <span class="px-2.5 py-0.5 rounded-full bg-green-50 text-[#00c853] font-bold text-[11px]">Disponible</span>
+                            @else
+                                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-500 font-bold text-[11px]">No disponible</span>
+                            @endif
+                            <div class="flex items-center gap-2">
+                                <button type="button" title="Editar"
+                                    @click="openProduct(@js(['id' => $product->id, 'name' => $product->name, 'category' => $product->category, 'description' => $product->description, 'price' => (float) $product->price, 'unit' => $product->unit, 'image' => $product->image, 'isAvailable' => $product->is_available]))"
+                                    class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-black transition-colors">
+                                    <x-lucide-pencil class="w-3.5 h-3.5" />
+                                </button>
+                                <form method="POST" action="{{ route('provider.products.destroy', [$business, $product]) }}" onsubmit="return confirm('¿Eliminar {{ addslashes($product->name) }} de tu catálogo?')">
+                                    @csrf @method('DELETE')
+                                    <button title="Eliminar" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
+                                        <x-lucide-trash-2 class="w-3.5 h-3.5" />
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <div class="md:col-span-2 text-center py-12 rounded-3xl border border-dashed border-white/10">
+                    <x-lucide-store class="w-8 h-8 mx-auto text-gray-500 mb-3" />
+                    <p class="text-sm text-gray-400">Aún no tienes productos. Agrega el primero para que los clientes vean lo que ofreces.</p>
+                </div>
+            @endforelse
+        </div>
+
+        {{-- Formulario de producto (crear / editar) --}}
+        <div x-show="productForm" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-4" @keydown.escape.window="productForm = null">
+            <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="productForm = null"></div>
+            <template x-if="productForm">
+                <form method="POST" :action="productAction()" enctype="multipart/form-data"
+                    class="relative bg-white keep-colors rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 space-y-4">
+                    @csrf
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-lg text-black" x-text="productForm.id ? 'Editar producto' : 'Nuevo producto'"></h3>
+                        <button type="button" @click="productForm = null" class="text-gray-400 hover:text-black"><x-lucide-x class="w-5 h-5" /></button>
+                    </div>
+
+                    <label class="flex items-center gap-4 cursor-pointer">
+                        <div class="w-24 h-24 rounded-2xl bg-gray-100 overflow-hidden flex items-center justify-center shrink-0 border border-dashed border-gray-300">
+                            <img x-show="productPreview" :src="productPreview" class="w-full h-full object-cover" alt="" />
+                            <x-lucide-camera x-show="!productPreview" class="w-6 h-6 text-gray-400" />
+                        </div>
+                        <div class="text-sm">
+                            <span class="font-bold text-[#ff6b00]">Elegir foto</span>
+                            <p class="text-xs text-gray-400 mt-0.5">JPG, PNG o WebP. Opcional.</p>
+                        </div>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onProductImage($event)" />
+                    </label>
+                    <label x-show="productForm.id && productForm.image" class="flex items-center gap-2 text-xs text-gray-500">
+                        <input type="checkbox" name="remove_image" value="1" class="rounded" @change="productPreview = $event.target.checked ? null : productForm.image" /> Quitar la foto actual
+                    </label>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1.5">Nombre *</label>
+                        <input name="name" x-model="productForm.name" required maxlength="150" placeholder="Ej. Mojarra frita" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1.5">Precio *</label>
+                            <input type="number" name="price" x-model="productForm.price" required min="0" step="50" placeholder="25000" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1.5">Unidad</label>
+                            <input name="unit" x-model="productForm.unit" maxlength="50" placeholder="Ej. plato, hora, kg" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1.5">Sección</label>
+                        <input name="category" x-model="productForm.category" maxlength="100" placeholder="Ej. Almuerzos, Bebidas, Servicios" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1.5">Descripción</label>
+                        <textarea name="description" x-model="productForm.description" rows="3" maxlength="1000" placeholder="Qué incluye, tamaño, ingredientes…" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] resize-none"></textarea>
+                    </div>
+                    <label class="flex items-center gap-2 text-sm font-bold text-gray-700">
+                        <input type="hidden" name="is_available" value="0" />
+                        <input type="checkbox" name="is_available" value="1" x-model="productForm.isAvailable" class="rounded" /> Disponible
+                    </label>
+
+                    <button class="w-full bg-[#00c853] hover:bg-[#00e676] text-white font-bold text-sm py-3 rounded-xl transition-colors shadow-lg" x-text="productForm.id ? 'Guardar cambios' : 'Agregar al catálogo'"></button>
+                </form>
+            </template>
         </div>
     </div>
 
     {{-- GALLERY TAB --}}
     <div x-show="activeTab === 'gallery'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="flex items-center justify-between">
-            <p class="text-sm text-gray-400">Sube fotos de evidencia de tus mejores trabajos para generar confianza.</p>
-            <button class="flex items-center space-x-1.5 text-xs font-extrabold text-white bg-[#00c853] hover:bg-[#00e676] px-5 py-2.5 rounded-full shadow-lg transition-colors">
-                <x-lucide-plus class="w-4 h-4" />
-                <span>Añadir Foto de Evidencia</span>
-            </button>
-        </div>
+        @php($galleryCount = count($business->gallery ?? []))
+        <form method="POST" action="{{ route('provider.gallery.store', $business) }}" enctype="multipart/form-data"
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            @csrf
+            <p class="text-sm text-gray-400">Fotos de tu local y de tus mejores trabajos ({{ $galleryCount }} de {{ \App\Http\Controllers\Provider\ProfileController::GALLERY_LIMIT }}).</p>
+            @if ($galleryCount < \App\Http\Controllers\Provider\ProfileController::GALLERY_LIMIT)
+                <label class="shrink-0 cursor-pointer flex items-center justify-center space-x-1.5 text-xs font-extrabold text-white bg-[#00c853] hover:bg-[#00e676] px-5 py-2.5 rounded-full shadow-lg transition-colors">
+                    <x-lucide-plus class="w-4 h-4" />
+                    <span>Añadir fotos</span>
+                    <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" class="hidden" @change="$el.form.submit()" />
+                </label>
+            @endif
+        </form>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
             @forelse ($business->gallery ?? [] as $image)
-                <div class="bg-white keep-colors rounded-3xl p-4 shadow-sm border border-gray-100">
-                    <div class="h-40 rounded-2xl bg-gray-100 overflow-hidden">
+                <div class="relative group bg-white keep-colors rounded-3xl p-2 shadow-sm border border-gray-100">
+                    <div class="aspect-[4/3] rounded-2xl bg-gray-100 overflow-hidden">
                         <img loading="lazy" decoding="async" src="{{ $image }}" class="w-full h-full object-cover" alt="Foto de {{ $business->name }}" />
                     </div>
+                    <form method="POST" action="{{ route('provider.gallery.destroy', $business) }}" onsubmit="return confirm('¿Eliminar esta foto?')" class="absolute top-4 right-4">
+                        @csrf @method('DELETE')
+                        <input type="hidden" name="photo" value="{{ $image }}" />
+                        <button title="Eliminar foto" class="w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-red-500 transition-colors">
+                            <x-lucide-trash-2 class="w-3.5 h-3.5" />
+                        </button>
+                    </form>
                 </div>
             @empty
-                <p class="sm:col-span-2 md:col-span-3 text-sm text-gray-400 text-center py-10">Aún no tienes fotos en tu galería.</p>
+                <div class="col-span-2 md:col-span-3 text-center py-12 rounded-3xl border border-dashed border-white/10">
+                    <x-lucide-image class="w-8 h-8 mx-auto text-gray-500 mb-3" />
+                    <p class="text-sm text-gray-400">Aún no tienes fotos en tu galería.</p>
+                </div>
             @endforelse
         </div>
     </div>
 
-    {{-- PROFILE TAB --}}
+    {{-- PROFILE TAB (fotos) --}}
     <div x-show="activeTab === 'profile'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
-            <h3 class="font-bold text-lg text-black mb-1">Foto de Perfil & Imagen de Portada (B7)</h3>
-            <p class="text-sm text-gray-500 mb-8">Personaliza la apariencia de tu negocio. Una foto clara genera 3x más confianza en los clientes.</p>
-
-            <div class="space-y-6">
-                <div>
-                    <label class="block text-sm font-bold text-black mb-2">Imagen de Portada (Banner):</label>
-                    <div class="h-32 bg-gray-100 rounded-2xl mb-3 relative overflow-hidden group">
-                        <img loading="lazy" decoding="async" src="{{ $businessData['image'] }}" alt="Banner" class="w-full h-full object-cover" />
-                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span class="text-white font-bold text-xs flex items-center gap-1 bg-black/50 px-3 py-1.5 rounded-full"><x-lucide-image class="w-3.5 h-3.5" /> Vista Previa</span>
-                        </div>
-                    </div>
-                    <input type="text" readonly value="{{ $businessData['image'] }}" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400" />
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-black mb-2">Foto de Perfil / Logo:</label>
-                    <div class="flex gap-4 items-center">
-                        <div class="w-16 h-16 rounded-2xl bg-gray-100 shrink-0 overflow-hidden">
-                            <img loading="lazy" decoding="async" src="{{ $business->avatar }}" alt="Logo" class="w-full h-full object-cover" />
-                        </div>
-                        <div class="flex-1">
-                            <input type="text" readonly value="{{ $business->avatar }}" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400 mb-1" />
-                            <span class="text-xs text-gray-400">Pega una URL de imagen directa (JPG/PNG).</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-black mb-2">Presentación / Bio de la Empresa:</label>
-                    <textarea rows="4" readonly class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-400 resize-none">{{ $business->description }}</textarea>
-                </div>
-
-                <button class="bg-[#00c853] hover:bg-[#00e676] text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
-                    Guardar Fotos y Presentación
-                </button>
+        <form method="POST" action="{{ route('provider.photos.update', $business) }}" enctype="multipart/form-data"
+            x-data="{ cover: @js($business->image_banner ?: $business->cover_image), logo: @js($business->avatar) }"
+            class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl space-y-6">
+            @csrf
+            <div>
+                <h3 class="font-bold text-lg text-black mb-1">Logo y foto de portada</h3>
+                <p class="text-sm text-gray-500">Una foto clara de tu local o tus productos genera confianza en los clientes.</p>
             </div>
-        </div>
+
+            <div>
+                <label class="block text-sm font-bold text-black mb-2">Foto de portada</label>
+                <label class="block h-40 bg-gray-100 rounded-2xl relative overflow-hidden cursor-pointer group border border-dashed border-gray-300">
+                    <img x-show="cover" :src="cover" alt="Portada" class="w-full h-full object-cover" />
+                    <span class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-white font-bold text-xs flex items-center gap-1.5 bg-black/60 px-3 py-1.5 rounded-full"><x-lucide-camera class="w-3.5 h-3.5" /> Cambiar portada</span>
+                    </span>
+                    <input type="file" name="cover" accept="image/jpeg,image/png,image/webp" class="hidden" @change="cover = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : cover" />
+                </label>
+                <p class="text-xs text-gray-400 mt-1">Se ve en tu tarjeta del directorio y arriba en tu perfil. Mejor horizontal.</p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-black mb-2">Logo o foto de perfil</label>
+                <label class="flex gap-4 items-center cursor-pointer">
+                    <div class="w-20 h-20 rounded-2xl bg-gray-100 shrink-0 overflow-hidden border border-dashed border-gray-300">
+                        <img :src="logo || '/images/avatar.svg'" alt="Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="text-sm font-bold text-[#ff6b00]">Elegir logo</span>
+                    <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="hidden" @change="logo = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : logo" />
+                </label>
+            </div>
+
+            <button class="bg-[#00c853] hover:bg-[#00e676] text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
+                Guardar fotos
+            </button>
+        </form>
     </div>
 
-    {{-- SETTINGS TAB --}}
+    {{-- SETTINGS TAB (datos del negocio) --}}
     <div x-show="activeTab === 'settings'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
-        <div class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl">
-            <h3 class="font-bold text-lg text-black mb-1">Ajustes de Cuenta & Estado (B3)</h3>
-            <p class="text-sm text-gray-500 mb-8">Configura los datos principales de tu comercio o servicio en Servi-Go.</p>
-
-            <div class="space-y-6">
-                {{-- Toggle Status --}}
-                <div class="border border-gray-100 rounded-2xl p-4 flex items-center justify-between">
-                    <div>
-                        <h4 class="font-bold text-sm text-black">Estado de Recepción de Solicitudes</h4>
-                        <p class="text-xs text-gray-500 mt-1 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#00c853]"></span> Abierto — Tu perfil aparece en los resultados de búsqueda</p>
-                    </div>
-                    <div class="bg-[#00c853] text-white font-bold text-xs px-4 py-1.5 rounded-full cursor-pointer shadow-md">
-                        Abierto
-                    </div>
-                </div>
-
-                {{-- Grid Inputs --}}
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2">Nombre Comercial:</label>
-                        <input type="text" readonly value="{{ $business->name }}" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2">Barrio / Comuna:</label>
-                        <input type="text" readonly value="Centro" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2">Dirección Física:</label>
-                        <input type="text" readonly value="{{ $fullAddress }}" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400" />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-400 mb-2">Teléfono Enmascarado:</label>
-                        <input type="text" readonly value="{{ $business->phone ? substr($business->phone, 0, 3).' *** '.substr($business->phone, -4) : '312 *** 8819' }}" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-400" />
-                    </div>
-                </div>
-
-                <button class="bg-surface hover:bg-black text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
-                    Guardar Configuración
-                </button>
+        <form method="POST" action="{{ route('provider.profile.update', $business) }}" class="bg-white keep-colors rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 max-w-4xl space-y-6">
+            @csrf @method('PUT')
+            <div>
+                <h3 class="font-bold text-lg text-black mb-1">Datos del negocio</h3>
+                <p class="text-sm text-gray-500">Así te encuentran y te contactan los clientes en Servi-Go.</p>
             </div>
-        </div>
+
+            <div class="border border-gray-100 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-bold text-sm text-black">Abierto / cerrado hoy</h4>
+                    <p class="text-xs text-gray-500 mt-1 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full {{ $business->is_open ? 'bg-[#00c853]' : 'bg-red-500' }}"></span>
+                        {{ $business->is_open ? 'Abierto: los clientes te ven disponible' : 'Cerrado: los clientes te ven como no disponible hoy' }}
+                    </p>
+                </div>
+                <button type="button" @click="isAvailabilityModalOpen = true" class="shrink-0 text-xs font-bold px-4 py-2 rounded-full border border-gray-200 text-gray-700 hover:border-gray-400">Cambiar</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Nombre del negocio *</label>
+                    <input name="name" value="{{ old('name', $business->name) }}" required maxlength="150" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Celular / WhatsApp *</label>
+                    <input name="phone" value="{{ old('phone', $business->phone) }}" required maxlength="30" inputmode="tel" placeholder="312 345 6789" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Dirección *</label>
+                    <input name="address" value="{{ old('address', $business->address) }}" required maxlength="200" placeholder="Calle, número y barrio" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Horario</label>
+                    <input name="schedule" value="{{ old('schedule', $business->schedule) }}" maxlength="255" placeholder="Lun a Sáb 7:00 a.m. – 7:00 p.m." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]" />
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Presentación</label>
+                    <textarea name="description" rows="4" maxlength="2000" placeholder="Cuéntales a los clientes qué ofreces y por qué elegirte" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#ff6b00] resize-none">{{ old('description', $business->description) }}</textarea>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1.5">Formas de pago que aceptas</label>
+                @php($accepted = old('payment_methods', $business->payment_methods ?? []))
+                <div class="flex flex-wrap gap-2">
+                    @foreach (['nequi' => 'Nequi', 'daviplata' => 'Daviplata', 'bancos' => 'Transferencia', 'efectivo' => 'Efectivo'] as $key => $name)
+                        <label class="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-700 cursor-pointer has-[:checked]:border-[#ff6b00] has-[:checked]:text-[#ff6b00]">
+                            <input type="checkbox" name="payment_methods[]" value="{{ $key }}" @checked(in_array($key, $accepted, true)) class="rounded" /> {{ $name }}
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
+            <button class="bg-[#00c853] hover:bg-[#00e676] text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-lg">
+                Guardar datos
+            </button>
+        </form>
     </div>
 </div>

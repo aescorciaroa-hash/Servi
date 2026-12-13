@@ -21,6 +21,7 @@ use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\Provider\AvailabilityController;
 use App\Http\Controllers\Provider\FeatureController;
 use App\Http\Controllers\Provider\ProductController;
+use App\Http\Controllers\Provider\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TourismController;
 use App\Http\Controllers\WalletController;
@@ -94,7 +95,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:provider'])->prefix('provider/{business}')->name('provider.')->group(function () {
     Route::patch('/availability', [AvailabilityController::class, 'update'])->name('availability.update');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
     Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+    Route::post('/products/{product}', [ProductController::class, 'save'])->name('products.save');
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+    Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/fotos', [ProfileController::class, 'photos'])->name('photos.update');
+    Route::post('/galeria', [ProfileController::class, 'galleryStore'])->name('gallery.store');
+    Route::delete('/galeria', [ProfileController::class, 'galleryDestroy'])->name('gallery.destroy');
     Route::post('/destacar', [FeatureController::class, 'feature'])->name('feature');
     Route::post('/sello', [FeatureController::class, 'seal'])->name('seal');
 });

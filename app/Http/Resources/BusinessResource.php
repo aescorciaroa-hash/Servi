@@ -24,7 +24,7 @@ class BusinessResource extends JsonResource
             'description' => $this->description,
             'category' => $this->category_label ?? $this->category?->label ?? 'Comercio Local',
             'categoryId' => $this->category_id,
-            'rating' => number_format((float) $this->rating, 1),
+            'rating' => $this->ratingLabel(),
             'reviews' => (int) $this->reviews_count,
             'location' => $this->location ?? 'Yaguará',
             'address' => $this->address,

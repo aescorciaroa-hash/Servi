@@ -33,9 +33,6 @@ class BusinessVerificationController extends Controller
         $business->update([
             'verification_status' => $validated['status'],
             'admin_notes' => $validated['notes'] ?? $business->admin_notes,
-            'response_time' => $validated['status'] === 'approved' && $business->response_time === 'Pendiente'
-                ? '100% resp. (~5 min)'
-                : $business->response_time,
         ]);
 
         return back()->with('success', $validated['status'] === 'approved'

@@ -17,6 +17,7 @@
         note: @js($business->availability_note),
         tab: @js(in_array(request('tab'), ['menu', 'reviews', 'gallery'], true) ? request('tab') : 'menu'),
         availabilityUrl: @js($isOwner ? route('provider.availability.update', $business) : null),
+        editing: @js($isOwner && request()->filled('panel')),
     })"
 >
 
@@ -108,9 +109,9 @@
             {{-- Banner Area --}}
             <div class="relative w-full bg-surface overflow-hidden min-h-[350px] max-h-[520px] flex items-center justify-center">
                 <img loading="lazy" decoding="async"
-                    src="{{ $business->image_banner ?: $business->cover_image }}"
+                    src="{{ $business->image_banner ?: ($business->cover_image ?: '/images/hero_mirador_loma_panorama.webp') }}"
                     alt="Banner"
-                    onerror="this.src='https://picsum.photos/seed/{{ $business->id }}/1200/400'"
+                    onerror="this.src='/images/hero_mirador_loma_panorama.webp'"
                     class="w-full h-full object-cover object-top block"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent pointer-events-none"></div>
@@ -167,13 +168,15 @@
                             <span class="text-[10px] text-gray-400 font-medium underline decoration-dotted" x-text="`(${reviews.length} opiniones)`"></span>
                         </button>
 
-                        <div class="bg-[#ff6b00]/10 border border-[#ff6b00]/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px]">
-                            <div class="flex items-center space-x-1 text-[#ff6b00] font-bold text-lg">
-                                <x-lucide-zap class="w-4 h-4 fill-[#ff6b00]" />
-                                <span>{{ $business->response_time }}</span>
+                        @if ($business->schedule)
+                            <div class="bg-[#ff6b00]/10 border border-[#ff6b00]/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
+                                <div class="flex items-center space-x-1 text-[#ff6b00] font-bold text-sm text-center">
+                                    <x-lucide-clock class="w-4 h-4 shrink-0" />
+                                    <span>{{ $business->schedule }}</span>
+                                </div>
+                                <span class="text-[10px] text-[#ff6b00]/70">Horario</span>
                             </div>
-                            <span class="text-[10px] text-[#ff6b00]/70">{{ $business->response_time }}</span>
-                        </div>
+                        @endif
 
                         <div class="bg-black/50 border border-white/5 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px]">
                             <span class="text-white font-bold text-lg">{{ $contactsCount }}</span>

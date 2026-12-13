@@ -77,6 +77,14 @@ class Business extends Model
         return $query->where('featured_until', '>', now());
     }
 
+    /**
+     * Calificación para mostrar: "Nuevo" mientras no tenga reseñas.
+     */
+    public function ratingLabel(): string
+    {
+        return $this->reviews_count > 0 ? number_format((float) $this->rating, 1) : 'Nuevo';
+    }
+
     public function isFeatured(): bool
     {
         return $this->featured_until !== null && $this->featured_until->isFuture();
