@@ -7,7 +7,10 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <title>@yield('title', config('app.name', 'Servi-Go'))</title>
-<link rel="icon" type="image/svg+xml" href="{{ asset('images/servigo-icon.svg') }}">
+<link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+<meta name="theme-color" content="#1d6ff2">
 
 <!-- Wompi Checkout Script -->
 <script src="https://checkout.wompi.co/widget.js" defer></script>

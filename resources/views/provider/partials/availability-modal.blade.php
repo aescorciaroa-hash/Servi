@@ -94,7 +94,7 @@
                                 <img loading="lazy" decoding="async"
                                     src="{{ $prod->image }}"
                                     alt="{{ $prod->name }}"
-                                    onerror="this.src='https://picsum.photos/seed/{{ $prod->id }}/80/80'"
+                                    onerror="this.onerror=null; this.src='/images/servigo-icon.webp'"
                                     :class="!productAvailability[{{ $prod->id }}] ? 'grayscale-[50%] opacity-60' : ''"
                                     class="w-11 h-11 rounded-xl object-cover border border-white/10 flex-shrink-0"
                                 />

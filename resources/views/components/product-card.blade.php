@@ -54,7 +54,7 @@
                 <img loading="lazy" decoding="async"
                     src="{{ $product->image }}"
                     alt="{{ $product->name }}"
-                    onerror="this.src='https://picsum.photos/seed/{{ $product->id }}/400/300'"
+                    onerror="this.onerror=null; this.src='/images/servigo-icon.webp'"
                     :class="!isInStock ? 'grayscale-[40%] opacity-60' : ''"
                     class="w-full h-full relative z-10 object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                 />

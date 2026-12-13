@@ -52,7 +52,7 @@
         <img loading="lazy" decoding="async"
             :src="business.image"
             :alt="business.name"
-            x-on:error="$event.target.src = `https://picsum.photos/seed/${business.id}/400/600`"
+            x-on:error="$event.target.src = `/images/hero_mirador_loma_panorama.webp`"
             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
         />
         {{-- Gradients for readability --}}
