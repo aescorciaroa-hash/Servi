@@ -5,7 +5,7 @@
         <img src="{{ $event->image }}" alt="{{ $event->title }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-70" />
     @endif
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10"></div>
-    <div class="absolute top-4 left-4 rounded-2xl bg-brand px-3 py-2 text-center leading-none text-white shadow-lg">
+    <div class="absolute top-4 left-4 tone-violet rounded-2xl bg-brand px-3 py-2 text-center leading-none text-white shadow-lg">
         <span class="block text-xl font-black">{{ $event->starts_at->format('d') }}</span>
         <span class="block text-[10px] font-bold uppercase">{{ $event->starts_at->translatedFormat('M') }}</span>
     </div>

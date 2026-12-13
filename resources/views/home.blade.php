@@ -11,77 +11,122 @@
 
     // Carrusel del hero: lugares emblemáticos de Yaguará
     $heroSlides = [
-        ['image' => 'images/hero_muelle_puerto_yaguara.webp', 'alt' => 'Muelle de Puerto Yaguará al atardecer'],
         ['image' => 'images/hero_mirador_loma_panorama.webp', 'alt' => 'Panorámica del Mirador Loma de San Pedro'],
         ['image' => 'images/hero_cueva_rica.webp', 'alt' => 'Pictografías prehistóricas de Cueva Rica'],
         ['image' => 'images/hero_mural_yaguarasaurus.webp', 'alt' => 'Mural fósil de Yaguarasaurus en Yaguará'],
+        ['image' => 'images/hero_muelle_puerto_yaguara.webp', 'alt' => 'Muelle de Puerto Yaguará al atardecer'],
         ['image' => 'images/hero_mural_tropical.webp', 'alt' => 'Mural tropical de Yaguará con aves'],
         ['image' => 'images/hero_mural_arte_local.webp', 'alt' => 'Mural de arte local en una fachada de Yaguará'],
         ['image' => 'images/hero_charco_el_polvo.webp', 'alt' => 'Aguas turquesas y naturaleza en El Charco el Polvo'],
         ['image' => 'images/hero_parque_angel_maria_paredes.webp', 'alt' => 'Parque Ángel María Paredes al anochecer en Yaguará'],
         ['image' => 'images/hero_pozas_turquesas.webp', 'alt' => 'Pozas turquesas en la selva'],
     ];
+    $heroOverlay = 'linear-gradient(90deg, rgb(var(--hero-fade)) 0%, rgb(var(--hero-fade)) 28%, rgb(var(--hero-fade) / 0.96) 36%, rgb(var(--hero-fade) / 0.78) 44%, rgb(var(--hero-fade) / 0.5) 52%, rgb(var(--hero-fade) / 0.22) 62%, rgb(var(--hero-fade) / 0) 74%), linear-gradient(0deg, rgb(var(--hero-fade) / 0.88) 0%, rgb(var(--hero-fade) / 0) 23%)';
+    $heroSideMask = 'linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.22) 10%, rgba(0, 0, 0, 0.68) 24%, #000 42%)';
+
+    // Accesos rápidos del hero: filtran el directorio de abajo
     $heroShortcuts = [
-        ['Comercios', 'store', 'commerce', null],
-        ['Servicios', 'wrench', 'services', null],
-        ['Restaurantes', 'utensils', 'all', 'restaurantes'],
-        ['Hoteles', 'bed-double', 'all', 'hoteles'],
-        ['Turismo', 'sunset', 'all', null],
-        ['Ver más', 'circle-ellipsis', 'all', null],
+        ['label' => 'Comercios<br>locales', 'aria' => 'Comercios locales', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'type' => 'commerce', 'category' => null],
+        ['label' => 'Servicios prof.', 'aria' => 'Servicios profesionales', 'icon' => 'lucide-wrench', 'tone' => 'tone-teal', 'type' => 'services', 'category' => null],
+        ['label' => 'Restaurantes', 'aria' => 'Restaurantes', 'icon' => 'lucide-utensils', 'tone' => 'tone-coral', 'type' => 'all', 'category' => 'comidas_rapidas'],
+        ['label' => 'Y mucho<br>más...', 'aria' => 'Ver todos los rubros', 'icon' => 'lucide-package', 'tone' => 'tone-violet', 'type' => 'all', 'category' => null],
     ];
 @endphp
 
+@section('glow-background', true)
+
 @section('content')
 <div class="space-y-8" x-data="directory({ businesses: @js($businesses), categories: @js($categories) })">
-    <div class="sg-intro">
-        <section class="sg-hero" x-data="heroCarousel({{ count($heroSlides) }})" aria-label="Lugares de Yaguará">
-            @foreach ($heroSlides as $index => $slide)
-                <img src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}"
-                    @if ($index === 0) fetchpriority="high" @else loading="lazy" @endif
-                    class="sg-scene" :class="{ 'is-visible': current === {{ $index }} }" :aria-hidden="current !== {{ $index }}">
-            @endforeach
-            <div class="sg-copy">
-                <p class="sg-location"><x-lucide-map-pin /> Yaguará, Huila</p>
-                <h1>Lo mejor de<br><em>Yaguará</em></h1>
-                <p class="sg-caption">Negocios y servicios cerca de ti.</p>
-            </div>
-            <form class="sg-search" role="search" @submit.prevent="browse('all', null, true)">
-                <x-lucide-search />
-                <input type="search" x-model="dir.searchQuery" placeholder="¿Qué estás buscando?" aria-label="Buscar negocios y servicios">
-                <button aria-label="Buscar"><span>Buscar</span><x-lucide-search /></button>
-            </form>
-            <div class="sg-dots">
-                @foreach ($heroSlides as $index => $slide)
-                    <button @click="go({{ $index }})" :aria-pressed="current === {{ $index }}" aria-label="{{ $slide['alt'] }}"></button>
-                @endforeach
-            </div>
-        </section>
-        <nav class="sg-shortcuts" aria-label="Categorías">
-            @foreach ($heroShortcuts as [$label, $icon, $type, $category])
-                @if ($label === 'Turismo')
-                    <a href="{{ route('tourism.index') }}"><x-lucide-sunset />Turismo</a>
-                @else
-                    <button @click="browse(@js($type), @js($category))">
-                        <x-dynamic-component :component="'lucide-'.$icon" />{{ $label }}
-                    </button>
-                @endif
-            @endforeach
-        </nav>
-    </div>
 
-    @if (count($businesses) && !request()->boolean('favoritos'))
-        <section class="sg-selection">
-            <div class="sg-heading">
-                <h2>Destacados</h2>
-                <button @click="browse('all', null)">Ver todos <x-lucide-arrow-right /></button>
+    {{-- Hero banner: el contenido permanece fijo y solo cambia la fotografía (lugares emblemáticos de Yaguará) --}}
+    <div
+        x-data="heroCarousel({{ count($heroSlides) }})"
+        class="group relative isolate flex min-h-[500px] w-full items-center overflow-hidden rounded-[2rem] border border-white/10 bg-canvas shadow-2xl sm:min-h-[430px] xl:aspect-[2025/547] xl:min-h-0"
+    >
+        @foreach ($heroSlides as $index => $slide)
+            <div
+                x-bind:class="{ 'opacity-100 z-10': current === {{ $index }}, 'opacity-0 z-0 pointer-events-none': current !== {{ $index }} }"
+                @class(['absolute inset-0 h-full w-full transition-opacity duration-1000 ease-in-out', 'opacity-100 z-10' => $index === 0, 'opacity-0 z-0 pointer-events-none' => $index !== 0])
+            >
+                <div class="absolute inset-0 h-full w-full overflow-hidden">
+                    <img
+                        src="{{ asset($slide['image']) }}"
+                        alt="{{ $slide['alt'] }}"
+                        @if ($index > 0) loading="lazy" @endif
+                        decoding="async"
+                        class="absolute right-0 top-0 h-full w-auto max-w-none"
+                        style="mask-image: {{ $heroSideMask }}; -webkit-mask-image: {{ $heroSideMask }}; transform: scaleX(1.4); transform-origin: right center;"
+                    >
+                </div>
             </div>
-            <div class="sg-cards">
-                <template x-for="business in businesses.slice(0, 3)" :key="business.id">
-                    <x-business-card compact />
-                </template>
+        @endforeach
+
+        <div class="pointer-events-none absolute inset-0 z-[15]" style="background-image: {{ $heroOverlay }}" aria-hidden="true"></div>
+
+        <div class="absolute right-0 top-0 z-20 flex h-16 w-16 items-start justify-end rounded-bl-[2rem] bg-brand p-3 sm:h-20 sm:w-20">
+            <x-lucide-map-pin class="h-6 w-6 fill-gold text-gold sm:h-8 sm:w-8" aria-hidden="true" />
+        </div>
+
+        <div class="relative z-20 w-full px-4 py-10 sm:px-8 lg:px-10">
+            <div class="max-w-[700px]">
+                <div class="tone-green mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-primary sm:text-sm">
+                    <x-lucide-map-pin class="h-4 w-4 fill-primary" aria-hidden="true" />
+                    <span>Descubre, apoya y conecta</span>
+                </div>
+
+                <h1 class="max-w-[680px] text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                    Servicios y comercios locales en <span class="text-primary" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
+                </h1>
+
+                <p class="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-[15px]">
+                    Encuentra lo que necesitas, apoya el talento local y disfruta de las mejores ofertas en un solo lugar.
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-4 sm:gap-x-3">
+                    @foreach ($heroShortcuts as $shortcut)
+                        <button
+                            type="button"
+                            @click="$store.directory.businessType = @js($shortcut['type']); $store.directory.selectedCategory = @js($shortcut['category']); document.getElementById('directorio')?.scrollIntoView({ behavior: 'smooth' })"
+                            class="flex w-[68px] flex-col items-center gap-1.5 text-center text-[10px] font-semibold leading-tight text-white transition-transform hover:-translate-y-1 sm:w-[82px] sm:text-xs"
+                            aria-label="{{ $shortcut['aria'] }}"
+                        >
+                            <span class="flex h-12 w-12 items-center justify-center rounded-2xl {{ $shortcut['tone'] }} bg-brand/10 text-primary sm:h-14 sm:w-14">
+                                <x-dynamic-component :component="$shortcut['icon']" class="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
+                            </span>
+                            <span>{!! $shortcut['label'] !!}</span>
+                        </button>
+                    @endforeach
+
+                    <span class="hidden h-14 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+
+                    <a
+                        href="{{ route('business.register') }}"
+                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
+                    >
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-brand">
+                            <x-lucide-plus class="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        Registrar mi negocio
+                        <x-lucide-chevron-right class="h-4 w-4" aria-hidden="true" />
+                    </a>
+                </div>
             </div>
-        </section>
-    @endif
+        </div>
+
+        <div class="absolute bottom-4 right-5 z-20 flex items-center gap-1.5 sm:bottom-5 sm:right-8">
+            @foreach ($heroSlides as $index => $slide)
+                <button
+                    type="button"
+                    @click="go({{ $index }})"
+                    title="Ver diapositiva {{ $index + 1 }}"
+                    aria-label="Ver diapositiva {{ $index + 1 }}"
+                    x-bind:aria-current="current === {{ $index }} ? 'true' : null"
+                    @class(['h-2.5 rounded-full transition-all', 'w-6 bg-brand' => $index === 0, 'w-2.5 bg-white/60 hover:bg-white' => $index !== 0])
+                    x-bind:class="{ 'w-6 bg-brand': current === {{ $index }}, 'w-2.5 bg-white/60 hover:bg-white': current !== {{ $index }} }"
+                ></button>
+            @endforeach
+        </div>
+    </div>
 
     {{-- Animated Business Ad Banner (Vitrina Comercial Servi-Go) --}}
     <x-business-ad-banner :ads="$bannerAds" />
@@ -110,7 +155,7 @@
 
     {{-- Promociones destacadas Section --}}
     @if ($promotions->isNotEmpty())
-        <div class="animate-in fade-in slide-in-from-top-4 duration-500">
+        <div class="tone-coral animate-in fade-in slide-in-from-top-4 duration-500">
 
             {{-- Header --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
@@ -207,11 +252,11 @@
 
     {{-- Directorio en mapa Section --}}
     <div class="w-full">
-        <div class="relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-surface min-h-[170px] flex items-stretch shadow-2xl">
+        <div class="tone-green relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-surface min-h-[170px] flex items-stretch shadow-2xl">
 
             {{-- Detailed Realistic Blueprint / Night Map Vector Background --}}
             <div class="absolute inset-0 z-0 pointer-events-none">
-                <svg class="w-full h-full opacity-30" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="w-full h-full opacity-70" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
                     {{-- Map Grid Roads (Thin Slate) --}}
                     <g stroke="#131e2d" stroke-width="1.5" opacity="0.6">
                         <line x1="0" y1="40" x2="1200" y2="40" />
@@ -247,7 +292,7 @@
                 </svg>
 
                 {{-- Radial gradient vignette to keep text readable --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-transparent w-[90%] md:w-[55%]"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent w-[45%]"></div>
                 <div class="absolute inset-0 bg-gradient-to-l from-surface via-transparent to-transparent w-[30%]"></div>
 
                 {{-- Glowing Pins --}}
@@ -358,8 +403,7 @@
                 </div>
 
                 <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex flex-wrap items-center gap-3">
-                    <span x-text="onlyFavorites ? 'Favoritos' : 'Servicios y Comercios'"></span>
-                    <a x-show="onlyFavorites" href="{{ route('home') }}#directorio" class="text-sm font-sans text-primary">Ver todos</a>
+                    <span>Servicios y Comercios</span>
                     <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300" x-text="`${filteredBusinesses.length} ${filteredBusinesses.length === 1 ? 'establecimiento' : 'establecimientos'}`"></span>
                 </h2>
                 <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
@@ -556,13 +600,22 @@
                 </button>
 
                 @foreach ($categories as $category)
+                    @php
+                        $categoryTone = match ($category->id) {
+                            'comidas_rapidas', 'comidas_tipicas', 'panaderias' => 'tone-coral',
+                            'belleza', 'hoteles' => 'tone-violet',
+                            'veterinaria', 'droguerias' => 'tone-green',
+                            'supermercados', 'ferreteria', 'maestros', 'electricistas' => 'tone-amber',
+                            default => 'tone-teal',
+                        };
+                    @endphp
                     <button
                         x-show="categoryCount(@js($category->id)) > 0"
                         @click="$store.directory.selectedCategory = @js($category->id)"
                         :class="activeCategory === @js($category->id)
                             ? 'bg-brand text-white shadow-md shadow-brand/25 scale-105'
                             : 'bg-raised text-zinc-300 [&>svg]:text-primary hover:bg-field hover:text-white border border-white/5'"
-                        class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
+                        class="{{ $categoryTone }} flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                     >
                         <x-dynamic-component :component="'lucide-'.($category->icon ?: 'store')" class="w-4 h-4 mr-1.5" />
                         <span>{{ $category->label }}</span>
@@ -614,16 +667,16 @@
     </div>
 
     {{-- Main Content (Grid) --}}
-    <div x-show="filteredBusinesses.length > 0" class="sg-cards">
+    <div x-show="filteredBusinesses.length > 0" class="mb-0! grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-start">
         <template x-for="business in filteredBusinesses" :key="business.id">
             <x-business-card />
         </template>
     </div>
     <div x-show="filteredBusinesses.length === 0" x-cloak class="text-center py-16 bg-raised/60 rounded-3xl border border-white/10 p-8">
         <x-lucide-shield-check class="w-12 h-12 text-zinc-500 mx-auto mb-4" />
-        <h3 class="text-xl font-bold text-white mb-2"><span x-text="onlyFavorites && !$store.favorites.ids.length ? 'Aún no tienes favoritos' : 'No se encontraron establecimientos'"></span></h3>
+        <h3 class="text-xl font-bold text-white mb-2">No se encontraron establecimientos</h3>
         <p class="text-zinc-400 text-sm max-w-md mx-auto mb-6">
-            <span x-text="onlyFavorites && !$store.favorites.ids.length ? 'Pulsa el corazón de un negocio para guardarlo en este navegador.' : 'Prueba con otro término o quita los filtros.'"></span>
+            No hay servicios o comercios que coincidan con los filtros seleccionados actualmente.
         </p>
         <button
             @click="resetFilters()"
@@ -638,8 +691,8 @@
     @if ($nextEvents->isNotEmpty())
         <div class="space-y-4 pt-4">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-primary" /> Próximos eventos</h2>
-                <a href="{{ route('tourism.index') }}#eventos" class="text-sm font-bold text-primary hover:underline">Ver la guía turística</a>
+                <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="tone-violet w-6 h-6 text-primary" /> Próximos eventos</h2>
+                <a href="{{ route('tourism.index') }}#eventos" class="tone-green text-sm font-bold text-primary hover:underline">Ver la guía turística</a>
             </div>
             <div class="grid md:grid-cols-3 gap-4">
                 @foreach ($nextEvents as $event)

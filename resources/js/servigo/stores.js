@@ -25,31 +25,6 @@ export default function registerStores(Alpine) {
     },
   });
 
-  // Favoritos locales por cuenta, compartidos entre el directorio y los perfiles.
-  const favoritesKey = 'servigo-favorites-' + (app.user?.id ?? 'guest');
-  Alpine.store('favorites', {
-    ids: [],
-
-    init() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(favoritesKey));
-        if (Array.isArray(saved)) this.ids = saved;
-      } catch {
-        // El navegador puede impedir el acceso al almacenamiento local.
-      }
-    },
-    toggle(id) {
-      this.ids = this.ids.includes(id)
-        ? this.ids.filter((favorite) => favorite !== id)
-        : [...this.ids, id];
-      try {
-        localStorage.setItem(favoritesKey, JSON.stringify(this.ids));
-      } catch {
-        // La selección sigue disponible mientras esta página esté abierta.
-      }
-    },
-  });
-
   // Filtros del directorio (los comparten el buscador del header y el Home)
   const params = new URLSearchParams(window.location.search);
   Alpine.store('directory', {

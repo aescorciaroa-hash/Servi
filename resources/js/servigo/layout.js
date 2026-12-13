@@ -5,9 +5,25 @@ const app = () => window.ServiGo;
 export function siteHeader() {
   return {
     showLocationSelector: false,
+    showUserMenu: false,
+    showExplore: false,
     mobileMenuOpen: false,
+    showFilterDropdown: false,
+    scrolled: window.scrollY > 8,
 
+    get isFilterActive() {
+      const dir = this.$store.directory;
+      return (dir.businessType && dir.businessType !== 'all') || dir.selectedCategory !== null;
+    },
+
+    // En el Home filtra en vivo; desde otra página lleva al directorio con los filtros
     search() {
+      const directory = document.getElementById('directorio');
+      if (directory) {
+        directory.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
       const dir = this.$store.directory;
       const params = new URLSearchParams();
       if (dir.searchQuery) params.set('q', dir.searchQuery);

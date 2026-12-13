@@ -27,6 +27,7 @@
   --color-field: #eeeae3;
 }
 
+:root { --hero-fade: 251 249 245; }
 /* Las tarjetas blancas mantienen tinta oscura incluso en modo noche. */
 .keep-colors.bg-white {
   color-scheme: light;
@@ -41,6 +42,7 @@
 }
 
 .dark {
+  --hero-fade: 11 20 34;
   --color-canvas: #0b1422;
   --color-surface: #121f32;
   --color-raised: #1c2b40;
@@ -190,7 +192,7 @@
   [class~="bg-pink-600"],
   [class~="bg-red-500"],
   [class~="bg-red-600"],
-  [class~="from-[#092447]"],
+  [class~="from-[#0052cc]"],
   [class~="from-[#059669]"],
   [class~="from-[#b38728]"],
   [class~="from-brand-deep"],
@@ -324,4 +326,36 @@
   --color-rose-200: oklch(89.2% 0.058 10.001);
   --color-rose-300: oklch(81% 0.117 11.638);
   --color-rose-400: oklch(71.2% 0.194 13.428);
+}
+
+/* Cada sección comparte el acento entre iconos, botones y estados de foco.
+   El fondo sólido mantiene contraste con blanco en ambos modos. */
+.tone-teal {
+  --color-brand: #21465b;
+  --color-primary: light-dark(#153960, #f2c563);
+}
+
+.tone-green {
+  --color-brand: #193451;
+  --color-primary: light-dark(#12355a, #f2c563);
+}
+
+.tone-coral {
+  --color-brand: #875a08;
+  --color-primary: light-dark(#80540a, #f2c563);
+}
+
+.tone-violet {
+  --color-brand: #092447;
+  --color-primary: light-dark(#12355a, #fff2cf);
+}
+
+.tone-amber {
+  --color-brand: #80540a;
+  --color-primary: light-dark(#795006, #e3ac31);
+}
+
+:is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {
+  --color-brand-deep: color-mix(in srgb, var(--color-brand), black 25%);
+  --color-brand-hover: color-mix(in srgb, var(--color-brand), black 10%);
 }

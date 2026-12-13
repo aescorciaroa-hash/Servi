@@ -2,31 +2,6 @@
 
 export default function directory({ businesses, categories }) {
   return {
-    onlyFavorites: new URLSearchParams(location.search).get('favoritos') === '1',
-    browse(type, category, keepSearch = false) {
-      const query = keepSearch ? this.dir.searchQuery : '';
-      if (this.onlyFavorites) {
-        const url = new URL(window.ServiGo.routes.home);
-        if (query) url.searchParams.set('q', query);
-        if (category) url.searchParams.set('category', category);
-        if (type !== 'all') url.searchParams.set('type', type);
-        url.hash = 'directorio';
-        window.location.assign(url);
-        return;
-      }
-
-      this.resetFilters();
-      this.dir.businessType = type;
-      this.dir.selectedCategory = category;
-      this.dir.searchQuery = query;
-      this.showCategoryDrawer = !keepSearch && type === 'all' && !category;
-      this.$nextTick(() => document.getElementById('directorio').scrollIntoView({ behavior: 'smooth' }));
-    },
-    matchesCategory(business, category) {
-      if (category === 'restaurantes') return ['comidas_tipicas', 'comidas_rapidas'].includes(business.categoryId);
-      return category === 'all' || business.categoryId === category;
-    },
-
     businesses,
     categories,
     showMap: false,
@@ -64,6 +39,7 @@ export default function directory({ businesses, categories }) {
     get hasActiveFilters() {
       return this.dir.businessType !== 'all' || this.activeCategory !== 'all' || this.onlyVerified || !!this.dir.searchQuery;
     },
+    // Solo los clientes (o invitados) pueden iniciar chats desde el directorio
     // Cantidad de negocios de un rubro dentro del tipo seleccionado
     categoryCount(catId) {
       if (catId === 'all') {
@@ -78,7 +54,6 @@ export default function directory({ businesses, categories }) {
       }).length;
     },
     categoryLabel(catId) {
-      if (catId === 'restaurantes') return 'Restaurantes';
       return this.categories.find((c) => c.id === catId)?.label || catId;
     },
 
@@ -86,8 +61,7 @@ export default function directory({ businesses, categories }) {
       const q = (this.dir.searchQuery || '').trim().toLowerCase();
 
       return this.businesses.filter((business) => {
-        if (this.onlyFavorites && !this.$store.favorites.ids.includes(business.id)) return false;
-        const matchCategory = this.matchesCategory(business, this.activeCategory);
+        const matchCategory = this.activeCategory === 'all' || business.categoryId === this.activeCategory;
 
         let matchType = true;
         if (this.isServiceActive) matchType = business.type === 'service';
@@ -124,7 +98,7 @@ export default function directory({ businesses, categories }) {
         const stillValid = this.businesses.some((b) => {
           if (isService && b.type !== 'service') return false;
           if (isCommerce && b.type !== 'commerce') return false;
-          return this.matchesCategory(b, this.dir.selectedCategory);
+          return b.categoryId === this.dir.selectedCategory;
         });
         if (!stillValid) this.dir.selectedCategory = null;
       }

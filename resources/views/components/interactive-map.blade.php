@@ -1,7 +1,7 @@
 @props(['businesses' => '[]', 'closest' => 'null'])
 
 {{-- Mapa Leaflet con los negocios. "businesses" y "closest" son expresiones Alpine del componente padre --}}
-<div class="isolate h-[min(600px,70dvh)] w-full rounded-2xl overflow-hidden shadow-sm border border-gray-200 relative" x-data="interactiveMap(() => {{ $businesses }}, () => {{ $closest }})">
+<div class="h-[600px] w-full rounded-2xl overflow-hidden shadow-sm border border-gray-200 relative" x-data="interactiveMap(() => {{ $businesses }}, () => {{ $closest }})">
     <div x-ref="map" style="height: 100%; width: 100%"></div>
 
     <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-[400] bg-white keep-colors px-4 py-3 rounded-full shadow-lg border border-gray-100 flex items-center space-x-4">

@@ -23,7 +23,7 @@
 
     {{-- Panel del dueño (Mi Panel / Promociones) --}}
     @if ($isOwner)
-        <div x-show="isEditing" x-cloak class="mx-auto space-y-6 relative pb-24">
+        <div x-show="isEditing" x-cloak class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative pb-24">
             <div class="flex justify-between items-center mb-2 px-4 sm:px-0">
                 <button
                     @click="isEditing = false"
@@ -37,9 +37,9 @@
         </div>
     @endif
 
-    <div x-show="!isEditing" class="mx-auto space-y-6 relative pb-24">
+    <div x-show="!isEditing" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative pb-24">
         {{-- Top Actions --}}
-        <div class="flex flex-wrap gap-2 justify-between items-center mb-2">
+        <div class="flex justify-between items-center mb-2">
             <div class="flex items-center space-x-2">
                 <a
                     href="{{ route('home') }}"
@@ -55,12 +55,12 @@
                         class="flex items-center space-x-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 px-4 py-2 rounded-full border border-white/20 shadow-lg shadow-brand/25 transition-all"
                     >
                         <x-lucide-bot class="w-4 h-4" />
-                        <span>Asistente</span>
+                        <span>Preguntar al asistente</span>
                     </button>
                 @endunless
             </div>
 
-            <div class="flex items-center flex-wrap gap-2">
+            <div class="flex items-center space-x-2">
                 @if ($isOwner)
                     <button
                         @click="isInboxOpen = true"
@@ -92,8 +92,7 @@
                     <span>QR</span>
                 </button>
                 <button
-                    @click="$store.favorites.toggle(business.id)"
-                    :aria-pressed="isFavorite"
+                    @click="isFavorite = !isFavorite"
                     :class="isFavorite
                         ? 'bg-[#ff0055] text-white border border-[#ff0055]'
                         : 'bg-surface text-gray-400 border border-white/20 hover:border-[#ff0055]/50 hover:text-[#ff0055]'"
@@ -155,7 +154,7 @@
                     </div>
 
                     {{-- Metrics Row --}}
-                    <div class="flex flex-wrap gap-2 z-20">
+                    <div class="flex space-x-3 z-20">
                         <button
                             type="button"
                             @click="activeTab = 'reviews'"
@@ -170,7 +169,7 @@
                         </button>
 
                         @if ($business->schedule)
-                            <div class="bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
+                            <div class="tone-teal bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
                                 <div class="flex items-center space-x-1 text-primary font-bold text-sm text-center">
                                     <x-lucide-clock class="w-4 h-4 shrink-0" />
                                     <span>{{ $business->schedule }}</span>
@@ -210,7 +209,7 @@
                         <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener"
                             x-contact="{ business: {{ $business->id }}, type: 'directions' }"
                             class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-field border border-white/10 hover:border-primary/40 text-white font-extrabold transition-colors">
-                            <x-lucide-navigation class="w-5 h-5 text-primary" /> Cómo llegar
+                            <x-lucide-navigation class="tone-green w-5 h-5 text-primary" /> Cómo llegar
                         </a>
                     </div>
                 @endunless
@@ -218,7 +217,7 @@
                 <div class="flex flex-col md:flex-row gap-4 mb-6">
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex items-center justify-between flex-1 gap-4">
                         <div class="flex items-center space-x-3">
-                            <x-lucide-map-pin class="w-5 h-5 text-primary flex-shrink-0" />
+                            <x-lucide-map-pin class="tone-green w-5 h-5 text-primary flex-shrink-0" />
                             <span class="text-sm text-gray-400"><span class="text-gray-300 font-medium">Ubicación:</span> {{ $fullAddress }}</span>
                         </div>
                         <a
@@ -277,7 +276,7 @@
         @if ($promotions->isNotEmpty())
             <div class="mb-6 animate-in fade-in slide-in-from-top-4">
                 <div class="flex items-center gap-2 mb-4">
-                    <div class="bg-brand/20 p-2 rounded-full">
+                    <div class="tone-coral bg-brand/20 p-2 rounded-full">
                         <x-lucide-megaphone class="w-5 h-5 text-primary" />
                     </div>
                     <h3 class="text-xl font-black text-white tracking-tight">Promociones Activas (24h)</h3>
@@ -319,7 +318,7 @@
         @endif
 
         {{-- Tabs --}}
-        <div class="flex gap-1 sm:gap-6 overflow-x-auto whitespace-nowrap border-b border-white/5 pb-1 mt-4">
+        <div class="flex space-x-6 border-b border-white/5 pb-1 mt-4">
             <button
                 @click="activeTab = 'menu'"
                 :class="activeTab === 'menu' ? 'text-gold-ink border-gold' : 'text-gray-500 border-transparent hover:text-gray-300'"
@@ -336,7 +335,7 @@
             >
                 <div :class="activeTab === 'reviews' ? 'bg-brand text-white shadow-md shadow-brand/25' : ''" class="px-4 py-1.5 rounded-full flex items-center gap-1.5">
                     <x-lucide-star class="w-3.5 h-3.5" x-bind:class="activeTab === 'reviews' ? 'fill-white' : 'fill-gold text-gold-ink'" />
-                    <span x-text="`Reseñas (${reviews.length})`"></span>
+                    <span x-text="`Reseñas & Calificaciones (${reviews.length})`"></span>
                 </div>
             </button>
             <button

@@ -6,12 +6,12 @@
     $money = fn ($value) => '$'.number_format($value, 0, ',', '.');
     $panelUrl = $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register');
     $plans = [
-        ['icon' => 'lucide-star', 'title' => 'Negocio destacado', 'price' => $money($prices['price_featured_day']).' / día', 'extra' => $money($prices['price_featured_week']).' la semana', 'text' => 'Sales primero en el directorio y en tu categoría con la etiqueta Destacado. Ideal para fines de semana, puentes y fiestas.', 'cta' => 'Destacar mi negocio', 'url' => $panelUrl],
-        ['icon' => 'lucide-megaphone', 'title' => 'Pauta en la vitrina', 'price' => $money($prices['price_promotion']).' / 24 h', 'extra' => 'Tu promo en la portada', 'text' => 'Publica una oferta con foto en la vitrina principal durante 24 horas. Los clientes te escriben directo por WhatsApp.', 'cta' => 'Pautar una promoción', 'url' => $panelUrl],
-        ['icon' => 'lucide-badge-check', 'title' => 'Sello verificado', 'price' => $money($prices['price_seal']), 'extra' => 'Pago único', 'text' => 'Revisamos tus documentos y tu perfil muestra el sello Verificado. Genera confianza en clientes y turistas.', 'cta' => 'Solicitar el sello', 'url' => $panelUrl],
-        ['icon' => 'lucide-briefcase', 'title' => 'Publicar un empleo', 'price' => $money($prices['price_job']), 'extra' => '30 días publicado', 'text' => 'Encuentra personal en el pueblo. Los interesados se postulan por WhatsApp.', 'cta' => 'Publicar vacante', 'url' => route('jobs.index')],
-        ['icon' => 'lucide-tag', 'title' => 'Clasificados', 'price' => 'Gratis', 'extra' => 'Destacar: '.$money($prices['price_classified_feature']).' / 7 días', 'text' => 'Vende tu moto, arrienda una casa o un lote. Publicar es gratis; si quieres más visitas, lo destacas.', 'cta' => 'Publicar clasificado', 'url' => route('classifieds.index')],
-        ['icon' => 'lucide-ticket', 'title' => 'Reservas turísticas', 'price' => $money($prices['price_referral']), 'extra' => 'Solo por reserva lograda', 'text' => 'Hoteles y restaurantes típicos aparecen en la guía turística. Solo pagas cuando llega una reserva con código Servi-Go.', 'cta' => 'Ver la guía', 'url' => route('tourism.index')],
+        ['icon' => 'lucide-star', 'tone' => 'tone-amber', 'title' => 'Negocio destacado', 'price' => $money($prices['price_featured_day']).' / día', 'extra' => $money($prices['price_featured_week']).' la semana', 'text' => 'Sales primero en el directorio y en tu categoría con la etiqueta Destacado. Ideal para fines de semana, puentes y fiestas.', 'cta' => 'Destacar mi negocio', 'url' => $panelUrl],
+        ['icon' => 'lucide-megaphone', 'tone' => 'tone-coral', 'title' => 'Pauta en la vitrina', 'price' => $money($prices['price_promotion']).' / 24 h', 'extra' => 'Tu promo en la portada', 'text' => 'Publica una oferta con foto en la vitrina principal durante 24 horas. Los clientes te escriben directo por WhatsApp.', 'cta' => 'Pautar una promoción', 'url' => $panelUrl],
+        ['icon' => 'lucide-badge-check', 'tone' => 'tone-teal', 'title' => 'Sello verificado', 'price' => $money($prices['price_seal']), 'extra' => 'Pago único', 'text' => 'Revisamos tus documentos y tu perfil muestra el sello Verificado. Genera confianza en clientes y turistas.', 'cta' => 'Solicitar el sello', 'url' => $panelUrl],
+        ['icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'title' => 'Publicar un empleo', 'price' => $money($prices['price_job']), 'extra' => '30 días publicado', 'text' => 'Encuentra personal en el pueblo. Los interesados se postulan por WhatsApp.', 'cta' => 'Publicar vacante', 'url' => route('jobs.index')],
+        ['icon' => 'lucide-tag', 'tone' => 'tone-coral', 'title' => 'Clasificados', 'price' => 'Gratis', 'extra' => 'Destacar: '.$money($prices['price_classified_feature']).' / 7 días', 'text' => 'Vende tu moto, arrienda una casa o un lote. Publicar es gratis; si quieres más visitas, lo destacas.', 'cta' => 'Publicar clasificado', 'url' => route('classifieds.index')],
+        ['icon' => 'lucide-ticket', 'tone' => 'tone-green', 'title' => 'Reservas turísticas', 'price' => $money($prices['price_referral']), 'extra' => 'Solo por reserva lograda', 'text' => 'Hoteles y restaurantes típicos aparecen en la guía turística. Solo pagas cuando llega una reserva con código Servi-Go.', 'cta' => 'Ver la guía', 'url' => route('tourism.index')],
     ];
     $services = [
         ['icon' => 'lucide-camera', 'title' => 'Montaje de perfil', 'text' => 'Vamos a tu negocio, tomamos las fotos, armamos el catálogo y dejamos tu perfil listo.', 'message' => 'Hola Servi-Go, quiero el servicio de montaje de perfil para mi negocio.'],
@@ -25,11 +25,11 @@
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-8 sm:p-12 shadow-2xl text-center">
         <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[32rem] h-72 rounded-full bg-gold/15 blur-3xl"></div>
         <div class="relative max-w-3xl mx-auto">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-primary"><x-lucide-megaphone class="w-4 h-4" /> Anúnciate</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] tone-coral text-primary"><x-lucide-megaphone class="w-4 h-4" /> Anúnciate</span>
             <h1 class="mt-3 text-3xl sm:text-5xl font-black text-white tracking-tight">Que más gente de Yaguará te encuentre</h1>
             <p class="mt-4 text-sm sm:text-base text-zinc-400">Aparecer en el directorio es gratis. Sin mensualidades ni comisiones por tus ventas: recargas saldo y pagas solo la visibilidad que quieras, cuando la necesites.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{{ $panelUrl }}" class="px-6 py-3 rounded-full bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold shadow-lg shadow-brand/25">{{ $providerBusiness ? 'Ir a mi panel' : 'Registrar mi negocio gratis' }}</a>
+                <a href="{{ $panelUrl }}" class="tone-coral px-6 py-3 rounded-full bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold shadow-lg shadow-brand/25">{{ $providerBusiness ? 'Ir a mi panel' : 'Registrar mi negocio gratis' }}</a>
                 @auth
                     <a href="{{ route('wallet.index') }}" class="px-6 py-3 rounded-full bg-raised border border-white/10 text-white font-bold">Recargar saldo</a>
                 @endauth
@@ -44,7 +44,7 @@
         <h2 class="text-2xl font-black text-white tracking-tight">Planes de visibilidad</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach ($plans as $plan)
-                <div class="flex flex-col rounded-[1.75rem] border border-white/5 bg-surface p-6">
+                <div class="{{ $plan['tone'] }} flex flex-col rounded-[1.75rem] border border-white/5 bg-surface p-6">
                     <span class="w-11 h-11 rounded-2xl bg-brand/10 text-primary flex items-center justify-center"><x-dynamic-component :component="$plan['icon']" class="w-5 h-5" /></span>
                     <h3 class="mt-4 text-lg font-extrabold text-white">{{ $plan['title'] }}</h3>
                     <p class="mt-1 text-2xl font-black text-primary">{{ $plan['price'] }}</p>

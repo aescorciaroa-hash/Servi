@@ -1,4 +1,4 @@
-@props(['title', 'subtitle' => null, 'glow' => 'bg-gold/10'])
+@props(['title', 'subtitle' => null, 'glow' => 'bg-brand/10'])
 
 <div class="bg-surface rounded-[2rem] p-8 shadow-2xl border border-white/5 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
     <div class="absolute top-0 right-0 w-64 h-64 {{ $glow }} rounded-full blur-3xl -mr-20 -mt-20"></div>

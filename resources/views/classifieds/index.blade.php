@@ -8,7 +8,7 @@
 @endphp
 
 @section('content')
-<div class="space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
+<div class="{{ $isJob ? 'tone-violet' : 'tone-coral' }} space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
     {{-- Encabezado --}}
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-7 sm:p-9 shadow-2xl">
         <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-brand/10 blur-3xl"></div>
@@ -99,7 +99,7 @@
                                 @if ($isJob)
                                     <p class="text-sm font-black text-emerald-400">{{ $item->salary ?: 'Salario a convenir' }}</p>
                                 @else
-                                    <p class="text-lg font-black text-primary">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
+                                    <p class="tone-green text-lg font-black text-primary">{{ $item->price ? $money($item->price) : 'A convenir' }}</p>
                                 @endif
                                 <p class="text-[11px] text-zinc-500">{{ $item->created_at->diffForHumans() }}</p>
                             </div>

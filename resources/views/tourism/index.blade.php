@@ -3,7 +3,7 @@
 @section('title', 'Guía turística de Yaguará · Servi-Go')
 
 @section('content')
-<div class="space-y-8 pb-12">
+<div class="tone-green space-y-8 pb-12">
     {{-- Portada --}}
     <div class="dark relative overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-950 min-h-[320px] flex items-end shadow-2xl">
         <img src="{{ asset('images/hero_muelle_puerto_yaguara.webp') }}" alt="Muelle de Puerto Yaguará" class="absolute inset-0 h-full w-full object-cover" />
@@ -62,7 +62,7 @@
 
     {{-- Eventos --}}
     <section id="eventos" class="space-y-4 scroll-mt-28">
-        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="w-6 h-6 text-primary" /> Fiestas y eventos</h2>
+        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><x-lucide-calendar class="tone-violet w-6 h-6 text-primary" /> Fiestas y eventos</h2>
         @if ($events->isEmpty())
             <div class="rounded-[1.75rem] border border-white/5 bg-surface py-12 text-center text-zinc-400 font-semibold">Pronto publicaremos los próximos eventos del municipio.</div>
         @else
