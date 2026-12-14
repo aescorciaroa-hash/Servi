@@ -1,3 +1,10 @@
+# Hostinger (LiteSpeed): no guardar en caché las páginas; cada cambio que se sube
+# se ve de inmediato. Las imágenes y los archivos de /build siguen en caché.
+<IfModule LiteSpeed>
+    CacheDisable public /
+    CacheDisable private /
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
