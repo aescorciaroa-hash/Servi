@@ -83,7 +83,7 @@ class BusinessController extends Controller
         $validated = $request->validated();
 
         $avatar = $request->hasFile('photo')
-            ? self::storeUpload($request->file('photo'), 'logo')
+            ? \App\Services\ImageUploader::store($request->file('photo'), 'logo', 600)
             : '/images/servigo-logo-2026.webp';
 
         // Todo o nada: si el negocio no se guarda, tampoco queda la cuenta a medias

@@ -42,6 +42,9 @@ class BusinessResource extends JsonResource
             'image' => $this->cover_image ?: ($this->image_banner ?: $this->avatar),
             'bannerImage' => $this->image_banner,
             'avatar' => $this->avatar,
+            // Versiones livianas para las tarjetas del directorio
+            'imageSmall' => \App\Support\Thumb::url($this->cover_image ?: ($this->image_banner ?: $this->avatar), 640),
+            'avatarSmall' => \App\Support\Thumb::url($this->avatar, 320),
             'highlights' => $this->highlights ?? [],
             'isOpen' => (bool) $this->is_open,
             'availabilityNote' => $this->availability_note ?: 'Atendiendo normalmente',

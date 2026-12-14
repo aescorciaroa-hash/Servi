@@ -49,10 +49,20 @@
                 @class(['absolute inset-0 h-full w-full transition-opacity duration-1000 ease-in-out', 'opacity-100 z-10' => $index === 0, 'opacity-0 z-0 pointer-events-none' => $index !== 0])
             >
                 <div class="absolute inset-0 h-full w-full overflow-hidden">
+                    {{-- Solo se descarga la foto que se ve (y la siguiente, justo antes de mostrarse) --}}
+                    @php
+                        $heroImage = \App\Support\Thumb::url('/'.$slide['image'], 1280);
+                        $heroSrcset = \App\Support\Thumb::srcset('/'.$slide['image'], [640, 960, 1280]);
+                    @endphp
                     <img
-                        src="{{ asset($slide['image']) }}"
+                        @if ($index === 0)
+                            src="{{ $heroImage }}" srcset="{{ $heroSrcset }}" fetchpriority="high"
+                        @else
+                            x-bind:src="ready.includes({{ $index }}) ? @js($heroImage) : null"
+                            x-bind:srcset="ready.includes({{ $index }}) ? @js($heroSrcset) : null"
+                        @endif
+                        sizes="(min-width: 1280px) 1280px, 100vw"
                         alt="{{ $slide['alt'] }}"
-                        @if ($index > 0) loading="lazy" @endif
                         decoding="async"
                         class="absolute right-0 top-0 h-full w-auto max-w-none"
                         style="mask-image: {{ $heroSideMask }}; -webkit-mask-image: {{ $heroSideMask }}; transform: scaleX(1.4); transform-origin: right center;"
@@ -124,7 +134,7 @@
                 <a href="{{ $sponsor->url ?: '#' }}" @if ($sponsor->url) target="_blank" rel="noopener sponsored" @endif
                     class="dark group relative flex min-h-[140px] items-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-950 p-6 shadow-xl">
                     @if ($sponsor->image)
-                        <img src="{{ $sponsor->image }}" alt="{{ $sponsor->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
+                        <img src="{{ \App\Support\Thumb::url($sponsor->image, 1280) }}" alt="{{ $sponsor->name }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
                     @endif
                     <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
                     <div class="relative">
@@ -224,8 +234,9 @@
                         {{-- Right Image with Smooth Gradient Mask --}}
                         <div class="absolute right-0 top-0 bottom-0 w-[48%] pointer-events-none overflow-hidden">
                             <img
-                                src="{{ $promo['image'] }}"
+                                src="{{ \App\Support\Thumb::url($promo['image'], 640) }}"
                                 alt="{{ $promo['title'] }}"
+                                loading="lazy" decoding="async"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 style="mask-image: linear-gradient(to right, transparent 0%, black 35%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 35%)"
                             />

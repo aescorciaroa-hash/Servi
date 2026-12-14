@@ -10,9 +10,9 @@
     <div class="dark relative aspect-[16/11] w-full overflow-hidden bg-raised">
         <img loading="lazy" decoding="async"
             x-show="hasCover"
-            :src="business.image"
+            :src="business.imageSmall || business.image"
             :alt="business.name"
-            x-on:error="$event.target.src = `/images/hero_mirador_loma_panorama.webp`"
+            x-on:error="$event.target.src = business.image"
             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {{-- Sin foto de portada: fondo suave con el ícono del tipo --}}
@@ -54,9 +54,9 @@
             {{-- El cuadro se ensancha si el logo es ancho (hasta 9rem) --}}
             <div class="relative flex h-16 min-w-16 max-w-[9rem] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-surface bg-[#ffffff] shadow-md">
                 <img loading="lazy" decoding="async"
-                    :src="business.avatar || '/images/avatar.svg'"
+                    :src="business.avatarSmall || business.avatar || '/images/avatar.svg'"
                     :alt="`Logo de ${business.name}`"
-                    x-on:error="$event.target.src = `/images/avatar.svg`"
+                    x-on:error="$event.target.src = business.avatar || `/images/avatar.svg`"
                     class="h-full w-auto max-w-full object-contain p-0.5"
                 />
             </div>

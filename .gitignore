@@ -28,3 +28,4 @@ Thumbs.db
 
 # Fotos que suben los negocios (solo viven en el servidor)
 /public/uploads/media_*
+/public/thumbs

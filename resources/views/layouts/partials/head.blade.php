@@ -14,8 +14,7 @@
 <link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2026e">
 <meta name="theme-color" content="#092447">
 
-<!-- Wompi Checkout Script -->
-<script src="https://checkout.wompi.co/widget.js" defer></script>
+{{-- El script de Wompi se carga solo en la página de recargas (resources/js/servigo/wallet.js) --}}
 
 @php
     $authUser = auth()->user();

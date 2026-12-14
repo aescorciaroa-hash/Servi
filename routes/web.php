@@ -37,6 +37,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/map', [MapController::class, 'index'])->name('map');
+// Fotos reducidas (se generan una vez y quedan guardadas en public/thumbs)
+Route::get('/thumbs/{width}/{path}', \App\Http\Controllers\ThumbController::class)
+    ->where(['width' => '[0-9]+', 'path' => \App\Support\Thumb::PATTERN.'\.webp'])
+    ->name('thumb');
 Route::get('/provider/{business}', [BusinessController::class, 'show'])->name('provider.show');
 Route::get('/register-business', [BusinessController::class, 'create'])->name('business.register');
 Route::post('/register-business', [BusinessController::class, 'store'])->middleware('throttle:10,1')->name('business.store');

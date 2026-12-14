@@ -99,10 +99,14 @@
         <div class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-white/5 relative">
             {{-- Foto de portada: nítida, sin difuminado encima --}}
             <div class="relative h-56 w-full overflow-hidden bg-raised sm:h-72 lg:h-96">
-                <img loading="lazy" decoding="async"
-                    src="{{ $business->image_banner ?: ($business->cover_image ?: '/images/hero_mirador_loma_panorama.webp') }}"
+                @php($coverUrl = $business->image_banner ?: ($business->cover_image ?: '/images/hero_mirador_loma_panorama.webp'))
+                <img decoding="async"
+                    src="{{ \App\Support\Thumb::url($coverUrl, 1280) }}"
+                    srcset="{{ \App\Support\Thumb::srcset($coverUrl, [640, 960, 1280]) }}"
+                    sizes="(min-width: 1280px) 1200px, 100vw"
+                    fetchpriority="high"
                     alt="Foto de portada de {{ $business->name }}"
-                    onerror="this.src='/images/hero_mirador_loma_panorama.webp'"
+                    onerror="this.onerror=null; this.removeAttribute('srcset'); this.src=@js($coverUrl)"
                     class="block h-full w-full object-cover object-center"
                 />
                 {{-- Sombra mínima solo arriba, para leer la etiqueta --}}
@@ -121,7 +125,7 @@
                     {{-- El cuadro se ensancha si el logo es ancho --}}
                     <div class="flex h-28 md:h-36 min-w-28 md:min-w-36 max-w-[18rem] w-max shrink-0 items-center justify-center overflow-hidden rounded-3xl border-4 border-surface bg-[#ffffff] shadow-xl z-20">
                         <img loading="lazy" decoding="async"
-                            src="{{ $business->avatar }}"
+                            src="{{ \App\Support\Thumb::url($business->avatar, 320) }}"
                             alt="Logo de {{ $business->name }}"
                             onerror="this.src='/images/avatar.svg'"
                             class="h-full w-auto max-w-full object-contain p-1.5"

@@ -5,6 +5,16 @@ export default function walletRecharge({ prefix, min }) {
     method: 'wompi',
     error: '',
 
+    // El script de Wompi solo se descarga en la página de recargas (no en todo el sitio)
+    init() {
+      if (window.WidgetCheckout || document.querySelector('script[data-wompi]')) return;
+      const script = document.createElement('script');
+      script.src = 'https://checkout.wompi.co/widget.js';
+      script.async = true;
+      script.dataset.wompi = '1';
+      document.head.appendChild(script);
+    },
+
     submit(event) {
       this.error = '';
       if (!this.amount || this.amount < min) {
