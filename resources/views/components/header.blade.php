@@ -11,7 +11,9 @@
     }
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
     // Dueño de negocio: sin buscador ni selector de ubicación (son herramientas para buscar negocios, no para administrarlo)
-    $ownerMode = $role === 'provider';
+    // Modo cliente: el dueño navega con su misma cuenta como un cliente normal (ve todo lo del cliente)
+    $clientMode = $role === 'provider' && \App\Http\Controllers\ClientModeController::active(request());
+    $ownerMode = $role === 'provider' && ! $clientMode;
     $exploreLinks = [
         ['label' => 'Directorio', 'description' => 'Negocios y servicios', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
         ['label' => 'Guía turística', 'description' => 'Hoteles, comida y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
@@ -80,7 +82,7 @@
                     @endunless
 
                     {{-- Ir al inicio (clientes y admin) o ver la portada como cliente (dueños de negocio) --}}
-                    @if ($role === 'provider')
+                    @if ($ownerMode)
                         <button type="button" x-show="window.self === window.top" @click="$dispatch('open-client-preview')" title="Ver la página de inicio como la ven los clientes"
                             class="flex items-center gap-2 h-10 px-3 lg:px-4 rounded-full bg-brand/10 border border-primary/30 text-primary hover:bg-brand/20 text-sm font-bold transition-all duration-200">
                             <x-lucide-monitor-smartphone class="w-4 h-4" />
@@ -242,10 +244,23 @@
                 {{-- Cuenta del usuario --}}
                 @if ($user)
                     <div x-show="showUserMenu" class="flex flex-wrap items-center justify-end gap-2">
-                        @if ($role === 'provider')
+                        @if ($clientMode)
+                            <form method="POST" action="{{ route('client-mode.leave') }}">
+                                @csrf
+                                <button type="submit" class="flex items-center gap-2 rounded-full border border-primary/30 bg-brand/10 px-4 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-brand/20">
+                                    <x-lucide-store class="h-4 w-4" /> Volver a mi negocio
+                                </button>
+                            </form>
+                        @elseif ($role === 'provider')
                             <a href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
                                 <x-lucide-store class="h-4 w-4 text-primary" /> Mi Dashboard
                             </a>
+                            <form method="POST" action="{{ route('client-mode.enter') }}">
+                                @csrf
+                                <button type="submit" title="Usa tu misma cuenta para buscar, opinar y escribir a otros negocios" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
+                                    <x-lucide-shopping-bag class="h-4 w-4 text-sky-400" /> Entrar como cliente
+                                </button>
+                            </form>
                         @endif
                         @unless ($isAdmin)
                             <a href="{{ route('wallet.index') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
@@ -268,8 +283,22 @@
         </div>
     </header>
 
-    @if ($role === 'provider')
+    @if ($ownerMode)
         <x-client-preview-modal :business="$providerBusiness" />
+    @endif
+
+    {{-- Aviso fijo mientras el dueño navega como cliente --}}
+    @if ($clientMode)
+        <div class="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-3 rounded-full border border-primary/30 bg-surface/95 py-1.5 pl-4 pr-1.5 text-sm shadow-xl backdrop-blur">
+                <x-lucide-shopping-bag class="h-4 w-4 shrink-0 text-primary" />
+                <span class="font-semibold text-zinc-200">Estás navegando como cliente</span>
+                <form method="POST" action="{{ route('client-mode.leave') }}">
+                    @csrf
+                    <button type="submit" class="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-[#ffffff] hover:opacity-90">Volver a mi negocio</button>
+                </form>
+            </div>
+        </div>
     @endif
 
     {{-- Location Modal --}}

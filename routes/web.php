@@ -75,6 +75,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/provider/{business}/reviews', [ReviewController::class, 'store'])->middleware('role:client,provider')->name('reviews.store');
 
     // Chat con los negocios (solo mensajes)
+    // Modo cliente: el dueño usa la página como un cliente más con su misma cuenta
+    Route::post('/modo-cliente', [\App\Http\Controllers\ClientModeController::class, 'enter'])->middleware('role:provider')->name('client-mode.enter');
+    Route::post('/modo-negocio', [\App\Http\Controllers\ClientModeController::class, 'leave'])->middleware('role:provider')->name('client-mode.leave');
     Route::get('/chat', [ChatController::class, 'show'])->middleware('role:client,provider')->name('chat');
     Route::post('/messages', [MessageController::class, 'store'])->middleware('role:client,provider')->name('messages.store');
 

@@ -28,7 +28,7 @@
             'email' => $authUser->email,
             'phone' => $authUser->phone,
             'address' => $authUser->address,
-            'role' => $authUser->roleName(),
+            'role' => \App\Http\Controllers\ClientModeController::active(request()) ? 'client' : $authUser->roleName(),
             'businessId' => optional($authUser->businesses()->orderBy('id')->first())->id,
             'balance' => $authUser->balance,
         ] : null,

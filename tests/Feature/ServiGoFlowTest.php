@@ -369,6 +369,28 @@ class ServiGoFlowTest extends TestCase
         $this->get('/provider/1?panel=settings')->assertOk()->assertSee("initialTab: 'profile'", false);
     }
 
+    public function test_owner_can_browse_as_a_client_with_the_same_account(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $this->actingAs($owner);
+
+        $this->get('/provider/1')->assertViewHas('showPanel', true)->assertSee('Entrar como cliente');
+
+        // Entra como cliente: ve la página completa y su negocio como lo ve cualquiera
+        $this->post('/modo-cliente')->assertRedirect(route('home'));
+        $this->get('/')->assertOk()->assertSee('Estás navegando como cliente')->assertSee('Volver a mi negocio')
+            ->assertSee('¿Qué servicio o negocio estás buscando')->assertDontSee('Vista del cliente');
+        $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', false)->assertDontSee('Añadir Producto');
+
+        // Vuelve a su negocio con un botón
+        $this->post('/modo-negocio')->assertRedirect(route('provider.show', 1));
+        $this->get('/provider/1')->assertViewHas('showPanel', true);
+        $this->get('/')->assertDontSee('Estás navegando como cliente');
+
+        // Un cliente normal no puede usar el cambio de modo
+        $this->actingAs($this->user('cliente@servigo.com'))->post('/modo-cliente')->assertSessionMissing('client_mode');
+    }
+
     public function test_business_is_featured_for_a_season(): void
     {
         $owner = $this->user('proveedor@servigo.com');

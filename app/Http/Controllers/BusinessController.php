@@ -32,7 +32,8 @@ class BusinessController extends Controller
 
         $user = $request->user();
         // ?vista_previa=1: el dueño ve su perfil exactamente como un cliente (desde "Vista del cliente")
-        $previewing = $request->boolean('vista_previa') && $business->isOwnedBy($user);
+        // En modo cliente también ve su perfil como lo ve cualquier cliente
+        $previewing = ($request->boolean('vista_previa') || ClientModeController::active($request)) && $business->isOwnedBy($user);
         $isOwner = $business->isOwnedBy($user) && ! $previewing;
         $likedReviews = session('liked_reviews', []);
 
