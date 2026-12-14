@@ -81,9 +81,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <a href="{{ route('provider.show', ['business' => $business, 'vista' => 'cliente']) }}" class="flex items-center gap-1.5 text-xs font-bold text-white bg-brand hover:bg-brand-deep px-4 py-2.5 rounded-xl transition-colors">
-                    <x-lucide-eye class="w-4 h-4" /> Ver como cliente
-                </a>
+                
                 <button @click="openQr()" class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 bg-raised hover:bg-field px-4 py-2.5 rounded-xl border border-white/10 transition-colors">
                     <x-lucide-qr-code class="w-4 h-4" /> Mi código QR
                 </button>

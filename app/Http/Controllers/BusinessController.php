@@ -31,10 +31,12 @@ class BusinessController extends Controller
         $business->load(['category', 'products', 'reviews' => fn ($q) => $q->with('user')->latest()]);
 
         $user = $request->user();
-        $isOwner = $business->isOwnedBy($user);
+        // ?vista_previa=1: el dueño ve su perfil exactamente como un cliente (desde "Vista del cliente")
+        $previewing = $request->boolean('vista_previa') && $business->isOwnedBy($user);
+        $isOwner = $business->isOwnedBy($user) && ! $previewing;
         $likedReviews = session('liked_reviews', []);
 
-        if (! $isOwner) {
+        if (! $isOwner && ! $previewing) {
             ContactController::recordView($request, $business);
         }
 
@@ -56,8 +58,8 @@ class BusinessController extends Controller
             'reviews' => $reviews,
             'promotions' => $business->promotions()->active()->latest('starts_at')->get(),
             'isOwner' => $isOwner,
-            // El dueño entra directo a su panel; con ?vista=cliente ve su perfil como lo ven los demás
-            'showPanel' => $isOwner && $request->query('vista') !== 'cliente',
+            // El dueño siempre entra a su panel
+            'showPanel' => $isOwner,
             'contactsCount' => $business->contactEvents()->contacts()->where('created_at', '>=', now()->subDays(30))->count(),
             'inbox' => $isOwner ? $this->inbox($business) : [],
             'dashboard' => $isOwner ? $this->dashboard($business, $user) : null,

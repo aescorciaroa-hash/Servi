@@ -340,10 +340,14 @@ class ServiGoFlowTest extends TestCase
         // El dueño ve su panel: resumen, perfil completo y visibilidad opcional
         $page = $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', true);
         $page->assertSee('Completa tu perfil')->assertSee('Catálogo y precios')->assertSee('Aparecer en el directorio es gratis, siempre.')
-            ->assertSee('Ver como cliente')->assertSee('temporada (30 días)');
+            ->assertDontSee('Ver como cliente')->assertSee('Vista del cliente')->assertSee('temporada (30 días)');
 
-        // Y puede ver su perfil como lo ven los clientes, sin contarse como visita
-        $this->get('/provider/1?vista=cliente')->assertOk()->assertViewHas('showPanel', false);
+        // Siempre entra al panel (ya no existe la vista de perfil con botones de dueño)
+        $this->get('/provider/1?vista=cliente')->assertOk()->assertViewHas('showPanel', true)->assertDontSee('Inbox Clientes');
+
+        // La vista previa muestra el perfil como lo ven los clientes, sin contarse como visita
+        $this->get('/provider/1?vista_previa=1')->assertOk()->assertViewHas('isOwner', false)->assertViewHas('showPanel', false)
+            ->assertDontSee('Añadir Producto');
         $this->assertSame(0, ContactEvent::where('business_id', 1)->where('user_id', $owner->id)->count());
 
         // Las pestañas de antes siguen funcionando

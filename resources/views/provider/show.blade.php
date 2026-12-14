@@ -28,6 +28,8 @@
         </div>
     @endif
 
+    {{-- Perfil público (el dueño no lo ve aquí: usa "Vista del cliente" del encabezado) --}}
+    @unless ($isOwner)
     <div x-show="!isEditing" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative pb-24">
         {{-- Top Actions --}}
         <div class="flex justify-between items-center mb-2">
@@ -406,6 +408,8 @@
             </div>
         </div>
     </div>
+
+    @endunless
 
     {{-- QR del perfil: fuera de las dos vistas para que abra igual desde el panel o desde el perfil --}}
     <div x-show="isQrModalOpen" x-cloak class="mb-0! fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">

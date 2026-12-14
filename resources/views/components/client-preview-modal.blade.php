@@ -1,5 +1,12 @@
-{{-- Vista previa para el dueño de negocio: la página de inicio tal como la ve un cliente --}}
-<div x-data="{ open: false, device: window.innerWidth < 768 ? 'phone' : 'desktop', loaded: false }"
+{{-- Vista previa para el dueño de negocio: la portada o su perfil tal como los ve un cliente --}}
+@props(['business' => null])
+@php
+    $pages = ['home' => route('home', ['vista_previa' => 1])];
+    if ($business) {
+        $pages['profile'] = route('provider.show', ['business' => $business, 'vista_previa' => 1]);
+    }
+@endphp
+<div x-data="{ open: false, device: window.innerWidth < 768 ? 'phone' : 'desktop', loaded: false, page: @js($business && request()->routeIs('provider.show') ? 'profile' : 'home'), pages: @js($pages) }"
      @open-client-preview.window="open = true; document.documentElement.classList.add('overflow-hidden')"
      @keydown.escape.window="if (open) { open = false; document.documentElement.classList.remove('overflow-hidden') }">
     <template x-teleport="body">
@@ -9,9 +16,19 @@
                 <div class="flex flex-wrap items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-[#ffffff]"><x-lucide-monitor-smartphone class="h-5 w-5" /></span>
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-extrabold text-white sm:text-base">Así ven los clientes la página de inicio</p>
-                        <p class="hidden text-xs text-zinc-400 sm:block">Es una vista previa: puedes navegar, buscar tu negocio y ver cómo aparece en el directorio.</p>
+                        <p class="text-sm font-extrabold text-white sm:text-base" x-text="page === 'home' ? 'Así ven los clientes la página de inicio' : 'Así ven los clientes tu negocio'"></p>
+                        <p class="hidden text-xs text-zinc-400 sm:block">Es una vista previa: los clientes no ven tus botones de administración.</p>
                     </div>
+                    @if ($business)
+                        <div class="flex rounded-xl border border-white/10 bg-raised p-1">
+                            <button type="button" @click="page = 'home'; loaded = false" :class="page === 'home' ? 'bg-brand text-[#ffffff]' : 'text-zinc-400 hover:text-white'" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold">
+                                <x-lucide-house class="h-4 w-4" /> <span class="hidden sm:inline">Inicio</span>
+                            </button>
+                            <button type="button" @click="page = 'profile'; loaded = false" :class="page === 'profile' ? 'bg-brand text-[#ffffff]' : 'text-zinc-400 hover:text-white'" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold">
+                                <x-lucide-store class="h-4 w-4" /> <span class="hidden sm:inline">Mi negocio</span>
+                            </button>
+                        </div>
+                    @endif
                     <div class="flex rounded-xl border border-white/10 bg-raised p-1">
                         <button type="button" @click="device = 'phone'" :class="device === 'phone' ? 'bg-brand text-[#ffffff]' : 'text-zinc-400 hover:text-white'" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold">
                             <x-lucide-smartphone class="h-4 w-4" /> <span class="hidden sm:inline">Celular</span>
@@ -35,7 +52,7 @@
                             <div class="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-primary"></div>
                         </div>
                         {{-- Se carga solo al abrir la vista previa --}}
-                        <iframe x-ref="frame" :src="open || loaded ? @js(route('home', ['vista_previa' => 1])) : null" @load="loaded = true"
+                        <iframe x-ref="frame" :src="open || loaded ? pages[page] : null" @load="loaded = true"
                             title="Vista previa de la página de inicio" class="h-full w-full border-0"></iframe>
                     </div>
                 </div>

@@ -259,7 +259,7 @@
     </header>
 
     @if ($role === 'provider')
-        <x-client-preview-modal />
+        <x-client-preview-modal :business="$providerBusiness" />
     @endif
 
     {{-- Location Modal --}}
