@@ -21,10 +21,10 @@
         <div class="min-h-screen bg-canvas flex" x-data="{ sidebarOpen: false }">
 
             {{-- Sidebar - Desktop --}}
-            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-white/5 transform transition-transform duration-300 lg:translate-x-0 lg:static">
+            <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 flex flex-col bg-surface border-r border-white/5 transform transition-transform duration-300 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen">
 
                 {{-- Sidebar Header --}}
-                <div class="flex items-center justify-between px-6 h-[88px] border-b border-white/5">
+                <div class="flex shrink-0 items-center justify-between px-6 h-[88px] border-b border-white/5">
                     <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
                         <x-servigo-icon width="256" height="256" aria-hidden="true"
                             class="h-[60px] w-auto object-contain drop-shadow-md group-hover:scale-105 transition-all duration-300"
@@ -52,7 +52,7 @@
                 </div>
 
                 {{-- Navigation --}}
-                <nav class="px-4 space-y-1">
+                <nav class="flex-1 min-h-0 overflow-y-auto px-4 space-y-1">
                     @foreach ($navItems as $item)
                         @php($isActive = request()->routeIs($item['route']))
                         <a
@@ -69,7 +69,7 @@
                 </nav>
 
                 {{-- Sidebar Footer --}}
-                <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/5">
+                <div class="shrink-0 p-4 border-t border-white/5">
                     <button
                         type="submit"
                         form="logout-form"
@@ -85,7 +85,7 @@
             <div x-show="sidebarOpen" x-cloak class="fixed inset-0 bg-black/60 z-40 lg:hidden" @click="sidebarOpen = false"></div>
 
             {{-- Main Content --}}
-            <div class="flex-1 flex flex-col min-h-screen">
+            <div class="flex-1 min-w-0 flex flex-col min-h-screen">
                 {{-- Top Bar --}}
                 <header class="sticky top-0 z-30 h-[88px] bg-canvas/80 backdrop-blur-xl border-b border-white/5 flex items-center px-4 sm:px-6 lg:px-8">
                     <button @click="sidebarOpen = true" class="lg:hidden mr-4 text-gray-400 hover:text-white">
