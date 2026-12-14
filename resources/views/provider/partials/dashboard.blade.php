@@ -66,7 +66,7 @@
                         @if ($status === 'approved')
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-[11px]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Publicado en el directorio</span>
                         @elseif ($status === 'rejected')
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 font-bold text-[11px]"><x-lucide-x-circle class="w-3.5 h-3.5" /> Registro rechazado</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 font-bold text-[11px]"><x-lucide-x-circle class="w-3.5 h-3.5" /> Oculto del directorio</span>
                         @else
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-[11px]"><x-lucide-clock class="w-3.5 h-3.5" /> En revisión</span>
                         @endif
@@ -99,10 +99,10 @@
             <x-lucide-info class="w-5 h-5 shrink-0 mt-0.5" />
             <div>
                 @if ($status === 'rejected')
-                    <p class="font-bold text-white">Tu registro no fue aprobado{{ $business->admin_notes ? ': '.$business->admin_notes : '' }}.</p>
-                    <p>Corrige tus datos en "Mi perfil" y escríbenos para revisarlo otra vez.</p>
+                    <p class="font-bold text-white">Tu negocio está oculto del directorio{{ $business->admin_notes ? ': '.$business->admin_notes : '' }}.</p>
+                    <p>Corrige tus datos en "Mi perfil" y escríbenos para volver a publicarlo.</p>
                 @else
-                    <p class="font-bold text-white">Estamos revisando tu negocio. En menos de 24 horas aparecerá en el directorio.</p>
+                    <p class="font-bold text-white">Estamos revisando tu negocio. Pronto aparecerá en el directorio.</p>
                     <p>Mientras tanto, completa tu perfil: los negocios con fotos, catálogo y horario reciben más contactos.</p>
                 @endif
             </div>

@@ -20,6 +20,8 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'verifications' => Business::with(['category', 'user'])->where('verification_status', 'pending')->latest()->get(),
+            'publishedCount' => Business::approved()->count(),
+            'newThisWeek' => Business::approved()->where('created_at', '>=', now()->subDays(7))->count(),
             'seals' => Business::with('user')->where('seal_status', 'requested')->latest('updated_at')->get(),
             'pendingRecharges' => WalletTransaction::pendingRecharges()->with('user')->latest()->get(),
             'monthRevenue' => WalletTransaction::revenue()->where('created_at', '>=', $monthStart)->sum('amount'),

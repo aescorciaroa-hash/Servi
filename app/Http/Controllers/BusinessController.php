@@ -98,7 +98,8 @@ class BusinessController extends Controller
             'rating' => 0,
             'reviews_count' => 0,
             'verified' => false,
-            'verification_status' => 'pending',
+            // Aparecer en el directorio es gratis y al instante; el admin puede ocultarlo después.
+            'verification_status' => 'approved',
             'owner_name' => $owner->name,
             'avatar' => $request->hasFile('photo')
                 ? self::storeUpload($request->file('photo'), 'logo')

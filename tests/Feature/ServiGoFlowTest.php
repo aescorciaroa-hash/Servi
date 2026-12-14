@@ -560,20 +560,28 @@ class ServiGoFlowTest extends TestCase
         ])->assertRedirect(route('business.register'))->assertSessionHas('business_registered');
 
         $business = Business::where('name', 'Panadería La Espiga')->firstOrFail();
-        $this->assertSame('pending', $business->verification_status);
+        // Aparece al instante y gratis en el directorio
+        $this->assertSame('approved', $business->verification_status);
         $this->assertSame('panaderias', $business->category_id);
         $this->assertSame(['nequi', 'efectivo'], $business->payment_methods);
         $this->assertSame('provider', $client->fresh()->roleName());
+        // Estar en el directorio no da el sello verificado: ese se paga aparte
+        $this->assertFalse($business->verified);
 
+        $this->post('/logout');
+        $this->get('/')->assertSee('Panadería La Espiga');
+
+        // El admin puede ocultarlo y volver a publicarlo
+        $admin = $this->user('admin@servigo.com');
+        $this->actingAs($admin)->get('/admin/negocios')->assertOk()->assertSee('Panadería La Espiga')->assertSee('Ocultar');
+        $this->put("/admin/negocios/{$business->id}", ['status' => 'rejected', 'notes' => 'Oculto por el administrador'])
+            ->assertSessionHas('success');
+        $this->assertSame('rejected', $business->fresh()->verification_status);
+        $this->get('/admin/negocios')->assertSee('Volver a publicar');
+        $this->post('/logout');
         $this->get('/')->assertDontSee('Panadería La Espiga');
 
-        $this->actingAs($this->user('admin@servigo.com'))
-            ->put("/admin/negocios/{$business->id}", ['status' => 'approved'])
-            ->assertSessionHas('success');
-
-        // Aprobar el registro no da el sello verificado: ese se paga aparte
-        $this->assertSame('approved', $business->fresh()->verification_status);
-        $this->assertFalse($business->fresh()->verified);
+        $this->actingAs($admin)->put("/admin/negocios/{$business->id}", ['status' => 'approved']);
         $this->post('/logout');
         $this->get('/')->assertSee('Panadería La Espiga');
     }
@@ -609,7 +617,7 @@ class ServiGoFlowTest extends TestCase
         $business = Business::where('name', 'Papelería El Lápiz')->firstOrFail();
         $this->assertSame($owner->id, $business->user_id);
         $this->assertSame('Papelería', $business->category_label);
-        $this->assertSame('pending', $business->verification_status);
+        $this->assertSame('approved', $business->verification_status);
         $this->assertSame(['efectivo'], $business->payment_methods);
 
         // Con esa cuenta entra después a su panel

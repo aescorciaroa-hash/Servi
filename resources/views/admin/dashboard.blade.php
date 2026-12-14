@@ -38,8 +38,8 @@
     <div class="grid lg:grid-cols-3 gap-4">
         <a href="{{ route('admin.negocios') }}" class="tone-amber bg-surface border border-white/5 rounded-3xl p-6 hover:border-primary/40 transition-colors">
             <x-lucide-store class="w-6 h-6 text-primary mb-3" />
-            <p class="text-3xl font-black text-white">{{ $verifications->count() }}</p>
-            <p class="text-sm font-bold text-gray-400">Negocios por aprobar</p>
+            <p class="text-3xl font-black text-white">{{ $publishedCount }}</p>
+            <p class="text-sm font-bold text-gray-400">Negocios en el directorio · {{ $newThisWeek }} nuevos esta semana</p>
         </a>
         <a href="{{ route('admin.negocios') }}#sellos" class="bg-surface border border-white/5 rounded-3xl p-6 hover:border-gold/40 transition-colors">
             <x-lucide-badge-check class="w-6 h-6 text-gold-ink mb-3" />

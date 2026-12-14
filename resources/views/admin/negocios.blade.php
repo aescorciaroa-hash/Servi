@@ -4,24 +4,19 @@
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <x-admin.page-header title="Negocios y sellos" subtitle="Aprobar un registro es gratis; el sello verificado se paga con saldo y se otorga al revisar los documentos." />
+    <x-admin.page-header title="Negocios y sellos" subtitle="Los negocios que se registran aparecen solos y gratis en el directorio. Aquí puedes ocultar los que tengan datos falsos. El sello verificado se paga y se otorga al revisar los documentos." />
 
-    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Registros por aprobar ({{ $verifications->count() }})</h2>
-        <p class="text-sm text-slate-500 mb-6">Al aprobarlos aparecen en el directorio.</p>
-        @if ($verifications->isEmpty())
-            <div class="text-center py-12 bg-slate-50 rounded-3xl border border-slate-100">
-                <x-lucide-check-circle-2 class="w-12 h-12 text-green-500 mx-auto mb-3" />
-                <p class="text-slate-500 font-bold">No hay registros pendientes.</p>
-            </div>
-        @else
+    @if ($verifications->isNotEmpty())
+        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-1">Esperando publicación ({{ $verifications->count() }})</h2>
+            <p class="text-sm text-slate-500 mb-6">Al publicarlos aparecen en el directorio.</p>
             <div class="space-y-4">
                 @foreach ($verifications as $v)
-                    <x-admin.verification-card :v="$v" badge-class="bg-yellow-100 text-yellow-700" card-class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-slate-200" :show-notes="false" />
+                    <x-admin.verification-card :v="$v" approve-label="Publicar" badge-class="bg-yellow-100 text-yellow-700" card-class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-slate-200" :show-notes="false" />
                 @endforeach
             </div>
-        @endif
-    </div>
+        </div>
+    @endif
 
     <div id="sellos" class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl scroll-mt-28">
         <h2 class="text-xl font-extrabold text-slate-900 mb-1">Sellos por revisar ({{ $seals->count() }})</h2>
@@ -41,24 +36,65 @@
     </div>
 
     <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-4">Negocios en el directorio ({{ $approved->count() }})</h2>
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                    <th class="py-2 pr-4">Negocio</th><th class="py-2 pr-4">Categoría</th><th class="py-2 pr-4">Sello</th><th class="py-2">Destacado</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($approved as $business)
-                    <tr class="border-b border-slate-50">
-                        <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
-                        <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
-                        <td class="py-2.5 pr-4">{!! $business->verified ? '<span class="text-green-600 font-bold">Verificado</span>' : '<span class="text-slate-400">—</span>' !!}</td>
-                        <td class="py-2.5">{!! $business->isFeatured() ? '<span class="text-primary font-bold">Hasta '.e($business->featured_until->format('d/m h:i a')).'</span>' : '<span class="text-slate-400">—</span>' !!}</td>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Negocios en el directorio ({{ $approved->count() }})</h2>
+        <p class="text-sm text-slate-500 mb-4">Los más recientes primero. "Ocultar" lo quita del directorio sin borrarlo.</p>
+        @if ($approved->isEmpty())
+            <p class="text-center py-10 bg-slate-50 rounded-3xl border border-slate-100 text-slate-500 font-bold">Todavía no hay negocios registrados.</p>
+        @else
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                        <th class="py-2 pr-4">Negocio</th><th class="py-2 pr-4">Categoría</th><th class="py-2 pr-4">WhatsApp</th><th class="py-2 pr-4">Registrado</th><th class="py-2 pr-4">Sello</th><th class="py-2 pr-4">Destacado</th><th class="py-2"></th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($approved as $business)
+                        <tr class="border-b border-slate-50">
+                            <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
+                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
+                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $business->phone ?: '—' }}</td>
+                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $business->created_at?->format('d/m/Y') }}</td>
+                            <td class="py-2.5 pr-4">{!! $business->verified ? '<span class="text-green-600 font-bold">Verificado</span>' : '<span class="text-slate-400">—</span>' !!}</td>
+                            <td class="py-2.5 pr-4">{!! $business->isFeatured() ? '<span class="text-primary font-bold">Hasta '.e($business->featured_until->format('d/m h:i a')).'</span>' : '<span class="text-slate-400">—</span>' !!}</td>
+                            <td class="py-2.5 text-right">
+                                <form method="POST" action="{{ route('admin.negocios.update', $business) }}" onsubmit="return confirm('¿Ocultar {{ e($business->name) }} del directorio?')">
+                                    @csrf
+                                    @method('PUT')
+                                    <input type="hidden" name="status" value="rejected">
+                                    <input type="hidden" name="notes" value="Oculto por el administrador">
+                                    <button type="submit" class="px-3 py-1.5 rounded-full border border-red-300 text-red-500 hover:bg-red-50 text-xs font-bold">Ocultar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
     </div>
+
+    @if ($hidden->isNotEmpty())
+        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-4">Ocultos del directorio ({{ $hidden->count() }})</h2>
+            <table class="w-full text-sm">
+                <tbody>
+                    @foreach ($hidden as $business)
+                        <tr class="border-b border-slate-50">
+                            <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
+                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
+                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->admin_notes }}</td>
+                            <td class="py-2.5 text-right">
+                                <form method="POST" action="{{ route('admin.negocios.update', $business) }}">
+                                    @csrf
+                                    @method('PUT')
+                                    <input type="hidden" name="status" value="approved">
+                                    <button type="submit" class="px-3 py-1.5 rounded-full bg-[#00a859] text-[#ffffff] text-xs font-bold">Volver a publicar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
 </div>
 @endsection

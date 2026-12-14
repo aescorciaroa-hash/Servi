@@ -56,7 +56,7 @@
             </div>
             <h2 class="mb-2 text-2xl font-bold text-white sm:text-3xl">¡Listo! Registraste {{ $registered['name'] }}</h2>
             <p class="mx-auto mb-6 max-w-lg text-sm leading-relaxed text-zinc-300">
-                Vamos a revisar que los datos estén bien y en menos de 24 horas tu negocio aparecerá en el directorio.
+                Tu negocio ya aparece en el directorio. La gente puede encontrarte y escribirte por WhatsApp.
             </p>
 
             <div class="mx-auto mb-8 max-w-md space-y-2 rounded-2xl border border-white/5 bg-field p-4 text-left text-sm text-zinc-300">
@@ -255,8 +255,8 @@
                     <h3 class="text-base font-bold text-white">Así funciona</h3>
                     <ol class="space-y-3 text-sm text-zinc-300">
                         <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">1</span> Llenas este formulario.</li>
-                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">2</span> Revisamos los datos en menos de 24 horas.</li>
-                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">3</span> Tu negocio aparece en el directorio y la gente te escribe.</li>
+                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">2</span> Tu negocio aparece al instante en el directorio.</li>
+                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">3</span> La gente te encuentra y te escribe por WhatsApp.</li>
                     </ol>
 
                     <button

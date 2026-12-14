@@ -18,12 +18,14 @@ class BusinessVerificationController extends Controller
         return view('admin.negocios', [
             'verifications' => Business::with(['category', 'user'])->where('verification_status', 'pending')->latest()->get(),
             'seals' => Business::with(['category', 'user'])->where('seal_status', 'requested')->latest('updated_at')->get(),
-            'approved' => Business::with('category')->approved()->orderBy('name')->get(),
+            'approved' => Business::with(['category', 'user'])->approved()->latest()->get(),
+            'hidden' => Business::with(['category', 'user'])->where('verification_status', 'rejected')->latest('updated_at')->get(),
         ]);
     }
 
     /**
-     * Aprueba (aparece gratis en el directorio) o rechaza el registro de un negocio.
+     * Publica (aparece gratis en el directorio) u oculta un negocio. Los registros nuevos
+     * se publican solos; el admin oculta los que tengan datos falsos o no sean de Yaguará.
      * El sello verificado es aparte: se paga y se revisa en "Sellos por revisar".
      */
     public function update(UpdateVerificationRequest $request, Business $business): RedirectResponse
@@ -36,7 +38,7 @@ class BusinessVerificationController extends Controller
         ]);
 
         return back()->with('success', $validated['status'] === 'approved'
-            ? '¡Negocio aprobado! Ya aparece en el directorio.'
-            : 'Solicitud de registro rechazada.');
+            ? '¡Listo! El negocio aparece en el directorio.'
+            : 'Negocio oculto del directorio.');
     }
 }
