@@ -101,7 +101,7 @@
 
                     <a
                         href="{{ route('business.register') }}"
-                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] dark:shadow-[0_0_24px_rgba(242,197,99,0.18)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] dark:hover:shadow-[0_0_30px_rgba(242,197,99,0.3)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
+                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] dark:shadow-[0_0_24px_rgba(91,155,245,0.25)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] dark:hover:shadow-[0_0_30px_rgba(91,155,245,0.4)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
                     >
                         <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-brand">
                             <x-lucide-plus class="h-4 w-4" aria-hidden="true" />
@@ -318,7 +318,7 @@
                 </svg>
 
                 {{-- Pines de negocios --}}
-                @foreach ([['22%', '40%', 'bg-[#d97706]', 'lucide-store'], ['72%', '30%', 'bg-[#0d9488]', 'lucide-wrench'], ['30%', '82%', 'bg-[#ea580c]', 'lucide-utensils'], ['78%', '74%', 'bg-[#6366f1]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
+                @foreach ([['22%', '40%', 'bg-[#1652a8]', 'lucide-store'], ['72%', '30%', 'bg-[#1652a8]', 'lucide-wrench'], ['30%', '82%', 'bg-[#1652a8]', 'lucide-utensils'], ['78%', '74%', 'bg-[#1652a8]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
                     <div class="absolute -translate-x-1/2 -translate-y-full" style="top: {{ $top }}; left: {{ $left }}">
                         <div class="map-pin keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
                             <x-dynamic-component :component="$icon" class="h-4 w-4 -rotate-45 text-white" />

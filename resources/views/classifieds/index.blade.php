@@ -89,7 +89,7 @@
                         <div class="flex items-center gap-2 mb-2">
                             <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-zinc-400">{{ $item->categoryLabel() }}</span>
                             @if ($item->isFeatured())
-                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold text-black flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold text-white flex items-center gap-1"><x-lucide-star class="w-3 h-3" /> Destacado</span>
                             @endif
                         </div>
                         <h3 class="text-lg font-extrabold text-white leading-tight">{{ $item->title }}</h3>

@@ -129,7 +129,7 @@
                         </h1>
                         <div class="flex items-center flex-wrap gap-2 text-sm">
                             @if ($business->isFeatured())
-                                <div class="flex items-center px-2 py-0.5 rounded-full bg-gold text-black font-bold uppercase tracking-wider text-[10px]">
+                                <div class="flex items-center px-2 py-0.5 rounded-full bg-gold text-white font-bold uppercase tracking-wider text-[10px]">
                                     <x-lucide-star class="w-3 h-3 mr-1 fill-current" />
                                     Destacado
                                 </div>
@@ -315,7 +315,7 @@
                 :class="activeTab === 'menu' ? 'text-gold-ink border-gold' : 'text-gray-500 border-transparent hover:text-gray-300'"
                 class="flex items-center space-x-2 pb-3 border-b-2 font-bold text-sm transition-all"
             >
-                <div :class="activeTab === 'menu' ? 'bg-gold text-black' : ''" class="px-4 py-1.5 rounded-full">
+                <div :class="activeTab === 'menu' ? 'bg-gold text-white' : ''" class="px-4 py-1.5 rounded-full">
                     {{ $catalogLabel }} ({{ $business->products->count() }})
                 </div>
             </button>

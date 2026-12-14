@@ -30,7 +30,7 @@
 
     {{-- Destacado (pagado con saldo) --}}
     <div x-show="business.featured" class="absolute top-14 left-4 z-20">
-        <span class="px-2.5 py-1 rounded-full bg-gold text-black text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
+        <span class="px-2.5 py-1 rounded-full bg-gold text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg">
             <x-lucide-star class="w-3 h-3 fill-current" /> Destacado
         </span>
     </div>

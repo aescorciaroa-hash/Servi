@@ -17,7 +17,8 @@
   --color-brand-deep: #04152e;
   --color-brand-hover: #183b62;
   --color-ocean: #153960;
-  --color-gold: #e3ac31;
+  /* Un solo color de acento: el azul del logo (antes dorado) */
+  --color-gold: #2f6fd6;
   --color-primary: #1652a8;
   --color-highlight: #0f2f5c;
   --color-gold-ink: #b45309;
@@ -34,49 +35,51 @@
 .keep-colors.bg-white {
   color-scheme: light;
   --color-primary: #1652a8;
-  --color-gold-ink: #b45309;
+  --color-gold-ink: #1652a8;
 }
 
 /* En modo oscuro todo es oscuro: las tarjetas blancas pasan a superficie oscura
    y su escala de grises se invierte (ver la regla compartida con el modo claro). */
-.dark .keep-colors.bg-white {
+html.dark .keep-colors.bg-white {
   color-scheme: dark;
-  --color-primary: #f2c563;
-  --color-gold-ink: var(--color-gold);
+  --color-primary: #5b9bf5;
+  --color-gold: #5b9bf5;
+  --color-gold-ink: #5b9bf5;
   background-color: var(--color-surface);
   border-color: rgb(255 255 255 / 0.06);
 }
-.dark .keep-colors.bg-white :is(.bg-slate-50, .bg-gray-50) {
+html.dark .keep-colors.bg-white :is(.bg-slate-50, .bg-gray-50) {
   background-color: var(--color-raised);
 }
-.dark .keep-colors.bg-white input,
-.dark .keep-colors.bg-white select,
-.dark .keep-colors.bg-white textarea {
+html.dark .keep-colors.bg-white input,
+html.dark .keep-colors.bg-white select,
+html.dark .keep-colors.bg-white textarea {
   color-scheme: dark;
 }
 
 .dark, .auth-cover {
-  --color-primary: #f2c563;
-  --color-highlight: #fff2cf;
-  --color-gold-ink: var(--color-gold);
+  --color-primary: #5b9bf5;
+  --color-highlight: #a9cbff;
+  --color-gold: #5b9bf5;
+  --color-gold-ink: #5b9bf5;
 }
 
 .dark {
-  /* Modo oscuro negro (no azul): fondos neutros y botones grafito */
+  /* Modo oscuro negro: fondos neutros y acentos con el azul del logo */
   --hero-fade: 0 0 0;
   --color-canvas: #000000;
   --color-surface: #121212;
   --color-raised: #1c1c1c;
   --color-field: #262626;
-  --color-brand: #2a2a2a;
-  --color-brand-deep: #111111;
-  --color-brand-hover: #383838;
-  --color-ocean: #1f1f1f;
+  --color-brand: #1652a8;
+  --color-brand-deep: #0e3a7a;
+  --color-brand-hover: #1d63c7;
+  --color-ocean: #12408a;
   color-scheme: dark;
 }
 
 :root:not(.dark),
-.dark .keep-colors.bg-white {
+html.dark .keep-colors.bg-white {
   --color-white: #0f1f3a;
   --color-black: #fff;
   --color-gray-50: oklch(13% 0.028 261.692);
@@ -201,7 +204,7 @@
 
 :root:not(.dark) .keep-colors,
 :root:not(.dark) .dark,
-:is(:root:not(.dark), .dark .keep-colors.bg-white) :is(
+:is(:root:not(.dark), html.dark .keep-colors.bg-white) :is(
   [class~="bg-[#00a859]"],
   [class~="bg-[#00c853]"],
   [class~="bg-[#190445]"],
@@ -357,28 +360,28 @@
    El fondo sólido mantiene contraste con blanco en ambos modos.
    En modo claro cada acento usa un color vivo y limpio (no café). */
 .tone-teal {
-  --color-brand: light-dark(#0f766e, #262626);
-  --color-primary: light-dark(#0f766e, #f2c563);
+  --color-brand: light-dark(#1652a8, #1652a8);
+  --color-primary: light-dark(#1652a8, #5b9bf5);
 }
 
 .tone-green {
-  --color-brand: light-dark(#1652a8, #262626);
-  --color-primary: light-dark(#1652a8, #f2c563);
+  --color-brand: light-dark(#1652a8, #1652a8);
+  --color-primary: light-dark(#1652a8, #5b9bf5);
 }
 
 .tone-coral {
-  --color-brand: light-dark(#c2410c, #262626);
-  --color-primary: light-dark(#c2410c, #f2c563);
+  --color-brand: light-dark(#1652a8, #1652a8);
+  --color-primary: light-dark(#1652a8, #5b9bf5);
 }
 
 .tone-violet {
-  --color-brand: light-dark(#4f46e5, #262626);
-  --color-primary: light-dark(#4338ca, #fff2cf);
+  --color-brand: light-dark(#1652a8, #1652a8);
+  --color-primary: light-dark(#1652a8, #5b9bf5);
 }
 
 .tone-amber {
-  --color-brand: light-dark(#b45309, #262626);
-  --color-primary: light-dark(#b45309, #e3ac31);
+  --color-brand: light-dark(#1652a8, #1652a8);
+  --color-primary: light-dark(#1652a8, #5b9bf5);
 }
 
 :is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {
@@ -388,7 +391,7 @@
 
 /* Modo oscuro negro: en las tarjetas blancas invertidas los grises oscuros son
    neutros (sin tinte azul). */
-.dark .keep-colors.bg-white {
+html.dark .keep-colors.bg-white {
   --color-gray-50: #0d0d0d;
   --color-gray-100: #1f1f1f;
   --color-gray-200: #2a2a2a;
@@ -403,14 +406,9 @@
   --color-zinc-300: #3a3a3a;
 }
 
-/* Modo oscuro sobrio: menos colores chillones. Los pines del mapa pasan a grafito
-   con ícono dorado y las promociones bajan su saturación. */
+/* Modo oscuro sobrio: menos colores chillones. Las promociones bajan su saturación. */
 html.dark .map-pin {
-  background-color: #262626;
-  --tw-ring-color: rgb(255 255 255 / 0.25);
-}
-html.dark .map-pin svg {
-  color: var(--color-gold);
+  --tw-ring-color: rgb(255 255 255 / 0.3);
 }
 html.dark .promo-card {
   filter: saturate(0.7) brightness(0.88);
