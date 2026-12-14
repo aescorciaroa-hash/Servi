@@ -17,22 +17,13 @@
         note: @js($business->availability_note),
         tab: @js(in_array(request('tab'), ['menu', 'reviews', 'gallery'], true) ? request('tab') : 'menu'),
         availabilityUrl: @js($isOwner ? route('provider.availability.update', $business) : null),
-        editing: @js($isOwner && request()->filled('panel')),
+        editing: @js($showPanel),
     })"
 >
 
     {{-- Panel del dueño (Mi Panel / Promociones) --}}
     @if ($isOwner)
         <div x-show="isEditing" x-cloak class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative pb-24">
-            <div class="flex justify-between items-center mb-2 px-4 sm:px-0">
-                <button
-                    @click="isEditing = false"
-                    class="flex items-center space-x-2 text-sm font-bold text-gray-300 hover:text-white bg-field px-4 py-2 rounded-full border border-white/5 transition-colors"
-                >
-                    <x-lucide-arrow-left class="w-4 h-4" />
-                    <span>Volver a vista de cliente</span>
-                </button>
-            </div>
             @include('provider.partials.dashboard')
         </div>
     @endif

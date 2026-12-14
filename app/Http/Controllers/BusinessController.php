@@ -55,6 +55,8 @@ class BusinessController extends Controller
             'reviews' => $reviews,
             'promotions' => $business->promotions()->active()->latest('starts_at')->get(),
             'isOwner' => $isOwner,
+            // El dueño entra directo a su panel; con ?vista=cliente ve su perfil como lo ven los demás
+            'showPanel' => $isOwner && $request->query('vista') !== 'cliente',
             'contactsCount' => $business->contactEvents()->contacts()->where('created_at', '>=', now()->subDays(30))->count(),
             'inbox' => $isOwner ? $this->inbox($business) : [],
             'dashboard' => $isOwner ? $this->dashboard($business, $user) : null,
@@ -201,8 +203,31 @@ class BusinessController extends Controller
         return [
             'promotions' => $business->promotions()->active()->latest('starts_at')->get(),
             'stats' => ContactController::statsFor($business),
+            'previous' => ContactController::previousPeriodFor($business),
+            'checklist' => self::profileChecklist($business),
             'balance' => $owner->balance,
             'prices' => Setting::prices(),
+        ];
+    }
+
+    /**
+     * Qué tan completo está el perfil. Un perfil completo recibe más contactos.
+     * Cada paso indica en qué pestaña del panel se completa.
+     *
+     * @return array<int, array{label: string, done: bool, tab: string}>
+     */
+    public static function profileChecklist(Business $business): array
+    {
+        $hasLogo = $business->avatar && ! str_contains($business->avatar, 'servigo-logo');
+
+        return [
+            ['label' => 'WhatsApp y dirección', 'done' => filled($business->phone) && filled($business->address), 'tab' => 'profile'],
+            ['label' => 'Logo o foto del negocio', 'done' => (bool) $hasLogo, 'tab' => 'profile'],
+            ['label' => 'Foto de portada', 'done' => filled($business->image_banner ?: $business->cover_image), 'tab' => 'profile'],
+            ['label' => 'Descripción de lo que ofreces', 'done' => mb_strlen((string) $business->description) >= 30, 'tab' => 'profile'],
+            ['label' => 'Horario de atención', 'done' => filled($business->schedule), 'tab' => 'profile'],
+            ['label' => 'Al menos 3 productos o servicios con precio', 'done' => $business->products->count() >= 3, 'tab' => 'menu'],
+            ['label' => 'Al menos 3 fotos en la galería', 'done' => count($business->gallery ?? []) >= 3, 'tab' => 'gallery'],
         ];
     }
 

@@ -20,6 +20,7 @@ class FeatureController extends Controller
     public const PLANS = [
         'day' => ['price' => 'price_featured_day', 'days' => 1, 'label' => '1 día'],
         'week' => ['price' => 'price_featured_week', 'days' => 7, 'label' => '7 días'],
+        'season' => ['price' => 'price_featured_season', 'days' => 30, 'label' => 'temporada (30 días)'],
     ];
 
     /**
@@ -45,7 +46,7 @@ class FeatureController extends Controller
         $from = $business->isFeatured() ? $business->featured_until : now();
         $business->update(['featured_until' => $from->copy()->addDays($plan['days'])]);
 
-        return back()->with('success', "¡Listo! {$business->name} está destacado hasta el ".$business->featured_until->format('d/m/Y h:i a').'.');
+        return $this->toPanel($business)->with('success', "¡Listo! {$business->name} está destacado hasta el ".$business->featured_until->format('d/m/Y h:i a').'.');
     }
 
     /**
@@ -56,7 +57,7 @@ class FeatureController extends Controller
         $this->authorizeOwner($request, $business);
 
         if ($business->verified || $business->seal_status === 'requested') {
-            return back()->with('success', $business->verified ? 'Tu negocio ya tiene el sello verificado.' : 'Tu solicitud de sello ya está en revisión.');
+            return $this->toPanel($business)->with('success', $business->verified ? 'Tu negocio ya tiene el sello verificado.' : 'Tu solicitud de sello ya está en revisión.');
         }
 
         // Los documentos solo se piden para el sello (el registro en el directorio no los necesita)
@@ -87,7 +88,12 @@ class FeatureController extends Controller
             'kyc_documents' => $documents,
         ]);
 
-        return back()->with('success', 'Solicitud de sello enviada. Revisaremos tus documentos y te avisaremos.');
+        return $this->toPanel($business)->with('success', 'Solicitud de sello enviada. Revisaremos tus documentos y te avisaremos.');
+    }
+
+    private function toPanel(Business $business): RedirectResponse
+    {
+        return redirect()->route('provider.show', ['business' => $business, 'panel' => 'visibility']);
     }
 
     private function authorizeOwner(Request $request, Business $business): void

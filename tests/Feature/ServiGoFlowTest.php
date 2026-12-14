@@ -332,6 +332,36 @@ class ServiGoFlowTest extends TestCase
         $this->assertTrue($this->get('/')->viewData('businesses')[0]['featured']);
     }
 
+    public function test_owner_lands_on_the_business_panel(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $this->actingAs($owner);
+
+        // El dueño ve su panel: resumen, perfil completo y visibilidad opcional
+        $page = $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', true);
+        $page->assertSee('Completa tu perfil')->assertSee('Catálogo y precios')->assertSee('Aparecer en el directorio es gratis, siempre.')
+            ->assertSee('Ver como cliente')->assertSee('temporada (30 días)');
+
+        // Y puede ver su perfil como lo ven los clientes, sin contarse como visita
+        $this->get('/provider/1?vista=cliente')->assertOk()->assertViewHas('showPanel', false);
+        $this->assertSame(0, ContactEvent::where('business_id', 1)->where('user_id', $owner->id)->count());
+
+        // Las pestañas de antes siguen funcionando
+        $this->get('/provider/1?panel=settings')->assertOk()->assertSee("initialTab: 'profile'", false);
+    }
+
+    public function test_business_is_featured_for_a_season(): void
+    {
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 30000]);
+
+        $this->actingAs($owner)->post('/provider/1/destacar', ['plan' => 'season'])
+            ->assertRedirect(route('provider.show', ['business' => 1, 'panel' => 'visibility']));
+
+        $this->assertSame(5000, $owner->fresh()->balance);
+        $this->assertTrue(Business::find(1)->featured_until->greaterThan(now()->addDays(29)));
+    }
+
     public function test_paid_seal_is_reviewed_by_the_admin(): void
     {
         $owner = $this->user('proveedor@servigo.com');
@@ -806,7 +836,7 @@ class ServiGoFlowTest extends TestCase
             'schedule' => 'Lun a Sáb 11 a.m. – 9 p.m.',
             'description' => 'Comidas rápidas',
             'payment_methods' => ['nequi', 'efectivo'],
-        ])->assertRedirect(route('provider.show', ['business' => $business, 'panel' => 'settings']));
+        ])->assertRedirect(route('provider.show', ['business' => $business, 'panel' => 'profile']));
 
         $business->refresh();
         $this->assertSame('Food Factory Yaguará', $business->name);

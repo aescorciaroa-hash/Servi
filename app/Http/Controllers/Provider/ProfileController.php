@@ -49,7 +49,7 @@ class ProfileController extends Controller
             'payment_methods' => array_values(array_intersect(self::PAYMENT_METHODS, $validated['payment_methods'] ?? [])) ?: ['efectivo'],
         ]);
 
-        return $this->back($business, 'settings')->with('success', 'Datos del negocio guardados.');
+        return $this->back($business, 'profile')->with('success', 'Datos del negocio guardados.');
     }
 
     /**

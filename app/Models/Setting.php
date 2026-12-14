@@ -34,6 +34,7 @@ class Setting extends Model
     public const PRICES = [
         'price_featured_day' => ['label' => 'Negocio destacado por 1 día', 'default' => 3000],
         'price_featured_week' => ['label' => 'Negocio destacado por 7 días', 'default' => 10000],
+        'price_featured_season' => ['label' => 'Negocio destacado por temporada (30 días: fiestas, Semana Santa, vacaciones)', 'default' => 25000],
         'price_promotion' => ['label' => 'Pauta en la vitrina (24 horas)', 'default' => 10000],
         'price_seal' => ['label' => 'Sello de negocio verificado (pago único)', 'default' => 15000],
         'price_classified_feature' => ['label' => 'Destacar un clasificado (7 días)', 'default' => 3000],

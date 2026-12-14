@@ -110,6 +110,23 @@ class ContactController extends Controller
         ];
     }
 
+    /**
+     * Visitas y contactos de los 30 días anteriores al periodo actual, para comparar.
+     *
+     * @return array{views: int, contacts: int}
+     */
+    public static function previousPeriodFor(Business $business, int $days = 30): array
+    {
+        $events = $business->contactEvents()
+            ->where('created_at', '>=', today()->subDays($days * 2 - 1))
+            ->where('created_at', '<', today()->subDays($days - 1))
+            ->get(['type']);
+
+        $views = $events->where('type', 'view')->count();
+
+        return ['views' => $views, 'contacts' => $events->count() - $views];
+    }
+
     private static function record(Request $request, Business $business, string $type, $notSince): void
     {
         $sessionKey = self::sessionKey($request);
