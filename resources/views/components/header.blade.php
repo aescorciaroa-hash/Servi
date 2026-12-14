@@ -15,7 +15,7 @@
 {{-- "contents" evita que el contenedor de Alpine rompa el header sticky (flotante) --}}
 <div class="contents" x-data="siteHeader">
     {{-- Navbar flotante: barra redondeada separada de los bordes que acompaña el scroll --}}
-    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4" @scroll.window.passive="scrolled = window.scrollY > 8; if (window.scrollY > 120) closeMenus()" @keydown.escape.window="closeMenus()">
+    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4" @scroll.window.passive="scrolled = window.scrollY > 8" @keydown.escape.window="closeMenus()">
         <div
             class="max-w-screen-2xl mx-auto px-3 sm:px-5 rounded-[1.75rem] border border-white/[0.08] bg-surface/80 backdrop-blur-xl transition-shadow duration-300"
             x-bind:class="scrolled ? 'shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)]' : 'shadow-[0_8px_30px_-16px_rgba(0,0,0,0.3)]'"
