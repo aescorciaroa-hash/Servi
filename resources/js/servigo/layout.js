@@ -11,6 +11,22 @@ export function siteHeader() {
     showFilterDropdown: false,
     scrolled: window.scrollY > 8,
 
+    // Solo un menú del header abierto a la vez: al abrir uno se cierran los demás.
+    init() {
+      const menus = ['showUserMenu', 'showExplore', 'showFilterDropdown', 'mobileMenuOpen'];
+      menus.forEach((menu) => {
+        this.$watch(menu, (open) => {
+          if (!open) return;
+          menus.filter((other) => other !== menu).forEach((other) => { this[other] = false; });
+        });
+      });
+    },
+    closeMenus() {
+      this.showUserMenu = false;
+      this.showExplore = false;
+      this.showFilterDropdown = false;
+    },
+
     get isFilterActive() {
       const dir = this.$store.directory;
       return (dir.businessType && dir.businessType !== 'all') || dir.selectedCategory !== null;

@@ -4,18 +4,18 @@
     $isAdmin = $role === 'admin';
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
     $exploreLinks = [
-        ['label' => 'Directorio', 'description' => 'Negocios y servicios de Yaguará', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
-        ['label' => 'Guía turística', 'description' => 'Hoteles, comida típica y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
-        ['label' => 'Clasificados', 'description' => 'Compra, vende o arrienda entre vecinos', 'icon' => 'lucide-tag', 'tone' => 'tone-coral', 'url' => route('classifieds.index')],
-        ['label' => 'Empleos', 'description' => 'Vacantes de los negocios del pueblo', 'icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'url' => route('jobs.index')],
-        ['label' => 'Anúnciate', 'description' => 'Haz que más gente te encuentre', 'icon' => 'lucide-megaphone', 'tone' => 'tone-coral', 'url' => route('advertise')],
+        ['label' => 'Directorio', 'description' => 'Negocios y servicios', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
+        ['label' => 'Guía turística', 'description' => 'Hoteles, comida y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
+        ['label' => 'Clasificados', 'description' => 'Compra, vende o arrienda', 'icon' => 'lucide-tag', 'tone' => 'tone-coral', 'url' => route('classifieds.index')],
+        ['label' => 'Empleos', 'description' => 'Vacantes en el pueblo', 'icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'url' => route('jobs.index')],
+        ['label' => 'Anúnciate', 'description' => 'Que más gente te encuentre', 'icon' => 'lucide-megaphone', 'tone' => 'tone-coral', 'url' => route('advertise')],
     ];
 @endphp
 
 {{-- "contents" evita que el contenedor de Alpine rompa el header sticky (flotante) --}}
 <div class="contents" x-data="siteHeader">
     {{-- Navbar flotante: barra redondeada separada de los bordes que acompaña el scroll --}}
-    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4" @scroll.window.passive="scrolled = window.scrollY > 8">
+    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4" @scroll.window.passive="scrolled = window.scrollY > 8; if (window.scrollY > 120) closeMenus()" @keydown.escape.window="closeMenus()">
         <div
             class="max-w-screen-2xl mx-auto px-3 sm:px-5 rounded-[1.75rem] border border-white/[0.08] bg-surface/80 backdrop-blur-xl transition-shadow duration-300"
             x-bind:class="scrolled ? 'shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)]' : 'shadow-[0_8px_30px_-16px_rgba(0,0,0,0.3)]'"
@@ -50,7 +50,7 @@
                         </div>
 
                         {{-- Filter Popover Dropdown --}}
-                        <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-surface/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
+                        <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-surface border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
                             <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10">
                                 <div class="flex items-center gap-2">
                                     <x-lucide-sliders-horizontal class="w-4 h-4 text-primary" />
@@ -151,15 +151,15 @@
                             <x-lucide-compass class="w-4 h-4" />
                             <span class="hidden lg:inline">Explorar</span>
                         </button>
-                        <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-72 bg-surface/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-2xl p-2 z-50">
+                        <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-64 bg-surface border border-white/[0.12] rounded-2xl shadow-2xl p-1.5 z-50">
                             @foreach ($exploreLinks as $link)
-                                <a href="{{ $link['url'] }}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors">
-                                    <span class="{{ $link['tone'] }} w-9 h-9 shrink-0 rounded-xl bg-brand/10 text-primary flex items-center justify-center">
+                                <a href="{{ $link['url'] }}" class="flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-white/[0.06] transition-colors">
+                                    <span class="{{ $link['tone'] }} w-8 h-8 shrink-0 rounded-lg bg-brand/10 text-primary flex items-center justify-center">
                                         <x-dynamic-component :component="$link['icon']" class="w-4 h-4" />
                                     </span>
-                                    <span>
-                                        <span class="block text-sm font-bold text-white">{{ $link['label'] }}</span>
-                                        <span class="block text-xs text-zinc-400">{{ $link['description'] }}</span>
+                                    <span class="min-w-0">
+                                        <span class="block text-sm font-bold leading-tight text-white">{{ $link['label'] }}</span>
+                                        <span class="block truncate text-xs text-zinc-400">{{ $link['description'] }}</span>
                                     </span>
                                 </a>
                             @endforeach
@@ -181,7 +181,7 @@
                             </button>
 
                             {{-- Dropdown --}}
-                            <div x-show="showUserMenu" class="absolute right-0 top-full mt-2 w-56 backdrop-blur-xl border border-white/[0.12] rounded-2xl bg-surface/[0.98] shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] light:shadow-[0_20px_50px_rgba(15,31,58,0.15)] overflow-hidden py-2 z-50">
+                            <div x-show="showUserMenu" class="absolute right-0 top-full mt-2 w-52 border border-white/[0.12] rounded-2xl bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] light:shadow-[0_20px_50px_rgba(15,31,58,0.15)] overflow-hidden py-2 z-50">
                                 @if ($role === 'provider')
                                     <a
                                         href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}"
