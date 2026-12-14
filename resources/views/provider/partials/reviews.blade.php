@@ -32,7 +32,7 @@
                         <x-lucide-star class="w-3.5 h-3.5 text-gold-ink fill-gold" />
                     </div>
                     <div class="flex-1 h-2.5 bg-white/5 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-gold to-amber-600 rounded-full transition-all duration-500" :style="`width: ${row.percent}%`"></div>
+                        <div class="h-full bg-gradient-to-r from-gold to-sky-600 rounded-full transition-all duration-500" :style="`width: ${row.percent}%`"></div>
                     </div>
                     <span class="w-12 text-right text-gray-500 font-mono text-[11px]" x-text="`${row.count} (${row.percent}%)`"></span>
                 </div>

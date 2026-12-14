@@ -81,7 +81,7 @@
     @else
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach ($items as $item)
-                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-primary/50 shadow-[0_0_30px_-10px_rgba(255,191,50,0.5)]' : 'border-white/5' }}">
+                <article class="relative flex flex-col rounded-[1.75rem] overflow-hidden bg-surface border {{ $item->isFeatured() ? 'border-primary/50 shadow-[0_0_30px_-10px_rgba(14,165,233,0.45)]' : 'border-white/5' }}">
                     @if ($item->image)
                         <img src="{{ $item->image }}" alt="{{ $item->title }}" loading="lazy" class="h-44 w-full object-cover" />
                     @endif

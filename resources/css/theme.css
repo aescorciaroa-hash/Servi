@@ -17,12 +17,12 @@
   --color-brand-deep: #04152e;
   --color-brand-hover: #183b62;
   --color-ocean: #153960;
-  /* Azul del logo = color principal; dorado = solo para lo especial
-     (estrellas, destacados). */
-  --color-gold: #e3ac31;
+  /* Paleta fría que combina con el azul del logo (sin dorado):
+     "gold" es ahora el celeste de lo especial (estrellas, destacados). */
+  --color-gold: #0ea5e9;
   --color-primary: #1652a8;
   --color-highlight: #0f2f5c;
-  --color-gold-ink: #b45309;
+  --color-gold-ink: #0369a1;
   --color-canvas: #f3f6fb;
   --color-surface: #ffffff;
   --color-raised: #f1f5fa;
@@ -36,7 +36,7 @@
 .keep-colors.bg-white {
   color-scheme: light;
   --color-primary: #1652a8;
-  --color-gold-ink: #b45309;
+  --color-gold-ink: #0369a1;
 }
 
 /* En modo oscuro todo es oscuro: las tarjetas blancas pasan a superficie oscura
@@ -44,8 +44,8 @@
 html.dark .keep-colors.bg-white {
   color-scheme: dark;
   --color-primary: #5b9bf5;
-  --color-gold: #f2c563;
-  --color-gold-ink: #f2c563;
+  --color-gold: #7dd3fc;
+  --color-gold-ink: #7dd3fc;
   background-color: var(--color-surface);
   border-color: rgb(255 255 255 / 0.06);
 }
@@ -61,8 +61,8 @@ html.dark .keep-colors.bg-white textarea {
 .dark, .auth-cover {
   --color-primary: #5b9bf5;
   --color-highlight: #a9cbff;
-  --color-gold: #f2c563;
-  --color-gold-ink: #f2c563;
+  --color-gold: #7dd3fc;
+  --color-gold-ink: #7dd3fc;
 }
 
 .dark {
@@ -359,8 +359,9 @@ html.dark .keep-colors.bg-white {
 
 /* Cada sección comparte el acento entre iconos, botones y estados de foco.
    El fondo sólido mantiene contraste con blanco en ambos modos.
-   El azul del logo es el principal (tone-green); los demás son tonos suaves para
-   diferenciar tipos (comercios, servicios, restaurantes...) sin verse chillones. */
+   El azul del logo es el principal (tone-green); los demás son tonos fríos que
+   combinan con él (celeste, verde azulado, índigo, violeta) para diferenciar tipos.
+   Los nombres "amber" y "coral" se conservan por compatibilidad. */
 .tone-teal {
   --color-brand: light-dark(#0f766e, #0f766e);
   --color-primary: light-dark(#0f766e, #5fc4b8);
@@ -372,18 +373,18 @@ html.dark .keep-colors.bg-white {
 }
 
 .tone-coral {
-  --color-brand: light-dark(#c2410c, #b4471c);
-  --color-primary: light-dark(#c2410c, #f0a07a);
-}
-
-.tone-violet {
-  --color-brand: light-dark(#4f46e5, #4338ca);
+  --color-brand: light-dark(#4338ca, #3730a3);
   --color-primary: light-dark(#4338ca, #a5b4fc);
 }
 
+.tone-violet {
+  --color-brand: light-dark(#6d28d9, #5b21b6);
+  --color-primary: light-dark(#6d28d9, #c4b5fd);
+}
+
 .tone-amber {
-  --color-brand: light-dark(#b45309, #92400e);
-  --color-primary: light-dark(#b45309, #f2c563);
+  --color-brand: light-dark(#0369a1, #075985);
+  --color-primary: light-dark(#0369a1, #7cc4f2);
 }
 
 :is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {

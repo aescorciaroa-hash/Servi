@@ -97,8 +97,8 @@
                             </div>
 
                             {{-- Rating score --}}
-                            <div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 shrink-0">
-                                <x-lucide-star class="w-3 h-3 fill-amber-400 text-amber-400" />
+                            <div class="flex items-center gap-1 text-[11px] font-bold text-sky-400 shrink-0">
+                                <x-lucide-star class="w-3 h-3 fill-sky-400 text-sky-400" />
                                 <span>{{ $ad['rating'] }}</span>
                             </div>
                         </div>

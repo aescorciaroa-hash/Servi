@@ -75,7 +75,7 @@
                 </div>
 
                 <h1 class="max-w-[680px] text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                    Servicios y comercios locales en <span class="text-primary dark:text-gold" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
+                    Servicios y comercios locales en <span class="text-primary" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
                 </h1>
 
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-[15px]">
@@ -292,33 +292,33 @@
             {{-- Mapa ilustrado de la zona --}}
             <div class="relative h-48 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[62%] [mask-image:linear-gradient(180deg,transparent,#000_30%)] md:[mask-image:linear-gradient(90deg,transparent,#000_28%)]" aria-hidden="true">
                 <svg class="absolute inset-0 h-full w-full" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <rect width="640" height="260" class="fill-[#e9eff7] dark:fill-[#16263b]" />
+                    <rect width="640" height="260" class="fill-[#e9eff7] dark:fill-[#121212]" />
                     {{-- Cuadras --}}
-                    <g class="fill-[#dde6f1] dark:fill-[#1c2f47]">
+                    <g class="fill-[#dde6f1] dark:fill-[#1a1a1a]">
                         @foreach ([[150,20,70,48],[236,20,86,48],[338,20,64,48],[150,84,70,56],[236,84,86,56],[338,84,64,56],[418,84,80,56],[150,156,70,52],[236,156,86,52],[338,156,64,52],[418,156,80,52],[514,84,72,56],[514,156,72,52],[418,20,80,48],[514,20,72,48],[150,224,70,40],[236,224,86,40],[338,224,64,40]] as [$x,$y,$w,$h])
                             <rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" rx="6" />
                         @endforeach
                     </g>
                     {{-- Parque y embalse --}}
-                    <rect x="236" y="84" width="86" height="56" rx="6" class="fill-[#cdebd8] dark:fill-[#1d3b34]" />
-                    <circle cx="262" cy="104" r="7" class="fill-[#a8dcbc] dark:fill-[#25503f]" />
-                    <circle cx="296" cy="120" r="9" class="fill-[#a8dcbc] dark:fill-[#25503f]" />
-                    <path d="M0 150 C40 140 70 170 110 190 S150 250 130 260 L0 260 Z" class="fill-[#bcd8f5] dark:fill-[#173a5e]" />
-                    <path d="M600 0 C590 30 620 60 640 70 L640 0 Z" class="fill-[#bcd8f5] dark:fill-[#173a5e]" />
+                    <rect x="236" y="84" width="86" height="56" rx="6" class="fill-[#cdebd8] dark:fill-[#17291f]" />
+                    <circle cx="262" cy="104" r="7" class="fill-[#a8dcbc] dark:fill-[#1f3a2b]" />
+                    <circle cx="296" cy="120" r="9" class="fill-[#a8dcbc] dark:fill-[#1f3a2b]" />
+                    <path d="M0 150 C40 140 70 170 110 190 S150 250 130 260 L0 260 Z" class="fill-[#bcd8f5] dark:fill-[#14263a]" />
+                    <path d="M600 0 C590 30 620 60 640 70 L640 0 Z" class="fill-[#bcd8f5] dark:fill-[#14263a]" />
                     {{-- Calles --}}
-                    <g class="stroke-[#ffffff] dark:stroke-[#2a4262]" stroke-linecap="round">
+                    <g class="stroke-[#ffffff] dark:stroke-[#262626]" stroke-linecap="round">
                         <path d="M128 0 V260 M228 0 V260 M330 0 V260 M410 0 V260 M506 0 V260 M600 80 V260" stroke-width="6" />
                         <path d="M128 76 H640 M128 148 H640 M128 216 H460" stroke-width="6" />
                     </g>
                     {{-- Vía principal --}}
-                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#f6d58a] dark:stroke-[#6b5523]" stroke-width="10" stroke-linecap="round" />
-                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#fff7e0] dark:stroke-[#8a6d2c]" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
+                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#b9cbe3] dark:stroke-[#33415a]" stroke-width="10" stroke-linecap="round" />
+                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#ffffff] dark:stroke-[#55657d]" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
                     {{-- Ruta hacia el centro --}}
                     <path d="M204 190 C260 190 300 150 372 120" class="stroke-brand" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" />
                 </svg>
 
                 {{-- Pines de negocios --}}
-                @foreach ([['22%', '40%', 'bg-[#b45309]', 'lucide-store'], ['72%', '30%', 'bg-[#0f766e]', 'lucide-wrench'], ['30%', '82%', 'bg-[#c2410c]', 'lucide-utensils'], ['78%', '74%', 'bg-[#4f46e5]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
+                @foreach ([['22%', '40%', 'bg-[#0369a1]', 'lucide-store'], ['72%', '30%', 'bg-[#0f766e]', 'lucide-wrench'], ['30%', '82%', 'bg-[#4338ca]', 'lucide-utensils'], ['78%', '74%', 'bg-[#6d28d9]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
                     <div class="absolute -translate-x-1/2 -translate-y-full" style="top: {{ $top }}; left: {{ $left }}">
                         <div class="map-pin keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
                             <x-dynamic-component :component="$icon" class="h-4 w-4 -rotate-45 text-white" />
@@ -404,12 +404,12 @@
                         :class="isServiceActive
                             ? 'bg-gradient-to-r from-ocean to-teal-700 text-white border-blue-400/40 shadow-blue-500/25 scale-[1.02]'
                             : isCommerceActive
-                            ? 'bg-gradient-to-r from-amber-800 to-amber-700 text-white border-gold/60 shadow-gold/25 scale-[1.02]'
+                            ? 'bg-gradient-to-r from-sky-800 to-sky-700 text-white border-sky-400/50 shadow-sky-500/25 scale-[1.02]'
                             : 'bg-raised text-white border-white/10 hover:border-white/20'"
                         class="flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                     >
                         <x-lucide-wrench class="w-4 h-4 text-blue-300" x-show="isServiceActive" />
-                        <x-lucide-store class="w-4 h-4 text-amber-300" x-show="isCommerceActive" />
+                        <x-lucide-store class="w-4 h-4 text-sky-300" x-show="isCommerceActive" />
                         <x-lucide-filter class="w-4 h-4 text-primary" x-show="!isServiceActive && !isCommerceActive" />
                         <span x-text="isServiceActive ? 'Filtrar: Solo Servicios' : isCommerceActive ? 'Filtrar: Solo Comercio' : 'Filtrar: Todos'"></span>
                         <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="isServiceActive ? servicesCount : isCommerceActive ? commerceCount : totalCount"></span>
@@ -490,22 +490,22 @@
                                         <button
                                             type="button"
                                             @click="handleTypeChange('commerce')"
-                                            :class="isCommerceActive ? 'bg-amber-600/20 border border-amber-500/40 text-white' : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
+                                            :class="isCommerceActive ? 'bg-sky-600/20 border border-sky-500/40 text-white' : 'hover:bg-white/5 text-zinc-300 hover:text-white'"
                                             class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl transition-all text-left group"
                                         >
                                             <div class="flex items-center gap-3">
-                                                <div :class="isCommerceActive ? 'bg-amber-600 text-white shadow-md shadow-amber-500/30' : 'bg-white/5 text-amber-400'" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                                                <div :class="isCommerceActive ? 'bg-sky-600 text-white shadow-md shadow-sky-500/30' : 'bg-white/5 text-sky-400'" class="w-9 h-9 rounded-xl flex items-center justify-center">
                                                     <x-lucide-store class="w-4 h-4" />
                                                 </div>
                                                 <div>
-                                                    <div class="text-sm font-bold flex items-center gap-1.5 text-amber-300">
+                                                    <div class="text-sm font-bold flex items-center gap-1.5 text-sky-300">
                                                         <span>Solo Comercio</span>
-                                                        <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-200" x-text="commerceCount"></span>
+                                                        <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-sky-500/20 text-sky-200" x-text="commerceCount"></span>
                                                     </div>
                                                     <div class="text-xs text-zinc-400">Tiendas, locales y restaurantes</div>
                                                 </div>
                                             </div>
-                                            <x-lucide-check class="w-4 h-4 text-amber-400" x-show="isCommerceActive" />
+                                            <x-lucide-check class="w-4 h-4 text-sky-400" x-show="isCommerceActive" />
                                         </button>
                                     </li>
                                 </ul>
@@ -600,7 +600,7 @@
 
             <span
                 x-show="$store.directory.businessType !== 'all'"
-                :class="isServiceActive ? 'bg-blue-900/40 border-blue-500/40 text-blue-200' : 'bg-amber-900/40 border-amber-500/40 text-amber-200'"
+                :class="isServiceActive ? 'bg-blue-900/40 border-blue-500/40 text-blue-200' : 'bg-sky-900/40 border-sky-500/40 text-sky-200'"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-white font-semibold"
             >
                 <span x-text="isServiceActive ? '🔧 Tipo: Servicios' : '🏪 Tipo: Comercios'"></span>
@@ -609,7 +609,7 @@
                 </button>
             </span>
 
-            <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/15 border border-primary/40 text-orange-200 font-semibold">
+            <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/15 border border-primary/40 text-sky-200 font-semibold">
                 <span x-text="`Categoría: ${categoryLabel(activeCategory)}`"></span>
                 <button @click="$store.directory.selectedCategory = null" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
                     <x-lucide-x class="w-3 h-3" />
