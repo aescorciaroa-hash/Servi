@@ -70,12 +70,17 @@ jobs:
           set -e
           cd ~/$APP_DIR
           if [ ! -f .env ]; then echo "Falta el archivo .env en ~/$APP_DIR"; exit 1; fi
-          # public_html apunta a la carpeta public de Laravel (respaldo la primera vez)
+          # public_html apunta a la carpeta public de Laravel (respaldo la primera vez).
+          # Si ya es un enlace se vuelve a apuntar: Hostinger renombra la carpeta del
+          # dominio al cambiarlo y el enlace viejo queda roto.
           cd ~
-          if [ ! -L "$WEB_DIR" ]; then
+          if [ -L "$WEB_DIR" ]; then
+            ln -sfn ~/$APP_DIR/public "$WEB_DIR"
+          else
             [ -e "$WEB_DIR" ] && mv "$WEB_DIR" "${WEB_DIR}_respaldo_\$(date +%Y%m%d%H%M%S)"
             ln -s ~/$APP_DIR/public "$WEB_DIR"
           fi
+          echo "public_html -> \$(readlink "$WEB_DIR")"
           cd ~/$APP_DIR
           # Primera instalación: si el .env no trae APP_KEY, se genera una
           grep -q '^APP_KEY=base64:' .env || $PHP_BIN artisan key:generate --force
