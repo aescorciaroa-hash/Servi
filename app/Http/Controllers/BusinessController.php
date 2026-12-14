@@ -15,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -74,38 +75,52 @@ class BusinessController extends Controller
     }
 
     /**
-     * Guarda el negocio. Aparecer en el directorio es gratis; el equipo lo revisa antes de publicarlo
-     * para evitar perfiles falsos. Quien no tenía cuenta queda con su cuenta creada y con sesión iniciada.
+     * Guarda el negocio. Aparecer en el directorio es gratis y al instante; el admin puede
+     * ocultar los perfiles falsos. Quien no tenía cuenta queda con su cuenta creada y con sesión iniciada.
      */
     public function store(StoreBusinessRequest $request): RedirectResponse
     {
         $validated = $request->validated();
 
-        $category = $this->resolveCategory($validated);
-        $owner = $this->resolveOwner($request, $validated);
+        $avatar = $request->hasFile('photo')
+            ? self::storeUpload($request->file('photo'), 'logo')
+            : '/images/servigo-logo-2026.webp';
 
-        $business = Business::create([
-            'user_id' => $owner->id,
-            'category_id' => $category->id,
-            'category_label' => $category->label,
-            'name' => $validated['businessName'],
-            'type' => $validated['type'],
-            'description' => $validated['description'] ?? null,
-            'address' => $validated['address'],
-            'phone' => $validated['phone'],
-            'schedule' => $validated['schedule'] ?? null,
-            'response_time' => 'Por WhatsApp',
-            'rating' => 0,
-            'reviews_count' => 0,
-            'verified' => false,
-            // Aparecer en el directorio es gratis y al instante; el admin puede ocultarlo después.
-            'verification_status' => 'approved',
-            'owner_name' => $owner->name,
-            'avatar' => $request->hasFile('photo')
-                ? self::storeUpload($request->file('photo'), 'logo')
-                : '/images/servigo-logo-2026.webp',
-            'payment_methods' => $validated['payment_methods'] ?? ['efectivo'],
-        ]);
+        // Todo o nada: si el negocio no se guarda, tampoco queda la cuenta a medias
+        // (si quedara, al intentarlo otra vez saldría "el correo ya está registrado").
+        [$owner, $business] = DB::transaction(function () use ($request, $validated, $avatar) {
+            $category = $this->resolveCategory($validated);
+            $owner = $this->resolveOwner($request, $validated);
+
+            $business = Business::create([
+                'user_id' => $owner->id,
+                'category_id' => $category->id,
+                'category_label' => $category->label,
+                'name' => $validated['businessName'],
+                'type' => $validated['type'],
+                'description' => $validated['description'] ?? null,
+                'address' => $validated['address'],
+                'phone' => $validated['phone'],
+                'schedule' => $validated['schedule'] ?? null,
+                'response_time' => 'Por WhatsApp',
+                'rating' => 0,
+                'reviews_count' => 0,
+                'verified' => false,
+                // Aparecer en el directorio es gratis y al instante; el admin puede ocultarlo después.
+                'verification_status' => 'approved',
+                'owner_name' => $owner->name,
+                'avatar' => $avatar,
+                'payment_methods' => $validated['payment_methods'] ?? ['efectivo'],
+            ]);
+
+            return [$owner, $business];
+        });
+
+        if (! $request->user()) {
+            event(new Registered($owner));
+            Auth::login($owner);
+            $request->session()->regenerate();
+        }
 
         return redirect()->route('business.register')->with('business_registered', [
             'name' => $business->name,
@@ -154,10 +169,6 @@ class BusinessController extends Controller
             'phone' => $validated['phone'],
             'estado' => 'activo',
         ]);
-
-        event(new Registered($user));
-        Auth::login($user);
-        $request->session()->regenerate();
 
         return $user;
     }

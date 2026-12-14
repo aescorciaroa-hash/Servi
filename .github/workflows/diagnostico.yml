@@ -1,7 +1,8 @@
 name: Diagnóstico del servidor
 
 # Botón manual: Actions → "Diagnóstico del servidor" → Run workflow.
-# Solo lee: muestra las carpetas de domains/ y a dónde apunta cada public_html.
+# Solo lee: muestra las carpetas de domains/, a dónde apunta cada public_html y
+# cuántos negocios hay por estado (sin nombres ni datos personales: el log es público).
 # No cambia nada en el servidor. La carpeta del secreto HOSTINGER_DOMAIN aparece como ***.
 
 on:
@@ -34,4 +35,23 @@ jobs:
               echo "public_html NO existe"
             fi
           done
+          EOF
+
+      - name: Negocios en la base de datos (solo conteos)
+        env:
+          APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/comercity
+          PHP_BIN: ${{ secrets.HOSTINGER_PHP_BIN || 'php' }}
+        run: |
+          ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} bash -s <<EOF
+          cd ~/$APP_DIR
+          $PHP_BIN artisan tinker --execute='
+            echo "Negocios por estado: ".json_encode(App\Models\Business::query()->selectRaw("verification_status, count(*) c")->groupBy("verification_status")->pluck("c","verification_status")).PHP_EOL;
+            echo "Negocios visibles en el directorio: ".App\Models\Business::approved()->count().PHP_EOL;
+            echo "Usuarios: ".App\Models\User::count().PHP_EOL;
+            echo "Categorías: ".App\Models\Category::count().PHP_EOL;
+            echo "Último negocio creado: ".optional(App\Models\Business::latest()->first())->created_at.PHP_EOL;
+          '
+          echo "== Tipos de error recientes en storage/logs (solo la clase de la excepción)"
+          ls storage/logs/ 2>/dev/null | tail -5
+          cat storage/logs/*.log 2>/dev/null | grep -o 'production\.ERROR: .\{0,0\}\|[A-Za-z\\]*Exception' | sort | uniq -c | sort -rn | head -15
           EOF
