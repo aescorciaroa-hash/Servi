@@ -18,21 +18,22 @@
   --color-brand-hover: #183b62;
   --color-ocean: #153960;
   --color-gold: #e3ac31;
-  --color-primary: #12355a;
-  --color-highlight: #102947;
-  --color-gold-ink: #875a08;
-  --color-canvas: #fbf9f5;
+  --color-primary: #1652a8;
+  --color-highlight: #0f2f5c;
+  --color-gold-ink: #b45309;
+  --color-canvas: #f3f6fb;
   --color-surface: #ffffff;
-  --color-raised: #f6f3ee;
-  --color-field: #eeeae3;
+  --color-raised: #f1f5fa;
+  --color-field: #e7edf5;
 }
 
-:root { --hero-fade: 251 249 245; }
+/* Modo claro: fondos fríos y limpios (blanco y gris azulado), sin tonos crema. */
+:root { --hero-fade: 255 255 255; }
 /* Las tarjetas blancas mantienen tinta oscura incluso en modo noche. */
 .keep-colors.bg-white {
   color-scheme: light;
-  --color-primary: #12355a;
-  --color-gold-ink: #875a08;
+  --color-primary: #1652a8;
+  --color-gold-ink: #b45309;
 }
 
 .dark, .auth-cover {
@@ -52,7 +53,7 @@
 
 :root:not(.dark) {
   color-scheme: light;
-  --color-white: #091b36;
+  --color-white: #0f1f3a;
   --color-black: #fff;
   --color-gray-50: oklch(13% 0.028 261.692);
   --color-gray-100: oklch(21% 0.034 264.665);
@@ -329,30 +330,31 @@
 }
 
 /* Cada sección comparte el acento entre iconos, botones y estados de foco.
-   El fondo sólido mantiene contraste con blanco en ambos modos. */
+   El fondo sólido mantiene contraste con blanco en ambos modos.
+   En modo claro cada acento usa un color vivo y limpio (no café). */
 .tone-teal {
-  --color-brand: #21465b;
-  --color-primary: light-dark(#153960, #f2c563);
+  --color-brand: light-dark(#0f766e, #21465b);
+  --color-primary: light-dark(#0f766e, #f2c563);
 }
 
 .tone-green {
-  --color-brand: #193451;
-  --color-primary: light-dark(#12355a, #f2c563);
+  --color-brand: light-dark(#1652a8, #193451);
+  --color-primary: light-dark(#1652a8, #f2c563);
 }
 
 .tone-coral {
-  --color-brand: #875a08;
-  --color-primary: light-dark(#80540a, #f2c563);
+  --color-brand: light-dark(#c2410c, #875a08);
+  --color-primary: light-dark(#c2410c, #f2c563);
 }
 
 .tone-violet {
-  --color-brand: #092447;
-  --color-primary: light-dark(#12355a, #fff2cf);
+  --color-brand: light-dark(#4f46e5, #092447);
+  --color-primary: light-dark(#4338ca, #fff2cf);
 }
 
 .tone-amber {
-  --color-brand: #80540a;
-  --color-primary: light-dark(#795006, #e3ac31);
+  --color-brand: light-dark(#b45309, #80540a);
+  --color-primary: light-dark(#b45309, #e3ac31);
 }
 
 :is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {
