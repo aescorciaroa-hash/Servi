@@ -367,7 +367,7 @@
 }
 
 .tone-coral {
-  --color-brand: light-dark(#c2410c, #875a08);
+  --color-brand: light-dark(#c2410c, #262626);
   --color-primary: light-dark(#c2410c, #f2c563);
 }
 
@@ -377,7 +377,7 @@
 }
 
 .tone-amber {
-  --color-brand: light-dark(#b45309, #80540a);
+  --color-brand: light-dark(#b45309, #262626);
   --color-primary: light-dark(#b45309, #e3ac31);
 }
 
@@ -401,4 +401,17 @@
   --color-zinc-100: #1f1f1f;
   --color-zinc-200: #2a2a2a;
   --color-zinc-300: #3a3a3a;
+}
+
+/* Modo oscuro sobrio: menos colores chillones. Los pines del mapa pasan a grafito
+   con ícono dorado y las promociones bajan su saturación. */
+html.dark .map-pin {
+  background-color: #262626;
+  --tw-ring-color: rgb(255 255 255 / 0.25);
+}
+html.dark .map-pin svg {
+  color: var(--color-gold);
+}
+html.dark .promo-card {
+  filter: saturate(0.7) brightness(0.88);
 }

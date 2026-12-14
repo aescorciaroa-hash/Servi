@@ -190,7 +190,7 @@
                 @foreach ($promotions as $promo)
                     <a
                         href="{{ route('provider.show', $promo['providerId']) }}#{{ $promo['id'] }}"
-                        class="dark relative rounded-[1.75rem] overflow-hidden p-6 bg-gradient-to-br {{ $promo['color'] }} border {{ $promo['border'] ?: 'border-white/10' }} shadow-xl flex items-center justify-between group hover:scale-[1.02] transition-transform duration-200 min-h-[235px]"
+                        class="promo-card dark relative rounded-[1.75rem] overflow-hidden p-6 bg-gradient-to-br {{ $promo['color'] }} border {{ $promo['border'] ?: 'border-white/10' }} shadow-xl flex items-center justify-between group hover:scale-[1.02] transition-transform duration-200 min-h-[235px]"
                     >
                         {{-- Left Content --}}
                         <div class="relative z-10 w-[58%] pr-2 flex flex-col justify-between h-full">
@@ -320,7 +320,7 @@
                 {{-- Pines de negocios --}}
                 @foreach ([['22%', '40%', 'bg-[#d97706]', 'lucide-store'], ['72%', '30%', 'bg-[#0d9488]', 'lucide-wrench'], ['30%', '82%', 'bg-[#ea580c]', 'lucide-utensils'], ['78%', '74%', 'bg-[#6366f1]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
                     <div class="absolute -translate-x-1/2 -translate-y-full" style="top: {{ $top }}; left: {{ $left }}">
-                        <div class="keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
+                        <div class="map-pin keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
                             <x-dynamic-component :component="$icon" class="h-4 w-4 -rotate-45 text-white" />
                         </div>
                     </div>

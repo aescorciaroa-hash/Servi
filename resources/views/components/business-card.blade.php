@@ -2,26 +2,26 @@
 <div
     @click="window.location.href = business.url"
     x-data="{ isFavorite: false }"
-    :class="business.featured ? 'border-gold/70 shadow-[0_0_30px_-8px_rgba(255,191,50,0.35)]' : 'border-white/10 hover:border-white/20'"
+    :class="business.featured ? 'border-gold/50' : 'border-white/10 hover:border-white/20'"
     class="dark relative rounded-[1.5rem] overflow-hidden border transition-all group cursor-pointer shadow-2xl flex flex-col aspect-[4/5] w-full"
 >
     {{-- Type Badge: Servicio vs Comercio --}}
     <div class="absolute top-4 left-4 z-20">
         <span
             :class="business.type === 'service' || business.type === 'services'
-                ? 'bg-blue-950/80 border-blue-400/40 text-blue-300'
-                : 'bg-amber-950/80 border-amber-400/40 text-amber-300'"
+                ? 'bg-black/60 border-white/15 text-white/85'
+                : 'bg-black/60 border-white/15 text-white/85'"
             class="px-2.5 py-1 rounded-full backdrop-blur-md border text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg"
         >
             <template x-if="business.type === 'service' || business.type === 'services'">
                 <span class="contents">
-                    <x-lucide-wrench class="w-3 h-3 text-blue-300" />
+                    <x-lucide-wrench class="w-3 h-3 text-white/60" />
                     <span>Servicio</span>
                 </span>
             </template>
             <template x-if="!(business.type === 'service' || business.type === 'services')">
                 <span class="contents">
-                    <x-lucide-store class="w-3 h-3 text-amber-300" />
+                    <x-lucide-store class="w-3 h-3 text-white/60" />
                     <span>Comercio</span>
                 </span>
             </template>
@@ -53,6 +53,7 @@
             :src="business.image"
             :alt="business.name"
             x-on:error="$event.target.src = `/images/hero_mirador_loma_panorama.webp`"
+            :class="(business.image || '').includes('servigo-logo') ? 'opacity-0' : ''"
             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
         />
         {{-- Gradients for readability --}}
@@ -64,7 +65,7 @@
     <div class="relative z-10 px-4 pb-3.5 pt-9 flex-1 flex flex-col justify-end">
         {{-- Avatar at top --}}
         <div class="mb-2 relative w-max">
-            <div class="absolute inset-0 rounded-full bg-gradient-to-b from-[#b38728] to-[#fdc536] p-[2px]">
+            <div class="absolute inset-0 rounded-full bg-white/20 p-[2px]">
                 <div class="w-full h-full bg-surface rounded-full"></div>
             </div>
             <img loading="lazy" decoding="async"
@@ -89,15 +90,15 @@
                     <span class="text-gray-400 ml-1 font-medium text-[13px]" x-text="`(${business.reviews})`"></span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <div x-show="business.verified" class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-gold/50 text-gold-ink text-[10px] font-black uppercase tracking-wider">
-                        <x-lucide-shield-check class="w-3 h-3 mr-1 fill-gold text-black" />
+                    <div x-show="business.verified" class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-white/85 text-[10px] font-black uppercase tracking-wider">
+                        <x-lucide-shield-check class="w-3 h-3 mr-1 text-gold" />
                         VERIFICADO
                     </div>
                     <div
-                        :class="business.isOpen ? 'border-green-500/50 text-green-400' : 'border-red-500/50 text-red-400'"
-                        class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border text-[10px] font-black uppercase tracking-wider"
+                        :class="business.isOpen ? 'text-white/85' : 'text-white/60'"
+                        class="flex items-center px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-[10px] font-black uppercase tracking-wider"
                     >
-                        <span :class="business.isOpen ? 'bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.6)]' : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'" class="w-1.5 h-1.5 rounded-full mr-1.5"></span>
+                        <span :class="business.isOpen ? 'bg-green-500' : 'bg-red-500'" class="w-1.5 h-1.5 rounded-full mr-1.5"></span>
                         <span x-text="business.isOpen ? 'ABIERTO' : 'CERRADO'"></span>
                     </div>
                 </div>
@@ -115,7 +116,7 @@
                     rel="noopener"
                     @click.stop
                     x-contact="{ business: business.id, type: 'whatsapp' }"
-                    class="bg-[#25D366] hover:bg-[#1ebe5b] text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-all shadow-[0_0_20px_rgba(37,211,102,0.35)]"
+                    class="bg-[#15803d] hover:bg-[#166534] text-white text-[12px] font-bold py-2.5 rounded-full flex items-center justify-center transition-colors"
                 >
                     <x-lucide-message-circle class="w-4 h-4 mr-1" /> WhatsApp
                 </a>
