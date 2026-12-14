@@ -62,11 +62,16 @@
 }
 
 .dark {
-  --hero-fade: 11 20 34;
-  --color-canvas: #0b1422;
-  --color-surface: #121f32;
-  --color-raised: #1c2b40;
-  --color-field: #283950;
+  /* Modo oscuro negro (no azul): fondos neutros y botones grafito */
+  --hero-fade: 0 0 0;
+  --color-canvas: #000000;
+  --color-surface: #121212;
+  --color-raised: #1c1c1c;
+  --color-field: #262626;
+  --color-brand: #2a2a2a;
+  --color-brand-deep: #111111;
+  --color-brand-hover: #383838;
+  --color-ocean: #1f1f1f;
   color-scheme: dark;
 }
 
@@ -352,12 +357,12 @@
    El fondo sólido mantiene contraste con blanco en ambos modos.
    En modo claro cada acento usa un color vivo y limpio (no café). */
 .tone-teal {
-  --color-brand: light-dark(#0f766e, #21465b);
+  --color-brand: light-dark(#0f766e, #262626);
   --color-primary: light-dark(#0f766e, #f2c563);
 }
 
 .tone-green {
-  --color-brand: light-dark(#1652a8, #193451);
+  --color-brand: light-dark(#1652a8, #262626);
   --color-primary: light-dark(#1652a8, #f2c563);
 }
 
@@ -367,7 +372,7 @@
 }
 
 .tone-violet {
-  --color-brand: light-dark(#4f46e5, #092447);
+  --color-brand: light-dark(#4f46e5, #262626);
   --color-primary: light-dark(#4338ca, #fff2cf);
 }
 
@@ -379,4 +384,21 @@
 :is(.tone-teal, .tone-green, .tone-coral, .tone-violet, .tone-amber) {
   --color-brand-deep: color-mix(in srgb, var(--color-brand), black 25%);
   --color-brand-hover: color-mix(in srgb, var(--color-brand), black 10%);
+}
+
+/* Modo oscuro negro: en las tarjetas blancas invertidas los grises oscuros son
+   neutros (sin tinte azul). */
+.dark .keep-colors.bg-white {
+  --color-gray-50: #0d0d0d;
+  --color-gray-100: #1f1f1f;
+  --color-gray-200: #2a2a2a;
+  --color-gray-300: #3a3a3a;
+  --color-slate-50: #0d0d0d;
+  --color-slate-100: #1f1f1f;
+  --color-slate-200: #2a2a2a;
+  --color-slate-300: #3a3a3a;
+  --color-zinc-50: #0d0d0d;
+  --color-zinc-100: #1f1f1f;
+  --color-zinc-200: #2a2a2a;
+  --color-zinc-300: #3a3a3a;
 }

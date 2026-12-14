@@ -101,7 +101,7 @@
 
                     <a
                         href="{{ route('business.register') }}"
-                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
+                        class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-deep to-brand px-5 py-3 text-sm font-black text-white shadow-[0_0_24px_rgba(0,82,204,0.35)] dark:shadow-[0_0_24px_rgba(242,197,99,0.18)] transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,82,204,0.5)] dark:hover:shadow-[0_0_30px_rgba(242,197,99,0.3)] active:scale-95 sm:flex-none sm:px-7 sm:text-base"
                     >
                         <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white keep-colors text-brand">
                             <x-lucide-plus class="h-4 w-4" aria-hidden="true" />
@@ -646,7 +646,7 @@
         </p>
         <button
             @click="resetFilters()"
-            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-deep text-white font-bold py-2.5 px-6 rounded-full text-sm transition-all shadow-[0_4px_16px_rgba(0,82,204,0.35)]"
+            class="inline-flex items-center gap-2 bg-brand hover:bg-brand-deep text-white font-bold py-2.5 px-6 rounded-full text-sm transition-all shadow-[0_4px_16px_rgba(0,82,204,0.35)] dark:shadow-none"
         >
             <x-lucide-rotate-ccw class="w-4 h-4" />
             <span>Restablecer todos los filtros</span>
