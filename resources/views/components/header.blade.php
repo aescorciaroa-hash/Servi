@@ -69,7 +69,7 @@
                             <div class="space-y-3">
                                 <div>
                                     <label class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">
-                                        Tipo de negocio / rubro
+                                        Tipo de negocio / categoría
                                     </label>
                                     <div class="grid grid-cols-3 gap-2">
                                         <button

@@ -29,7 +29,7 @@
         ['label' => 'Comercios<br>locales', 'aria' => 'Comercios locales', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'type' => 'commerce', 'category' => null],
         ['label' => 'Servicios prof.', 'aria' => 'Servicios profesionales', 'icon' => 'lucide-wrench', 'tone' => 'tone-teal', 'type' => 'services', 'category' => null],
         ['label' => 'Restaurantes', 'aria' => 'Restaurantes', 'icon' => 'lucide-utensils', 'tone' => 'tone-coral', 'type' => 'all', 'category' => 'comidas_rapidas'],
-        ['label' => 'Y mucho<br>más...', 'aria' => 'Ver todos los rubros', 'icon' => 'lucide-package', 'tone' => 'tone-violet', 'type' => 'all', 'category' => null],
+        ['label' => 'Y mucho<br>más...', 'aria' => 'Ver todas las categorías', 'icon' => 'lucide-package', 'tone' => 'tone-violet', 'type' => 'all', 'category' => null],
     ];
 @endphp
 
@@ -283,7 +283,7 @@
                         </div>
                         <div class="px-3 text-center">
                             <div class="text-lg font-black leading-none text-primary" x-text="availableCategoryCount">0</div>
-                            <div class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Rubros</div>
+                            <div class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Categorías</div>
                         </div>
                     </div>
                 </div>
@@ -514,7 +514,7 @@
                     </template>
                 </div>
 
-                {{-- 2. Botón: Filtrar por Rubro --}}
+                {{-- 2. Botón: Filtrar por categoría --}}
                 <button
                     type="button"
                     id="btn-filtrar-rubro"
@@ -525,7 +525,7 @@
                     class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border shadow-lg"
                 >
                     <x-lucide-sliders-horizontal class="w-4 h-4" x-bind:class="showCategoryDrawer || activeCategory !== 'all' ? 'text-white' : 'text-primary'" />
-                    <span x-text="activeCategory !== 'all' ? `Rubro: ${categoryLabel(activeCategory)}` : 'Filtrar por Rubro'"></span>
+                    <span x-text="activeCategory !== 'all' ? `Categoría: ${categoryLabel(activeCategory)}` : 'Filtrar por categoría'"></span>
                     <span class="text-[11px] px-2 py-0.5 rounded-full bg-black/35 font-black" x-text="availableCategoryCount"></span>
                     <x-lucide-chevron-down class="w-4 h-4 text-zinc-400 transition-transform duration-200" x-bind:class="showCategoryDrawer ? 'rotate-180 text-white' : ''" />
                 </button>
@@ -533,12 +533,12 @@
             </div>
         </div>
 
-        {{-- Collapsible Category Chips (Rubros) --}}
+        {{-- Collapsible Category Chips (categorías) --}}
         <div x-show="showCategoryDrawer" x-cloak class="bg-surface border border-white/[0.08] rounded-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-300">
             <div class="flex items-center justify-between mb-3 px-1 flex-wrap gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider" x-text="isServiceActive ? 'Rubros de Servicios' : isCommerceActive ? 'Rubros de Comercio' : 'Seleccionar Rubro Específico'"></span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-zinc-300" x-text="`${availableCategoryCount} ${availableCategoryCount === 1 ? 'rubro disponible' : 'rubros disponibles'}`"></span>
+                    <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider" x-text="isServiceActive ? 'Categorías de servicios' : isCommerceActive ? 'Categorías de comercio' : 'Elige una categoría'"></span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-zinc-300" x-text="`${availableCategoryCount} ${availableCategoryCount === 1 ? 'categoría disponible' : 'categorías disponibles'}`"></span>
                 </div>
 
                 <button
@@ -547,7 +547,7 @@
                     class="text-xs text-primary hover:underline font-bold flex items-center gap-1"
                 >
                     <x-lucide-rotate-ccw class="w-3 h-3" />
-                    <span x-text="isServiceActive ? 'Ver todos los servicios' : isCommerceActive ? 'Ver todos los comercios' : 'Ver todos los rubros'"></span>
+                    <span x-text="isServiceActive ? 'Ver todos los servicios' : isCommerceActive ? 'Ver todos los comercios' : 'Ver todas las categorías'"></span>
                 </button>
             </div>
 
@@ -561,7 +561,7 @@
                     class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all"
                 >
                     <x-lucide-list class="w-4 h-4 mr-1.5" />
-                    <span x-text="isServiceActive ? 'Todos los Servicios' : isCommerceActive ? 'Todos los Comercios' : 'Todos los Rubros'"></span>
+                    <span x-text="isServiceActive ? 'Todos los Servicios' : isCommerceActive ? 'Todos los Comercios' : 'Todas las categorías'"></span>
                     <span :class="activeCategory === 'all' ? 'bg-black/30 text-white' : 'bg-white/10 text-zinc-400'" class="text-[10px] px-1.5 py-0.5 rounded-full font-black" x-text="categoryCount('all')"></span>
                 </button>
 
@@ -610,7 +610,7 @@
             </span>
 
             <span x-show="activeCategory !== 'all'" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/15 border border-primary/40 text-orange-200 font-semibold">
-                <span x-text="`Rubro: ${categoryLabel(activeCategory)}`"></span>
+                <span x-text="`Categoría: ${categoryLabel(activeCategory)}`"></span>
                 <button @click="$store.directory.selectedCategory = null" class="hover:text-red-400 transition-colors ml-0.5" title="Quitar filtro">
                     <x-lucide-x class="w-3 h-3" />
                 </button>

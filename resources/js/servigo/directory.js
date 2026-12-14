@@ -1,4 +1,4 @@
-// Filtros del directorio del Home (tipo, rubro, búsqueda) sobre los negocios que envía Laravel.
+// Filtros del directorio del Home (tipo, categoría, búsqueda) sobre los negocios que envía Laravel.
 
 export default function directory({ businesses, categories }) {
   return {
@@ -40,7 +40,7 @@ export default function directory({ businesses, categories }) {
       return this.dir.businessType !== 'all' || this.activeCategory !== 'all' || this.onlyVerified || !!this.dir.searchQuery;
     },
     // Solo los clientes (o invitados) pueden iniciar chats desde el directorio
-    // Cantidad de negocios de un rubro dentro del tipo seleccionado
+    // Cantidad de negocios de una categoría dentro del tipo seleccionado
     categoryCount(catId) {
       if (catId === 'all') {
         if (this.isServiceActive) return this.servicesCount;
@@ -80,14 +80,14 @@ export default function directory({ businesses, categories }) {
       });
     },
 
-    // Negocio más cercano dentro del rubro seleccionado (para centrar el mapa)
+    // Negocio más cercano dentro de la categoría seleccionada (para centrar el mapa)
     get closestBusinessId() {
       const list = this.filteredBusinesses;
       if (this.activeCategory === 'all' || list.length === 0) return null;
       return list.reduce((prev, curr) => ((parseFloat(curr.distance) || 999) < (parseFloat(prev.distance) || 999) ? curr : prev)).id;
     },
 
-    // Al cambiar de tipo se quita el rubro si no existe en el nuevo tipo
+    // Al cambiar de tipo se quita la categoría si no existe en el nuevo tipo
     handleTypeChange(newType) {
       this.dir.businessType = newType;
       this.isDirFilterOpen = false;
