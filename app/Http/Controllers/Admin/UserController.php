@@ -18,9 +18,12 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q'));
+        $roles = ['negocios' => Role::PROVIDER, 'clientes' => Role::CLIENT, 'admins' => Role::ADMIN];
+        $role = array_key_exists($request->query('rol'), $roles) ? $request->query('rol') : null;
 
         $users = User::with('role')
             ->withCount('businesses')
+            ->when($role, fn ($q) => $q->where('role_id', $roles[$role]))
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")))
             ->latest()
             ->paginate(30)
@@ -29,6 +32,9 @@ class UserController extends Controller
         return view('admin.usuarios', [
             'users' => $users,
             'search' => $search,
+            'role' => $role,
+            'roleCounts' => User::selectRaw('role_id, count(*) as total')->groupBy('role_id')->pluck('total', 'role_id'),
+            'newThisWeek' => User::where('created_at', '>=', now()->subDays(7))->count(),
             'totalBalance' => User::sum('balance'),
             'owners' => User::where('role_id', Role::ADMIN)->orderBy('created_at')->get(),
         ]);

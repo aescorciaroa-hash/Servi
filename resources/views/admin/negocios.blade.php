@@ -4,131 +4,147 @@
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <x-admin.page-header title="Negocios y sellos" subtitle="Los negocios que se registran aparecen solos y gratis en el directorio. Aquí puedes ocultar los que tengan datos falsos. El sello verificado se paga y se otorga al revisar los documentos." />
+    <x-admin.page-header title="Negocios y sellos" subtitle="Los negocios que se registran aparecen solos y gratis en el directorio. Aquí puedes ocultar los que tengan datos falsos y otorgar el sello verificado (pagado) tras revisar los documentos." icon="lucide-store" tone="tone-amber" eyebrow="Directorio" />
 
-    {{-- Resumen: cuántos negocios hay en cada estado --}}
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        @foreach (['approved' => ['Publicados', 'text-green-600'], 'pending' => ['Esperando', 'text-amber-600'], 'rejected' => ['Ocultos', 'text-red-500'], 'total' => ['Total guardados', 'text-slate-900']] as $key => [$label, $color])
-            <div class="bg-white keep-colors rounded-2xl p-4 shadow">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ $label }}</p>
-                <p class="text-2xl font-black {{ $color }}">{{ $key === 'total' ? $totals->sum() : ($totals[$key] ?? 0) + ($key === 'pending' ? ($totals['on_hold'] ?? 0) : 0) }}</p>
-            </div>
-        @endforeach
+    {{-- Resumen --}}
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <x-admin.stat label="Publicados" :value="$totals['approved'] ?? 0" hint="Visibles en el directorio" icon="lucide-store" tone="tone-teal" value-class="text-money" />
+        <x-admin.stat label="Sellos por revisar" :value="$seals->count()" hint="Ya pagados" icon="lucide-badge-check" tone="tone-amber" :alert="$seals->isNotEmpty()" href="#sellos" />
+        <x-admin.stat label="Ocultos" :value="$totals['rejected'] ?? 0" hint="Quitados del directorio" icon="lucide-eye-off" tone="tone-coral" />
+        <x-admin.stat label="Total guardados" :value="$totals->sum()" :hint="(($totals['pending'] ?? 0) + ($totals['on_hold'] ?? 0)).' esperando publicación'" icon="lucide-database" tone="tone-violet" />
     </div>
 
     @if ($withoutBusiness->isNotEmpty())
-        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
-            <h2 class="text-xl font-extrabold text-slate-900 mb-1">Cuentas de negocio sin negocio guardado ({{ $withoutBusiness->count() }})</h2>
-            <p class="text-sm text-slate-500 mb-4">Crearon su cuenta como negocio, pero su negocio no quedó guardado, por eso no salen en el directorio. Escríbeles para que entren con su correo y lo registren en "Registrar mi negocio" (al entrar, el sistema los lleva directo al formulario).</p>
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                        <th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Teléfono</th><th class="py-2">Cuenta creada</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($withoutBusiness as $person)
-                        <tr class="border-b border-slate-50">
-                            <td class="py-2.5 pr-4 font-bold text-slate-800">{{ $person->name }}</td>
-                            <td class="py-2.5 pr-4 text-slate-500">{{ $person->email }}</td>
-                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $person->phone ?: '—' }}</td>
-                            <td class="py-2.5 text-slate-500 whitespace-nowrap">{{ $person->created_at?->format('d/m/Y h:i a') }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+        <x-admin.panel title="Cuentas de negocio sin negocio guardado" :count="$withoutBusiness->count()" subtitle="Crearon la cuenta, pero no terminaron de registrar el negocio. Escríbeles para que entren con su correo: el sistema los lleva directo al formulario." icon="lucide-user-x" tone="tone-coral" flush>
+            <div class="divide-y divide-white/5">
+                @foreach ($withoutBusiness as $person)
+                    <div class="admin-row flex flex-wrap items-center gap-3 px-5 py-3 sm:px-6">
+                        <x-admin.avatar :name="$person->name" size="h-9 w-9 text-xs" />
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-bold text-white">{{ $person->name }}</p>
+                            <p class="truncate text-xs text-gray-500">{{ $person->email }} · cuenta creada {{ $person->created_at?->diffForHumans() }}</p>
+                        </div>
+                        @if ($person->phone)
+                            <a href="https://wa.me/57{{ preg_replace('/\D/', '', $person->phone) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-xl bg-[#15803d] px-3 py-1.5 text-xs font-bold text-[#ffffff]"><x-lucide-message-circle class="h-3.5 w-3.5" /> {{ $person->phone }}</a>
+                        @else
+                            <span class="text-xs text-gray-500">Sin teléfono</span>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </x-admin.panel>
     @endif
 
     @if ($verifications->isNotEmpty())
-        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
-            <h2 class="text-xl font-extrabold text-slate-900 mb-1">Esperando publicación ({{ $verifications->count() }})</h2>
-            <p class="text-sm text-slate-500 mb-6">Al publicarlos aparecen en el directorio.</p>
-            <div class="space-y-4">
+        <x-admin.panel title="Esperando publicación" :count="$verifications->count()" subtitle="Al publicarlos aparecen en el directorio." icon="lucide-hourglass" tone="tone-amber">
+            <div class="space-y-3">
                 @foreach ($verifications as $v)
-                    <x-admin.verification-card :v="$v" approve-label="Publicar" badge-class="bg-yellow-100 text-yellow-700" card-class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-slate-200" :show-notes="false" />
+                    <x-admin.verification-card :v="$v" approve-label="Publicar" badge="Pendiente" :show-notes="false" />
                 @endforeach
             </div>
-        </div>
+        </x-admin.panel>
     @endif
 
-    <div id="sellos" class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl scroll-mt-28">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Sellos por revisar ({{ $seals->count() }})</h2>
-        <p class="text-sm text-slate-500 mb-6">Ya pagados. Revisa la cédula y el RUT; si rechazas, el valor vuelve al saldo del negocio.</p>
+    <x-admin.panel id="sellos" title="Sellos por revisar" :count="$seals->count()" subtitle="Ya pagados. Revisa la cédula y el RUT; si rechazas, el valor vuelve al saldo del negocio." icon="lucide-badge-check" tone="tone-amber" class="scroll-mt-28">
         @if ($seals->isEmpty())
-            <div class="text-center py-12 bg-slate-50 rounded-3xl border border-slate-100">
-                <x-lucide-check-circle-2 class="w-12 h-12 text-green-500 mx-auto mb-3" />
-                <p class="text-slate-500 font-bold">No hay sellos por revisar.</p>
-            </div>
+            <x-admin.empty text="No hay sellos por revisar." hint="Cuando un negocio pague el sello verificado aparecerá aquí." />
         @else
-            <div class="space-y-4">
+            <div class="space-y-3">
                 @foreach ($seals as $v)
-                    <x-admin.verification-card :v="$v" :action="route('admin.sellos.update', $v)" approve-value="granted" approve-label="Otorgar sello" badge="Sello pagado" badge-class="bg-amber-100 text-amber-700" card-class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-slate-200" :show-notes="false" />
+                    <x-admin.verification-card :v="$v" :action="route('admin.sellos.update', $v)" approve-value="granted" approve-label="Otorgar sello" badge="Sello pagado" :show-notes="false" />
                 @endforeach
             </div>
         @endif
-    </div>
+    </x-admin.panel>
 
-    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Negocios en el directorio ({{ $approved->count() }})</h2>
-        <p class="text-sm text-slate-500 mb-4">Los más recientes primero. "Ocultar" lo quita del directorio sin borrarlo.</p>
-        @if ($approved->isEmpty())
-            <p class="text-center py-10 bg-slate-50 rounded-3xl border border-slate-100 text-slate-500 font-bold">Todavía no hay negocios registrados.</p>
-        @else
-            <table class="w-full text-sm">
-                <thead>
-                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                        <th class="py-2 pr-4">Negocio</th><th class="py-2 pr-4">Categoría</th><th class="py-2 pr-4">WhatsApp</th><th class="py-2 pr-4">Registrado</th><th class="py-2 pr-4">Sello</th><th class="py-2 pr-4">Destacado</th><th class="py-2"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($approved as $business)
-                        <tr class="border-b border-slate-50">
-                            <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
-                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
-                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $business->phone ?: '—' }}</td>
-                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $business->created_at?->format('d/m/Y') }}</td>
-                            <td class="py-2.5 pr-4">{!! $business->verified ? '<span class="text-green-600 font-bold">Verificado</span>' : '<span class="text-slate-400">—</span>' !!}</td>
-                            <td class="py-2.5 pr-4">{!! $business->isFeatured() ? '<span class="text-primary font-bold">Hasta '.e($business->featured_until->format('d/m h:i a')).'</span>' : '<span class="text-slate-400">—</span>' !!}</td>
-                            <td class="py-2.5 text-right">
-                                <form method="POST" action="{{ route('admin.negocios.update', $business) }}" onsubmit="return confirm('¿Ocultar {{ e($business->name) }} del directorio?')">
-                                    @csrf
-                                    @method('PUT')
-                                    <input type="hidden" name="status" value="rejected">
-                                    <input type="hidden" name="notes" value="Oculto por el administrador">
-                                    <button type="submit" class="px-3 py-1.5 rounded-full border border-red-300 text-red-500 hover:bg-red-50 text-xs font-bold">Ocultar</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
+    {{-- Directorio con buscador y filtros --}}
+    <div x-data="{ q: '', filter: 'all', match(el) { const t = el.dataset; return (this.q === '' || t.search.includes(this.q.toLowerCase())) && (this.filter === 'all' || t[this.filter] === '1'); } }">
+        <x-admin.panel title="Negocios en el directorio" :count="$approved->count()" subtitle="Los más recientes primero. «Ocultar» lo quita del directorio sin borrarlo." icon="lucide-list" tone="tone-green" flush>
+            <x-slot:actions>
+                <div class="relative">
+                    <x-lucide-search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+                    <input x-model="q" type="search" placeholder="Buscar negocio, categoría…" class="admin-input !w-56 !rounded-xl !py-2 !pl-9" />
+                </div>
+            </x-slot:actions>
+
+            <div class="flex flex-wrap gap-2 border-b border-white/5 px-5 py-3 sm:px-6">
+                @foreach (['all' => 'Todos', 'verified' => 'Con sello', 'featured' => 'Destacados'] as $key => $label)
+                    <button type="button" @click="filter = '{{ $key }}'" :class="filter === '{{ $key }}' ? 'bg-brand text-[#ffffff] border-transparent' : 'text-gray-400 border-white/10 hover:text-white'" class="rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors">{{ $label }}</button>
+                @endforeach
+            </div>
+
+            @if ($approved->isEmpty())
+                <div class="p-6"><x-admin.empty text="Todavía no hay negocios registrados." icon="lucide-store" /></div>
+            @else
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-white/5 text-left text-[11px] font-black uppercase tracking-wider text-gray-500">
+                                <th class="px-6 py-3">Negocio</th><th class="px-4 py-3">WhatsApp</th><th class="px-4 py-3">Registrado</th><th class="px-4 py-3">Estado</th><th class="px-6 py-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($approved as $business)
+                                @php($category = $business->category_label ?? $business->category?->label)
+                                <tr class="admin-row border-b border-white/5 last:border-0" x-show="match($el)"
+                                    data-search="{{ mb_strtolower($business->name.' '.$category.' '.$business->phone) }}"
+                                    data-verified="{{ $business->verified ? 1 : 0 }}" data-featured="{{ $business->isFeatured() ? 1 : 0 }}">
+                                    <td class="px-6 py-3">
+                                        <a href="{{ route('provider.show', $business) }}" target="_blank" class="group flex items-center gap-3">
+                                            <x-admin.avatar :name="$business->name" :src="$business->avatar" size="h-10 w-10 text-xs" square />
+                                            <div class="min-w-0">
+                                                <p class="flex items-center gap-1 font-bold text-white group-hover:text-primary">{{ $business->name }} <x-lucide-external-link class="h-3 w-3 opacity-0 group-hover:opacity-100" /></p>
+                                                <p class="text-xs text-gray-500">{{ $category }}</p>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td class="whitespace-nowrap px-4 py-3 text-gray-400">{{ $business->phone ?: '—' }}</td>
+                                    <td class="whitespace-nowrap px-4 py-3 text-gray-500">{{ $business->created_at?->format('d/m/Y') }}</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="pill pill-ok">Publicado</span>
+                                            @if ($business->verified)<span class="pill pill-info">Sello</span>@endif
+                                            @if ($business->isFeatured())<span class="pill pill-warn" title="Hasta {{ $business->featured_until->format('d/m h:i a') }}">Destacado</span>@endif
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-3 text-right">
+                                        <form method="POST" action="{{ route('admin.negocios.update', $business) }}" onsubmit="return confirm('¿Ocultar {{ e($business->name) }} del directorio?')">
+                                            @csrf
+                                            @method('PUT')
+                                            <input type="hidden" name="status" value="rejected">
+                                            <input type="hidden" name="notes" value="Oculto por el administrador">
+                                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-1.5 text-xs font-bold text-gray-400 hover:border-red-500/40 hover:text-loss"><x-lucide-eye-off class="h-3.5 w-3.5" /> Ocultar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </x-admin.panel>
     </div>
 
     @if ($hidden->isNotEmpty())
-        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
-            <h2 class="text-xl font-extrabold text-slate-900 mb-4">Ocultos del directorio ({{ $hidden->count() }})</h2>
-            <table class="w-full text-sm">
-                <tbody>
-                    @foreach ($hidden as $business)
-                        <tr class="border-b border-slate-50">
-                            <td class="py-2.5 pr-4 font-bold text-slate-800"><a href="{{ route('provider.show', $business) }}" target="_blank" class="hover:text-primary">{{ $business->name }}</a></td>
-                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->category_label ?? $business->category?->label }}</td>
-                            <td class="py-2.5 pr-4 text-slate-500">{{ $business->admin_notes }}</td>
-                            <td class="py-2.5 text-right">
-                                <form method="POST" action="{{ route('admin.negocios.update', $business) }}">
-                                    @csrf
-                                    @method('PUT')
-                                    <input type="hidden" name="status" value="approved">
-                                    <button type="submit" class="px-3 py-1.5 rounded-full bg-[#00a859] text-[#ffffff] text-xs font-bold">Volver a publicar</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+        <x-admin.panel title="Ocultos del directorio" :count="$hidden->count()" icon="lucide-eye-off" tone="tone-coral" flush>
+            <div class="divide-y divide-white/5">
+                @foreach ($hidden as $business)
+                    <div class="admin-row flex flex-wrap items-center gap-3 px-5 py-3 sm:px-6">
+                        <x-admin.avatar :name="$business->name" :src="$business->avatar" size="h-10 w-10 text-xs" square class="opacity-60" />
+                        <div class="min-w-0 flex-1">
+                            <a href="{{ route('provider.show', $business) }}" target="_blank" class="font-bold text-white hover:text-primary">{{ $business->name }}</a>
+                            <p class="text-xs text-gray-500">{{ $business->category_label ?? $business->category?->label }}{{ $business->admin_notes ? ' · '.$business->admin_notes : '' }}</p>
+                        </div>
+                        <form method="POST" action="{{ route('admin.negocios.update', $business) }}">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="status" value="approved">
+                            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#15803d] px-3.5 py-1.5 text-xs font-bold text-[#ffffff]"><x-lucide-eye class="h-3.5 w-3.5" /> Volver a publicar</button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+        </x-admin.panel>
     @endif
 </div>
 @endsection

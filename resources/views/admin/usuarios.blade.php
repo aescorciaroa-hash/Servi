@@ -2,74 +2,101 @@
 
 @section('title', 'Usuarios · Comercity')
 
-@php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary')
+@php($money = fn ($value) => '$'.number_format($value, 0, ',', '.'))
+@php($roleInfo = ['client' => ['Cliente', 'pill-muted'], 'provider' => ['Negocio', 'pill-info'], 'admin' => ['Super admin', 'pill-ok']])
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <x-admin.page-header title="Usuarios" subtitle="Personas registradas, su rol y el saldo prepago que tienen disponible.">
-        <div class="bg-emerald-500/15 px-6 py-3 rounded-2xl border border-emerald-500/30 text-center">
-            <p class="text-emerald-400 text-xs font-bold uppercase mb-1">Saldo en cuentas</p>
-            <p class="text-2xl font-black text-emerald-400">${{ number_format($totalBalance, 0, ',', '.') }}</p>
-        </div>
-    </x-admin.page-header>
+    <x-admin.page-header title="Usuarios" subtitle="Personas registradas, su tipo de cuenta y el saldo prepago que tienen disponible." icon="lucide-users" tone="tone-teal" eyebrow="Comunidad" />
 
-    <div class="grid lg:grid-cols-2 gap-6">
-        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
-            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2"><x-lucide-crown class="w-5 h-5 text-primary" /> Super admins</h2>
-            <p class="text-xs text-slate-500 mt-1 mb-4">Los dueños del sistema. Tienen acceso completo al panel.</p>
-            <ul class="divide-y divide-slate-100">
-                @foreach ($owners as $owner)
-                    <li class="py-2.5 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-800 truncate">{{ $owner->name }} @if ($owner->is(auth()->user()))<span class="text-xs font-bold text-primary">(tú)</span>@endif</p>
-                            <p class="text-xs text-slate-500 truncate">{{ $owner->email }}</p>
-                        </div>
-                        <span class="text-xs text-slate-400 shrink-0">Desde {{ $owner->created_at?->format('d/m/Y') }}</span>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-
-        <form method="POST" action="{{ route('admin.usuarios.store') }}" class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl grid sm:grid-cols-2 gap-3 content-start">
-            @csrf
-            <div class="sm:col-span-2">
-                <h2 class="text-xl font-extrabold text-slate-900">Agregar otro dueño</h2>
-                <p class="text-xs text-slate-500 mt-1">Solo para socios del sistema: tendrá acceso a todo, incluidos precios e ingresos.</p>
-            </div>
-            <input name="name" value="{{ old('name') }}" required placeholder="Nombre completo" class="{{ $field }}" />
-            <input type="email" name="email" value="{{ old('email') }}" required placeholder="Correo" class="{{ $field }}" />
-            <input name="phone" value="{{ old('phone') }}" placeholder="Celular (opcional)" class="{{ $field }} sm:col-span-2" />
-            <input type="password" name="password" required autocomplete="new-password" placeholder="Contraseña (mín. 10, letras y números)" class="{{ $field }}" />
-            <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Repite la contraseña" class="{{ $field }}" />
-            <button class="sm:col-span-2 bg-brand hover:bg-brand-deep text-white font-bold rounded-xl py-2.5 text-sm" onclick="return confirm('Esta persona tendrá acceso completo al sistema. ¿Continuar?')">Agregar super admin</button>
-        </form>
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <x-admin.stat label="Usuarios" :value="number_format($roleCounts->sum(), 0, ',', '.')" :hint="'+'.$newThisWeek.' esta semana'" icon="lucide-users" tone="tone-teal" />
+        <x-admin.stat label="Cuentas de negocio" :value="$roleCounts[\App\Models\Role::PROVIDER] ?? 0" hint="Dueños de negocios" icon="lucide-store" tone="tone-amber" :href="route('admin.usuarios', ['rol' => 'negocios'])" />
+        <x-admin.stat label="Clientes" :value="$roleCounts[\App\Models\Role::CLIENT] ?? 0" hint="Personas que buscan" icon="lucide-user" tone="tone-violet" :href="route('admin.usuarios', ['rol' => 'clientes'])" />
+        <x-admin.stat label="Saldo en cuentas" :value="$money($totalBalance)" hint="Prepago sin gastar" icon="lucide-wallet" tone="tone-green" value-class="text-money" />
     </div>
 
-    <form method="GET" class="max-w-md">
-        <input type="text" name="q" value="{{ $search }}" placeholder="Buscar por nombre o correo…" class="w-full bg-surface border border-white/10 rounded-full px-5 py-3 text-sm text-white placeholder-zinc-500" />
-    </form>
+    <x-admin.panel title="Todas las cuentas" :count="$users->total()" icon="lucide-list" tone="tone-teal" flush>
+        <x-slot:actions>
+            <form method="GET" class="relative">
+                @if ($role)<input type="hidden" name="rol" value="{{ $role }}">@endif
+                <x-lucide-search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+                <input type="search" name="q" value="{{ $search }}" placeholder="Buscar por nombre o correo…" class="admin-input !w-64 !rounded-xl !py-2 !pl-9" />
+            </form>
+        </x-slot:actions>
 
-    <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
-        <table class="w-full text-sm">
-            <thead>
-                <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                    <th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Rol</th><th class="py-2 pr-4">Negocios</th><th class="py-2 pr-4">Saldo</th><th class="py-2">Registro</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($users as $user)
-                    <tr class="border-b border-slate-50">
-                        <td class="py-2.5 pr-4 font-bold text-slate-800">{{ $user->name }}</td>
-                        <td class="py-2.5 pr-4 text-slate-500">{{ $user->email }}</td>
-                        <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">{{ ['client' => 'Cliente', 'provider' => 'Negocio', 'admin' => 'Super admin'][$user->roleName()] ?? $user->roleName() }}</span></td>
-                        <td class="py-2.5 pr-4 text-slate-500">{{ $user->businesses_count }}</td>
-                        <td class="py-2.5 pr-4 font-black text-emerald-600">${{ number_format($user->balance, 0, ',', '.') }}</td>
-                        <td class="py-2.5 text-slate-400">{{ $user->created_at?->format('d/m/Y') }}</td>
+        <div class="flex flex-wrap gap-2 border-b border-white/5 px-5 py-3 sm:px-6">
+            @foreach ([null => 'Todos', 'negocios' => 'Negocios', 'clientes' => 'Clientes', 'admins' => 'Super admins'] as $key => $label)
+                <a href="{{ route('admin.usuarios', array_filter(['rol' => $key ?: null, 'q' => $search ?: null])) }}" class="rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors {{ $role === ($key ?: null) ? 'border-transparent bg-brand text-[#ffffff]' : 'border-white/10 text-gray-400 hover:text-white' }}">{{ $label }}</a>
+            @endforeach
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-white/5 text-left text-[11px] font-black uppercase tracking-wider text-gray-500">
+                        <th class="px-6 py-3">Persona</th><th class="px-4 py-3">Tipo</th><th class="px-4 py-3">Negocios</th><th class="px-4 py-3">Saldo</th><th class="px-6 py-3">Registro</th>
                     </tr>
+                </thead>
+                <tbody>
+                    @forelse ($users as $user)
+                        @php([$roleLabel, $rolePill] = $roleInfo[$user->roleName()] ?? [$user->roleName(), 'pill-muted'])
+                        <tr class="admin-row border-b border-white/5 last:border-0">
+                            <td class="px-6 py-3">
+                                <div class="flex items-center gap-3">
+                                    <x-admin.avatar :name="$user->name" size="h-9 w-9 text-xs" />
+                                    <div class="min-w-0">
+                                        <p class="truncate font-bold text-white">{{ $user->name }} @if ($user->is(auth()->user()))<span class="text-xs text-primary">(tú)</span>@endif</p>
+                                        <p class="truncate text-xs text-gray-500">{{ $user->email }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3"><span class="pill {{ $rolePill }}">{{ $roleLabel }}</span></td>
+                            <td class="px-4 py-3 text-gray-400">{{ $user->businesses_count ?: '—' }}</td>
+                            <td class="px-4 py-3 font-black {{ $user->balance > 0 ? 'text-money' : 'text-gray-500' }}">{{ $money($user->balance) }}</td>
+                            <td class="whitespace-nowrap px-6 py-3 text-gray-500">{{ $user->created_at?->format('d/m/Y') }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="p-6"><x-admin.empty text="No hay usuarios con ese filtro." icon="lucide-search-x" /></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if ($users->hasPages())
+            <div class="border-t border-white/5 px-6 py-4">{{ $users->links() }}</div>
+        @endif
+    </x-admin.panel>
+
+    <div class="grid gap-6 lg:grid-cols-5">
+        <x-admin.panel title="Super admins" :count="$owners->count()" subtitle="Los dueños del sistema. Tienen acceso completo al panel." icon="lucide-crown" tone="tone-amber" class="lg:col-span-2">
+            <div class="space-y-2">
+                @foreach ($owners as $owner)
+                    <div class="flex items-center gap-3 rounded-2xl border border-white/5 bg-raised p-3">
+                        <x-admin.avatar :name="$owner->name" size="h-10 w-10 text-xs" />
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-bold text-white">{{ $owner->name }} @if ($owner->is(auth()->user()))<span class="text-xs text-primary">(tú)</span>@endif</p>
+                            <p class="truncate text-xs text-gray-500">{{ $owner->email }}</p>
+                        </div>
+                        <span class="shrink-0 text-[11px] text-gray-500">Desde {{ $owner->created_at?->format('d/m/Y') }}</span>
+                    </div>
                 @endforeach
-            </tbody>
-        </table>
-        <div class="mt-4">{{ $users->links() }}</div>
+            </div>
+        </x-admin.panel>
+
+        <x-admin.panel title="Agregar otro dueño" subtitle="Solo para socios del sistema: tendrá acceso a todo, incluidos precios e ingresos." icon="lucide-user-plus" tone="tone-amber" class="lg:col-span-3">
+            <form method="POST" action="{{ route('admin.usuarios.store') }}" class="grid gap-4 sm:grid-cols-2">
+                @csrf
+                <label><span class="admin-label">Nombre completo</span><input name="name" value="{{ old('name') }}" required class="admin-input" /></label>
+                <label><span class="admin-label">Correo</span><input type="email" name="email" value="{{ old('email') }}" required class="admin-input" /></label>
+                <label class="sm:col-span-2"><span class="admin-label">Celular (opcional)</span><input name="phone" value="{{ old('phone') }}" class="admin-input" /></label>
+                <label><span class="admin-label">Contraseña</span><input type="password" name="password" required autocomplete="new-password" placeholder="Mín. 10, letras y números" class="admin-input" /></label>
+                <label><span class="admin-label">Repite la contraseña</span><input type="password" name="password_confirmation" required autocomplete="new-password" class="admin-input" /></label>
+                <div class="flex items-center justify-between gap-3 sm:col-span-2">
+                    <p class="flex items-center gap-1.5 text-xs text-gray-500"><x-lucide-shield-alert class="h-4 w-4 text-primary" /> Tendrá acceso completo al sistema.</p>
+                    <button class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-[#ffffff] shadow-lg shadow-brand/25" onclick="return confirm('Esta persona tendrá acceso completo al sistema. ¿Continuar?')"><x-lucide-user-plus class="h-4 w-4" /> Agregar super admin</button>
+                </div>
+            </form>
+        </x-admin.panel>
     </div>
 </div>
 @endsection
