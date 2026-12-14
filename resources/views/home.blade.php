@@ -112,20 +112,6 @@
                 </div>
             </div>
         </div>
-
-        <div class="absolute bottom-4 right-5 z-20 flex items-center gap-1.5 sm:bottom-5 sm:right-8">
-            @foreach ($heroSlides as $index => $slide)
-                <button
-                    type="button"
-                    @click="go({{ $index }})"
-                    title="Ver diapositiva {{ $index + 1 }}"
-                    aria-label="Ver diapositiva {{ $index + 1 }}"
-                    x-bind:aria-current="current === {{ $index }} ? 'true' : null"
-                    @class(['h-2.5 rounded-full transition-all', 'w-6 bg-brand' => $index === 0, 'w-2.5 bg-white/60 hover:bg-white' => $index !== 0])
-                    x-bind:class="{ 'w-6 bg-brand': current === {{ $index }}, 'w-2.5 bg-white/60 hover:bg-white': current !== {{ $index }} }"
-                ></button>
-            @endforeach
-        </div>
     </div>
 
     {{-- Animated Business Ad Banner (Vitrina Comercial Comercity) --}}
