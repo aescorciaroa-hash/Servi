@@ -75,7 +75,7 @@
                 </div>
 
                 <h1 class="max-w-[680px] text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                    Servicios y comercios locales en <span class="text-primary" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
+                    Servicios y comercios locales en <span class="text-primary dark:text-gold" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span>
                 </h1>
 
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-[15px]">
@@ -318,7 +318,7 @@
                 </svg>
 
                 {{-- Pines de negocios --}}
-                @foreach ([['22%', '40%', 'bg-[#1652a8]', 'lucide-store'], ['72%', '30%', 'bg-[#1652a8]', 'lucide-wrench'], ['30%', '82%', 'bg-[#1652a8]', 'lucide-utensils'], ['78%', '74%', 'bg-[#1652a8]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
+                @foreach ([['22%', '40%', 'bg-[#b45309]', 'lucide-store'], ['72%', '30%', 'bg-[#0f766e]', 'lucide-wrench'], ['30%', '82%', 'bg-[#c2410c]', 'lucide-utensils'], ['78%', '74%', 'bg-[#4f46e5]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
                     <div class="absolute -translate-x-1/2 -translate-y-full" style="top: {{ $top }}; left: {{ $left }}">
                         <div class="map-pin keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
                             <x-dynamic-component :component="$icon" class="h-4 w-4 -rotate-45 text-white" />

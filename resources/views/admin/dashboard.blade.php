@@ -7,7 +7,7 @@
 @section('content')
 <div class="space-y-6 pb-12 font-sans">
     <x-admin.page-header title="Panel de Administración Comercity" subtitle="Ingresos sin comisiones: visibilidad pagada con saldo, patrocinios y reservas referidas." glow="bg-blue-500/10">
-        <span class="px-5 py-2.5 bg-gold text-white font-extrabold text-sm rounded-full shadow-lg shadow-gold/20">{{ now()->translatedFormat('F Y') }}</span>
+        <span class="px-5 py-2.5 bg-gold text-black font-extrabold text-sm rounded-full shadow-lg shadow-gold/20">{{ now()->translatedFormat('F Y') }}</span>
     </x-admin.page-header>
 
     {{-- KPI del mes --}}

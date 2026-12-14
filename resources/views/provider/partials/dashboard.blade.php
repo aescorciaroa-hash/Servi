@@ -539,7 +539,7 @@
                     @if ($errors->hasAny(['document_number', 'id_document', 'rut']))
                         <p class="text-sm font-semibold text-red-400">{{ $errors->first('document_number') ?: $errors->first('id_document') ?: $errors->first('rut') }}</p>
                     @endif
-                    <button class="px-6 py-3 rounded-xl bg-gold text-white font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
+                    <button class="px-6 py-3 rounded-xl bg-gold text-black font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
                 </form>
             @endif
         </div>

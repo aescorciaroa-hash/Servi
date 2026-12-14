@@ -33,7 +33,7 @@
                             <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
                                 <span class="flex items-center gap-1 text-sm font-black text-white"><x-lucide-star class="w-4 h-4 fill-gold text-gold-ink" /> {{ $business->ratingLabel() }}</span>
                                 @if ($business->isFeatured())
-                                    <span class="px-2.5 py-1 rounded-full bg-gold text-white text-[10px] font-black uppercase">Destacado</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-gold text-black text-[10px] font-black uppercase">Destacado</span>
                                 @elseif ($business->verified)
                                     <span class="px-2.5 py-1 rounded-full bg-black/60 border border-gold/50 text-gold-ink text-[10px] font-black uppercase">Verificado</span>
                                 @endif
