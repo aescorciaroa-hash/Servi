@@ -85,7 +85,7 @@ class Classified extends Model
     {
         $digits = preg_replace('/\D+/', '', $this->phone);
         $number = str_starts_with($digits, '57') && strlen($digits) > 10 ? $digits : '57'.$digits;
-        $text = ($this->kind === self::JOB ? 'Hola, vi la vacante "' : 'Hola, vi tu anuncio "').$this->title.'" en Servi-Go.';
+        $text = ($this->kind === self::JOB ? 'Hola, vi la vacante "' : 'Hola, vi tu anuncio "').$this->title.'" en Comercity.';
 
         return 'https://wa.me/'.$number.'?text='.rawurlencode($text);
     }

@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class SettingController extends Controller
 {
     /**
-     * Ajustes: precios de lo que vende Servi-Go y datos de contacto y de pago.
+     * Ajustes: precios de lo que vende Comercity y datos de contacto y de pago.
      */
     public function edit(): View
     {

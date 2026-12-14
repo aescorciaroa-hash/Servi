@@ -31,7 +31,7 @@
                         />
                         <div class="flex flex-col justify-center">
                             <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-highlight drop-shadow-md leading-none mb-1">
-                                Servi-Go
+                                Comercity
                             </span>
                             <span class="text-[10px] font-bold text-primary tracking-[0.15em] uppercase leading-none">
                                 Admin

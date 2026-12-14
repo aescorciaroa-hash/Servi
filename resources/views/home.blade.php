@@ -128,7 +128,7 @@
         </div>
     </div>
 
-    {{-- Animated Business Ad Banner (Vitrina Comercial Servi-Go) --}}
+    {{-- Animated Business Ad Banner (Vitrina Comercial Comercity) --}}
     <x-business-ad-banner :ads="$bannerAds" />
 
     {{-- Patrocinadores de la portada (contratos con empresas de la región) --}}
@@ -666,7 +666,7 @@
     {{-- Aliados institucionales --}}
     @if ($allies->isNotEmpty())
         <div class="rounded-[1.75rem] border border-white/[0.08] bg-surface p-6">
-            <p class="text-center text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-4">Aliados de Servi-Go</p>
+            <p class="text-center text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-4">Aliados de Comercity</p>
             <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
                 @foreach ($allies as $ally)
                     <a href="{{ $ally->url ?: '#' }}" @if ($ally->url) target="_blank" rel="noopener" @endif class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">

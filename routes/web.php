@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | DIRECTORIO PÚBLICO (invitados, clientes y negocios)
 |--------------------------------------------------------------------------
-| Servi-Go no vende ni cobra por las compras: conecta a la gente con los
+| Comercity no vende ni cobra por las compras: conecta a la gente con los
 | negocios (WhatsApp, llamada, cómo llegar) y mide esos contactos.
 */
 
@@ -52,7 +52,7 @@ Route::get('/turismo/{business}/reservar', [ContactController::class, 'referral'
 Route::get('/clasificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
 Route::get('/empleos', [ClassifiedController::class, 'jobs'])->name('jobs.index');
 
-// Planes para anunciarse en Servi-Go
+// Planes para anunciarse en Comercity
 Route::get('/anunciate', [AdvertiseController::class, 'index'])->name('advertise');
 
 // "¿Te fue útil?" en las reseñas (se recuerda en la sesión)

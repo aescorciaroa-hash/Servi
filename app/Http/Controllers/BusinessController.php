@@ -176,7 +176,7 @@ class BusinessController extends Controller
         return User::create([
             'role_id' => Role::PROVIDER,
             'name' => $validated['businessName'],
-            'email' => Str::slug($validated['businessName']).'-'.Str::lower(Str::random(4)).'@servi-go.com',
+            'email' => Str::slug($validated['businessName']).'-'.Str::lower(Str::random(4)).'@comercity.site',
             'password' => Hash::make(Str::random(16)),
             'phone' => $validated['phone'],
             'address' => $validated['address'],

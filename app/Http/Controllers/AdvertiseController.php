@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * "Anúnciate": lo que Servi-Go ofrece a negocios, independientes, empresas e instituciones.
+ * "Anúnciate": lo que Comercity ofrece a negocios, independientes, empresas e instituciones.
  * Sin mensualidades: el negocio paga solo la visibilidad que quiere, cuando la quiere.
  */
 class AdvertiseController extends Controller

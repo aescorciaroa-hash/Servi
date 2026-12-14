@@ -31,13 +31,13 @@ class AppServiceProvider extends ServiceProvider
             $minutes = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
             return (new MailMessage)
-                ->subject('Restablece tu contraseña de Servi-Go')
+                ->subject('Restablece tu contraseña de Comercity')
                 ->greeting('¡Hola!')
                 ->line('Recibimos una solicitud para restablecer la contraseña de tu cuenta.')
                 ->action('Crear nueva contraseña', $url)
                 ->line("Este enlace vence en {$minutes} minutos.")
                 ->line('Si no pediste este cambio, puedes ignorar este correo.')
-                ->salutation('Equipo Servi-Go');
+                ->salutation('Equipo Comercity');
         });
     }
 }

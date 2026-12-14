@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Registra tu Negocio · Servi-Go')
+@section('title', 'Registra tu Negocio · Comercity')
 
 @php($registered = session('business_registered'))
 
@@ -17,7 +17,7 @@
             </div>
 
             <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
-                Registra tu Negocio en <span class="text-primary">Servi-Go</span>
+                Registra tu Negocio en <span class="text-primary">Comercity</span>
             </h1>
             <p class="text-gray-400 text-sm sm:text-base max-w-2xl leading-relaxed">
                 Conecta con clientes de Yaguará y del departamento del Huila. Solicitamos documentación oficial para proteger a tu negocio de suplantaciones y otorgarte el distintivo de <strong class="text-white">Negocio Verificado</strong>.
@@ -62,7 +62,7 @@
                     <x-lucide-shield-check class="w-4 h-4 mr-2" /> Protocolo de Verificación Activo
                 </div>
                 <p>• Nuestro equipo revisará el RUT, Cédula y antecedentes en un plazo máximo de 24 horas hábiles.</p>
-                <p>• Al ser aprobado, se generará automáticamente tu usuario corporativo (ej. <strong class="text-white">tunegocio@servi-go.com</strong>) y una contraseña temporal.</p>
+                <p>• Al ser aprobado, se generará automáticamente tu usuario corporativo (ej. <strong class="text-white">tunegocio@comercity.site</strong>) y una contraseña temporal.</p>
                 <p>• Te enviaremos estas credenciales por WhatsApp para que inicies sesión y configures tu catálogo.</p>
             </div>
 

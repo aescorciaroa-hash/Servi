@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Anúnciate en Servi-Go')
+@section('title', 'Anúnciate en Comercity')
 
 @php
     $money = fn ($value) => '$'.number_format($value, 0, ',', '.');
@@ -11,12 +11,12 @@
         ['icon' => 'lucide-badge-check', 'tone' => 'tone-teal', 'title' => 'Sello verificado', 'price' => $money($prices['price_seal']), 'extra' => 'Pago único', 'text' => 'Revisamos tus documentos y tu perfil muestra el sello Verificado. Genera confianza en clientes y turistas.', 'cta' => 'Solicitar el sello', 'url' => $panelUrl],
         ['icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'title' => 'Publicar un empleo', 'price' => $money($prices['price_job']), 'extra' => '30 días publicado', 'text' => 'Encuentra personal en el pueblo. Los interesados se postulan por WhatsApp.', 'cta' => 'Publicar vacante', 'url' => route('jobs.index')],
         ['icon' => 'lucide-tag', 'tone' => 'tone-coral', 'title' => 'Clasificados', 'price' => 'Gratis', 'extra' => 'Destacar: '.$money($prices['price_classified_feature']).' / 7 días', 'text' => 'Vende tu moto, arrienda una casa o un lote. Publicar es gratis; si quieres más visitas, lo destacas.', 'cta' => 'Publicar clasificado', 'url' => route('classifieds.index')],
-        ['icon' => 'lucide-ticket', 'tone' => 'tone-green', 'title' => 'Reservas turísticas', 'price' => $money($prices['price_referral']), 'extra' => 'Solo por reserva lograda', 'text' => 'Hoteles y restaurantes típicos aparecen en la guía turística. Solo pagas cuando llega una reserva con código Servi-Go.', 'cta' => 'Ver la guía', 'url' => route('tourism.index')],
+        ['icon' => 'lucide-ticket', 'tone' => 'tone-green', 'title' => 'Reservas turísticas', 'price' => $money($prices['price_referral']), 'extra' => 'Solo por reserva lograda', 'text' => 'Hoteles y restaurantes típicos aparecen en la guía turística. Solo pagas cuando llega una reserva con código Comercity.', 'cta' => 'Ver la guía', 'url' => route('tourism.index')],
     ];
     $services = [
-        ['icon' => 'lucide-camera', 'title' => 'Montaje de perfil', 'text' => 'Vamos a tu negocio, tomamos las fotos, armamos el catálogo y dejamos tu perfil listo.', 'message' => 'Hola Servi-Go, quiero el servicio de montaje de perfil para mi negocio.'],
-        ['icon' => 'lucide-qr-code', 'title' => 'Placas y stickers QR', 'text' => 'Imprimimos el QR de tu perfil en placa acrílica o stickers para el mostrador, la vitrina o tus volantes.', 'message' => 'Hola Servi-Go, quiero placas o stickers con el QR de mi negocio.'],
-        ['icon' => 'lucide-handshake', 'title' => 'Patrocinios y convenios', 'text' => 'Empresas e instituciones: banner en la portada, patrocinio de una categoría o de un evento, y convenios de apoyo al comercio local.', 'message' => 'Hola Servi-Go, quiero información sobre patrocinios o convenios.'],
+        ['icon' => 'lucide-camera', 'title' => 'Montaje de perfil', 'text' => 'Vamos a tu negocio, tomamos las fotos, armamos el catálogo y dejamos tu perfil listo.', 'message' => 'Hola Comercity, quiero el servicio de montaje de perfil para mi negocio.'],
+        ['icon' => 'lucide-qr-code', 'title' => 'Placas y stickers QR', 'text' => 'Imprimimos el QR de tu perfil en placa acrílica o stickers para el mostrador, la vitrina o tus volantes.', 'message' => 'Hola Comercity, quiero placas o stickers con el QR de mi negocio.'],
+        ['icon' => 'lucide-handshake', 'title' => 'Patrocinios y convenios', 'text' => 'Empresas e instituciones: banner en la portada, patrocinio de una categoría o de un evento, y convenios de apoyo al comercio local.', 'message' => 'Hola Comercity, quiero información sobre patrocinios o convenios.'],
     ];
 @endphp
 
@@ -35,7 +35,7 @@
                 @endauth
             </div>
             @if ($contactsLastMonth > 0)
-                <p class="mt-6 text-sm font-bold text-zinc-300">En los últimos 30 días Servi-Go generó <span class="text-primary">{{ number_format($contactsLastMonth, 0, ',', '.') }} contactos</span> para los negocios del pueblo.</p>
+                <p class="mt-6 text-sm font-bold text-zinc-300">En los últimos 30 días Comercity generó <span class="text-primary">{{ number_format($contactsLastMonth, 0, ',', '.') }} contactos</span> para los negocios del pueblo.</p>
             @endif
         </div>
     </div>
@@ -57,7 +57,7 @@
     </section>
 
     <section id="servicios" class="space-y-4 scroll-mt-28">
-        <h2 class="text-2xl font-black text-white tracking-tight">Servicios de Servi-Go</h2>
+        <h2 class="text-2xl font-black text-white tracking-tight">Servicios de Comercity</h2>
         <div class="grid md:grid-cols-3 gap-4">
             @foreach ($services as $service)
                 @php($link = $whatsapp($service['message']))

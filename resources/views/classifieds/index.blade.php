@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($isJob ? 'Empleos' : 'Clasificados').' · Servi-Go')
+@section('title', ($isJob ? 'Empleos' : 'Clasificados').' · Comercity')
 
 @php
     $route = $isJob ? 'jobs.index' : 'classifieds.index';

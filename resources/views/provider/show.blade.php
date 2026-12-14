@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $business->name.' · Servi-Go')
+@section('title', $business->name.' · Comercity')
 
 @php
     $fullAddress = $business->address ?: 'Dirección principal en '.$business->location;
@@ -189,11 +189,11 @@
                     {{ $business->description }}
                 </p>
 
-                {{-- Contacto directo: Servi-Go no intermedia la venta, conecta y mide los contactos --}}
+                {{-- Contacto directo: Comercity no intermedia la venta, conecta y mide los contactos --}}
                 @unless ($isOwner)
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 max-w-3xl">
                         @if ($business->whatsappNumber())
-                            <a href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Los encontré en Servi-Go.') }}" target="_blank" rel="noopener"
+                            <a href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Los encontré en Comercity.') }}" target="_blank" rel="noopener"
                                 x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"
                                 class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold shadow-lg shadow-[#25D366]/25 transition-colors">
                                 <x-lucide-message-circle class="w-5 h-5" /> WhatsApp
@@ -300,7 +300,7 @@
                                 @if (! $isOwner && $business->whatsappNumber())
                                     <div class="mt-4 md:mt-0 flex-shrink-0 relative z-10">
                                         <a
-                                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Vengo por la promoción "'.$promo->title.'" que vi en Servi-Go.') }}"
+                                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Vengo por la promoción "'.$promo->title.'" que vi en Comercity.') }}"
                                             target="_blank"
                                             rel="noopener"
                                             x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"
@@ -417,7 +417,7 @@
                     <x-lucide-download class="w-4 h-4" /> Descargar QR
                 </a>
                 @if ($isOwner)
-                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-primary font-bold">Pídelos a Servi-Go</a>.</p>
+                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-primary font-bold">Pídelos a Comercity</a>.</p>
                 @endif
             </div>
         </div>

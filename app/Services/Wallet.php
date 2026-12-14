@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Saldo prepagado de Servi-Go. Los usuarios recargan cuando quieren y gastan el saldo
+ * Saldo prepagado de Comercity. Los usuarios recargan cuando quieren y gastan el saldo
  * en visibilidad (destacados, pautas, sello, clasificados, empleos). No hay mensualidades.
  */
 class Wallet

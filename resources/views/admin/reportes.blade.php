@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Ingresos · Servi-Go')
+@section('title', 'Ingresos · Comercity')
 
 @php($money = fn ($value) => '$'.number_format($value, 0, ',', '.'))
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">
-    <x-admin.page-header title="Ingresos" subtitle="Lo que gana Servi-Go sin cobrar comisiones por las ventas de los negocios." glow="bg-green-500/10">
+    <x-admin.page-header title="Ingresos" subtitle="Lo que gana Comercity sin cobrar comisiones por las ventas de los negocios." glow="bg-green-500/10">
         <form method="GET" class="flex gap-2">
             @foreach ([1 => 'Último mes', 3 => '3 meses', 6 => '6 meses', 12 => '12 meses'] as $value => $label)
                 <button name="meses" value="{{ $value }}" class="px-4 py-2 rounded-full text-xs font-bold {{ $months === $value ? 'bg-brand text-white' : 'bg-white/10 text-gray-300' }}">{{ $label }}</button>

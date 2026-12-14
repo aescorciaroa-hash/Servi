@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mi saldo · Servi-Go')
+@section('title', 'Mi saldo · Comercity')
 
 @section('content')
 <div class="tone-green max-w-5xl mx-auto space-y-6 pb-12">

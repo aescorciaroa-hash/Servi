@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
- * Mide la atención que Servi-Go le lleva a cada negocio: visitas al perfil y toques en
+ * Mide la atención que Comercity le lleva a cada negocio: visitas al perfil y toques en
  * WhatsApp, Llamar y Cómo llegar. Con estas cifras se venden patrocinios y destacados.
  */
 class ContactController extends Controller
@@ -53,7 +53,7 @@ class ContactController extends Controller
             'referral_code' => $code,
         ]);
 
-        $text = "¡Hola {$business->name}! Quiero hacer una reserva. Los encontré en la guía turística de Servi-Go (código {$code}).";
+        $text = "¡Hola {$business->name}! Quiero hacer una reserva. Los encontré en la guía turística de Comercity (código {$code}).";
 
         return redirect()->away('https://wa.me/'.$number.'?text='.rawurlencode($text));
     }

@@ -454,7 +454,7 @@ class ServiGoFlowTest extends TestCase
 
         $prices = Setting::prices();
         $prices['price_featured_day'] = 4000;
-        $this->put('/admin/ajustes', ['prices' => $prices, 'whatsapp' => '300 123 4567', 'account_number' => '3001234567', 'account_holder' => 'Servi-Go'])
+        $this->put('/admin/ajustes', ['prices' => $prices, 'whatsapp' => '300 123 4567', 'account_number' => '3001234567', 'account_holder' => 'Comercity'])
             ->assertSessionHas('success');
         $this->assertSame(4000, Setting::price('price_featured_day'));
         $this->assertSame('https://wa.me/573001234567?text=Hola', Setting::servigoWhatsappUrl('Hola'));

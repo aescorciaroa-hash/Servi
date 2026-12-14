@@ -5,7 +5,7 @@
     'coverHeight' => 'h-48 sm:h-56',
 ])
 
-@section('title', 'Nueva contraseña · Servi-Go')
+@section('title', 'Nueva contraseña · Comercity')
 
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
@@ -15,7 +15,7 @@
 
     <div class="flex flex-1 flex-col justify-center py-10">
         <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Nueva<br><span class="text-primary">Contraseña</span></h1>
-        <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">Te ayudamos a volver a tu cuenta de Servi-Go en pocos pasos.</p>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">Te ayudamos a volver a tu cuenta de Comercity en pocos pasos.</p>
     </div>
 @endsection
 

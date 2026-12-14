@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Guía turística de Yaguará · Servi-Go')
+@section('title', 'Guía turística de Yaguará · Comercity')
 
 @section('content')
 <div class="tone-green space-y-8 pb-12">
@@ -11,7 +11,7 @@
         <div class="relative p-7 sm:p-10 max-w-2xl">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-gold-ink"><x-lucide-tree-palm class="w-4 h-4" /> Guía turística</span>
             <h1 class="mt-2 text-3xl sm:text-5xl font-black text-white tracking-tight">Vive Yaguará</h1>
-            <p class="mt-3 text-sm sm:text-base text-white/85">La represa de Betania, el Yaguarasaurus, la Cueva Rica y la mejor comida típica del Huila. Reserva directo por WhatsApp con tu código Servi-Go.</p>
+            <p class="mt-3 text-sm sm:text-base text-white/85">La represa de Betania, el Yaguarasaurus, la Cueva Rica y la mejor comida típica del Huila. Reserva directo por WhatsApp con tu código Comercity.</p>
         </div>
     </div>
 

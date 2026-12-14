@@ -17,7 +17,7 @@
                 </span>
                 <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5">
                     <x-lucide-megaphone class="w-3.5 h-3.5 text-primary" />
-                    Vitrina Comercial Servi-Go
+                    Vitrina Comercial Comercity
                 </span>
                 <span class="hidden md:inline-block text-[10px] text-zinc-400 font-medium border-l border-white/10 pl-2.5">
                     Comercios & Servicios Destacados

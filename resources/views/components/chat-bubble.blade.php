@@ -10,13 +10,13 @@
     ];
 @endphp
 
-{{-- Asistente flotante: información y contacto directo (sin ventas dentro de Servi-Go) --}}
+{{-- Asistente flotante: información y contacto directo (sin ventas dentro de Comercity) --}}
 <div x-data="chatBubble({ promotions: @js($activePromotions), links: @js($assistantLinks) })">
     <button
         x-show="!isOpen && role !== 'provider'"
         @click="isOpen = true"
         class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-brand to-brand-deep rounded-2xl shadow-2xl shadow-brand/35 flex items-center justify-center text-white hover:scale-105 transition-all z-50 group border border-white/20"
-        :title="business ? `Asistente de ${business.name}` : 'Asistente Servi-Go'"
+        :title="business ? `Asistente de ${business.name}` : 'Asistente Comercity'"
     >
         <x-lucide-bot class="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
     </button>
@@ -30,7 +30,7 @@
                     <x-lucide-bot class="w-5 h-5" x-show="!business?.avatar" />
                 </div>
                 <div class="min-w-0">
-                    <h3 class="font-extrabold text-white text-sm truncate" x-text="business ? business.name : 'Asistente Servi-Go'"></h3>
+                    <h3 class="font-extrabold text-white text-sm truncate" x-text="business ? business.name : 'Asistente Comercity'"></h3>
                     <p x-show="business" :class="business?.isOpen ? 'text-green-400' : 'text-red-400'" class="text-[11px] font-bold flex items-center gap-1.5">
                         <span :class="business?.isOpen ? 'bg-green-400' : 'bg-red-500'" class="w-1.5 h-1.5 rounded-full"></span>
                         <span x-text="business?.isOpen ? 'Abierto ahora' : 'Cerrado por ahora'"></span>
@@ -60,7 +60,7 @@
                                             <p class="text-xs font-bold text-white truncate" x-text="product.name"></p>
                                             <p class="text-[11px] text-primary font-bold" x-text="`$${money(product.price)} / ${product.unit || 'unidad'}`"></p>
                                         </div>
-                                        <a x-show="business?.whatsappUrl" :href="whatsappLink(`¡Hola ${business?.name}! Me interesa: ${product.name}. Lo vi en Servi-Go.`)" target="_blank" rel="noopener" @click="contact('whatsapp')"
+                                        <a x-show="business?.whatsappUrl" :href="whatsappLink(`¡Hola ${business?.name}! Me interesa: ${product.name}. Lo vi en Comercity.`)" target="_blank" rel="noopener" @click="contact('whatsapp')"
                                             class="shrink-0 w-8 h-8 rounded-lg bg-[#25D366] text-white flex items-center justify-center" title="Preguntar por WhatsApp">
                                             <x-lucide-message-circle class="w-4 h-4" />
                                         </a>

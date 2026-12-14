@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Patrocinios · Servi-Go')
+@section('title', 'Patrocinios · Comercity')
 
 @php($field = 'w-full bg-white keep-colors border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary')
 

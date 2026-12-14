@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Negocios y sellos · Servi-Go')
+@section('title', 'Negocios y sellos · Comercity')
 
 @section('content')
 <div class="space-y-6 font-sans pb-12">

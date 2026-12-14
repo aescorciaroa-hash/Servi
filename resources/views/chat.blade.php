@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Chat · Servi-Go')
+@section('title', 'Chat · Comercity')
 
 @php($initialMessages = $messages)
 

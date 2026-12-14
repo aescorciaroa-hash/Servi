@@ -1,4 +1,4 @@
-// Fuente vectorial de Servi-Go. Regenerar los SVG con node resources/js/servigo-icon.mjs.
+// Fuente vectorial de Comercity. Regenerar los SVG con node resources/js/servigo-icon.mjs.
 import { writeFileSync } from 'node:fs';
 
 const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('');
@@ -194,7 +194,7 @@ const magnifier = `<g id="lupa">
 
 function icon(size, box, background = '', transform = '') {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${box}" role="img" aria-labelledby="title">
-<title id="title">Servi-Go</title>
+<title id="title">Comercity</title>
 <defs>${defs}
 </defs>
 ${background}

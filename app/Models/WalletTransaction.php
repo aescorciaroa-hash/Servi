@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Movimiento del saldo de un usuario: una recarga (entra dinero) o una compra de
- * visibilidad en Servi-Go (sale dinero). Las recargas por transferencia quedan
+ * visibilidad en Comercity (sale dinero). Las recargas por transferencia quedan
  * pendientes hasta que el administrador revisa el comprobante.
  */
 class WalletTransaction extends Model
@@ -54,7 +54,7 @@ class WalletTransaction extends Model
     }
 
     /**
-     * Compras de visibilidad ya cobradas: son los ingresos de Servi-Go.
+     * Compras de visibilidad ya cobradas: son los ingresos de Comercity.
      */
     public function scopeRevenue($query)
     {

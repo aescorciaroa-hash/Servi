@@ -78,7 +78,7 @@
         </div>
     @endif
 
-    {{-- 2. KPI: lo que Servi-Go le trae al negocio (últimos 30 días) --}}
+    {{-- 2. KPI: lo que Comercity le trae al negocio (últimos 30 días) --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white keep-colors rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col justify-center">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 block">Visitas al perfil</span>
@@ -218,7 +218,7 @@
                     </div>
                     <div>
                         <h4 class="text-white font-bold text-sm">Tarifa de Publicidad Destacada</h4>
-                        <p class="text-zinc-400 text-xs">Aparición prioritaria en el carrusel de portada de Servi-Go</p>
+                        <p class="text-zinc-400 text-xs">Aparición prioritaria en el carrusel de portada de Comercity</p>
                     </div>
                 </div>
                 <div class="flex items-baseline gap-1.5 self-end sm:self-auto">
@@ -566,7 +566,7 @@
             @csrf @method('PUT')
             <div>
                 <h3 class="font-bold text-lg text-black mb-1">Datos del negocio</h3>
-                <p class="text-sm text-gray-500">Así te encuentran y te contactan los clientes en Servi-Go.</p>
+                <p class="text-sm text-gray-500">Así te encuentran y te contactan los clientes en Comercity.</p>
             </div>
 
             <div class="border border-gray-100 rounded-2xl p-4 flex items-center justify-between gap-4">

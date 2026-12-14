@@ -18,7 +18,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-brand/20 text-primary border border-primary/30">
-                            Publicidad Servi-Go
+                            Publicidad Comercity
                         </span>
                         <span class="text-[10px] font-bold text-zinc-400 flex items-center gap-1">
                             <x-lucide-clock class="w-3 h-3 text-primary" /> 24 Horas
@@ -322,7 +322,7 @@
             <div x-show="step === 'processing'" class="mb-0! py-12 flex flex-col items-center justify-center text-center space-y-4">
                 <div class="w-14 h-14 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
                 <h3 class="text-lg font-bold text-white">Publicando tu anuncio...</h3>
-                <p class="text-xs text-zinc-400">Por favor espera un momento mientras Servi-Go procesa tu pauta publicitaria.</p>
+                <p class="text-xs text-zinc-400">Por favor espera un momento mientras Comercity procesa tu pauta publicitaria.</p>
             </div>
 
             {{-- STEP 4: SUCCESS --}}
@@ -337,7 +337,7 @@
                     </span>
                     <h3 class="text-2xl font-black text-white mt-2">¡Promoción Publicada con Éxito!</h3>
                     <p class="text-xs sm:text-sm text-zinc-300 mt-1 max-w-md mx-auto">
-                        Tu anuncio ya está visible en la página principal para todos los usuarios de Servi-Go durante las próximas <strong>24 horas</strong>.
+                        Tu anuncio ya está visible en la página principal para todos los usuarios de Comercity durante las próximas <strong>24 horas</strong>.
                     </p>
 
                 </div>

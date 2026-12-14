@@ -1,4 +1,4 @@
-// Servi-Go: modo sin conexión.
+// Comercity: modo sin conexión.
 // - Las imágenes (fotos de negocios, productos, hero) se guardan al verlas y se sirven desde la caché.
 // - Los recursos compilados por Vite (/build/, con hash en el nombre) también se guardan.
 // - Si no hay internet, cualquier página muestra el inicio guardado (versión de invitado,

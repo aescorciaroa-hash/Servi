@@ -95,7 +95,7 @@
                 <div class="mt-auto flex items-center gap-2 pt-4 border-t border-white/5">
                     @if ($business->whatsappNumber())
                         <a
-                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Me interesa: '.$product->name.'. Lo vi en Servi-Go.') }}"
+                            href="https://wa.me/{{ $business->whatsappNumber() }}?text={{ rawurlencode('¡Hola '.$business->name.'! Me interesa: '.$product->name.'. Lo vi en Comercity.') }}"
                             target="_blank"
                             rel="noopener"
                             x-contact="{ business: {{ $business->id }}, type: 'whatsapp' }"

@@ -1,6 +1,6 @@
 // Asistente flotante. En el perfil de un negocio responde preguntas frecuentes (horario,
 // ubicación, catálogo, promociones, medios de pago) y lleva al cliente al contacto directo:
-// WhatsApp, llamada o cómo llegar. Servi-Go no vende: cada contacto se mide para el negocio.
+// WhatsApp, llamada o cómo llegar. Comercity no vende: cada contacto se mide para el negocio.
 import { money, nowTime } from './http';
 import { trackContact } from './contact';
 
@@ -89,7 +89,7 @@ export default function chatBubble({ promotions, links }) {
       this.messages = [];
       const business = this.business;
       if (!business) {
-        this.bot('¡Hola! 👋 Soy el asistente de *Servi-Go*. Te ayudo a encontrar negocios, servicios, planes turísticos, clasificados y empleos en Yaguará.');
+        this.bot('¡Hola! 👋 Soy el asistente de *Comercity*. Te ayudo a encontrar negocios, servicios, planes turísticos, clasificados y empleos en Yaguará.');
         return;
       }
       if (business.prefilledMessage) {
@@ -102,14 +102,14 @@ export default function chatBubble({ promotions, links }) {
         this.bot('Para pedirlo o preguntar disponibilidad, escríbele directo al negocio:', { contact: true });
         return;
       }
-      this.bot(`¡Hola! 👋 Soy el asistente de *${business.name}* en Servi-Go. Pregúntame por el horario, la ubicación, el catálogo o las promociones.`);
+      this.bot(`¡Hola! 👋 Soy el asistente de *${business.name}* en Comercity. Pregúntame por el horario, la ubicación, el catálogo o las promociones.`);
     },
 
     // Mensaje de WhatsApp ya escrito
     whatsappLink(text) {
       const base = this.business?.whatsappUrl;
       if (!base) return null;
-      return `${base}?text=${encodeURIComponent(text || `¡Hola ${this.business.name}! Te encontré en Servi-Go.`)}`;
+      return `${base}?text=${encodeURIComponent(text || `¡Hola ${this.business.name}! Te encontré en Comercity.`)}`;
     },
 
     contact(type) {
@@ -167,7 +167,7 @@ export default function chatBubble({ promotions, links }) {
           break;
         }
         case 'contact':
-          this.bot('Habla directo con el negocio 👇 (Servi-Go no cobra comisiones ni intermedia el pago).', { contact: true });
+          this.bot('Habla directo con el negocio 👇 (Comercity no cobra comisiones ni intermedia el pago).', { contact: true });
           break;
         default:
           this.bot('No tengo esa respuesta, pero el negocio sí. Escríbele directo:', { contact: true });

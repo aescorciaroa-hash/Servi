@@ -6,7 +6,7 @@
     'panelSide' => 'left',
 ])
 
-@section('title', 'Iniciar sesión · Servi-Go')
+@section('title', 'Iniciar sesión · Comercity')
 
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">

@@ -28,7 +28,7 @@ class Setting extends Model
     }
 
     /**
-     * Precios de referencia de lo que vende Servi-Go (en pesos). El administrador los
+     * Precios de referencia de lo que vende Comercity (en pesos). El administrador los
      * cambia en Ajustes; aquí están los valores iniciales.
      */
     public const PRICES = [
@@ -55,7 +55,7 @@ class Setting extends Model
     }
 
     /**
-     * WhatsApp de Servi-Go para servicios (montaje de perfil, placas QR, patrocinios).
+     * WhatsApp de Comercity para servicios (montaje de perfil, placas QR, patrocinios).
      */
     public static function servigoWhatsapp(): string
     {
@@ -69,12 +69,12 @@ class Setting extends Model
     {
         return [
             'number' => (string) static::get('transfer_account_number', '3124567890'),
-            'holder' => (string) static::get('transfer_account_holder', 'Servi-Go'),
+            'holder' => (string) static::get('transfer_account_holder', 'Comercity'),
         ];
     }
 
     /**
-     * Enlace de WhatsApp a Servi-Go con un mensaje ya escrito (o null si no está configurado).
+     * Enlace de WhatsApp a Comercity con un mensaje ya escrito (o null si no está configurado).
      */
     public static function servigoWhatsappUrl(string $text): ?string
     {

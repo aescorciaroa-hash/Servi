@@ -6,7 +6,7 @@
     'panelSide' => 'right',
 ])
 
-@section('title', 'Crear cuenta · Servi-Go')
+@section('title', 'Crear cuenta · Comercity')
 
 @section('panel')
     <div class="flex flex-1 flex-col items-center justify-center text-center">
@@ -34,7 +34,7 @@
 @section('content')
     <div class="mt-10">
         <h2 class="text-4xl font-black tracking-tight text-white light:text-zinc-900">Crear Cuenta</h2>
-        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Regístrate para pedir en Servi-Go.</p>
+        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Regístrate para pedir en Comercity.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="mt-8 space-y-6" novalidate>

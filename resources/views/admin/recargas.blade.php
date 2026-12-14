@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Recargas de saldo · Servi-Go')
+@section('title', 'Recargas de saldo · Comercity')
 
 @php($money = fn ($value) => '$'.number_format($value, 0, ',', '.'))
 

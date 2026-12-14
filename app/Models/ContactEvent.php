@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Visita al perfil o contacto con un negocio (WhatsApp, llamada, cómo llegar, reserva
- * referida desde la guía turística). Son las cifras que demuestran el valor de Servi-Go
+ * referida desde la guía turística). Son las cifras que demuestran el valor de Comercity
  * a negocios, patrocinadores e instituciones.
  */
 class ContactEvent extends Model

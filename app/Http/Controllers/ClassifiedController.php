@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 /**
  * Clasificados (gratis; destacarlos cuesta) y empleos (publicar una vacante cuesta).
- * Servi-Go no interviene en la venta: el interesado escribe por WhatsApp al anunciante.
+ * Comercity no interviene en la venta: el interesado escribe por WhatsApp al anunciante.
  */
 class ClassifiedController extends Controller
 {

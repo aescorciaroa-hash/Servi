@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<title>@yield('title', config('app.name', 'Servi-Go'))</title>
+<title>@yield('title', 'Comercity')</title>
 <link rel="icon" href="{{ asset('favicon.ico') }}?v=2026c" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}?v=2026c">
 <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('images/servigo-icon.png') }}?v=2026c">
