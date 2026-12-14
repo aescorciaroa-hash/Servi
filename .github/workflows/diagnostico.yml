@@ -1,0 +1,37 @@
+name: Diagnóstico del servidor
+
+# Botón manual: Actions → "Diagnóstico del servidor" → Run workflow.
+# Solo lee: muestra las carpetas de domains/ y a dónde apunta cada public_html.
+# No cambia nada en el servidor. La carpeta del secreto HOSTINGER_DOMAIN aparece como ***.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configurar SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "[195.179.238.168]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeMImHIFq7n0N0RfkXdDiQTKMkEPdr6Omp43+E+zLtx" >> ~/.ssh/known_hosts
+
+      - name: Carpetas y public_html
+        run: |
+          ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} bash -s <<'EOF'
+          echo "== Carpetas en ~/domains"
+          ls -la ~/domains
+          for d in ~/domains/*/; do
+            echo
+            echo "== $d"
+            ls -la "$d"
+            if [ -e "${d}public_html" ] || [ -L "${d}public_html" ]; then
+              echo "public_html -> $(readlink -f "${d}public_html")"
+              ls "${d}public_html" | head -20
+            else
+              echo "public_html NO existe"
+            fi
+          done
+          EOF
