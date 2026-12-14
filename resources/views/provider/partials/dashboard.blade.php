@@ -56,7 +56,7 @@
                     src="{{ $business->avatar }}"
                     alt="{{ $business->name }}"
                     onerror="this.src='/images/avatar.svg'"
-                    class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover bg-field border-2 border-white/10 shadow-xl"
+                    class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-contain p-1 bg-[#ffffff] border-2 border-white/10 shadow-xl"
                 />
                 <div class="min-w-0">
                     <p class="text-xs font-black uppercase tracking-widest text-zinc-400">Mi negocio</p>
@@ -311,7 +311,7 @@
                 <label class="block text-sm font-bold text-black mb-2">Logo o foto de perfil</label>
                 <label class="flex gap-4 items-center cursor-pointer">
                     <div class="w-20 h-20 rounded-2xl bg-gray-100 shrink-0 overflow-hidden border border-dashed border-gray-300">
-                        <img :src="logo || '/images/avatar.svg'" alt="Logo" class="w-full h-full object-cover" />
+                        <img :src="logo || '/images/avatar.svg'" alt="Logo" class="w-full h-full object-contain p-1 bg-[#ffffff]" />
                     </div>
                     <span class="text-sm font-bold text-primary">Elegir logo</span>
                     <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="hidden" @change="logo = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : logo" />

@@ -50,12 +50,16 @@
     <div class="relative flex flex-1 flex-col px-4 pb-4">
         {{-- Logo montado sobre el borde de la foto --}}
         <div class="-mt-8 mb-2 flex items-end justify-between gap-2">
-            <img loading="lazy" decoding="async"
-                :src="business.avatar || '/images/avatar.svg'"
-                :alt="`Logo de ${business.name}`"
-                x-on:error="$event.target.src = `/images/avatar.svg`"
-                class="relative h-16 w-16 rounded-2xl border-4 border-surface bg-surface object-cover shadow-md"
-            />
+            {{-- Logo completo, sin recortar, sobre fondo blanco --}}
+            {{-- El cuadro se ensancha si el logo es ancho (hasta 9rem) --}}
+            <div class="relative flex h-16 min-w-16 max-w-[9rem] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-surface bg-[#ffffff] shadow-md">
+                <img loading="lazy" decoding="async"
+                    :src="business.avatar || '/images/avatar.svg'"
+                    :alt="`Logo de ${business.name}`"
+                    x-on:error="$event.target.src = `/images/avatar.svg`"
+                    class="h-full w-auto max-w-full object-contain p-0.5"
+                />
+            </div>
             <span
                 :class="business.isOpen ? 'text-emerald-500' : 'text-zinc-500'"
                 class="mb-1 flex items-center gap-1.5 text-[11px] font-bold"

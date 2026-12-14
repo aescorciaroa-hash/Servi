@@ -26,7 +26,7 @@
         <div class="p-4 border-b border-white/10 bg-raised flex justify-between items-center">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand to-brand-deep flex items-center justify-center text-white overflow-hidden shrink-0">
-                    <img x-show="business?.avatar" :src="business?.avatar" alt="" class="w-full h-full object-cover" />
+                    <img x-show="business?.avatar" :src="business?.avatar" alt="" class="w-full h-full object-contain bg-[#ffffff] p-0.5" />
                     <x-lucide-bot class="w-5 h-5" x-show="!business?.avatar" />
                 </div>
                 <div class="min-w-0">

@@ -118,12 +118,13 @@
 
                 {{-- Logo completo (sin recortar) y nombre --}}
                 <div class="flex flex-col md:flex-row md:items-end gap-4 md:gap-6 -mt-14 md:-mt-16 mb-6 relative">
-                    <div class="h-28 w-28 md:h-36 md:w-36 shrink-0 overflow-hidden rounded-3xl border-4 border-surface bg-[#ffffff] shadow-xl z-20">
+                    {{-- El cuadro se ensancha si el logo es ancho --}}
+                    <div class="flex h-28 md:h-36 min-w-28 md:min-w-36 max-w-[18rem] w-max shrink-0 items-center justify-center overflow-hidden rounded-3xl border-4 border-surface bg-[#ffffff] shadow-xl z-20">
                         <img loading="lazy" decoding="async"
                             src="{{ $business->avatar }}"
                             alt="Logo de {{ $business->name }}"
                             onerror="this.src='/images/avatar.svg'"
-                            class="h-full w-full object-contain p-1.5"
+                            class="h-full w-auto max-w-full object-contain p-1.5"
                         />
                     </div>
                     <div class="flex-1 md:pb-1 z-20">
