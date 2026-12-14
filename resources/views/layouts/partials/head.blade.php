@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}?v=2026d">
 <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('images/servigo-icon.png') }}?v=2026d">
 <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2026d">
-<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2026d">
+<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2026e">
 <meta name="theme-color" content="#092447">
 
 <!-- Wompi Checkout Script -->
