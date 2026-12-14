@@ -20,11 +20,16 @@
                 Solicitante: <span class="text-slate-700">{{ $v->owner_name ?? $v->user?->name ?? 'Propietario' }}</span> • {{ $v->location ?? 'Yaguará' }} ({{ $v->category_label ?? $v->category?->label ?? 'General' }})
             </p>
             <p class="text-sm text-slate-500 font-bold mb-1">
-                Doc: {{ $v->document_type ?? 'Cédula / NIT' }} (#{{ $v->document_number ?? $v->nit ?? 'No registrado' }})
+                WhatsApp: {{ $v->phone ?: 'Sin número' }} • {{ $v->address ?: 'Sin dirección' }}
             </p>
+            @if ($v->document_number || $v->nit)
+                <p class="text-sm text-slate-500 font-bold mb-1">
+                    Doc: {{ $v->document_type ?? 'Cédula / NIT' }} (#{{ $v->document_number ?? $v->nit }})
+                </p>
+            @endif
             @if ($showNotes)
                 <p class="text-xs text-slate-400 font-medium italic">
-                    Nota auditoría: "{{ $v->admin_notes ?: 'Documentos radicados, pendientes de validación.' }}"
+                    Nota auditoría: "{{ $v->admin_notes ?: 'Pendiente de revisión.' }}"
                 </p>
             @endif
             @if ($v->id_front_url || $v->rut_doc_url)

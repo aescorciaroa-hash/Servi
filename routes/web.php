@@ -39,7 +39,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/map', [MapController::class, 'index'])->name('map');
 Route::get('/provider/{business}', [BusinessController::class, 'show'])->name('provider.show');
 Route::get('/register-business', [BusinessController::class, 'create'])->name('business.register');
-Route::post('/register-business', [BusinessController::class, 'store'])->name('business.store');
+Route::post('/register-business', [BusinessController::class, 'store'])->middleware('throttle:10,1')->name('business.store');
 
 // Medición de contactos (WhatsApp, llamada, cómo llegar)
 Route::post('/contact/{business}', [ContactController::class, 'store'])->middleware('throttle:60,1')->name('contact.store');

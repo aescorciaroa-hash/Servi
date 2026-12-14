@@ -82,8 +82,8 @@ class ServiGoFlowTest extends TestCase
 
     public function test_login_and_register_pages_are_rendered(): void
     {
-        $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar Sesión')->assertSee('Recordar mi sesión en este equipo');
-        $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear Cuenta')->assertSee('Dirección Yaguará')->assertDontSee('Fecha de Nacimiento');
+        $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar sesión')->assertSee('Recordar mi sesión en este equipo')->assertSee('Registrar mi negocio');
+        $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear cuenta')->assertSee('¿Tienes un negocio?')->assertDontSee('Dirección Yaguará')->assertDontSee('para pedir');
         $this->get('/forgot-password')->assertOk()->assertViewIs('auth.forgot-password');
     }
 
@@ -111,14 +111,13 @@ class ServiGoFlowTest extends TestCase
             'name' => 'Laura Gutiérrez',
             'email' => 'laura.g@servigo.com',
             'phone' => '312 000 0000',
-            'address' => 'Calle 5 # 4-12',
             'password' => 'secreto123',
         ])->assertRedirect(route('home'));
 
         $this->assertAuthenticated();
         $user = $this->user('laura.g@servigo.com');
         $this->assertSame('client', $user->roleName());
-        $this->assertSame('Calle 5 # 4-12', $user->address);
+        $this->assertSame('312 000 0000', $user->phone);
     }
 
     public function test_register_never_allows_admin_role(): void
@@ -339,8 +338,16 @@ class ServiGoFlowTest extends TestCase
         $owner->update(['balance' => 40000]);
         Business::find(1)->update(['verified' => false, 'seal_status' => null]);
 
-        $this->actingAs($owner)->post('/provider/1/sello')->assertSessionHas('success');
+        Storage::fake('uploads');
+        $documents = fn () => ['document_number' => '1.075.234.567', 'id_document' => UploadedFile::fake()->create('cedula.pdf', 100, 'application/pdf')];
+
+        // Sin la cédula no se puede pedir ni se cobra
+        $this->actingAs($owner)->post('/provider/1/sello', ['document_number' => '1.075.234.567'])->assertSessionHasErrors('id_document');
+        $this->assertSame(40000, $owner->fresh()->balance);
+
+        $this->actingAs($owner)->post('/provider/1/sello', $documents())->assertSessionHas('success');
         $this->assertSame('requested', Business::find(1)->seal_status);
+        $this->assertNotNull(Business::find(1)->id_front_url);
         $this->assertSame(25000, $owner->fresh()->balance);
 
         // Rechazado: se devuelve el valor al saldo
@@ -351,7 +358,7 @@ class ServiGoFlowTest extends TestCase
         $this->assertFalse(Business::find(1)->verified);
 
         // Otra vez, y esta vez se otorga
-        $this->actingAs($owner)->post('/provider/1/sello');
+        $this->actingAs($owner)->post('/provider/1/sello', $documents());
         $this->actingAs($admin)->put('/admin/sellos/1', ['status' => 'granted'])->assertSessionHas('success');
         $this->assertTrue(Business::find(1)->verified);
         $this->assertSame(25000, $owner->fresh()->balance);
@@ -515,16 +522,16 @@ class ServiGoFlowTest extends TestCase
 
         $this->actingAs($client)->post('/register-business', [
             'businessName' => 'Panadería La Espiga',
-            'nit' => '901.234.567-8',
-            'category' => 'Gastronomía & Restaurantes',
+            'type' => 'commerce',
+            'category' => 'panaderias',
             'phone' => '315 123 4567',
             'address' => 'Carrera 5 # 4-20, Yaguará',
-            'accept_nequi' => 1,
-            'accept_efectivo' => 1,
+            'payment_methods' => ['nequi', 'efectivo'],
         ])->assertRedirect(route('business.register'))->assertSessionHas('business_registered');
 
         $business = Business::where('name', 'Panadería La Espiga')->firstOrFail();
         $this->assertSame('pending', $business->verification_status);
+        $this->assertSame('panaderias', $business->category_id);
         $this->assertSame(['nequi', 'efectivo'], $business->payment_methods);
         $this->assertSame('provider', $client->fresh()->roleName());
 
@@ -539,6 +546,60 @@ class ServiGoFlowTest extends TestCase
         $this->assertFalse($business->fresh()->verified);
         $this->post('/logout');
         $this->get('/')->assertSee('Panadería La Espiga');
+    }
+
+    public function test_business_registration_is_free_and_simple(): void
+    {
+        $page = $this->get('/register-business')->assertOk();
+        $page->assertSee('Registrar mi negocio gratis')->assertSee('WhatsApp del negocio')->assertSee('Tu cuenta');
+        // Ya no se piden documentos, NIT ni datos bancarios para aparecer en el directorio
+        $page->assertDontSee('RUT')->assertDontSee('Certificación Bancaria')->assertDontSee('NIT o Cédula');
+    }
+
+    public function test_guest_registers_a_business_with_a_real_account(): void
+    {
+        $this->post('/register-business', [
+            'businessName' => 'Papelería El Lápiz',
+            'type' => 'commerce',
+            'category' => 'otra',
+            'category_other' => 'papelería',
+            'phone' => '310 555 1234',
+            'address' => 'Calle 4 # 3-10, Yaguará',
+            'owner_name' => 'Marta Rojas',
+            'email' => 'marta@ejemplo.com',
+            'password' => 'secreto123',
+        ])->assertRedirect(route('business.register'))->assertSessionHas('business_registered');
+
+        // Queda con su cuenta creada y la sesión iniciada
+        $this->assertAuthenticated();
+        $owner = $this->user('marta@ejemplo.com');
+        $this->assertSame('provider', $owner->roleName());
+        $this->assertTrue(Hash::check('secreto123', $owner->password));
+
+        $business = Business::where('name', 'Papelería El Lápiz')->firstOrFail();
+        $this->assertSame($owner->id, $business->user_id);
+        $this->assertSame('Papelería', $business->category_label);
+        $this->assertSame('pending', $business->verification_status);
+        $this->assertSame(['efectivo'], $business->payment_methods);
+
+        // Con esa cuenta entra después a su panel
+        $this->post('/logout');
+        $this->post('/login', ['email' => 'marta@ejemplo.com', 'password' => 'secreto123'])
+            ->assertRedirect(route('provider.show', $business));
+    }
+
+    public function test_guest_business_registration_requires_account_fields(): void
+    {
+        $this->post('/register-business', [
+            'businessName' => 'Sin Cuenta',
+            'type' => 'service',
+            'category' => 'electricistas',
+            'phone' => '310 000 0000',
+            'address' => 'Calle 1',
+        ])->assertSessionHasErrors(['owner_name', 'email', 'password']);
+
+        $this->assertGuest();
+        $this->assertFalse(Business::where('name', 'Sin Cuenta')->exists());
     }
 
     public function test_provider_inbox_shows_client_messages(): void

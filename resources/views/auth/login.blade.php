@@ -11,7 +11,7 @@
 @section('panel')
     <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
         <x-servigo-icon aria-hidden="true" class="h-11 w-11 object-contain" />
-        <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-primary">-Go</span></span>
+        <span class="text-2xl font-black tracking-tight text-white">Comercity</span>
     </a>
 
     <div class="flex flex-1 flex-col justify-center py-10">
@@ -36,8 +36,8 @@
 
 @section('content')
     <div class="mt-10">
-        <h2 class="text-4xl font-black tracking-tight text-white light:text-zinc-900">Iniciar Sesión</h2>
-        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Ingresa tus credenciales para continuar</p>
+        <h2 class="text-4xl font-black tracking-tight text-white light:text-zinc-900">Iniciar sesión</h2>
+        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Entra para manejar tu negocio, publicar clasificados o dejar reseñas.</p>
     </div>
 
     <div class="mt-8 space-y-4">
@@ -57,7 +57,7 @@
         <x-auth.field
             name="email"
             type="email"
-            label="Correo Electrónico"
+            label="Correo"
             icon="lucide-mail"
             placeholder="ejemplo@correo.com"
             autocomplete="email"
@@ -87,16 +87,22 @@
             type="submit"
             class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]"
         >
-            Entrar al Sistema
+            Entrar
             <x-lucide-arrow-right class="h-5 w-5" />
         </button>
     </form>
 
-    <div class="mt-12 text-center">
-        <p class="text-[15px] text-zinc-400 light:text-zinc-500">¿Aún no tienes una cuenta?</p>
-        <a href="{{ route('register') }}" class="mt-3 inline-flex items-center gap-3 text-[15px] font-bold text-white light:text-zinc-900 transition-colors hover:text-primary">
-            Regístrate como cliente
-            <x-lucide-arrow-right class="h-4 w-4" />
+    <p class="mt-6 flex items-start gap-2 rounded-2xl bg-field/60 p-4 text-sm text-zinc-400 light:text-zinc-500">
+        <x-lucide-info class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        Para buscar negocios y escribirles por WhatsApp no necesitas cuenta.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <a href="{{ route('register') }}" class="flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/10 light:border-zinc-200 px-4 py-3 text-sm font-bold text-white light:text-zinc-900 transition-colors hover:border-primary hover:text-primary">
+            <x-lucide-user-plus class="h-4 w-4" /> Crear cuenta
+        </a>
+        <a href="{{ route('business.register') }}" class="flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-brand/10 px-4 py-3 text-sm font-bold text-primary transition-colors hover:border-primary">
+            <x-lucide-store class="h-4 w-4" /> Registrar mi negocio
         </a>
     </div>
 @endsection

@@ -1,337 +1,283 @@
 @extends('layouts.app')
 
-@section('title', 'Registra tu Negocio · Comercity')
+@section('title', 'Registra tu negocio gratis · Comercity')
 
-@php($registered = session('business_registered'))
+@php
+    $registered = session('business_registered');
+    $input = 'w-full rounded-xl border border-white/10 bg-field p-3 text-sm text-white placeholder-zinc-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
+    $label = 'mb-1.5 block text-sm font-bold text-zinc-300';
+    $hint = 'mt-1 text-xs text-zinc-400';
+    $benefits = [
+        ['icon' => 'lucide-badge-dollar-sign', 'title' => 'Gratis, siempre', 'text' => 'Sin mensualidades ni comisiones por venta.'],
+        ['icon' => 'lucide-message-circle', 'title' => 'Te escriben directo', 'text' => 'Los clientes te contactan por WhatsApp o te llaman.'],
+        ['icon' => 'lucide-map-pin', 'title' => 'Te encuentran fácil', 'text' => 'Apareces en el directorio y en el mapa con "Cómo llegar".'],
+        ['icon' => 'lucide-bar-chart-3', 'title' => 'Ves tus resultados', 'text' => 'Cuántas personas ven tu negocio y cuántas te contactan.'],
+    ];
+    $paymentOptions = ['efectivo' => 'Efectivo', 'nequi' => 'Nequi', 'daviplata' => 'Daviplata', 'bancos' => 'Transferencia'];
+@endphp
 
 @section('content')
-<div class="max-w-4xl mx-auto pb-16" x-data="registerBusiness({ step: @js($errors->any() ? 3 : 1) })">
-    {{-- Header Banner --}}
-    <div class="bg-gradient-to-r from-surface via-surface to-surface rounded-3xl border border-white/10 p-8 mb-8 shadow-2xl relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+<div class="mx-auto max-w-5xl pb-16">
 
-        <div class="relative z-10">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider mb-4">
-                <x-lucide-shield-check class="w-4 h-4" />
-                <span>Registro con Verificación de Seguridad</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
-                Registra tu Negocio en <span class="text-primary">Comercity</span>
+    {{-- Encabezado --}}
+    <div class="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-surface p-6 shadow-2xl sm:p-8">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-brand/10 blur-3xl"></div>
+        <div class="relative">
+            <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-emerald-400">
+                <x-lucide-gift class="h-4 w-4" /> Registro 100% gratis
+            </span>
+            <h1 class="mb-2 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+                Pon tu negocio en <span class="text-primary">Comercity</span>
             </h1>
-            <p class="text-gray-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-                Conecta con clientes de Yaguará y del departamento del Huila. Solicitamos documentación oficial para proteger a tu negocio de suplantaciones y otorgarte el distintivo de <strong class="text-white">Negocio Verificado</strong>.
+            <p class="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Llena tus datos en 2 minutos. Las personas de Yaguará te van a encontrar y te escribirán directo a tu WhatsApp.
             </p>
-        </div>
 
-        {{-- Step Indicator --}}
-        <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5">
-            <div :class="currentStep === 1 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
-                <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 1</span>
-                <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
-                    <x-lucide-store class="w-4 h-4 mr-1.5 hidden sm:inline" /> Datos del Negocio
-                </span>
-            </div>
-            <div :class="currentStep === 2 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
-                <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 2</span>
-                <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
-                    <x-lucide-credit-card class="w-4 h-4 mr-1.5 hidden sm:inline" /> Métodos de Pago
-                </span>
-            </div>
-            <div :class="currentStep === 3 ? 'bg-brand/15 border-primary/40 text-white' : 'bg-field/40 border-white/5 text-gray-400'" class="p-3 rounded-2xl border transition-all">
-                <span class="text-[10px] font-bold block uppercase tracking-wider opacity-80">Paso 3</span>
-                <span class="text-xs sm:text-sm font-semibold flex items-center mt-0.5">
-                    <x-lucide-shield-check class="w-4 h-4 mr-1.5 hidden sm:inline" /> Documentación KYC
-                </span>
+            <div class="mt-6 grid gap-3 border-t border-white/5 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($benefits as $benefit)
+                    <div class="flex items-start gap-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-primary">
+                            <x-dynamic-component :component="$benefit['icon']" class="h-5 w-5" />
+                        </span>
+                        <div>
+                            <p class="text-sm font-bold text-white">{{ $benefit['title'] }}</p>
+                            <p class="text-xs leading-snug text-zinc-400">{{ $benefit['text'] }}</p>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
 
     @if ($registered)
-        <div class="bg-surface border border-green-500/30 rounded-3xl p-8 text-center shadow-2xl animate-in zoom-in-95">
-            <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6 border border-green-500/30">
-                <x-lucide-check-circle-2 class="w-10 h-10" />
+        <div class="rounded-3xl border border-emerald-500/30 bg-surface p-8 text-center shadow-2xl">
+            <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                <x-lucide-check-circle-2 class="h-10 w-10" />
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">¡Solicitud de Registro Recibida!</h2>
-            <p class="text-gray-300 max-w-lg mx-auto text-sm leading-relaxed mb-6">
-                Hemos recibido los datos de <strong class="text-white">{{ $registered['name'] }}</strong> junto con la documentación de seguridad.
+            <h2 class="mb-2 text-2xl font-bold text-white sm:text-3xl">¡Listo! Registraste {{ $registered['name'] }}</h2>
+            <p class="mx-auto mb-6 max-w-lg text-sm leading-relaxed text-zinc-300">
+                Vamos a revisar que los datos estén bien y en menos de 24 horas tu negocio aparecerá en el directorio.
             </p>
 
-            <div class="bg-field border border-white/5 rounded-2xl p-4 max-w-md mx-auto text-left mb-8 space-y-2 text-xs text-gray-400">
-                <div class="flex items-center text-green-400 font-semibold mb-1">
-                    <x-lucide-shield-check class="w-4 h-4 mr-2" /> Protocolo de Verificación Activo
-                </div>
-                <p>• Nuestro equipo revisará el RUT, Cédula y antecedentes en un plazo máximo de 24 horas hábiles.</p>
-                <p>• Al ser aprobado, se generará automáticamente tu usuario corporativo (ej. <strong class="text-white">tunegocio@comercity.site</strong>) y una contraseña temporal.</p>
-                <p>• Te enviaremos estas credenciales por WhatsApp para que inicies sesión y configures tu catálogo.</p>
+            <div class="mx-auto mb-8 max-w-md space-y-2 rounded-2xl border border-white/5 bg-field p-4 text-left text-sm text-zinc-300">
+                <p class="flex items-start gap-2"><x-lucide-circle-check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Ya puedes entrar a tu panel y completar tu perfil: fotos, catálogo y precios.</p>
+                <p class="flex items-start gap-2"><x-lucide-circle-check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Para entrar después usa tu correo y tu contraseña.</p>
+                <p class="flex items-start gap-2"><x-lucide-circle-check class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Si quieres más visibilidad, puedes destacar tu negocio por días. Es opcional.</p>
             </div>
 
-            <a
-                href="{{ $registered['url'] }}"
-                class="inline-flex items-center px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all shadow-lg shadow-brand/20"
-            >
-                Ver Vista Previa de tu Perfil <x-lucide-arrow-right class="w-4 h-4 ml-2" />
+            <a href="{{ $registered['url'] }}" class="inline-flex items-center rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition-all hover:bg-brand-deep">
+                Ir a mi panel <x-lucide-arrow-right class="ml-2 h-4 w-4" />
             </a>
         </div>
     @else
-        <form method="POST" action="{{ route('business.store') }}" enctype="multipart/form-data" @submit="submitting = true" class="space-y-8">
+        <form
+            method="POST"
+            action="{{ route('business.store') }}"
+            enctype="multipart/form-data"
+            x-data="{ submitting: false, category: @js(old('category', '')), type: @js(old('type', 'commerce')), photo: null }"
+            @submit="submitting = true"
+            class="grid gap-6 lg:grid-cols-[1fr_320px]"
+        >
             @csrf
 
-            @if ($errors->any())
-                <div class="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-2xl text-xs font-semibold space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <p>• {{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            {{-- STEP 1: Datos del Negocio --}}
-            <div x-show="currentStep === 1" class="mb-0! bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
-                <div class="flex items-center justify-between pb-4 border-b border-white/5">
-                    <div>
-                        <h2 class="text-xl font-bold text-white">1. Información del Establecimiento</h2>
-                        <p class="text-xs text-gray-400 mt-0.5">Datos públicos que verán los clientes en el directorio</p>
+            <div class="space-y-6">
+                @if ($errors->any())
+                    <div class="space-y-1 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm font-semibold text-red-400">
+                        <p class="font-bold">Revisa estos datos:</p>
+                        @foreach ($errors->all() as $error)
+                            <p>• {{ $error }}</p>
+                        @endforeach
                     </div>
-                    <x-lucide-building-2 class="w-6 h-6 text-primary" />
-                </div>
+                @endif
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Nombre Comercial *</label>
-                        <input
-                            type="text"
-                            name="businessName"
-                            required
-                            value="{{ old('businessName') }}"
-                            placeholder="Ej. Asadero El Buen Sabor"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                        />
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">NIT o Cédula del Titular *</label>
-                        <input
-                            type="text"
-                            name="nit"
-                            required
-                            value="{{ old('nit') }}"
-                            placeholder="Ej. 901.234.567-8"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                        />
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Categoría *</label>
-                        <select
-                            name="category"
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-primary"
-                        >
-                            @foreach ($categories as $category)
-                                <option value="{{ $category }}" @selected(old('category') === $category)>{{ $category }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Teléfono o WhatsApp Comercial *</label>
-                        <div class="relative">
-                            <x-lucide-phone class="w-4 h-4 text-gray-500 absolute left-3 top-3.5" />
-                            <input
-                                type="tel"
-                                name="phone"
-                                required
-                                value="{{ old('phone') }}"
-                                placeholder="Ej. 315 123 4567"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                            />
+                {{-- 1. Tu negocio --}}
+                <section class="space-y-5 rounded-3xl border border-white/5 bg-surface p-6 shadow-xl sm:p-8">
+                    <div class="flex items-center gap-3 border-b border-white/5 pb-4">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-black text-white">1</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Tu negocio</h2>
+                            <p class="text-xs text-zinc-400">Esto es lo que verán las personas en el directorio.</p>
                         </div>
                     </div>
 
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Dirección Física en Yaguará / Huila *</label>
-                        <div class="relative">
-                            <x-lucide-map-pin class="w-4 h-4 text-gray-500 absolute left-3 top-3.5" />
-                            <input
-                                type="text"
-                                name="address"
-                                required
-                                value="{{ old('address') }}"
-                                placeholder="Ej. Carrera 5 # 4-20, Parque Principal, Yaguará"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                            />
-                        </div>
-                    </div>
-
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Horario de Atención</label>
-                        <div class="relative">
-                            <x-lucide-clock class="w-4 h-4 text-gray-500 absolute left-3 top-3.5" />
-                            <input
-                                type="text"
-                                name="schedule"
-                                value="{{ old('schedule', 'Lunes a Domingo: 8:00 AM - 8:00 PM') }}"
-                                placeholder="Ej. Lunes a Sábado de 7:00 AM a 7:00 PM"
-                                class="w-full bg-field border border-white/10 rounded-xl p-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                            />
-                        </div>
-                    </div>
-
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Descripción del Negocio</label>
-                        <textarea
-                            rows="3"
-                            name="description"
-                            placeholder="Describe los productos, servicios o especialidades que ofreces..."
-                            class="w-full bg-field border border-white/10 rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary"
-                        >{{ old('description') }}</textarea>
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-4">
-                    <button
-                        type="button"
-                        @click="goTo(2)"
-                        class="px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all flex items-center"
-                    >
-                        Continuar a Métodos de Pago <x-lucide-arrow-right class="w-4 h-4 ml-2" />
-                    </button>
-                </div>
-            </div>
-
-            {{-- STEP 2: Métodos de Pago --}}
-            <div x-show="currentStep === 2" x-cloak class="mb-0! bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
-                <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
-                        <h2 class="text-xl font-bold text-white">2. Canales de Cobro y Pagos</h2>
-                        <p class="text-xs text-gray-400 mt-0.5">Los métodos de pago que aceptas en tu negocio (se muestran en tu perfil)</p>
+                        <label for="businessName" class="{{ $label }}">Nombre del negocio *</label>
+                        <input id="businessName" type="text" name="businessName" required maxlength="150" value="{{ old('businessName') }}" placeholder="Ej: Asadero El Buen Sabor" class="{{ $input }}" />
                     </div>
-                    <x-lucide-credit-card class="w-6 h-6 text-primary" />
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    @foreach ([
-                        ['key' => 'nequi', 'label' => 'Nequi', 'sub' => 'Cobro rápido por celular y código QR', 'bg' => 'border-[#400B96]/40 bg-[#190445]/20'],
-                        ['key' => 'daviplata', 'label' => 'Daviplata', 'sub' => 'Monedero digital Davivienda', 'bg' => 'border-[#E70012]/40 bg-[#E70012]/10'],
-                        ['key' => 'bancos', 'label' => 'Transferencia Bancaria', 'sub' => 'Bancolombia, Banco de Bogotá, etc.', 'bg' => 'border-blue-500/40 bg-blue-500/10'],
-                        ['key' => 'efectivo', 'label' => 'Efectivo', 'sub' => 'Pago en efectivo en el negocio o al recibir el servicio', 'bg' => 'border-green-500/40 bg-green-500/10'],
-                    ] as $item)
-                        <label
-                            :class="payments.{{ $item['key'] }} ? 'ring-2 ring-primary' : 'opacity-60'"
-                            class="flex items-start space-x-3 p-4 rounded-2xl border cursor-pointer transition-all {{ $item['bg'] }}"
-                        >
-                            <input type="hidden" name="accept_{{ $item['key'] }}" value="0">
-                            <input
-                                type="checkbox"
-                                name="accept_{{ $item['key'] }}"
-                                value="1"
-                                x-model="payments.{{ $item['key'] }}"
-                                class="mt-1 w-4 h-4 text-primary rounded focus:ring-0"
-                            />
-                            <div>
-                                <span class="font-bold text-white text-sm block">{{ $item['label'] }}</span>
-                                <span class="text-xs text-gray-400 block mt-0.5">{{ $item['sub'] }}</span>
-                            </div>
-                        </label>
-                    @endforeach
-                </div>
-
-                <div class="flex justify-between pt-4">
-                    <button
-                        type="button"
-                        @click="goTo(1)"
-                        class="px-6 py-3 bg-white/5 hover:bg-white/10 text-gray-300 font-bold rounded-full text-sm transition-all"
-                    >
-                        Atrás
-                    </button>
-                    <button
-                        type="button"
-                        @click="goTo(3)"
-                        class="px-6 py-3 bg-brand hover:bg-brand-deep text-white font-bold rounded-full text-sm transition-all flex items-center"
-                    >
-                        Continuar a Documentación <x-lucide-arrow-right class="w-4 h-4 ml-2" />
-                    </button>
-                </div>
-            </div>
-
-            {{-- STEP 3: Documentación KYC y Seguridad --}}
-            <div x-show="currentStep === 3" x-cloak class="bg-surface border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl animate-in fade-in">
-                <div class="flex items-center justify-between pb-4 border-b border-white/5">
                     <div>
-                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                            <x-lucide-shield-check class="w-5 h-5 text-green-400" />
-                            3. Documentación Oficial de Seguridad
-                        </h2>
-                        <p class="text-xs text-gray-400 mt-0.5">
-                            Adjunta los documentos recomendados para garantizar la total legitimidad de tu negocio.
-                        </p>
-                    </div>
-                    <x-lucide-lock class="w-6 h-6 text-green-400" />
-                </div>
-
-                {{-- Informative Security Notice --}}
-                <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl flex items-start space-x-3 text-xs text-green-200">
-                    <x-lucide-shield-check class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                    <div>
-                        <span class="font-bold block text-white mb-0.5">Compromiso de Privacidad y Cumplimiento Normativo</span>
-                        Tus documentos son almacenados de forma encriptada bajo la Ley 1581 de 2012 (Habeas Data). Únicamente son evaluados por el equipo de cumplimiento para evitar fraudes y fraudes bancarios.
-                    </div>
-                </div>
-
-                {{-- Document List Uploaders --}}
-                <div class="space-y-4">
-                    @foreach ($documents as $doc)
-                        <div class="p-4 bg-field border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-colors">
-                            <div class="flex-1">
-                                <div class="flex items-center space-x-2">
-                                    <x-lucide-file-text class="w-4 h-4 text-primary" />
-                                    <h4 class="font-bold text-white text-sm">{{ $doc['title'] }}</h4>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border {{ $doc['required'] ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-blue-500/10 text-blue-400 border-blue-500/20' }}">
-                                        {{ $doc['badge'] }}
+                        <span class="{{ $label }}">¿Qué ofreces? *</span>
+                        <div class="grid grid-cols-2 gap-3">
+                            @foreach (['commerce' => ['Vendo productos', 'Tienda, restaurante, droguería...', 'lucide-store'], 'service' => ['Hago trabajos', 'Electricista, peluquería, transporte...', 'lucide-wrench']] as $value => [$title, $sub, $icon])
+                                <label :class="type === '{{ $value }}' ? 'border-primary bg-brand/10 ring-1 ring-primary' : 'border-white/10 bg-field hover:border-white/20'" class="flex cursor-pointer items-start gap-3 rounded-2xl border p-3 transition-all">
+                                    <input type="radio" name="type" value="{{ $value }}" x-model="type" class="sr-only" />
+                                    <x-dynamic-component :component="$icon" class="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                                    <span>
+                                        <span class="block text-sm font-bold text-white">{{ $title }}</span>
+                                        <span class="block text-xs text-zinc-400">{{ $sub }}</span>
                                     </span>
-                                </div>
-                                <p class="text-xs text-gray-400 mt-1 leading-relaxed">{{ $doc['description'] }}</p>
-
-                                <div x-show="uploaded['{{ $doc['id'] }}']" x-cloak class="flex items-center space-x-2 mt-2 text-xs text-green-400 font-medium">
-                                    <x-lucide-check-circle-2 class="w-3.5 h-3.5" />
-                                    <span x-text="uploaded['{{ $doc['id'] }}'] ? `Cargado: ${uploaded['{{ $doc['id'] }}'].name} (${uploaded['{{ $doc['id'] }}'].size})` : ''"></span>
-                                </div>
-                            </div>
-
-                            <div class="flex-shrink-0">
-                                <label class="cursor-pointer inline-flex items-center px-4 py-2 bg-surface hover:bg-white/10 text-xs font-bold text-white rounded-xl border border-white/10 transition-colors">
-                                    <x-lucide-upload-cloud class="w-4 h-4 mr-1.5 text-primary" />
-                                    <span x-text="uploaded['{{ $doc['id'] }}'] ? 'Reemplazar Archivo' : 'Cargar Documento'"></span>
-                                    <input
-                                        type="file"
-                                        name="documents[{{ $doc['id'] }}]"
-                                        accept=".pdf,image/png,image/jpeg"
-                                        class="hidden"
-                                        @change="onFile('{{ $doc['id'] }}', $event)"
-                                    />
                                 </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="category" class="{{ $label }}">Categoría *</label>
+                            <select id="category" name="category" required x-model="category" class="{{ $input }}">
+                                <option value="" disabled>Elige una categoría</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->label }}</option>
+                                @endforeach
+                                <option value="otra">Otra (la escribo yo)</option>
+                            </select>
+                        </div>
+                        <div x-show="category === 'otra'" x-cloak>
+                            <label for="category_other" class="{{ $label }}">¿Cuál categoría? *</label>
+                            <input id="category_other" type="text" name="category_other" maxlength="60" value="{{ old('category_other') }}" placeholder="Ej: Papelería" x-bind:required="category === 'otra'" class="{{ $input }}" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description" class="{{ $label }}">Cuéntale a la gente qué ofreces</label>
+                        <textarea id="description" rows="3" name="description" maxlength="500" placeholder="Ej: Asados al carbón, almuerzos corrientes y jugos naturales. Hacemos domicilios en el pueblo." class="{{ $input }}">{{ old('description') }}</textarea>
+                    </div>
+                </section>
+
+                {{-- 2. Cómo te contactan --}}
+                <section class="space-y-5 rounded-3xl border border-white/5 bg-surface p-6 shadow-xl sm:p-8">
+                    <div class="flex items-center gap-3 border-b border-white/5 pb-4">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-black text-white">2</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Cómo te contactan y te encuentran</h2>
+                            <p class="text-xs text-zinc-400">Los clientes te escriben y te llaman directo, sin intermediarios.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="phone" class="{{ $label }}">WhatsApp del negocio *</label>
+                            <div class="relative">
+                                <x-lucide-message-circle class="absolute left-3 top-3.5 h-4 w-4 text-emerald-400" />
+                                <input id="phone" type="tel" name="phone" required maxlength="30" inputmode="tel" value="{{ old('phone') }}" placeholder="Ej: 315 123 4567" class="{{ $input }} pl-10" />
+                            </div>
+                            <p class="{{ $hint }}">A este número te escribirán y te llamarán.</p>
+                        </div>
+                        <div>
+                            <label for="schedule" class="{{ $label }}">Horario de atención</label>
+                            <div class="relative">
+                                <x-lucide-clock class="absolute left-3 top-3.5 h-4 w-4 text-zinc-500" />
+                                <input id="schedule" type="text" name="schedule" maxlength="150" value="{{ old('schedule') }}" placeholder="Ej: Lunes a sábado, 7 am a 7 pm" class="{{ $input }} pl-10" />
                             </div>
                         </div>
-                    @endforeach
-                </div>
+                    </div>
 
-                <div class="flex justify-between pt-6 border-t border-white/5">
-                    <button
-                        type="button"
-                        @click="goTo(2)"
-                        class="px-6 py-3 bg-white/5 hover:bg-white/10 text-gray-300 font-bold rounded-full text-sm transition-all"
-                    >
-                        Atrás
-                    </button>
+                    <div>
+                        <label for="address" class="{{ $label }}">Dirección *</label>
+                        <div class="relative">
+                            <x-lucide-map-pin class="absolute left-3 top-3.5 h-4 w-4 text-zinc-500" />
+                            <input id="address" type="text" name="address" required maxlength="200" value="{{ old('address') }}" placeholder="Ej: Carrera 5 # 4-20, frente al parque principal" class="{{ $input }} pl-10" />
+                        </div>
+                        <p class="{{ $hint }}">Con esto la gente llega a tu local con el botón "Cómo llegar".</p>
+                    </div>
+
+                    <div>
+                        <span class="{{ $label }}">¿Cómo te pueden pagar en tu local?</span>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach ($paymentOptions as $value => $text)
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="payment_methods[]" value="{{ $value }}" @checked(in_array($value, old('payment_methods', ['efectivo']), true)) class="peer sr-only" />
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-field px-4 py-2 text-sm font-semibold text-zinc-300 transition-all peer-checked:border-primary peer-checked:bg-brand/10 peer-checked:text-primary">
+                                        {{ $text }}
+                                    </span>
+                                </label>
+                            @endforeach
+                        </div>
+                        <p class="{{ $hint }}">Solo es informativo: los pagos se hacen directo en tu negocio, no en Comercity.</p>
+                    </div>
+
+                    <div>
+                        <span class="{{ $label }}">Foto o logo del negocio</span>
+                        <label class="flex cursor-pointer items-center gap-4 rounded-2xl border border-dashed border-white/15 bg-field p-4 transition-colors hover:border-primary/50">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-primary">
+                                <x-lucide-image-plus class="h-6 w-6" />
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block truncate text-sm font-bold text-white" x-text="photo || 'Subir una foto (opcional)'">Subir una foto (opcional)</span>
+                                <span class="block text-xs text-zinc-400">JPG o PNG, máximo 5 MB. Puedes agregar más fotos después.</span>
+                            </span>
+                            <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" class="hidden" @change="photo = $event.target.files[0]?.name || null" />
+                        </label>
+                    </div>
+                </section>
+
+                {{-- 3. Tu cuenta (solo si no tiene sesión) --}}
+                @guest
+                    <section class="space-y-5 rounded-3xl border border-white/5 bg-surface p-6 shadow-xl sm:p-8">
+                        <div class="flex items-center gap-3 border-b border-white/5 pb-4">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-black text-white">3</span>
+                            <div>
+                                <h2 class="text-lg font-bold text-white">Tu cuenta</h2>
+                                <p class="text-xs text-zinc-400">Con ella entras a tu panel para editar tu negocio y ver cuántos te contactan.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div class="sm:col-span-2">
+                                <label for="owner_name" class="{{ $label }}">Tu nombre *</label>
+                                <input id="owner_name" type="text" name="owner_name" required maxlength="100" autocomplete="name" value="{{ old('owner_name') }}" placeholder="Ej: Laura Gutiérrez" class="{{ $input }}" />
+                            </div>
+                            <div>
+                                <label for="email" class="{{ $label }}">Correo *</label>
+                                <input id="email" type="email" name="email" required maxlength="100" autocomplete="email" inputmode="email" value="{{ old('email') }}" placeholder="laura@ejemplo.com" class="{{ $input }}" />
+                            </div>
+                            <div x-data="{ show: false }">
+                                <label for="password" class="{{ $label }}">Contraseña *</label>
+                                <div class="relative">
+                                    <input id="password" x-bind:type="show ? 'text' : 'password'" name="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" class="{{ $input }} pr-11" />
+                                    <button type="button" @click="show = !show" class="absolute right-3 top-3 text-zinc-500 hover:text-white" x-bind:aria-label="show ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                                        <x-lucide-eye class="h-5 w-5" x-show="!show" />
+                                        <x-lucide-eye-off class="h-5 w-5" x-show="show" x-cloak />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-zinc-400">
+                            ¿Ya tienes cuenta? <a href="{{ route('login') }}" class="font-bold text-primary hover:underline">Inicia sesión</a> y registra tu negocio desde ahí.
+                        </p>
+                    </section>
+                @endguest
+            </div>
+
+            {{-- Resumen y botón (a la derecha en computador) --}}
+            <aside class="lg:sticky lg:top-32 lg:self-start">
+                <div class="space-y-4 rounded-3xl border border-white/5 bg-surface p-6 shadow-xl">
+                    <h3 class="text-base font-bold text-white">Así funciona</h3>
+                    <ol class="space-y-3 text-sm text-zinc-300">
+                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">1</span> Llenas este formulario.</li>
+                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">2</span> Revisamos los datos en menos de 24 horas.</li>
+                        <li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-black text-primary">3</span> Tu negocio aparece en el directorio y la gente te escribe.</li>
+                    </ol>
+
                     <button
                         type="submit"
                         :disabled="submitting"
-                        class="px-8 py-3.5 bg-gradient-to-r from-brand to-brand-deep hover:opacity-95 text-white font-extrabold rounded-full text-sm transition-all shadow-xl shadow-brand/25 flex items-center"
+                        class="flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-brand/25 transition-all hover:bg-brand-deep disabled:opacity-60"
                     >
-                        <x-lucide-file-check class="w-4 h-4 mr-2" /> Enviar Negocio a Verificación
+                        <x-lucide-store class="h-4 w-4" />
+                        <span x-text="submitting ? 'Registrando...' : 'Registrar mi negocio gratis'">Registrar mi negocio gratis</span>
                     </button>
-                </div>
-            </div>
 
+                    <p class="text-center text-xs text-zinc-400">
+                        No te pedimos documentos ni datos de tu cuenta bancaria.
+                    </p>
+
+                    <div class="rounded-2xl border border-white/5 bg-field p-4 text-xs leading-relaxed text-zinc-400">
+                        <p class="mb-1 flex items-center gap-1.5 font-bold text-white"><x-lucide-badge-check class="h-4 w-4 text-gold-ink" /> ¿Quieres el sello de verificado?</p>
+                        Es opcional y se paga una sola vez. Lo pides después desde tu panel enviando tu cédula.
+                    </div>
+                </div>
+            </aside>
         </form>
     @endif
 </div>

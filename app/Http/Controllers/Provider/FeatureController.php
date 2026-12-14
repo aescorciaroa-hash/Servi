@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Provider;
 
+use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\Controller;
 use App\Models\Business;
 use App\Models\Setting;
@@ -58,8 +59,33 @@ class FeatureController extends Controller
             return back()->with('success', $business->verified ? 'Tu negocio ya tiene el sello verificado.' : 'Tu solicitud de sello ya está en revisión.');
         }
 
+        // Los documentos solo se piden para el sello (el registro en el directorio no los necesita)
+        $validated = $request->validate([
+            'id_document' => ['required', 'file', 'mimes:pdf,png,jpg,jpeg', 'max:5120'],
+            'rut' => ['nullable', 'file', 'mimes:pdf,png,jpg,jpeg', 'max:5120'],
+            'document_number' => ['required', 'string', 'max:50'],
+        ], [
+            'id_document.required' => 'Sube una foto o PDF de tu cédula.',
+            'document_number.required' => 'Escribe tu número de cédula o NIT.',
+        ], ['id_document' => 'cédula', 'rut' => 'RUT', 'document_number' => 'número de documento']);
+
+        // Primero se cobra (si no alcanza el saldo, no se guardan archivos)
         Wallet::charge($request->user(), Setting::price('price_seal'), 'sello', "Sello verificado · {$business->name}", $business);
-        $business->update(['seal_status' => 'requested']);
+
+        $documents = array_filter([
+            'id_document' => BusinessController::storeUpload($request->file('id_document'), 'id_document'),
+            'rut' => $request->hasFile('rut') ? BusinessController::storeUpload($request->file('rut'), 'rut') : null,
+        ]);
+
+        $business->update([
+            'seal_status' => 'requested',
+            'document_type' => 'Cédula / NIT',
+            'document_number' => $validated['document_number'],
+            'nit' => $validated['document_number'],
+            'id_front_url' => $documents['id_document'],
+            'rut_doc_url' => $documents['rut'] ?? null,
+            'kyc_documents' => $documents,
+        ]);
 
         return back()->with('success', 'Solicitud de sello enviada. Revisaremos tus documentos y te avisaremos.');
     }

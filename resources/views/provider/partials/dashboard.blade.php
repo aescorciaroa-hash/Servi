@@ -182,7 +182,7 @@
 
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
             <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-badge-check class="w-5 h-5 text-gold-ink" /> Sello de negocio verificado</h2>
-            <p class="text-sm text-gray-400 mb-5">Pago único. Revisamos tus documentos (cédula, RUT) y tu negocio muestra el sello <b class="text-gold-ink">Verificado</b> para generar más confianza.</p>
+            <p class="text-sm text-gray-400 mb-5">Opcional, pago único. Revisamos tu cédula (y tu RUT si lo tienes) y tu negocio muestra el sello <b class="text-gold-ink">Verificado</b> para generar más confianza.</p>
             @if ($business->verified)
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 font-bold text-sm"><x-lucide-shield-check class="w-4 h-4" /> Tu negocio ya tiene el sello</span>
             @elseif ($business->seal_status === 'requested')
@@ -191,8 +191,25 @@
                 @if ($business->seal_status === 'rejected')
                     <p class="text-sm text-red-400 font-semibold mb-3">Tu solicitud anterior fue rechazada{{ $business->admin_notes ? ': '.$business->admin_notes : '' }}. Puedes volver a solicitarlo.</p>
                 @endif
-                <form method="POST" action="{{ route('provider.seal', $business) }}">
+                <form method="POST" action="{{ route('provider.seal', $business) }}" enctype="multipart/form-data" class="space-y-4">
                     @csrf
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <label class="block">
+                            <span class="mb-1.5 block text-xs font-bold text-zinc-300">Número de cédula o NIT *</span>
+                            <input type="text" name="document_number" required maxlength="50" value="{{ old('document_number') }}" placeholder="Ej: 1.075.234.567" class="w-full rounded-xl border border-white/10 bg-field p-3 text-sm text-white placeholder-zinc-500 focus:border-primary focus:outline-none" />
+                        </label>
+                        <label class="block">
+                            <span class="mb-1.5 block text-xs font-bold text-zinc-300">Foto o PDF de la cédula *</span>
+                            <input type="file" name="id_document" required accept=".pdf,image/png,image/jpeg" class="block w-full text-xs text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-xs file:font-bold file:text-primary" />
+                        </label>
+                        <label class="block">
+                            <span class="mb-1.5 block text-xs font-bold text-zinc-300">RUT (si lo tienes)</span>
+                            <input type="file" name="rut" accept=".pdf,image/png,image/jpeg" class="block w-full text-xs text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-brand/10 file:px-3 file:py-2 file:text-xs file:font-bold file:text-primary" />
+                        </label>
+                    </div>
+                    @if ($errors->hasAny(['document_number', 'id_document', 'rut']))
+                        <p class="text-sm font-semibold text-red-400">{{ $errors->first('document_number') ?: $errors->first('id_document') ?: $errors->first('rut') }}</p>
+                    @endif
                     <button class="px-6 py-3 rounded-xl bg-gold text-black font-extrabold text-sm">Solicitar sello por {{ $money($dashboard['prices']['price_seal']) }}</button>
                 </form>
             @endif

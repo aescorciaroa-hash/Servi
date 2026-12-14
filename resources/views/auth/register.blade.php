@@ -17,11 +17,11 @@
             ¡Lo Local que<br><span class="text-primary">Conecta!</span>
         </h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-zinc-300">
-            Encuentra los negocios de Yaguará en segundos y contáctalos directo por WhatsApp.
+            Para buscar negocios y escribirles no necesitas cuenta. Créala para participar en la comunidad.
         </p>
 
         <ul class="mt-10 w-full max-w-md space-y-5 rounded-3xl border border-white/10 bg-white/[0.06] p-7 text-left backdrop-blur-md">
-            @foreach (['Encuentra rápido y fácil', 'Contacto directo por WhatsApp', 'Ofertas exclusivas'] as $benefit)
+            @foreach (['Deja reseñas a los negocios', 'Publica clasificados gratis', 'Publica o encuentra empleos'] as $benefit)
                 <li class="flex items-center gap-4 text-lg font-bold text-white">
                     <x-lucide-circle-check class="h-8 w-8 flex-shrink-0 text-primary" />
                     {{ $benefit }}
@@ -33,21 +33,31 @@
 
 @section('content')
     <div class="mt-10">
-        <h2 class="text-4xl font-black tracking-tight text-white light:text-zinc-900">Crear Cuenta</h2>
-        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Regístrate para pedir en Comercity.</p>
+        <h2 class="text-4xl font-black tracking-tight text-white light:text-zinc-900">Crear cuenta</h2>
+        <p class="mt-3 text-[15px] text-zinc-400 light:text-zinc-500">Gratis. Para dejar reseñas, publicar clasificados y empleos.</p>
     </div>
+
+    {{-- Los negocios se registran en su propio formulario (también gratis) --}}
+    <a href="{{ route('business.register') }}" class="mt-6 flex items-center gap-4 rounded-2xl border border-primary/30 bg-brand/10 p-4 transition hover:border-primary/60">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+            <x-lucide-store class="h-5 w-5" />
+        </span>
+        <span class="min-w-0 flex-1">
+            <span class="block font-bold text-white light:text-zinc-900">¿Tienes un negocio?</span>
+            <span class="block text-sm text-zinc-400 light:text-zinc-500">Regístralo gratis aquí y crea tu cuenta al mismo tiempo.</span>
+        </span>
+        <x-lucide-arrow-right class="h-5 w-5 shrink-0 text-primary" />
+    </a>
 
     <form method="POST" action="{{ route('register') }}" class="mt-8 space-y-6" novalidate>
         @csrf
 
-        <x-auth.field name="name" label="Nombre Completo" icon="lucide-user" placeholder="Ej: Laura Gutiérrez" autocomplete="name" maxlength="100" required autofocus />
+        <x-auth.field name="name" label="Nombre completo" icon="lucide-user" placeholder="Ej: Laura Gutiérrez" autocomplete="name" maxlength="100" required autofocus />
 
         <div class="grid gap-6 lg:grid-cols-2">
-            <x-auth.field name="phone" type="tel" label="Teléfono" icon="lucide-phone" placeholder="312 000 0000" autocomplete="tel" inputmode="tel" maxlength="30" required />
-            <x-auth.field name="address" label="Dirección Yaguará" icon="lucide-map-pin" placeholder="Calle 5 # 4-12" autocomplete="street-address" maxlength="255" required />
+            <x-auth.field name="email" type="email" label="Correo" icon="lucide-mail" placeholder="laura@ejemplo.com" autocomplete="email" inputmode="email" required />
+            <x-auth.field name="phone" type="tel" label="Celular (opcional)" icon="lucide-phone" placeholder="312 000 0000" autocomplete="tel" inputmode="tel" maxlength="30" />
         </div>
-
-        <x-auth.field name="email" type="email" label="Correo Electrónico" icon="lucide-mail" placeholder="laura@ejemplo.com" autocomplete="email" inputmode="email" required />
 
         <x-auth.password name="password" label="Contraseña" placeholder="Mínimo 6 caracteres" autocomplete="new-password" minlength="6" required />
 
@@ -55,13 +65,13 @@
             type="submit"
             class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-brand text-lg font-bold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-hover active:scale-[0.98]"
         >
-            Completar Registro
+            Crear mi cuenta
             <x-lucide-user-plus class="h-5 w-5" />
         </button>
     </form>
 
     <p class="mt-10 text-center text-[15px] text-zinc-400 light:text-zinc-500">
-        ¿Ya tienes una cuenta registrada?
+        ¿Ya tienes cuenta?
         <a href="{{ route('login') }}" class="font-bold text-white light:text-zinc-900 transition-colors hover:text-primary">Inicia sesión aquí</a>
     </p>
 @endsection

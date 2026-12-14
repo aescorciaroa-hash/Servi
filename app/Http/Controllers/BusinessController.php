@@ -10,40 +10,17 @@ use App\Models\Message;
 use App\Models\Role;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class BusinessController extends Controller
 {
-    /**
-     * Categorías del formulario de registro de negocio.
-     */
-    public const REGISTER_CATEGORIES = [
-        'Gastronomía & Restaurantes',
-        'Comercio & Tiendas Locales',
-        'Servicios Técnicos & Mantenimiento',
-        'Hotelería & Turismo',
-        'Salud & Belleza',
-        'Agro & Productos del Campo',
-        'Transporte & Logística',
-        'Artesanías & Emprendimientos',
-    ];
-
-    /**
-     * Documentos KYC que se piden al registrar un negocio.
-     */
-    public const REQUIRED_DOCUMENTS = [
-        ['id' => 'id_document', 'title' => 'Documento de Identidad (C.C. o C.E.)', 'description' => 'Copia legible por ambas caras del propietario o representante legal.', 'required' => true, 'badge' => 'Obligatorio'],
-        ['id' => 'rut', 'title' => 'RUT Actualizado (DIAN)', 'description' => 'Registro Único Tributario con actividad económica (código CIIU) visible.', 'required' => true, 'badge' => 'Obligatorio'],
-        ['id' => 'camara_comercio', 'title' => 'Cámara de Comercio / Registro Mercantil', 'description' => 'Certificado de existencia no mayor a 60 días (o acta de personería si aplica).', 'required' => false, 'badge' => 'Recomendado'],
-        ['id' => 'cert_bancaria', 'title' => 'Certificación Bancaria o Comprobante Nequi/Daviplata', 'description' => 'Documento para validar la titularidad donde recibirás pagos y liquidaciones.', 'required' => true, 'badge' => 'Obligatorio'],
-        ['id' => 'sanidad', 'title' => 'Concepto Sanitario o Manipulación de Alimentos', 'description' => 'Requerido para establecimientos de comida, bares y restaurantes.', 'required' => false, 'badge' => 'Según Categoría'],
-    ];
-
     /**
      * Perfil público del negocio (y panel del dueño cuando él lo visita).
      * Cada visita de otra persona se cuenta una vez al día para las estadísticas.
@@ -85,70 +62,46 @@ class BusinessController extends Controller
     }
 
     /**
-     * Formulario de registro de negocio (3 pasos).
+     * Formulario de registro gratuito del negocio.
      */
     public function create(): View
     {
         return view('business.register', [
-            'categories' => self::REGISTER_CATEGORIES,
-            'documents' => self::REQUIRED_DOCUMENTS,
+            'categories' => Category::orderBy('position')->get(['id', 'label']),
         ]);
     }
 
     /**
-     * Guarda la solicitud de registro. Queda pendiente de aprobación por el administrador.
+     * Guarda el negocio. Aparecer en el directorio es gratis; el equipo lo revisa antes de publicarlo
+     * para evitar perfiles falsos. Quien no tenía cuenta queda con su cuenta creada y con sesión iniciada.
      */
     public function store(StoreBusinessRequest $request): RedirectResponse
     {
         $validated = $request->validated();
 
-        $category = Category::firstOrCreate(
-            ['id' => Str::slug($validated['category'], '_')],
-            [
-                'label' => $validated['category'],
-                'icon' => 'store',
-                'position' => 100,
-                // Los hoteles y negocios turísticos salen en la guía turística
-                'is_tourism' => str_contains($validated['category'], 'Turismo'),
-            ],
-        );
-
+        $category = $this->resolveCategory($validated);
         $owner = $this->resolveOwner($request, $validated);
-
-        $documents = [];
-        foreach ($request->file('documents', []) as $documentId => $file) {
-            $documents[$documentId] = $this->storeUpload($file, $documentId);
-        }
-
-        $paymentMethods = collect(['nequi', 'daviplata', 'bancos', 'efectivo'])
-            ->filter(fn ($method) => $request->boolean('accept_'.$method))
-            ->values()
-            ->all();
 
         $business = Business::create([
             'user_id' => $owner->id,
             'category_id' => $category->id,
             'category_label' => $category->label,
             'name' => $validated['businessName'],
-            'type' => str_contains($validated['category'], 'Servicios') ? 'service' : 'commerce',
+            'type' => $validated['type'],
             'description' => $validated['description'] ?? null,
             'address' => $validated['address'],
             'phone' => $validated['phone'],
             'schedule' => $validated['schedule'] ?? null,
-            'response_time' => 'Pendiente',
+            'response_time' => 'Por WhatsApp',
             'rating' => 0,
             'reviews_count' => 0,
             'verified' => false,
             'verification_status' => 'pending',
-            'nit' => $validated['nit'],
             'owner_name' => $owner->name,
-            'document_type' => 'Cédula / NIT',
-            'document_number' => $validated['nit'],
-            'id_front_url' => $documents['id_document'] ?? null,
-            'rut_doc_url' => $documents['rut'] ?? null,
-            'kyc_documents' => $documents,
-            'avatar' => '/images/servigo-logo-2026.webp',
-            'payment_methods' => $paymentMethods ?: ['efectivo'],
+            'avatar' => $request->hasFile('photo')
+                ? self::storeUpload($request->file('photo'), 'logo')
+                : '/images/servigo-logo-2026.webp',
+            'payment_methods' => $validated['payment_methods'] ?? ['efectivo'],
         ]);
 
         return redirect()->route('business.register')->with('business_registered', [
@@ -158,9 +111,27 @@ class BusinessController extends Controller
     }
 
     /**
-     * El dueño es el usuario con sesión; un cliente que registra su negocio pasa a ser proveedor.
+     * Categoría elegida de la lista, o una nueva si el negocio escribió "Otra".
      */
-    private function resolveOwner(Request $request, array $validated): User
+    private function resolveCategory(array $validated): Category
+    {
+        if ($validated['category'] !== 'otra') {
+            return Category::findOrFail($validated['category']);
+        }
+
+        $label = Str::ucfirst(trim($validated['category_other']));
+
+        return Category::firstOrCreate(
+            ['id' => Str::limit(Str::slug($label, '_'), 50, '')],
+            ['label' => $label, 'icon' => 'store', 'position' => 100],
+        );
+    }
+
+    /**
+     * El dueño es el usuario con sesión; un cliente que registra su negocio pasa a ser proveedor.
+     * Quien no tenía cuenta la crea con su nombre, correo y contraseña, y entra de una vez.
+     */
+    private function resolveOwner(StoreBusinessRequest $request, array $validated): User
     {
         $user = $request->user();
 
@@ -172,22 +143,26 @@ class BusinessController extends Controller
             return $user;
         }
 
-        // Invitado: se crea su cuenta de proveedor; las credenciales se envían al aprobarlo
-        return User::create([
+        $user = User::create([
             'role_id' => Role::PROVIDER,
-            'name' => $validated['businessName'],
-            'email' => Str::slug($validated['businessName']).'-'.Str::lower(Str::random(4)).'@comercity.site',
-            'password' => Hash::make(Str::random(16)),
+            'name' => $validated['owner_name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
             'phone' => $validated['phone'],
-            'address' => $validated['address'],
             'estado' => 'activo',
         ]);
+
+        event(new Registered($user));
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return $user;
     }
 
     /**
      * Guarda un archivo en public/uploads (disco "uploads") y devuelve su URL.
      */
-    private function storeUpload(UploadedFile $file, string $prefix): string
+    public static function storeUpload(UploadedFile $file, string $prefix): string
     {
         $fileName = 'media_'.$prefix.'_'.time().'_'.Str::random(6).'.'.$file->getClientOriginalExtension();
         $file->storeAs('', $fileName, 'uploads');
