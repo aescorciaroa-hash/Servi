@@ -78,6 +78,13 @@ document.addEventListener('error', function (e) {
                 if (type === 'focusin' && e.target.blur) e.target.blur();
             }, true);
         });
+        // Mismo modo claro/oscuro que la página de afuera, y cambia al instante con ella
+        try {
+            var parentRoot = window.parent.document.documentElement;
+            var syncTheme = function () { document.documentElement.classList.toggle('dark', parentRoot.classList.contains('dark')); };
+            syncTheme();
+            new MutationObserver(syncTheme).observe(parentRoot, { attributes: true, attributeFilter: ['class'] });
+        } catch (e) {}
         document.addEventListener('DOMContentLoaded', function () {
             var badge = document.createElement('div');
             badge.className = 'preview-only-badge';
