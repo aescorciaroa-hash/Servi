@@ -17,11 +17,12 @@ class ChatController extends Controller
     public function show(Request $request): View
     {
         $user = $request->user();
-        $isProvider = $user->hasRole('provider');
-
         $business = $request->filled('business')
             ? Business::find($request->query('business'))
-            : ($isProvider ? $user->businesses()->orderBy('id')->first() : null);
+            : ($user->hasRole('provider') ? $user->businesses()->orderBy('id')->first() : null);
+
+        // Es "negocio" solo en el chat de su propio negocio; en el de otros negocios es un cliente más
+        $isProvider = $business !== null && $business->isOwnedBy($user);
 
         // El proveedor conversa con el cliente indicado o con el último que le escribió
         $client = null;
@@ -35,17 +36,17 @@ class ChatController extends Controller
             'business' => $business,
             'client' => $client,
             'isProvider' => $isProvider,
-            'messages' => $this->conversation($user, $business, $client),
+            'messages' => $this->conversation($user, $business, $client, $isProvider),
         ]);
     }
 
-    private function conversation(User $user, ?Business $business, ?User $client): Collection
+    private function conversation(User $user, ?Business $business, ?User $client, bool $isProvider): Collection
     {
         if (! $business) {
             return collect();
         }
 
-        $clientId = $user->hasRole('provider') ? $client?->id : $user->id;
+        $clientId = $isProvider ? $client?->id : $user->id;
 
         if (! $clientId) {
             return collect();

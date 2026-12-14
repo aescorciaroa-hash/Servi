@@ -206,6 +206,21 @@ class ServiGoFlowTest extends TestCase
         $this->postJson('/messages', ['business_id' => 2])->assertUnprocessable();
     }
 
+    public function test_business_owner_can_write_to_another_business_as_a_client(): void
+    {
+        // El dueño del negocio 1 usa su misma cuenta para escribirle al negocio 2
+        $this->actingAs($this->user('proveedor@servigo.com'))
+            ->postJson('/messages', ['business_id' => 2, 'content' => '¿Tienen disponibilidad mañana?'])
+            ->assertCreated();
+
+        $this->get('/chat?business=2')->assertOk()
+            ->assertViewHas('isProvider', false)
+            ->assertViewHas('messages', fn ($messages) => $messages->count() === 1 && $messages->first()['sender'] === 'client');
+
+        // En su propio negocio sigue siendo el dueño
+        $this->get('/chat?business=1')->assertOk()->assertViewHas('isProvider', true);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Contactos medidos y guía turística
