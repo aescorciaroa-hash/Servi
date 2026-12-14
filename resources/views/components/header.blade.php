@@ -99,7 +99,8 @@
                     {{-- Modo claro / oscuro --}}
                     <x-theme-toggle class="w-10 h-10" />
 
-                    {{-- Explorar: directorio, turismo, clasificados, empleos y anúnciate --}}
+                    {{-- Explorar: directorio, turismo, clasificados, empleos y anúnciate (no en modo dueño) --}}
+                    @unless ($ownerMode)
                     <div class="relative hidden md:block">
                         <button
                             @click="showExplore = !showExplore"
@@ -110,6 +111,7 @@
                             <span class="hidden lg:inline">Explorar</span>
                         </button>
                     </div>
+                    @endunless
 
                     {{-- Auth Section --}}
                     @if ($user)
@@ -137,7 +139,8 @@
                         </a>
                     @endif
 
-                    {{-- Mobile Menu Toggle --}}
+                    {{-- Mobile Menu Toggle (en modo dueño no hay nada que buscar ni explorar) --}}
+                    @unless ($ownerMode)
                     <button
                         @click="mobileMenuOpen = !mobileMenuOpen"
                         class="md:hidden flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.15] text-zinc-300 hover:text-white hover:bg-white/[0.15] transition-all duration-200"
@@ -145,6 +148,7 @@
                         <x-lucide-x class="w-4 h-4" x-show="mobileMenuOpen" />
                         <x-lucide-menu class="w-4 h-4" x-show="!mobileMenuOpen" />
                     </button>
+                    @endunless
                 </div>
             </div>
 

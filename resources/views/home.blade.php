@@ -107,6 +107,8 @@
                         </button>
                     @endforeach
 
+                    {{-- Quien ya tiene negocio no necesita registrar otro --}}
+                    @unless (auth()->user()?->businesses()->exists() && ! request()->boolean('vista_previa'))
                     <span class="hidden h-14 w-px bg-white/20 sm:block" aria-hidden="true"></span>
 
                     <a
@@ -119,6 +121,7 @@
                         Registrar mi negocio
                         <x-lucide-chevron-right class="h-4 w-4" aria-hidden="true" />
                     </a>
+                    @endunless
                 </div>
             </div>
         </div>

@@ -374,12 +374,13 @@ class ServiGoFlowTest extends TestCase
         $owner = $this->user('proveedor@servigo.com');
         $this->actingAs($owner);
 
-        $this->get('/provider/1')->assertViewHas('showPanel', true)->assertSee('Entrar como cliente');
+        $this->get('/provider/1')->assertViewHas('showPanel', true)->assertSee('Entrar como cliente')->assertDontSee('Explorar');
 
         // Entra como cliente: ve la página completa y su negocio como lo ve cualquiera
         $this->post('/modo-cliente')->assertRedirect(route('home'));
         $this->get('/')->assertOk()->assertSee('Estás navegando como cliente')->assertSee('Volver a mi negocio')
-            ->assertSee('¿Qué servicio o negocio estás buscando')->assertDontSee('Vista del cliente');
+            ->assertSee('¿Qué servicio o negocio estás buscando')->assertDontSee('Vista del cliente')
+            ->assertDontSee('Registrar mi negocio');
         $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', false)->assertDontSee('Añadir Producto');
 
         // Vuelve a su negocio con un botón
