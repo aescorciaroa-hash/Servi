@@ -77,7 +77,12 @@ jobs:
             ln -s ~/$APP_DIR/public "$WEB_DIR"
           fi
           cd ~/$APP_DIR
+          # Primera instalación: si el .env no trae APP_KEY, se genera una
+          grep -q '^APP_KEY=base64:' .env || $PHP_BIN artisan key:generate --force
           $PHP_BIN artisan migrate --force
+          # Datos del sistema (roles y categorías). Es idempotente: no toca usuarios ni negocios
+          $PHP_BIN artisan db:seed --class=RoleSeeder --force
+          $PHP_BIN artisan db:seed --class=CategorySeeder --force
           $PHP_BIN artisan storage:link || true
           $PHP_BIN artisan optimize:clear
           $PHP_BIN artisan optimize
