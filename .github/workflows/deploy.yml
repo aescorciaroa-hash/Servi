@@ -48,7 +48,26 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           # Huella publica del servidor (coincide con hPanel: SHA256:9GjppafplIsK2y3y6EhqTEJHMuItHua1tI032zaurJU)
           echo "[195.179.238.168]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeMImHIFq7n0N0RfkXdDiQTKMkEPdr6Omp43+E+zLtx" >> ~/.ssh/known_hosts
-          ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 -o BatchMode=yes ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} "echo conexion SSH OK"
+          # Una sola conexion SSH reutilizada por todos los pasos (menos conexiones = Hostinger no las bloquea)
+          cat > ~/.ssh/config <<'CFG'
+          Host *
+            ControlMaster auto
+            ControlPath ~/.ssh/cm-%r@%h-%p
+            ControlPersist 15m
+            ConnectTimeout 30
+            ServerAliveInterval 20
+            ServerAliveCountMax 6
+          CFG
+          chmod 600 ~/.ssh/config
+          # Si el servidor no responde, reintenta varias veces con espera antes de rendirse
+          for i in 1 2 3 4 5 6; do
+            if ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 -o BatchMode=yes ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} "echo conexion SSH OK"; then
+              exit 0
+            fi
+            echo "Intento $i sin respuesta del servidor; reintento en $((i * 30)) s"
+            sleep $((i * 30))
+          done
+          exit 1
 
       - name: Mudar la app a la carpeta comercity (una sola vez)
         run: |
