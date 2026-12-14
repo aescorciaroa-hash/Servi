@@ -10,6 +10,8 @@
         $isAdmin = false;
     }
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
+    // Dueño de negocio: sin buscador ni selector de ubicación (son herramientas para buscar negocios, no para administrarlo)
+    $ownerMode = $role === 'provider';
     $exploreLinks = [
         ['label' => 'Directorio', 'description' => 'Negocios y servicios', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
         ['label' => 'Guía turística', 'description' => 'Hoteles, comida y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
@@ -35,6 +37,9 @@
                 </div>
 
                 {{-- Search Bar - Desktop --}}
+                @if ($ownerMode)
+                    <div class="flex-1"></div>
+                @else
                     <form x-on:submit.prevent="search()" class="hidden md:flex flex-1 max-w-2xl mx-8 relative">
                         <div class="relative w-full group flex items-center">
                             <x-lucide-search class="absolute left-4 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
@@ -57,11 +62,13 @@
                         </div>
 
                     </form>
+                @endif
 
                 {{-- Right Actions --}}
                 <div class="flex items-center space-x-2 sm:space-x-3">
 
                     {{-- Location Button --}}
+                    @unless ($ownerMode)
                         <button
                             @click="showLocationSelector = true"
                             class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
@@ -70,6 +77,7 @@
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
                             <x-lucide-chevron-down class="w-4 h-4 text-zinc-400" />
                         </button>
+                    @endunless
 
                     {{-- Ir al inicio (clientes y admin) o ver la portada como cliente (dueños de negocio) --}}
                     @if ($role === 'provider')
@@ -140,6 +148,7 @@
 
             {{-- Mobile Search + Location --}}
                 <div x-show="mobileMenuOpen" class="md:hidden pb-4 pt-2 space-y-3 border-t border-white/[0.08] animate-in slide-in-from-top-2 duration-200">
+                    @unless ($ownerMode)
                     <form x-on:submit.prevent="search()" class="relative">
                         <x-lucide-search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                         <input
@@ -166,6 +175,7 @@
                         <span x-text="$store.directory.location"></span>
                         <x-lucide-chevron-down class="w-3 h-3 ml-auto text-zinc-500" />
                     </button>
+                    @endunless
                     <nav class="grid grid-cols-2 gap-2">
                         @foreach ($exploreLinks as $link)
                             <a href="{{ $link['url'] }}" class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm font-semibold text-zinc-300 hover:text-white">
