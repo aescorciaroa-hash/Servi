@@ -163,12 +163,9 @@
                             </div>
                             <p class="{{ $hint }}">A este número te escribirán y te llamarán.</p>
                         </div>
-                        <div>
-                            <label for="schedule" class="{{ $label }}">Horario de atención</label>
-                            <div class="relative">
-                                <x-lucide-clock class="absolute left-3 top-3.5 h-4 w-4 text-zinc-500" />
-                                <input id="schedule" type="text" name="schedule" maxlength="150" value="{{ old('schedule') }}" placeholder="Ej: Lunes a sábado, 7 am a 7 pm" class="{{ $input }} pl-10" />
-                            </div>
+                        <div class="sm:col-span-2">
+                            <p class="{{ $label }}">Horario de atención</p>
+                            <x-schedule-picker :value="old('schedule')" />
                         </div>
                     </div>
 

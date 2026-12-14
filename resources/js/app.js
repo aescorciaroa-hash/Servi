@@ -13,6 +13,7 @@ import chatView from './servigo/chat-view';
 import walletRecharge from './servigo/wallet';
 import { registerContactDirective } from './servigo/contact';
 import heroCarousel from './servigo/hero-carousel';
+import schedulePicker from './servigo/schedule-picker';
 import { registerOfflineMode } from './servigo/offline';
 
 window.Alpine = Alpine;
@@ -34,6 +35,7 @@ Alpine.data('providerDashboard', providerDashboard);
 Alpine.data('chatView', chatView);
 Alpine.data('walletRecharge', walletRecharge);
 Alpine.data('heroCarousel', heroCarousel);
+Alpine.data('schedulePicker', schedulePicker);
 
 Alpine.start();
 

@@ -395,6 +395,7 @@ html.dark .keep-colors.bg-white {
 /* Modo oscuro negro: en las tarjetas blancas invertidas los grises oscuros son
    neutros (sin tinte azul). */
 html.dark .keep-colors.bg-white {
+  --color-white: #1c1c1c;
   --color-gray-50: #0d0d0d;
   --color-gray-100: #1f1f1f;
   --color-gray-200: #2a2a2a;

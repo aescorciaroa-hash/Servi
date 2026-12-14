@@ -259,9 +259,9 @@
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Dirección *</label>
                     <input name="address" value="{{ old('address', $business->address) }}" required maxlength="200" placeholder="Calle, número y barrio" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-500 mb-1.5">Horario</label>
-                    <input name="schedule" value="{{ old('schedule', $business->schedule) }}" maxlength="255" placeholder="Lun a Sáb 7:00 a.m. – 7:00 p.m." class="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary" />
+                <div class="sm:col-span-2">
+                    <p class="block text-xs font-bold text-gray-500 mb-1.5">Horario de atención</p>
+                    <x-schedule-picker card :value="old('schedule', $business->schedule)" />
                 </div>
                 <div class="sm:col-span-2">
                     <label class="block text-xs font-bold text-gray-500 mb-1.5">Presentación</label>
