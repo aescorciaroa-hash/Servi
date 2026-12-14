@@ -899,4 +899,22 @@ class ServiGoFlowTest extends TestCase
                 : Http::response([], 404);
         });
     }
+
+    public function test_admin_sees_business_accounts_without_a_business(): void
+    {
+        User::create([
+            'role_id' => \App\Models\Role::PROVIDER,
+            'name' => 'Dueño Sin Negocio',
+            'email' => 'sinnegocio@ejemplo.com',
+            'password' => Hash::make('secreto123'),
+            'estado' => 'activo',
+        ]);
+
+        $this->actingAs($this->user('admin@servigo.com'))
+            ->get('/admin/negocios')
+            ->assertOk()
+            ->assertSee('Total guardados')
+            ->assertSee('Cuentas de negocio sin negocio guardado')
+            ->assertSee('sinnegocio@ejemplo.com');
+    }
 }

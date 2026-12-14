@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateVerificationRequest;
 use App\Models\Business;
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -19,6 +21,10 @@ class BusinessVerificationController extends Controller
             'verifications' => Business::with(['category', 'user'])->where('verification_status', 'pending')->latest()->get(),
             'seals' => Business::with(['category', 'user'])->where('seal_status', 'requested')->latest('updated_at')->get(),
             'approved' => Business::with(['category', 'user'])->approved()->latest()->get(),
+            'totals' => Business::query()->selectRaw('verification_status, count(*) as total')
+                ->groupBy('verification_status')->pluck('total', 'verification_status'),
+            // Cuentas de negocio que no tienen ningún negocio guardado (registro incompleto)
+            'withoutBusiness' => User::where('role_id', Role::PROVIDER)->doesntHave('businesses')->latest()->get(),
             'hidden' => Business::with(['category', 'user'])->where('verification_status', 'rejected')->latest('updated_at')->get(),
         ]);
     }

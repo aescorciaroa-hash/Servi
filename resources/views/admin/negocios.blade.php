@@ -6,6 +6,40 @@
 <div class="space-y-6 font-sans pb-12">
     <x-admin.page-header title="Negocios y sellos" subtitle="Los negocios que se registran aparecen solos y gratis en el directorio. Aquí puedes ocultar los que tengan datos falsos. El sello verificado se paga y se otorga al revisar los documentos." />
 
+    {{-- Resumen: cuántos negocios hay en cada estado --}}
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        @foreach (['approved' => ['Publicados', 'text-green-600'], 'pending' => ['Esperando', 'text-amber-600'], 'rejected' => ['Ocultos', 'text-red-500'], 'total' => ['Total guardados', 'text-slate-900']] as $key => [$label, $color])
+            <div class="bg-white keep-colors rounded-2xl p-4 shadow">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ $label }}</p>
+                <p class="text-2xl font-black {{ $color }}">{{ $key === 'total' ? $totals->sum() : ($totals[$key] ?? 0) + ($key === 'pending' ? ($totals['on_hold'] ?? 0) : 0) }}</p>
+            </div>
+        @endforeach
+    </div>
+
+    @if ($withoutBusiness->isNotEmpty())
+        <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl overflow-x-auto">
+            <h2 class="text-xl font-extrabold text-slate-900 mb-1">Cuentas de negocio sin negocio guardado ({{ $withoutBusiness->count() }})</h2>
+            <p class="text-sm text-slate-500 mb-4">Crearon su cuenta como negocio, pero su negocio no quedó guardado, por eso no salen en el directorio. Escríbeles para que entren con su correo y lo registren en "Registrar mi negocio" (al entrar, el sistema los lleva directo al formulario).</p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                        <th class="py-2 pr-4">Nombre</th><th class="py-2 pr-4">Correo</th><th class="py-2 pr-4">Teléfono</th><th class="py-2">Cuenta creada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($withoutBusiness as $person)
+                        <tr class="border-b border-slate-50">
+                            <td class="py-2.5 pr-4 font-bold text-slate-800">{{ $person->name }}</td>
+                            <td class="py-2.5 pr-4 text-slate-500">{{ $person->email }}</td>
+                            <td class="py-2.5 pr-4 text-slate-500 whitespace-nowrap">{{ $person->phone ?: '—' }}</td>
+                            <td class="py-2.5 text-slate-500 whitespace-nowrap">{{ $person->created_at?->format('d/m/Y h:i a') }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+
     @if ($verifications->isNotEmpty())
         <div class="bg-white keep-colors rounded-[2rem] p-6 shadow-xl">
             <h2 class="text-xl font-extrabold text-slate-900 mb-1">Esperando publicación ({{ $verifications->count() }})</h2>
