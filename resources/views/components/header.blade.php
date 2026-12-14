@@ -2,6 +2,13 @@
     $user = auth()->user();
     $role = $user?->roleName() ?? 'guest';
     $isAdmin = $role === 'admin';
+    // Vista previa del dueño de negocio: la portada como la ve un visitante (sin sesión)
+    $preview = request()->boolean('vista_previa');
+    if ($preview) {
+        $user = null;
+        $role = 'guest';
+        $isAdmin = false;
+    }
     $providerBusiness = $role === 'provider' ? $user->businesses()->orderBy('id')->first() : null;
     $exploreLinks = [
         ['label' => 'Directorio', 'description' => 'Negocios y servicios', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
@@ -22,10 +29,10 @@
         >
             <div class="flex items-center justify-between h-[72px] sm:h-20">
 
-                {{-- Logo --}}
-                <a href="{{ route('home') }}" class="shrink-0 focus:outline-none">
+                {{-- Logo (solo identidad; no lleva a ninguna parte) --}}
+                <div class="shrink-0 select-none">
                     <x-servigo-logo class="h-[60px] sm:h-[68px] w-auto" />
-                </a>
+                </div>
 
                 {{-- Search Bar - Desktop --}}
                     <form x-on:submit.prevent="search()" class="hidden md:flex flex-1 max-w-2xl mx-8 relative">
@@ -64,6 +71,21 @@
                             <x-lucide-chevron-down class="w-4 h-4 text-zinc-400" />
                         </button>
 
+                    {{-- Ir al inicio (clientes y admin) o ver la portada como cliente (dueños de negocio) --}}
+                    @if ($role === 'provider')
+                        <button type="button" x-show="window.self === window.top" @click="$dispatch('open-client-preview')" title="Ver la página de inicio como la ven los clientes"
+                            class="flex items-center gap-2 h-10 px-3 lg:px-4 rounded-full bg-brand/10 border border-primary/30 text-primary hover:bg-brand/20 text-sm font-bold transition-all duration-200">
+                            <x-lucide-monitor-smartphone class="w-4 h-4" />
+                            <span class="hidden lg:inline">Vista del cliente</span>
+                        </button>
+                    @elseif (! request()->routeIs('home'))
+                        <a href="{{ route('home') }}" title="Ir a la página de inicio"
+                            class="flex items-center gap-2 h-10 px-3 lg:px-4 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 text-sm font-semibold text-zinc-300 hover:text-white transition-all duration-200">
+                            <x-lucide-house class="w-4 h-4" />
+                            <span class="hidden lg:inline">{{ $isAdmin ? 'Ver inicio' : 'Inicio' }}</span>
+                        </a>
+                    @endif
+
                     {{-- Modo claro / oscuro --}}
                     <x-theme-toggle class="w-10 h-10" />
 
@@ -80,7 +102,7 @@
                     </div>
 
                     {{-- Auth Section --}}
-                    @auth
+                    @if ($user)
                         <div class="relative">
                             <button
                                 @click="showUserMenu = !showUserMenu"
@@ -103,7 +125,7 @@
                             <span class="hidden sm:inline">Iniciar sesión</span>
                             <span class="sm:hidden">Entrar</span>
                         </a>
-                    @endauth
+                    @endif
 
                     {{-- Mobile Menu Toggle --}}
                     <button
@@ -208,7 +230,7 @@
                 </nav>
 
                 {{-- Cuenta del usuario --}}
-                @auth
+                @if ($user)
                     <div x-show="showUserMenu" class="flex flex-wrap items-center justify-end gap-2">
                         @if ($role === 'provider')
                             <a href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
@@ -230,11 +252,15 @@
                             <x-lucide-log-in class="h-4 w-4 rotate-180" /> Cerrar sesión
                         </button>
                     </div>
-                @endauth
+                @endif
             </div>
 
         </div>
     </header>
+
+    @if ($role === 'provider')
+        <x-client-preview-modal />
+    @endif
 
     {{-- Location Modal --}}
     <template x-if="showLocationSelector">

@@ -8,10 +8,10 @@
 @section('title', 'Recuperar contraseña · Comercity')
 
 @section('panel')
-    <a href="{{ route('home') }}" class="pointer-events-auto inline-flex items-center gap-3 self-start">
+    <div class="pointer-events-auto select-none inline-flex items-center gap-3 self-start">
         <x-servigo-icon aria-hidden="true" class="h-11 w-11 object-contain" />
         <span class="text-2xl font-black tracking-tight text-white">Servi<span class="text-primary">-Go</span></span>
-    </a>
+    </div>
 
     <div class="flex flex-1 flex-col justify-center py-10">
         <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.05] tracking-tight text-white">Recupera tu<br><span class="text-primary">Acceso</span></h1>

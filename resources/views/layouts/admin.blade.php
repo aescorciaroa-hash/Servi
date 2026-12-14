@@ -29,9 +29,9 @@
 
                 {{-- Sidebar Header --}}
                 <div class="flex shrink-0 items-center justify-between px-6 h-[76px] border-b border-white/5">
-                    <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
+                    <div class="flex items-center space-x-3 select-none">
                         <x-servigo-icon width="256" height="256" aria-hidden="true"
-                            class="h-[50px] w-auto object-contain drop-shadow-md group-hover:scale-105 transition-all duration-300"
+                            class="h-[50px] w-auto object-contain drop-shadow-md"
                         />
                         <div class="flex flex-col justify-center">
                             <span class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-highlight drop-shadow-md leading-none mb-1">
@@ -41,7 +41,7 @@
                                 Admin
                             </span>
                         </div>
-                    </a>
+                    </div>
                     <button @click="sidebarOpen = false" class="lg:hidden text-gray-400 hover:text-white">
                         <x-lucide-x class="w-5 h-5" />
                     </button>
