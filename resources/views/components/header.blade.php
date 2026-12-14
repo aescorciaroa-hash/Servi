@@ -181,7 +181,7 @@
                             </button>
 
                             {{-- Dropdown --}}
-                            <div x-show="showUserMenu" class="absolute right-0 top-full mt-2 w-56 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] overflow-hidden py-2 z-50" style="background: rgba(30, 26, 23, 0.98)">
+                            <div x-show="showUserMenu" class="absolute right-0 top-full mt-2 w-56 backdrop-blur-xl border border-white/[0.12] rounded-2xl bg-surface/[0.98] shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] light:shadow-[0_20px_50px_rgba(15,31,58,0.15)] overflow-hidden py-2 z-50">
                                 @if ($role === 'provider')
                                     <a
                                         href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}"
