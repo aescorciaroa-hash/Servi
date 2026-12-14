@@ -236,91 +236,110 @@
         </div>
     @endif
 
-    {{-- Directorio en mapa Section --}}
+    {{-- Directorio en mapa: tarjeta con mapa ilustrado de la zona --}}
     <div class="w-full">
-        <div class="tone-green relative w-full rounded-[1.75rem] border border-white/[0.08] overflow-hidden bg-surface min-h-[170px] flex items-stretch shadow-2xl">
+        <div class="tone-green relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-surface shadow-2xl md:min-h-[230px] md:flex-row">
 
-            {{-- Fondo decorativo del directorio --}}
-            <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-r from-surface via-field/60 to-gold/10" aria-hidden="true">
-                {{-- Glowing Pins --}}
-                @foreach ([['32%', '48%'], ['86%', '38%'], ['88%', '50%'], ['34%', '79%'], ['88%', '74%']] as [$top, $left])
-                    <div class="absolute -translate-x-1/2 -translate-y-1/2" style="top: {{ $top }}; left: {{ $left }}">
-                        <div class="relative w-6 h-6 text-primary drop-shadow-[0_0_8px_rgba(25,115,66,0.85)]">
-                            <x-lucide-map-pin class="w-full h-full fill-primary" stroke="none" />
-                            <div class="absolute top-[41%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[8px] h-[8px] bg-white keep-colors rounded-full flex items-center justify-center">
-                                <div class="w-1 h-1 bg-brand rounded-full"></div>
-                            </div>
-                        </div>
+            {{-- Texto, datos y botón --}}
+            <div class="relative z-10 flex flex-col justify-center gap-5 p-6 sm:p-8 md:w-[46%] md:pr-0">
+                <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-brand/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-primary">
+                    <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span>
+                    </span>
+                    Mapa interactivo
+                </span>
+
+                <div class="flex items-start gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-deep text-white shadow-lg shadow-brand/30">
+                        <x-lucide-map class="h-6 w-6" stroke-width="2.2" aria-hidden="true" />
                     </div>
-                @endforeach
-
-                {{-- Main Glowing Pin with Yaguará Pill (Center Right) --}}
-                <div class="absolute top-[48%] left-[63%] -translate-x-1/2 -translate-y-1/2 flex items-center">
-                    <div class="relative flex items-center justify-center">
-                        {{-- Large outer glow rings --}}
-                        <div class="absolute w-28 h-28 bg-brand/25 rounded-full blur-xl animate-pulse"></div>
-                        <div class="absolute w-16 h-16 bg-brand/30 rounded-full blur-md"></div>
-                        <div class="absolute w-12 h-12 border-2 border-primary/70 rounded-full animate-ping"></div>
-
-                        {{-- Main Pin Icon --}}
-                        <div class="relative w-9 h-9 text-primary drop-shadow-[0_0_16px_rgba(25,115,66,1)] z-10">
-                            <x-lucide-map-pin class="w-full h-full fill-primary" stroke="none" />
-                            <div class="absolute top-[41.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white keep-colors rounded-full flex items-center justify-center shadow-inner">
-                                <div class="w-1.5 h-1.5 bg-brand rounded-full"></div>
-                            </div>
-                        </div>
+                    <div>
+                        <h3 class="text-xl font-black leading-tight tracking-tight text-white sm:text-2xl">
+                            Directorio en mapa
+                        </h3>
+                        <p class="mt-1 text-sm text-zinc-400">
+                            Ubica los negocios de <span class="font-semibold text-zinc-300" x-text="$store.directory.location === 'Todo Huila' ? 'el Huila' : $store.directory.location">{{ $location }}</span> y descubre cuáles tienes más cerca.
+                        </p>
                     </div>
+                </div>
 
-                    {{-- Yaguará Tag --}}
-                    <div class="ml-3 bg-surface/90 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15 text-white font-bold text-xs shadow-xl relative z-20 whitespace-nowrap">
-                        Yaguará
+                <div class="flex flex-wrap items-center gap-3">
+                    <button
+                        type="button"
+                        @click="showMap = !showMap"
+                        x-bind:aria-expanded="showMap ? 'true' : 'false'"
+                        class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-deep"
+                    >
+                        <x-lucide-navigation class="h-4 w-4 fill-white text-white" aria-hidden="true" />
+                        <span x-text="showMap ? 'Ocultar mapa' : 'Explorar mapa'">Explorar mapa</span>
+                        <x-lucide-chevron-right class="h-4 w-4 transition-transform group-hover:translate-x-0.5" x-bind:class="showMap && 'rotate-90'" aria-hidden="true" />
+                    </button>
+
+                    <div class="flex items-center divide-x divide-white/10 rounded-2xl border border-white/[0.08] bg-raised px-1 py-1.5">
+                        <div class="px-3 text-center">
+                            <div class="text-lg font-black leading-none text-primary" x-text="totalCount">{{ count($businesses) }}</div>
+                            <div class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Negocios</div>
+                        </div>
+                        <div class="px-3 text-center">
+                            <div class="text-lg font-black leading-none text-primary" x-text="availableCategoryCount">0</div>
+                            <div class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">Rubros</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {{-- Section Content --}}
-            <div class="relative z-10 w-full flex flex-col md:flex-row justify-between items-start md:items-center p-6 sm:p-8 gap-6">
+            {{-- Mapa ilustrado de la zona --}}
+            <div class="relative h-48 w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[62%] [mask-image:linear-gradient(180deg,transparent,#000_30%)] md:[mask-image:linear-gradient(90deg,transparent,#000_28%)]" aria-hidden="true">
+                <svg class="absolute inset-0 h-full w-full" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" fill="none">
+                    <rect width="640" height="260" class="fill-[#e9eff7] dark:fill-[#16263b]" />
+                    {{-- Cuadras --}}
+                    <g class="fill-[#dde6f1] dark:fill-[#1c2f47]">
+                        @foreach ([[150,20,70,48],[236,20,86,48],[338,20,64,48],[150,84,70,56],[236,84,86,56],[338,84,64,56],[418,84,80,56],[150,156,70,52],[236,156,86,52],[338,156,64,52],[418,156,80,52],[514,84,72,56],[514,156,72,52],[418,20,80,48],[514,20,72,48],[150,224,70,40],[236,224,86,40],[338,224,64,40]] as [$x,$y,$w,$h])
+                            <rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" rx="6" />
+                        @endforeach
+                    </g>
+                    {{-- Parque y embalse --}}
+                    <rect x="236" y="84" width="86" height="56" rx="6" class="fill-[#cdebd8] dark:fill-[#1d3b34]" />
+                    <circle cx="262" cy="104" r="7" class="fill-[#a8dcbc] dark:fill-[#25503f]" />
+                    <circle cx="296" cy="120" r="9" class="fill-[#a8dcbc] dark:fill-[#25503f]" />
+                    <path d="M0 150 C40 140 70 170 110 190 S150 250 130 260 L0 260 Z" class="fill-[#bcd8f5] dark:fill-[#173a5e]" />
+                    <path d="M600 0 C590 30 620 60 640 70 L640 0 Z" class="fill-[#bcd8f5] dark:fill-[#173a5e]" />
+                    {{-- Calles --}}
+                    <g class="stroke-[#ffffff] dark:stroke-[#2a4262]" stroke-linecap="round">
+                        <path d="M128 0 V260 M228 0 V260 M330 0 V260 M410 0 V260 M506 0 V260 M600 80 V260" stroke-width="6" />
+                        <path d="M128 76 H640 M128 148 H640 M128 216 H460" stroke-width="6" />
+                    </g>
+                    {{-- Vía principal --}}
+                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#f6d58a] dark:stroke-[#6b5523]" stroke-width="10" stroke-linecap="round" />
+                    <path d="M60 0 C90 60 110 110 200 122 S420 110 470 150 S560 250 640 236" class="stroke-[#fff7e0] dark:stroke-[#8a6d2c]" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
+                    {{-- Ruta hacia el centro --}}
+                    <path d="M204 190 C260 190 300 150 372 120" class="stroke-brand" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" />
+                </svg>
 
-                {{-- Left Column: Text + Button --}}
-                <div class="flex flex-col items-start gap-4">
-                    <div class="flex items-start gap-3.5 text-left">
-                        <div class="p-1 rounded-lg">
-                            <x-lucide-map class="w-8 h-8 text-primary" stroke-width="2.2" />
+                {{-- Pines de negocios --}}
+                @foreach ([['22%', '40%', 'bg-[#d97706]', 'lucide-store'], ['72%', '30%', 'bg-[#0d9488]', 'lucide-wrench'], ['30%', '82%', 'bg-[#ea580c]', 'lucide-utensils'], ['78%', '74%', 'bg-[#6366f1]', 'lucide-package']] as [$top, $left, $pinColor, $icon])
+                    <div class="absolute -translate-x-1/2 -translate-y-full" style="top: {{ $top }}; left: {{ $left }}">
+                        <div class="keep-colors flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none {{ $pinColor }} shadow-lg shadow-black/20 ring-2 ring-white">
+                            <x-dynamic-component :component="$icon" class="h-4 w-4 -rotate-45 text-white" />
                         </div>
-                        <div>
-                            <h3 class="text-xl sm:text-2xl font-black text-white mb-1 tracking-tight leading-none">
-                                Directorio en mapa
-                            </h3>
-                            <p class="text-xs sm:text-sm text-zinc-300 font-normal">
-                                Explora los negocios más cercanos a tu ubicación.
-                            </p>
+                    </div>
+                @endforeach
+
+                {{-- Pin principal con la ubicación --}}
+                <div class="absolute left-[58%] top-[46%] flex -translate-x-1/2 -translate-y-1/2 items-center">
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute h-20 w-20 rounded-full bg-brand/20 animate-pulse"></div>
+                        <div class="absolute h-11 w-11 rounded-full border-2 border-brand/50 animate-ping"></div>
+                        <div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand shadow-xl shadow-brand/40 ring-4 ring-white keep-colors">
+                            <x-lucide-map-pin class="h-5 w-5 text-white" />
                         </div>
                     </div>
-
-                    <button
-                        @click="showMap = !showMap"
-                        class="flex items-center justify-center bg-brand hover:bg-brand-deep text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-[0_4px_20px_rgba(25,115,66,0.4)] text-sm group"
-                    >
-                        <x-lucide-navigation class="w-4 h-4 mr-2 fill-white text-white group-hover:translate-x-0.5 transition-transform" />
-                        <span x-text="showMap ? 'Ocultar mapa' : 'Explorar mapa'"></span>
-                        <x-lucide-chevron-right class="w-4 h-4 ml-1.5 group-hover:translate-x-0.5 transition-transform" />
-                    </button>
-                </div>
-
-                {{-- Right Column: Stats Box --}}
-                <div class="bg-surface/90 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 flex flex-col items-center justify-center min-w-[210px] shadow-2xl">
-                    <div class="flex items-center gap-1.5 text-xs text-zinc-300 font-semibold mb-1">
-                        <x-lucide-target class="w-4 h-4 text-primary" stroke-width="2.5" />
-                        <span>Negocios cerca de ti</span>
-                    </div>
-                    <div class="text-[2.6rem] font-black text-primary leading-none tracking-tight my-1 drop-shadow-sm">
-                        {{ count($businesses) }}
-                    </div>
-                    <div class="text-xs text-zinc-400 font-medium">
-                        {{ count($businesses) === 1 ? 'establecimiento' : 'establecimientos' }}
+                    <div class="ml-3 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface/95 px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                        <span x-text="$store.directory.location === 'Todo Huila' ? 'Huila' : $store.directory.location">{{ $location }}</span>
                     </div>
                 </div>
-
             </div>
         </div>
 
