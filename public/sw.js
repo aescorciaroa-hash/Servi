@@ -4,7 +4,7 @@
 // - Si no hay internet, cualquier página muestra el inicio guardado (versión de invitado,
 //   para no dejar datos personales en la caché del dispositivo).
 
-const CACHE_VERSION = 'servigo-offline-v4'
+const CACHE_VERSION = 'servigo-offline-v5'
 const SHELL_CACHE = `${CACHE_VERSION}-shell`
 const IMAGES_CACHE = `${CACHE_VERSION}-images`
 const ASSETS_CACHE = `${CACHE_VERSION}-assets`
@@ -63,8 +63,8 @@ self.addEventListener('install', (event) => {
     const base = getBasePath()
     const images = await caches.open(IMAGES_CACHE)
     await images.addAll([
-      `${base}/images/servigo-logo.svg?v=vector1`,
-      `${base}/images/servigo-favicon.svg?v=vector1`,
+      `${base}/images/servigo-icon.webp?v=2026c`,
+      `${base}/images/favicon-64.png?v=2026c`,
     ].map((path) => new Request(new URL(path, self.location.origin), { cache: 'reload' })))
     await cacheShell().catch(() => {})
     await self.skipWaiting()

@@ -7,11 +7,11 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <title>@yield('title', config('app.name', 'Servi-Go'))</title>
-<link rel="icon" href="{{ asset('favicon.ico') }}?v=2026" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}?v=2026">
-<link rel="icon" type="image/svg+xml" sizes="any" href="{{ asset('images/servigo-favicon.svg') }}?v=vector1">
-<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2026b">
-<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=vector1">
+<link rel="icon" href="{{ asset('favicon.ico') }}?v=2026c" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}?v=2026c">
+<link rel="icon" type="image/png" sizes="512x512" href="{{ asset('images/servigo-icon.png') }}?v=2026c">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}?v=2026c">
+<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2026c">
 <meta name="theme-color" content="#092447">
 
 <!-- Wompi Checkout Script -->
