@@ -49,80 +49,6 @@
                             </button>
                         </div>
 
-                        {{-- Filter Popover Dropdown --}}
-                        <div x-show="showFilterDropdown" class="absolute right-0 top-full mt-2 w-84 bg-surface border border-white/15 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 text-left">
-                            <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10">
-                                <div class="flex items-center gap-2">
-                                    <x-lucide-sliders-horizontal class="w-4 h-4 text-primary" />
-                                    <span class="font-bold text-sm text-white">Filtrar Directorio</span>
-                                </div>
-                                <button
-                                    type="button"
-                                    x-show="isFilterActive"
-                                    @click="$store.directory.businessType = 'all'; $store.directory.selectedCategory = null"
-                                    class="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 font-semibold transition-colors"
-                                >
-                                    <x-lucide-rotate-ccw class="w-3 h-3" /> Restablecer
-                                </button>
-                            </div>
-
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">
-                                        Tipo de negocio / categoría
-                                    </label>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <button
-                                            type="button"
-                                            @click="$store.directory.businessType = 'all'"
-                                            :class="$store.directory.businessType === 'all' || !$store.directory.businessType
-                                                ? 'bg-gradient-to-r from-brand to-brand-deep text-white border-transparent shadow-[0_2px_10px_rgba(0,82,204,0.3)]'
-                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
-                                            class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
-                                        >
-                                            <span>Todos</span>
-                                        </button>
-                                        <button
-                                            type="button"
-                                            @click="$store.directory.businessType = 'services'"
-                                            :class="$store.directory.businessType === 'services' || $store.directory.businessType === 'service'
-                                                ? 'bg-gradient-to-r from-ocean to-teal-700 text-white border-transparent shadow-[0_2px_10px_rgba(37,99,235,0.3)]'
-                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
-                                            class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
-                                        >
-                                            <div class="flex items-center gap-1">
-                                                <x-lucide-wrench class="w-3 h-3 text-blue-300" />
-                                                <span>Servicios</span>
-                                            </div>
-                                        </button>
-                                        <button
-                                            type="button"
-                                            @click="$store.directory.businessType = 'commerce'"
-                                            :class="$store.directory.businessType === 'commerce' || $store.directory.businessType === 'comercios'
-                                                ? 'bg-gradient-to-r from-amber-800 to-amber-700 text-white border-transparent shadow-[0_2px_10px_rgba(255,191,50,0.3)]'
-                                                : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
-                                            class="px-2 py-2 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1 border"
-                                        >
-                                            <div class="flex items-center gap-1">
-                                                <x-lucide-store class="w-3 h-3 text-amber-300" />
-                                                <span>Comercios</span>
-                                            </div>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="pt-2 border-t border-white/10 flex justify-between items-center">
-                                    <button
-                                        type="button"
-                                        @click="showFilterDropdown = false; search()"
-                                        class="w-full bg-brand hover:bg-brand-deep text-white font-bold py-2 rounded-xl text-xs text-center transition-all shadow-[0_2px_10px_rgba(0,82,204,0.3)] flex items-center justify-center gap-1.5"
-                                    >
-                                        <span>Ver en el Directorio</span>
-                                        <x-lucide-chevron-down class="w-3.5 h-3.5 -rotate-90" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
                     </form>
 
                 {{-- Right Actions --}}
@@ -151,19 +77,6 @@
                             <x-lucide-compass class="w-4 h-4" />
                             <span class="hidden lg:inline">Explorar</span>
                         </button>
-                        <div x-show="showExplore" x-cloak class="absolute right-0 top-full mt-2 w-64 bg-surface border border-white/[0.12] rounded-2xl shadow-2xl p-1.5 z-50">
-                            @foreach ($exploreLinks as $link)
-                                <a href="{{ $link['url'] }}" class="flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-white/[0.06] transition-colors">
-                                    <span class="{{ $link['tone'] }} w-8 h-8 shrink-0 rounded-lg bg-brand/10 text-primary flex items-center justify-center">
-                                        <x-dynamic-component :component="$link['icon']" class="w-4 h-4" />
-                                    </span>
-                                    <span class="min-w-0">
-                                        <span class="block text-sm font-bold leading-tight text-white">{{ $link['label'] }}</span>
-                                        <span class="block truncate text-xs text-zinc-400">{{ $link['description'] }}</span>
-                                    </span>
-                                </a>
-                            @endforeach
-                        </div>
                     </div>
 
                     {{-- Auth Section --}}
@@ -180,46 +93,6 @@
                                 <x-lucide-chevron-down class="w-3 h-3 text-zinc-500" />
                             </button>
 
-                            {{-- Dropdown --}}
-                            <div x-show="showUserMenu" class="absolute right-0 top-full mt-2 w-52 border border-white/[0.12] rounded-2xl bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)] light:shadow-[0_20px_50px_rgba(15,31,58,0.15)] overflow-hidden py-2 z-50">
-                                @if ($role === 'provider')
-                                    <a
-                                        href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}"
-                                        class="flex items-center space-x-3 px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors duration-150"
-                                    >
-                                        <x-lucide-store class="w-4 h-4 text-primary" />
-                                        <span class="font-semibold">Mi Dashboard</span>
-                                    </a>
-                                @endif
-                                @unless ($isAdmin)
-                                    <a
-                                        href="{{ route('wallet.index') }}"
-                                        class="flex items-center space-x-3 px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors duration-150"
-                                    >
-                                        <x-lucide-wallet class="w-4 h-4 text-emerald-400" />
-                                        <span class="font-semibold">Mi saldo</span>
-                                        <span class="ml-auto text-xs font-bold text-emerald-400">${{ number_format($user->balance, 0, ',', '.') }}</span>
-                                    </a>
-                                @endunless
-                                @if ($role === 'admin')
-                                    <a
-                                        href="{{ route('admin.dashboard') }}"
-                                        class="flex items-center space-x-3 px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors duration-150"
-                                    >
-                                        <x-lucide-shield-check class="w-4 h-4 text-emerald-400" />
-                                        <span class="font-semibold">Panel Admin</span>
-                                    </a>
-                                @endif
-                                <div class="border-t border-white/[0.07] my-1"></div>
-                                <button
-                                    type="submit"
-                                    form="logout-form"
-                                    class="w-full flex items-center space-x-3 px-4 py-3 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/[0.08] transition-colors duration-150"
-                                >
-                                    <x-lucide-log-in class="w-4 h-4 rotate-180" />
-                                    <span class="font-semibold">Cerrar Sesión</span>
-                                </button>
-                            </div>
                         </div>
                     @else
                         <a
@@ -280,6 +153,86 @@
                         @endforeach
                     </nav>
                 </div>
+            {{-- Menús del header: se abren dentro de la barra (la barra crece) para no tapar el banner --}}
+            <div x-show="showFilterDropdown || showExplore || showUserMenu" x-cloak x-transition.opacity.duration.150ms class="border-t border-white/[0.08] py-3">
+
+                {{-- Filtro del directorio --}}
+                <div x-show="showFilterDropdown" class="flex flex-wrap items-center gap-2">
+                    <span class="mr-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        <x-lucide-sliders-horizontal class="h-4 w-4 text-primary" /> Mostrar
+                    </span>
+                    <button
+                        type="button"
+                        @click="$store.directory.businessType = 'all'"
+                        :class="$store.directory.businessType === 'all' || !$store.directory.businessType ? 'bg-brand text-white border-transparent' : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
+                        class="rounded-full border px-4 py-1.5 text-xs font-bold transition-all"
+                    >Todos</button>
+                    <button
+                        type="button"
+                        @click="$store.directory.businessType = 'services'"
+                        :class="$store.directory.businessType === 'services' || $store.directory.businessType === 'service' ? 'bg-brand text-white border-transparent' : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
+                        class="flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition-all"
+                    ><x-lucide-wrench class="h-3.5 w-3.5" /> Servicios</button>
+                    <button
+                        type="button"
+                        @click="$store.directory.businessType = 'commerce'"
+                        :class="$store.directory.businessType === 'commerce' || $store.directory.businessType === 'comercios' ? 'bg-brand text-white border-transparent' : 'bg-raised text-zinc-300 border-white/5 hover:bg-field hover:text-white'"
+                        class="flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition-all"
+                    ><x-lucide-store class="h-3.5 w-3.5" /> Comercios</button>
+                    <button
+                        type="button"
+                        x-show="isFilterActive"
+                        @click="$store.directory.businessType = 'all'; $store.directory.selectedCategory = null"
+                        class="flex items-center gap-1 px-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
+                    ><x-lucide-rotate-ccw class="h-3 w-3" /> Quitar filtro</button>
+                    <button
+                        type="button"
+                        @click="showFilterDropdown = false; search()"
+                        class="ml-auto flex items-center gap-1.5 rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-brand-deep"
+                    >Ver en el directorio <x-lucide-chevron-right class="h-3.5 w-3.5" /></button>
+                </div>
+
+                {{-- Explorar --}}
+                <nav x-show="showExplore" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                    @foreach ($exploreLinks as $link)
+                        <a href="{{ $link['url'] }}" class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-raised">
+                            <span class="{{ $link['tone'] }} flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-primary">
+                                <x-dynamic-component :component="$link['icon']" class="h-4 w-4" />
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-bold leading-tight text-white">{{ $link['label'] }}</span>
+                                <span class="block truncate text-xs text-zinc-400">{{ $link['description'] }}</span>
+                            </span>
+                        </a>
+                    @endforeach
+                </nav>
+
+                {{-- Cuenta del usuario --}}
+                @auth
+                    <div x-show="showUserMenu" class="flex flex-wrap items-center justify-end gap-2">
+                        @if ($role === 'provider')
+                            <a href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
+                                <x-lucide-store class="h-4 w-4 text-primary" /> Mi Dashboard
+                            </a>
+                        @endif
+                        @unless ($isAdmin)
+                            <a href="{{ route('wallet.index') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
+                                <x-lucide-wallet class="h-4 w-4 text-emerald-400" /> Mi saldo
+                                <span class="text-xs font-bold text-emerald-400">${{ number_format($user->balance, 0, ',', '.') }}</span>
+                            </a>
+                        @endunless
+                        @if ($role === 'admin')
+                            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
+                                <x-lucide-shield-check class="h-4 w-4 text-emerald-400" /> Panel Admin
+                            </a>
+                        @endif
+                        <button type="submit" form="logout-form" class="flex items-center gap-2 rounded-full border border-red-500/20 px-4 py-1.5 text-sm font-semibold text-red-400 transition-colors hover:bg-red-500/[0.08] hover:text-red-300">
+                            <x-lucide-log-in class="h-4 w-4 rotate-180" /> Cerrar sesión
+                        </button>
+                    </div>
+                @endauth
+            </div>
+
         </div>
     </header>
 

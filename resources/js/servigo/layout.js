@@ -17,7 +17,10 @@ export function siteHeader() {
       menus.forEach((menu) => {
         this.$watch(menu, (open) => {
           if (!open) return;
-          menus.filter((other) => other !== menu).forEach((other) => { this[other] = false; });
+          // El filtro se abre desde el menú del celular, así que ese menú se queda abierto.
+          menus
+            .filter((other) => other !== menu && !(menu === 'showFilterDropdown' && other === 'mobileMenuOpen'))
+            .forEach((other) => { this[other] = false; });
         });
       });
     },
