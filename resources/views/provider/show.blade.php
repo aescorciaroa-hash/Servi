@@ -97,33 +97,36 @@
 
         {{-- Main Profile Card --}}
         <div class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-white/5 relative">
-            {{-- Banner Area --}}
-            <div class="relative w-full bg-surface overflow-hidden min-h-[350px] max-h-[520px] flex items-center justify-center">
+            {{-- Foto de portada: nítida, sin difuminado encima --}}
+            <div class="relative h-56 w-full overflow-hidden bg-raised sm:h-72 lg:h-96">
                 <img loading="lazy" decoding="async"
                     src="{{ $business->image_banner ?: ($business->cover_image ?: '/images/hero_mirador_loma_panorama.webp') }}"
-                    alt="Banner"
+                    alt="Foto de portada de {{ $business->name }}"
                     onerror="this.src='/images/hero_mirador_loma_panorama.webp'"
-                    class="w-full h-full object-cover object-top block"
+                    class="block h-full w-full object-cover object-center"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent pointer-events-none"></div>
-                <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white border border-white/10 px-3.5 py-1.5 rounded-full flex items-center space-x-2 text-xs font-bold shadow-md">
-                    <span :class="isOpen ? 'bg-green-400 animate-ping' : 'bg-red-500'" class="w-2.5 h-2.5 rounded-full"></span>
-                    <span x-text="isOpen ? 'Atendiendo Hoy' : 'No Disponible Hoy / Cerrado'"></span>
+                {{-- Sombra mínima solo arriba, para leer la etiqueta --}}
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-[#000000]/65 backdrop-blur-md text-[#ffffff] px-3.5 py-1.5 rounded-full flex items-center space-x-2 text-xs font-bold shadow-md">
+                    <span :class="isOpen ? 'bg-green-400' : 'bg-red-500'" class="w-2.5 h-2.5 rounded-full"></span>
+                    <span x-text="isOpen ? 'Atendiendo hoy' : 'Cerrado hoy'"></span>
                 </div>
             </div>
 
             {{-- Content Area --}}
             <div class="px-6 md:px-8 pb-8 relative z-10">
 
-                {{-- Avatar and Title Row --}}
-                <div class="flex flex-col md:flex-row md:items-end gap-6 -mt-20 md:-mt-24 mb-6 relative">
-                    <img loading="lazy" decoding="async"
-                        src="{{ $business->avatar }}"
-                        alt="Avatar"
-                        onerror="this.src='/images/avatar.svg'"
-                        class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-surface object-cover bg-field shadow-xl z-20"
-                    />
-                    <div class="flex-1 mt-4 md:mt-0 z-20">
+                {{-- Logo completo (sin recortar) y nombre --}}
+                <div class="flex flex-col md:flex-row md:items-end gap-4 md:gap-6 -mt-14 md:-mt-16 mb-6 relative">
+                    <div class="h-28 w-28 md:h-36 md:w-36 shrink-0 overflow-hidden rounded-3xl border-4 border-surface bg-[#ffffff] shadow-xl z-20">
+                        <img loading="lazy" decoding="async"
+                            src="{{ $business->avatar }}"
+                            alt="Logo de {{ $business->name }}"
+                            onerror="this.src='/images/avatar.svg'"
+                            class="h-full w-full object-contain p-1.5"
+                        />
+                    </div>
+                    <div class="flex-1 md:pb-1 z-20">
                         <h1 class="text-3xl font-bold text-white leading-tight mb-2">
                             {{ $business->name }}
                         </h1>
