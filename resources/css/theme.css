@@ -29,11 +29,30 @@
 
 /* Modo claro: fondos fríos y limpios (blanco y gris azulado), sin tonos crema. */
 :root { --hero-fade: 255 255 255; }
-/* Las tarjetas blancas mantienen tinta oscura incluso en modo noche. */
+:root:not(.dark) { color-scheme: light; }
+/* Tarjetas blancas (diseñadas en claro): en modo claro quedan blancas. */
 .keep-colors.bg-white {
   color-scheme: light;
   --color-primary: #1652a8;
   --color-gold-ink: #b45309;
+}
+
+/* En modo oscuro todo es oscuro: las tarjetas blancas pasan a superficie oscura
+   y su escala de grises se invierte (ver la regla compartida con el modo claro). */
+.dark .keep-colors.bg-white {
+  color-scheme: dark;
+  --color-primary: #f2c563;
+  --color-gold-ink: var(--color-gold);
+  background-color: var(--color-surface);
+  border-color: rgb(255 255 255 / 0.06);
+}
+.dark .keep-colors.bg-white :is(.bg-slate-50, .bg-gray-50) {
+  background-color: var(--color-raised);
+}
+.dark .keep-colors.bg-white input,
+.dark .keep-colors.bg-white select,
+.dark .keep-colors.bg-white textarea {
+  color-scheme: dark;
 }
 
 .dark, .auth-cover {
@@ -51,8 +70,8 @@
   color-scheme: dark;
 }
 
-:root:not(.dark) {
-  color-scheme: light;
+:root:not(.dark),
+.dark .keep-colors.bg-white {
   --color-white: #0f1f3a;
   --color-black: #fff;
   --color-gray-50: oklch(13% 0.028 261.692);
@@ -177,7 +196,7 @@
 
 :root:not(.dark) .keep-colors,
 :root:not(.dark) .dark,
-:root:not(.dark) :is(
+:is(:root:not(.dark), .dark .keep-colors.bg-white) :is(
   [class~="bg-[#00a859]"],
   [class~="bg-[#00c853]"],
   [class~="bg-[#190445]"],
