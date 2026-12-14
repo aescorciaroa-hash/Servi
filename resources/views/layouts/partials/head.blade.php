@@ -60,3 +60,29 @@ document.addEventListener('error', function (e) {
     img.src = (img.currentSrc || img.src).replace(/\/thumbs\/\d+(\/.*)\.webp(\?.*)?$/, '$1');
 }, true);
 </script>
+
+@if (request()->boolean('vista_previa'))
+    {{-- Vista previa del dueño (dentro de "Vista del cliente"): solo para mirar, nada se puede tocar ni editar --}}
+    <style>
+        *, *::before, *::after { cursor: default !important; }
+        input, textarea, select, button, a { pointer-events: none !important; }
+        .preview-only-badge { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2147483647; pointer-events: none;
+            background: rgba(0,0,0,.75); color: #fff; font: 700 12px/1 system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+    </style>
+    <script>
+        ['click', 'dblclick', 'auxclick', 'contextmenu', 'submit', 'keydown', 'focusin'].forEach(function (type) {
+            window.addEventListener(type, function (e) {
+                if (type === 'keydown' && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && !e.target.closest('input,textarea,select')) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (type === 'focusin' && e.target.blur) e.target.blur();
+            }, true);
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            var badge = document.createElement('div');
+            badge.className = 'preview-only-badge';
+            badge.textContent = 'Vista previa · solo para mirar';
+            document.body.appendChild(badge);
+        });
+    </script>
+@endif
