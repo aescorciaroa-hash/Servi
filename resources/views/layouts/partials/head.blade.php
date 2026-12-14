@@ -48,3 +48,15 @@
 </script>
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+{{-- Si una foto reducida (/thumbs/...) no carga, se muestra la original en vez del reemplazo --}}
+<script>
+document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img.tagName !== 'IMG' || img.dataset.thumbFallback || !/\/thumbs\/\d+\//.test(img.currentSrc || img.src)) return;
+    img.dataset.thumbFallback = '1';
+    e.stopPropagation();
+    img.removeAttribute('srcset');
+    img.src = (img.currentSrc || img.src).replace(/\/thumbs\/\d+(\/.*)\.webp(\?.*)?$/, '$1');
+}, true);
+</script>

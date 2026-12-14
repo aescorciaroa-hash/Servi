@@ -30,7 +30,15 @@ class ThumbController extends Controller
             return redirect('/'.$path, 302);
         }
 
-        $image = @imagecreatefromstring((string) file_get_contents($real));
+        // Las fotos de celular (4000 px) necesitan bastante memoria para abrirse
+        @ini_set('memory_limit', '512M');
+        @set_time_limit(60);
+
+        try {
+            $image = @imagecreatefromstring((string) file_get_contents($real));
+        } catch (\Throwable) {
+            $image = false;
+        }
         if ($image === false) {
             return redirect('/'.$path, 302);
         }
@@ -46,8 +54,11 @@ class ThumbController extends Controller
         imagecopyresampled($thumb, $image, 0, 0, 0, 0, $newWidth, $newHeight, $originalWidth, $originalHeight);
 
         ob_start();
-        imagewebp($thumb, null, 74);
+        $ok = @imagewebp($thumb, null, 74);
         $data = (string) ob_get_clean();
+        if (! $ok || $data === '') {
+            return redirect('/'.$path, 302);
+        }
         imagedestroy($image);
         imagedestroy($thumb);
 

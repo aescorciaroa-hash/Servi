@@ -393,34 +393,6 @@
             @include('provider.partials.reviews')
         </div>
 
-        {{-- QR Code Modal --}}
-        <div x-show="isQrModalOpen" x-cloak class="mb-0! fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-            <div class="bg-surface w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/10 relative text-center">
-                <button
-                    @click="isQrModalOpen = false"
-                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors"
-                >
-                    <x-lucide-x class="w-5 h-5" />
-                </button>
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-brand/20 flex items-center justify-center">
-                    <x-lucide-qr-code class="w-8 h-8 text-primary" />
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">QR del perfil</h3>
-                <p class="text-sm text-gray-400 mb-6">Escanéalo para abrir el perfil de {{ $business->name }}. {{ $isOwner ? 'Descárgalo e imprímelo para tu local o tus volantes.' : '' }}</p>
-                <div class="bg-white keep-colors p-3 rounded-2xl mx-auto w-52 h-52 flex items-center justify-center">
-                    <img x-show="qrDataUrl" :src="qrDataUrl" alt="Código QR del perfil" class="w-full h-full" />
-                    <div x-show="!qrDataUrl" class="w-8 h-8 border-4 border-zinc-200 border-t-primary rounded-full animate-spin"></div>
-                </div>
-                <a :href="qrDataUrl" download="qr-{{ \Illuminate\Support\Str::slug($business->name) }}.png"
-                    class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-bold">
-                    <x-lucide-download class="w-4 h-4" /> Descargar QR
-                </a>
-                @if ($isOwner)
-                    <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-primary font-bold">Pídelos a Comercity</a>.</p>
-                @endif
-            </div>
-        </div>
-
         {{-- Image Expansion Modal --}}
         <div x-show="selectedGalleryImage" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md animate-in fade-in p-4 sm:p-8" @click="selectedGalleryImage = null">
             <button
@@ -432,6 +404,34 @@
             <div class="max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center relative" @click.stop>
                 <img loading="lazy" decoding="async" :src="selectedGalleryImage" alt="Expanded view" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10" />
             </div>
+        </div>
+    </div>
+
+    {{-- QR del perfil: fuera de las dos vistas para que abra igual desde el panel o desde el perfil --}}
+    <div x-show="isQrModalOpen" x-cloak class="mb-0! fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+        <div class="bg-surface w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/10 relative text-center">
+            <button
+                @click="isQrModalOpen = false"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors"
+            >
+                <x-lucide-x class="w-5 h-5" />
+            </button>
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-brand/20 flex items-center justify-center">
+                <x-lucide-qr-code class="w-8 h-8 text-primary" />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">QR del perfil</h3>
+            <p class="text-sm text-gray-400 mb-6">Escanéalo para abrir el perfil de {{ $business->name }}. {{ $isOwner ? 'Descárgalo e imprímelo para tu local o tus volantes.' : '' }}</p>
+            <div class="bg-white keep-colors p-3 rounded-2xl mx-auto w-52 h-52 flex items-center justify-center">
+                <img x-show="qrDataUrl" :src="qrDataUrl" alt="Código QR del perfil" class="w-full h-full" />
+                <div x-show="!qrDataUrl" class="w-8 h-8 border-4 border-zinc-200 border-t-primary rounded-full animate-spin"></div>
+            </div>
+            <a :href="qrDataUrl" download="qr-{{ \Illuminate\Support\Str::slug($business->name) }}.png"
+                class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-bold">
+                <x-lucide-download class="w-4 h-4" /> Descargar QR
+            </a>
+            @if ($isOwner)
+                <p class="mt-4 text-xs text-gray-500">¿Quieres una placa o stickers impresos? <a href="{{ route('advertise') }}#servicios" class="text-primary font-bold">Pídelos a Comercity</a>.</p>
+            @endif
         </div>
     </div>
 
