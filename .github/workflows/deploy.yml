@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Carpeta de la app en Hostinger (relativa al home del usuario SSH)
-      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/servigo
+      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/comercity
       WEB_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/public_html
       PHP_BIN: ${{ secrets.HOSTINGER_PHP_BIN || 'php' }}
 
@@ -49,6 +49,26 @@ jobs:
           # Huella publica del servidor (coincide con hPanel: SHA256:9GjppafplIsK2y3y6EhqTEJHMuItHua1tI032zaurJU)
           echo "[195.179.238.168]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILeMImHIFq7n0N0RfkXdDiQTKMkEPdr6Omp43+E+zLtx" >> ~/.ssh/known_hosts
           ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 -o BatchMode=yes ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} "echo conexion SSH OK"
+
+      - name: Mudar la app a la carpeta comercity (una sola vez)
+        run: |
+          ssh -p ${{ secrets.HOSTINGER_PORT }} -i ~/.ssh/id_ed25519 ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} bash -s <<EOF
+          set -e
+          [ -n "${{ secrets.HOSTINGER_DOMAIN }}" ] || { echo "Falta el secreto HOSTINGER_DOMAIN"; exit 1; }
+          cd ~/domains/${{ secrets.HOSTINGER_DOMAIN }}
+          # La app vivía en servigo/. Si aún existe, esa es la buena (tiene el .env y storage):
+          # se quita la copia vieja que había en comercity/ y servigo/ pasa a llamarse comercity/.
+          if [ -d servigo ]; then
+            rm -rf comercity
+            mv servigo comercity
+            # Enlaces y cachés con la ruta vieja: se rehacen en "Tareas en el servidor"
+            rm -f comercity/public/storage comercity/bootstrap/cache/*.php
+            echo "App movida de servigo/ a comercity/"
+          fi
+          # Respaldo de la página de bienvenida de Hostinger: ya no se usa
+          rm -rf public_html_respaldo_*
+          ls -la
+          EOF
 
       - name: Subir archivos
         run: |

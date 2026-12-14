@@ -26,7 +26,7 @@ jobs:
   super-admin:
     runs-on: ubuntu-latest
     env:
-      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/servigo
+      APP_DIR: domains/${{ secrets.HOSTINGER_DOMAIN }}/comercity
       PHP_BIN: ${{ secrets.HOSTINGER_PHP_BIN || 'php' }}
       SUPERADMIN_PASSWORD: ${{ secrets.SUPERADMIN_PASSWORD }}
       IN_NAME: ${{ inputs.name }}
