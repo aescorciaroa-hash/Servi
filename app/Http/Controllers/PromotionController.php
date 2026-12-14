@@ -43,9 +43,7 @@ class PromotionController extends Controller
 
         $image = $validated['image_url'] ?? '/images/chopsuey_promo.jpg';
         if ($request->hasFile('image')) {
-            $fileName = 'media_promo_'.time().'_'.Str::random(6).'.'.$request->file('image')->getClientOriginalExtension();
-            $request->file('image')->storeAs('', $fileName, 'uploads');
-            $image = '/uploads/'.$fileName;
+            $image = \App\Support\SafeUpload::publicImage($request->file('image'), 'media_promo');
         }
 
         $reference = 'SG-ADV-'.now()->timestamp;

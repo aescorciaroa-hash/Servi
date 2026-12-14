@@ -90,8 +90,7 @@ class WalletController extends Controller
             return redirect()->route('wallet.index')->with('success', '¡Recarga aprobada! Ya tienes $'.number_format($user->fresh()->balance, 0, ',', '.').' de saldo.');
         }
 
-        $fileName = 'voucher_'.time().'_'.Str::random(6).'.'.$request->file('voucher')->getClientOriginalExtension();
-        $request->file('voucher')->storeAs('', $fileName, 'uploads');
+        $voucherUrl = \App\Support\SafeUpload::privateDocument($request->file('voucher'), 'comprobante');
 
         $user->walletTransactions()->create([
             'type' => WalletTransaction::RECHARGE,
@@ -100,7 +99,7 @@ class WalletController extends Controller
             'amount' => $amount,
             'status' => 'pending',
             'payment_method' => $validated['payment_method'],
-            'voucher' => '/uploads/'.$fileName,
+            'voucher' => $voucherUrl,
         ]);
 
         return redirect()->route('wallet.index')->with('success', 'Recibimos tu comprobante. El saldo se abonará apenas verifiquemos la transferencia.');

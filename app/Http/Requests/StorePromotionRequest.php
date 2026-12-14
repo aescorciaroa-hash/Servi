@@ -29,7 +29,8 @@ class StorePromotionRequest extends FormRequest
             'category_icon' => ['required', 'in:Utensils,ShoppingBag,Hotel,PenTool,Zap'],
             'color' => ['required', 'string', 'max:100'],
             'image' => ['nullable', 'image', 'max:5120'],
-            'image_url' => ['nullable', 'string', 'max:255'],
+            // Solo fotos propias del sitio o enlaces https (nada de javascript: u otros esquemas)
+            'image_url' => ['nullable', 'string', 'max:255', 'regex:#^(/(images|uploads)/[A-Za-z0-9_\-./]+|https://[^\s"<>]+)$#'],
         ];
     }
 }

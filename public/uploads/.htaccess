@@ -1,0 +1,4 @@
+# Carpeta de fotos subidas por los usuarios: aquí nunca se ejecuta código.
+<FilesMatch "\.(php[0-9]?|phtml|phar|pht|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

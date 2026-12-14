@@ -181,10 +181,7 @@ class BusinessController extends Controller
      */
     public static function storeUpload(UploadedFile $file, string $prefix): string
     {
-        $fileName = 'media_'.$prefix.'_'.time().'_'.Str::random(6).'.'.$file->getClientOriginalExtension();
-        $file->storeAs('', $fileName, 'uploads');
-
-        return '/uploads/'.$fileName;
+        return \App\Support\SafeUpload::publicImage($file, 'media_'.$prefix);
     }
 
     /**

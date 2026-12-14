@@ -60,7 +60,7 @@ Route::get('/empleos', [ClassifiedController::class, 'jobs'])->name('jobs.index'
 Route::get('/anunciate', [AdvertiseController::class, 'index'])->name('advertise');
 
 // "¿Te fue útil?" en las reseñas (se recuerda en la sesión)
-Route::post('/reviews/{review}/like', [ReviewController::class, 'like'])->name('reviews.like');
+Route::post('/reviews/{review}/like', [ReviewController::class, 'like'])->middleware('throttle:30,1')->name('reviews.like');
 
 require __DIR__.'/auth.php';
 
@@ -72,24 +72,24 @@ require __DIR__.'/auth.php';
 
 Route::middleware('auth')->group(function () {
     // Reseñas de los negocios
-    Route::post('/provider/{business}/reviews', [ReviewController::class, 'store'])->middleware('role:client,provider')->name('reviews.store');
+    Route::post('/provider/{business}/reviews', [ReviewController::class, 'store'])->middleware(['role:client,provider', 'throttle:10,1'])->name('reviews.store');
 
     // Chat con los negocios (solo mensajes)
     // Modo cliente: el dueño usa la página como un cliente más con su misma cuenta
     Route::post('/modo-cliente', [\App\Http\Controllers\ClientModeController::class, 'enter'])->middleware('role:provider')->name('client-mode.enter');
     Route::post('/modo-negocio', [\App\Http\Controllers\ClientModeController::class, 'leave'])->middleware('role:provider')->name('client-mode.leave');
     Route::get('/chat', [ChatController::class, 'show'])->middleware('role:client,provider')->name('chat');
-    Route::post('/messages', [MessageController::class, 'store'])->middleware('role:client,provider')->name('messages.store');
+    Route::post('/messages', [MessageController::class, 'store'])->middleware(['role:client,provider', 'throttle:30,1'])->name('messages.store');
 
     // Saldo prepago: se recarga y con él se pagan destacados, pautas, sello y clasificados
     Route::get('/saldo', [WalletController::class, 'index'])->middleware('role:client,provider')->name('wallet.index');
-    Route::post('/saldo/recargas', [WalletController::class, 'store'])->middleware('role:client,provider')->name('wallet.recharge');
+    Route::post('/saldo/recargas', [WalletController::class, 'store'])->middleware(['role:client,provider', 'throttle:10,1'])->name('wallet.recharge');
 
     // Pautas en la portada (se pagan con saldo)
     Route::post('/promotions', [PromotionController::class, 'store'])->middleware('role:provider')->name('promotions.store');
 
     // Clasificados y empleos publicados por la comunidad
-    Route::post('/clasificados', [ClassifiedController::class, 'store'])->middleware('role:client,provider')->name('classifieds.store');
+    Route::post('/clasificados', [ClassifiedController::class, 'store'])->middleware(['role:client,provider', 'throttle:10,1'])->name('classifieds.store');
     Route::post('/clasificados/{classified}/destacar', [ClassifiedController::class, 'feature'])->middleware('role:client,provider')->name('classifieds.feature');
     Route::delete('/clasificados/{classified}', [ClassifiedController::class, 'destroy'])->name('classifieds.destroy');
 });
@@ -143,6 +143,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::delete('/eventos/{event}', [CommunityEventController::class, 'destroy'])->name('eventos.destroy');
 
     Route::get('/reportes', [ReportController::class, 'index'])->name('reportes');
+
+    // Documentos privados (cédulas, RUT y comprobantes): solo el administrador los abre
+    Route::get('/archivos/{file}', \App\Http\Controllers\Admin\PrivateFileController::class)->name('archivos');
 
     Route::get('/ajustes', [SettingController::class, 'edit'])->name('ajustes');
     Route::put('/ajustes', [SettingController::class, 'update'])->name('ajustes.update');

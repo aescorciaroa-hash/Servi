@@ -82,7 +82,7 @@ class ServiGoFlowTest extends TestCase
 
     public function test_login_and_register_pages_are_rendered(): void
     {
-        $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar sesión')->assertSee('Recordar mi sesión en este equipo')->assertSee('Registrar mi negocio');
+        $this->get('/login')->assertOk()->assertViewIs('auth.login')->assertSee('Iniciar sesión')->assertSee('la sesión se cierra al cerrar el navegador')->assertSee('Registrar mi negocio');
         $this->get('/register')->assertOk()->assertViewIs('auth.register')->assertSee('Crear cuenta')->assertSee('¿Tienes un negocio?')->assertDontSee('Dirección Yaguará')->assertDontSee('para pedir');
         $this->get('/forgot-password')->assertOk()->assertViewIs('auth.forgot-password');
     }
@@ -95,14 +95,34 @@ class ServiGoFlowTest extends TestCase
             ->assertRedirect(url('/provider/1'));
     }
 
-    public function test_remember_me_is_optional(): void
+    public function test_login_is_never_remembered_and_expires_with_the_browser(): void
     {
-        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password']);
+        // Aunque alguien mande "remember", la sesión no queda recordada en el navegador
+        $response = $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password', 'remember' => '1']);
+        $this->assertAuthenticated();
         $this->assertNull($this->user('cliente@servigo.com')->remember_token);
-        $this->post('/logout');
+        $this->assertEmpty(array_filter($response->headers->getCookies(), fn ($c) => str_starts_with($c->getName(), 'remember_')));
 
-        $this->post('/login', ['email' => 'cliente@servigo.com', 'password' => 'password', 'remember' => '1']);
-        $this->assertNotNull($this->user('cliente@servigo.com')->remember_token);
+        $this->assertTrue(config('session.expire_on_close'));
+        $this->assertSame(30, config('session.lifetime'));
+        $this->get('/login')->assertDontSee('Recordar mi sesión');
+    }
+
+    public function test_private_documents_are_only_for_the_admin(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('documentos/cedula_1_abc.pdf', 'pdf');
+
+        $this->get('/admin/archivos/cedula_1_abc.pdf')->assertRedirect(route('login'));
+        $this->actingAs($this->user('cliente@servigo.com'))->get('/admin/archivos/cedula_1_abc.pdf')->assertRedirect();
+        $this->actingAs($this->user('admin@servigo.com'))->get('/admin/archivos/cedula_1_abc.pdf')->assertOk();
+        $this->get('/admin/archivos/..%2F..%2F.env')->assertNotFound();
+    }
+
+    public function test_responses_carry_security_headers(): void
+    {
+        $this->get('/')->assertHeader('X-Frame-Options', 'SAMEORIGIN')->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->actingAs($this->user('cliente@servigo.com'))->get('/')->assertHeader('Cache-Control', 'max-age=0, no-store, private');
     }
 
     public function test_guest_can_register_as_client(): void

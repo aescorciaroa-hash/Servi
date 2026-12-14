@@ -29,7 +29,7 @@ class ImageUploader
             return '/uploads/'.$name.'.webp';
         }
 
-        $extension = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+        $extension = \App\Support\SafeUpload::extension($file);
         $file->storeAs('', $name.'.'.$extension, 'uploads');
 
         return '/uploads/'.$name.'.'.$extension;

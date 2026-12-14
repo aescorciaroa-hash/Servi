@@ -72,16 +72,10 @@
             </x-slot:labelAside>
         </x-auth.password>
 
-        <label class="flex cursor-pointer select-none items-center gap-4 text-[15px] text-zinc-300 light:text-zinc-600">
-            <input
-                type="checkbox"
-                name="remember"
-                value="1"
-                @checked(old('remember', true))
-                class="h-6 w-6 flex-shrink-0 cursor-pointer appearance-none rounded-lg border border-white/15 light:border-zinc-300 bg-field transition checked:border-primary checked:bg-brand auth-check focus:outline-none focus:ring-2 focus:ring-primary/40"
-            >
-            Recordar mi sesión en este equipo
-        </label>
+        <p class="flex items-center gap-2 text-xs text-zinc-400">
+            <x-lucide-shield-check class="h-4 w-4 shrink-0 text-primary" />
+            Por tu seguridad, la sesión se cierra al cerrar el navegador o tras 30 minutos sin uso.
+        </p>
 
         <button
             type="submit"

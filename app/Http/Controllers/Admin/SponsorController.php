@@ -64,9 +64,7 @@ class SponsorController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $fileName = 'sponsor_'.time().'_'.Str::random(6).'.'.$request->file('image')->getClientOriginalExtension();
-            $request->file('image')->storeAs('', $fileName, 'uploads');
-            $validated['image'] = '/uploads/'.$fileName;
+            $validated['image'] = \App\Support\SafeUpload::publicImage($request->file('image'), 'sponsor');
         }
 
         if ($validated['placement'] !== 'category') {

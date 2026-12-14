@@ -74,8 +74,8 @@ class FeatureController extends Controller
         Wallet::charge($request->user(), Setting::price('price_seal'), 'sello', "Sello verificado · {$business->name}", $business);
 
         $documents = array_filter([
-            'id_document' => BusinessController::storeUpload($request->file('id_document'), 'id_document'),
-            'rut' => $request->hasFile('rut') ? BusinessController::storeUpload($request->file('rut'), 'rut') : null,
+            'id_document' => \App\Support\SafeUpload::privateDocument($request->file('id_document'), 'cedula'),
+            'rut' => $request->hasFile('rut') ? \App\Support\SafeUpload::privateDocument($request->file('rut'), 'rut') : null,
         ]);
 
         $business->update([

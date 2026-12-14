@@ -44,6 +44,11 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # Seguridad: en las carpetas de fotos subidas nunca se ejecuta código
+    RewriteRule ^(uploads|thumbs)/.*\.(php[0-9]?|phtml|phar|pht|pl|py|cgi|sh|asp|aspx|jsp|htaccess)$ - [F,L,NC]
+    # Archivos ocultos o de configuración (.env, .git, etc.) nunca se entregan
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

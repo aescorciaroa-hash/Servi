@@ -23,6 +23,11 @@ class MessageController extends Controller
             return response()->json(['message' => 'Aún no tienes un cliente en esta conversación.'], 422);
         }
 
+        // El negocio solo responde a quien ya le escribió (no puede escribirle a cualquier usuario)
+        if ($isOwner && ! Message::where('business_id', $business->id)->where('sender_id', $validated['client_id'])->exists()) {
+            return response()->json(['message' => 'Solo puedes responder a clientes que te hayan escrito.'], 403);
+        }
+
         $message = Message::create([
             'sender_id' => $user->id,
             'receiver_id' => $isOwner ? $validated['client_id'] : $business->user_id,

@@ -82,9 +82,7 @@ class ClassifiedController extends Controller
         $user = $request->user();
         $image = null;
         if ($request->hasFile('image')) {
-            $fileName = 'clasificado_'.time().'_'.Str::random(6).'.'.$request->file('image')->getClientOriginalExtension();
-            $request->file('image')->storeAs('', $fileName, 'uploads');
-            $image = '/uploads/'.$fileName;
+            $image = \App\Support\SafeUpload::publicImage($request->file('image'), 'clasificado');
         }
 
         DB::transaction(function () use ($validated, $kind, $user, $image) {

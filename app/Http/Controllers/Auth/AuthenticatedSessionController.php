@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
     {
         $credentials = $request->validated();
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials, false)) {
             throw ValidationException::withMessages([
                 'email' => 'Correo o contraseña incorrectos. Revisa tus credenciales.',
             ]);
