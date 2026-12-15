@@ -519,7 +519,7 @@
 
         <div class="bg-raised p-6 sm:p-7 rounded-3xl border border-white/5">
             <h2 class="text-xl font-bold text-white mb-1 flex items-center gap-2"><x-lucide-badge-check class="w-5 h-5 text-gold-ink" /> Sello de negocio verificado</h2>
-            <p class="text-sm text-gray-400 mb-5">Opcional, pago único. Revisamos tu cédula (y tu RUT si lo tienes) y tu negocio muestra el sello <b class="text-gold-ink">Verificado</b> para generar más confianza.</p>
+            <p class="text-sm text-gray-400 mb-5">Opcional, pago único (con saldo, tarjeta, PSE, Nequi o DaviPlata). Revisamos tu cédula (y tu RUT si lo tienes) y tu negocio muestra el sello <b class="text-gold-ink">Verificado</b> para generar más confianza.</p>
             @if ($business->verified)
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 font-bold text-sm"><x-lucide-shield-check class="w-4 h-4" /> Tu negocio ya tiene el sello</span>
             @elseif ($business->seal_status === 'requested')
@@ -528,7 +528,7 @@
                 @if ($business->seal_status === 'rejected')
                     <p class="text-sm text-red-400 font-semibold mb-3">Tu solicitud anterior fue rechazada{{ $business->admin_notes ? ': '.$business->admin_notes : '' }}. Puedes volver a solicitarlo.</p>
                 @endif
-                <form method="POST" action="{{ route('provider.seal', $business) }}" enctype="multipart/form-data" class="space-y-4">
+                <form method="POST" action="{{ route('provider.seal', $business) }}" enctype="multipart/form-data" data-pay="{{ $dashboard['prices']['price_seal'] }}" data-pay-title="Sello de negocio verificado" class="space-y-4">
                     @csrf
                     <div class="grid gap-4 sm:grid-cols-3">
                         <label class="block">

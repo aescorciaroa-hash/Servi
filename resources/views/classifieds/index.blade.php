@@ -170,7 +170,7 @@
     {{-- Publicar --}}
     @if ($canPublish)
         <div x-show="publishing" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto" @keydown.escape.window="publishing = false">
-            <form method="POST" action="{{ route('classifieds.store') }}" enctype="multipart/form-data" @click.outside="publishing = false"
+            <form method="POST" action="{{ route('classifieds.store') }}" enctype="multipart/form-data" @if ($isJob) data-pay="{{ $jobPrice }}" data-pay-title="Publicar vacante" @endif @click.outside="publishing = false"
                 class="w-full max-w-lg bg-surface border border-white/10 rounded-[2rem] p-6 sm:p-7 space-y-4 my-8">
                 @csrf
                 <input type="hidden" name="kind" value="{{ $kind }}" />
@@ -179,7 +179,7 @@
                     <button type="button" @click="publishing = false" class="text-zinc-400 hover:text-white"><x-lucide-x class="w-5 h-5" /></button>
                 </div>
                 <p class="text-xs rounded-xl px-3 py-2 {{ $isJob ? 'bg-amber-500/10 text-amber-400' : 'bg-emerald-500/10 text-emerald-400' }} font-semibold">
-                    {{ $isJob ? 'Publicar la vacante cuesta '.$money($jobPrice).' de tu saldo y dura '.\App\Models\Classified::DAYS_ACTIVE.' días.' : 'Es gratis por '.\App\Models\Classified::DAYS_ACTIVE.' días. Si quieres, luego lo destacas.' }}
+                    {{ $isJob ? 'Publicar la vacante cuesta '.$money($jobPrice).' (con saldo, tarjeta, PSE, Nequi o DaviPlata) y dura '.\App\Models\Classified::DAYS_ACTIVE.' días.' : 'Es gratis por '.\App\Models\Classified::DAYS_ACTIVE.' días. Si quieres, luego lo destacas.' }}
                 </p>
 
                 @if ($errors->any() && ! $errors->has('balance'))
