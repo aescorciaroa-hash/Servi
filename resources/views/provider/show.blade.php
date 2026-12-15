@@ -123,7 +123,8 @@
             <div class="px-6 md:px-8 pb-8 relative z-10">
 
                 {{-- Logo completo (sin recortar) y nombre --}}
-                <div class="flex flex-col md:flex-row md:items-end gap-4 md:gap-6 -mt-14 md:-mt-16 mb-6 relative">
+                {{-- Solo el logo monta la portada; el nombre y los datos empiezan debajo de la foto (sin pegarse) --}}
+                <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-6 -mt-14 md:-mt-16 mb-6 relative">
                     {{-- El cuadro se ensancha si el logo es ancho --}}
                     <div class="flex h-28 md:h-36 min-w-28 md:min-w-36 max-w-[18rem] w-max shrink-0 items-center justify-center overflow-hidden rounded-3xl border-4 border-surface bg-[#ffffff] shadow-xl z-20">
                         <img loading="lazy" decoding="async"
@@ -133,7 +134,7 @@
                             class="h-full w-auto max-w-full object-contain p-1.5"
                         />
                     </div>
-                    <div class="flex-1 md:pb-1 z-20">
+                    <div class="flex-1 min-w-0 md:pt-[5rem] z-20">
                         <h1 class="text-3xl font-bold text-white leading-tight mb-2">
                             {{ $business->name }}
                         </h1>
@@ -155,7 +156,7 @@
                     </div>
 
                     {{-- Metrics Row --}}
-                    <div class="flex space-x-3 z-20">
+                    <div class="flex flex-wrap gap-3 md:pt-[5rem] z-20">
                         <button
                             type="button"
                             @click="activeTab = 'reviews'"
@@ -170,7 +171,7 @@
                         </button>
 
                         @if ($business->schedule)
-                            <div class="tone-teal bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[220px]">
+                            <div class="tone-teal bg-brand/10 border border-primary/30 rounded-2xl p-3 flex flex-col items-center justify-center min-w-[90px] max-w-[260px]">
                                 <div class="flex items-center space-x-1 text-primary font-bold text-sm text-center">
                                     <x-lucide-clock class="w-4 h-4 shrink-0" />
                                     <span>{{ $business->schedule }}</span>
@@ -234,27 +235,26 @@
                     <div class="bg-black/40 border border-white/5 rounded-xl p-4 flex flex-col justify-center flex-1">
                         <span class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-3 block">Medios de pago que recibe el negocio</span>
                         <div class="flex flex-wrap gap-3">
+                            {{-- Distintivos propios (sin logos de otros sitios que pueden no cargar) --}}
                             @if (in_array('nequi', $payments, true))
-                                <div class="bg-[#190445] border border-[#400B96] px-3 py-2 rounded-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105">
-                                    <img loading="lazy" decoding="async" src="https://cdn.worldvectorlogo.com/logos/nequi.svg" alt="Nequi" class="h-4 object-contain brightness-0 invert" style="min-width: 60px" />
-                                </div>
+                                <span class="keep-colors inline-flex h-10 items-center gap-2 rounded-xl bg-[#200a4f] px-3.5 text-sm font-black tracking-tight text-[#ffffff] shadow-md">
+                                    <span class="h-2.5 w-2.5 rounded-full bg-[#da0081]"></span> Nequi
+                                </span>
                             @endif
                             @if (in_array('daviplata', $payments, true))
-                                <div class="bg-white keep-colors border-2 border-[#ED1C24] px-3 py-2 rounded-xl flex items-center justify-center shadow-lg transition-transform hover:scale-105">
-                                    <img loading="lazy" decoding="async" src="https://cdn.worldvectorlogo.com/logos/daviplata.svg" alt="Daviplata" class="h-4 object-contain" style="min-width: 70px" />
-                                </div>
+                                <span class="keep-colors inline-flex h-10 items-center gap-2 rounded-xl border-2 border-[#ed1c24] bg-[#ffffff] px-3.5 text-sm font-black tracking-tight text-[#ed1c24] shadow-md">
+                                    <x-lucide-smartphone class="h-4 w-4" /> DaviPlata
+                                </span>
                             @endif
                             @if (in_array('bancos', $payments, true))
-                                <div class="bg-raised border border-blue-500/30 px-3 py-2 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105">
-                                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="h-4 object-contain" />
-                                    <span class="text-gray-200 text-xs font-bold tracking-wide">Bancos</span>
-                                </div>
+                                <span class="inline-flex h-10 items-center gap-2 rounded-xl border border-blue-500/30 bg-raised px-3.5 text-sm font-bold text-white shadow-md">
+                                    <x-lucide-landmark class="h-4 w-4 text-blue-400" /> Bancos y tarjetas
+                                </span>
                             @endif
                             @if (in_array('efectivo', $payments, true))
-                                <div class="bg-gradient-to-r from-green-600 to-emerald-500 border border-green-400 px-3 py-2 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-transform hover:scale-105">
-                                    <span class="text-lg leading-none drop-shadow-sm">💵</span>
-                                    <span class="text-white text-xs font-bold tracking-wide drop-shadow-md">Efectivo</span>
-                                </div>
+                                <span class="keep-colors inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-500 px-3.5 text-sm font-bold text-[#ffffff] shadow-md">
+                                    <x-lucide-banknote class="h-4 w-4" /> Efectivo
+                                </span>
                             @endif
                         </div>
                     </div>
@@ -319,7 +319,7 @@
         @endif
 
         {{-- Tabs --}}
-        <div class="flex space-x-6 border-b border-white/5 pb-1 mt-4">
+        <div class="flex gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap border-b border-white/5 pb-1 mt-4 [&>*]:shrink-0 [scrollbar-width:none]">
             <button
                 @click="activeTab = 'menu'"
                 :class="activeTab === 'menu' ? 'text-gold-ink border-gold' : 'text-gray-500 border-transparent hover:text-gray-300'"

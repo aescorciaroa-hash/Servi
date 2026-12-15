@@ -46,7 +46,7 @@
                 @if ($ownerMode)
                     <div class="flex-1"></div>
                 @else
-                    <form x-on:submit.prevent="search()" class="hidden md:flex flex-1 max-w-2xl mx-8 relative">
+                    <form x-on:submit.prevent="search()" class="hidden xl:flex flex-1 min-w-0 max-w-2xl mx-6 2xl:mx-8 relative">
                         <div class="relative w-full group flex items-center">
                             <x-lucide-search class="absolute left-4 w-4 h-4 text-zinc-400 group-focus-within:text-primary transition-colors duration-200 pointer-events-none" />
                             <input
@@ -70,14 +70,14 @@
                     </form>
                 @endif
 
-                {{-- Right Actions --}}
-                <div class="flex items-center space-x-2 sm:space-x-3">
+                {{-- Right Actions (ningún botón se aplasta ni parte su texto) --}}
+                <div class="flex shrink-0 items-center space-x-2 sm:space-x-3 [&>*]:shrink-0 whitespace-nowrap">
 
                     {{-- Location Button --}}
                     @unless ($ownerMode)
                         <button
                             @click="showLocationSelector = true"
-                            class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
+                            class="hidden xl:flex items-center space-x-2 text-sm font-semibold text-white bg-raised hover:bg-field px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-200"
                         >
                             <x-lucide-map-pin class="tone-green w-4 h-4 text-primary" />
                             <span class="max-w-[100px] truncate" x-text="$store.directory.location"></span>
@@ -105,7 +105,7 @@
 
                     {{-- Explorar: directorio, turismo, clasificados, empleos y anúnciate (no en modo dueño) --}}
                     @unless ($ownerMode)
-                    <div class="relative hidden md:block">
+                    <div class="relative hidden xl:block">
                         <button
                             @click="showExplore = !showExplore"
                             :class="showExplore ? 'border-primary/40 text-primary' : 'text-zinc-300'"
@@ -147,7 +147,7 @@
                     @unless ($ownerMode)
                     <button
                         @click="mobileMenuOpen = !mobileMenuOpen"
-                        class="md:hidden flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.15] text-zinc-300 hover:text-white hover:bg-white/[0.15] transition-all duration-200"
+                        class="xl:hidden flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.15] text-zinc-300 hover:text-white hover:bg-white/[0.15] transition-all duration-200"
                     >
                         <x-lucide-x class="w-4 h-4" x-show="mobileMenuOpen" />
                         <x-lucide-menu class="w-4 h-4" x-show="!mobileMenuOpen" />
@@ -157,7 +157,7 @@
             </div>
 
             {{-- Mobile Search + Location --}}
-                <div x-show="mobileMenuOpen" class="md:hidden pb-4 pt-2 space-y-3 border-t border-white/[0.08] animate-in slide-in-from-top-2 duration-200">
+                <div x-show="mobileMenuOpen" class="xl:hidden pb-4 pt-2 space-y-3 border-t border-white/[0.08] animate-in slide-in-from-top-2 duration-200">
                     @unless ($ownerMode)
                     <form x-on:submit.prevent="search()" class="relative">
                         <x-lucide-search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
