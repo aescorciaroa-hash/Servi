@@ -14,6 +14,41 @@ export default function registerStores(Alpine) {
     },
   });
 
+  // Favoritos del usuario (se guardan en su cuenta). Sin sesión, el corazón lleva a iniciar sesión.
+  Alpine.store('favorites', {
+    ids: (app.user?.favorites ?? []).map(String),
+
+    has(id) {
+      return this.ids.includes(String(id));
+    },
+
+    async toggle(id) {
+      if (!app.user) {
+        window.location.href = app.routes.login;
+        return;
+      }
+      const key = String(id);
+      const wasFavorite = this.has(key);
+      this.ids = wasFavorite ? this.ids.filter((x) => x !== key) : [...this.ids, key];
+      try {
+        const res = await fetch(`${app.routes.favorites}/${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        this.ids = data.favorite ? [...new Set([...this.ids, key])] : this.ids.filter((x) => x !== key);
+      } catch {
+        // Si falla, el corazón vuelve como estaba
+        this.ids = wasFavorite ? [...new Set([...this.ids, key])] : this.ids.filter((x) => x !== key);
+      }
+    },
+  });
+
   // Modo claro (base) u oscuro: clase .dark en <html>, guardada en el navegador
   Alpine.store('theme', {
     dark: document.documentElement.classList.contains('dark'),

@@ -100,4 +100,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Message::class, 'receiver_id');
     }
+
+    // Negocios guardados en favoritos
+    public function favorites()
+    {
+        return $this->belongsToMany(Business::class, 'favorites')->withTimestamps();
+    }
 }

@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 class KeepOwnerInPanel
 {
     /** Páginas pensadas para clientes */
-    private const CLIENT_PAGES = ['home', 'map', 'tourism.index', 'classifieds.index', 'jobs.index', 'advertise', 'provider.show'];
+    private const CLIENT_PAGES = ['home', 'map', 'tourism.index', 'classifieds.index', 'jobs.index', 'advertise', 'provider.show', 'account'];
 
     public function handle(Request $request, Closure $next): Response
     {

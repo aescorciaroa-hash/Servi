@@ -433,6 +433,39 @@ class ServiGoFlowTest extends TestCase
         $this->get('/provider/3')->assertOk();
     }
 
+    public function test_client_has_an_account_with_favorites_and_data(): void
+    {
+        $client = $this->user('cliente@servigo.com');
+        $this->actingAs($client);
+
+        // El corazón guarda y quita el favorito en su cuenta
+        $this->postJson('/favoritos/1')->assertOk()->assertJson(['favorite' => true, 'count' => 1]);
+        $this->assertTrue($client->favorites()->whereKey(1)->exists());
+
+        $page = $this->get('/mi-cuenta')->assertOk()->assertSee('Hola,')->assertSee('Mis datos');
+        $this->assertSame('1', $page->viewData('favorites')[0]['id']);
+        $this->get('/')->assertSee('Mi cuenta');
+
+        $this->postJson('/favoritos/1')->assertOk()->assertJson(['favorite' => false, 'count' => 0]);
+
+        // Cambia sus datos y su contraseña (pidiendo la actual)
+        $this->put('/mi-cuenta/datos', ['name' => 'Cliente Nuevo', 'phone' => '3001234567'])->assertRedirect(route('account', ['tab' => 'datos']));
+        $this->assertSame('Cliente Nuevo', $client->fresh()->name);
+        $this->put('/mi-cuenta/clave', ['current_password' => 'mala', 'password' => 'nuevaclave1', 'password_confirmation' => 'nuevaclave1'])->assertSessionHasErrors('current_password');
+        $this->put('/mi-cuenta/clave', ['current_password' => 'password', 'password' => 'nuevaclave1', 'password_confirmation' => 'nuevaclave1'])->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('nuevaclave1', $client->fresh()->password));
+
+        // Sin sesión, el corazón pide iniciar sesión
+        auth()->logout();
+        $this->postJson('/favoritos/1')->assertUnauthorized();
+
+        // El dueño en modo negocio no entra a "Mi cuenta" (vuelve a su panel); en modo cliente sí
+        $this->actingAs($this->user('proveedor@servigo.com'));
+        $this->get('/mi-cuenta')->assertRedirect(route('provider.show', 1));
+        $this->post('/modo-cliente');
+        $this->get('/mi-cuenta')->assertOk();
+    }
+
     public function test_business_is_featured_for_a_season(): void
     {
         $owner = $this->user('proveedor@servigo.com');

@@ -2,7 +2,7 @@
      Arriba la foto limpia (sin sombras encima) y abajo los datos en un panel aparte. --}}
 <div
     @click="window.location.href = business.url"
-    x-data="{ isFavorite: false, get hasCover() { return business.image && ! business.image.includes('servigo-logo') } }"
+    x-data="{ get isFavorite() { return $store.favorites.has(business.id) }, get hasCover() { return business.image && ! business.image.includes('servigo-logo') } }"
     :class="business.featured ? 'border-gold/60 ring-1 ring-gold/30' : 'border-white/10 hover:border-white/20'"
     class="relative flex w-full cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border bg-surface shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl group"
 >
@@ -37,7 +37,7 @@
 
         {{-- Favorito --}}
         <button
-            @click.stop="isFavorite = !isFavorite"
+            @click.stop="$store.favorites.toggle(business.id)"
             :title="isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'"
             :class="isFavorite ? 'bg-[#ff0055] text-white' : 'bg-black/45 text-white hover:bg-black/65'"
             class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition-colors"

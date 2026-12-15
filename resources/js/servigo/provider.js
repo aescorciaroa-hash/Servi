@@ -23,7 +23,9 @@ export default function providerProfile({ business, reviews, isOpen, note, tab, 
     isQrModalOpen: false,
     isAvailabilityModalOpen: false,
     isInboxOpen: false,
-    isFavorite: false,
+    get isFavorite() {
+      return this.$store.favorites.has(this.business.id);
+    },
     selectedGalleryImage: null,
     filterStars: 0,
     newRating: 5,

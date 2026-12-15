@@ -81,6 +81,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/chat', [ChatController::class, 'show'])->middleware('role:client,provider')->name('chat');
     Route::post('/messages', [MessageController::class, 'store'])->middleware(['role:client,provider', 'throttle:30,1'])->name('messages.store');
 
+    // Mi cuenta del cliente: favoritos, mensajes, reseñas, clasificados y datos
+    Route::get('/mi-cuenta', [\App\Http\Controllers\AccountController::class, 'index'])->middleware('role:client,provider')->name('account');
+    Route::put('/mi-cuenta/datos', [\App\Http\Controllers\AccountController::class, 'update'])->middleware(['role:client,provider', 'throttle:10,1'])->name('account.update');
+    Route::put('/mi-cuenta/clave', [\App\Http\Controllers\AccountController::class, 'password'])->middleware(['role:client,provider', 'throttle:5,1'])->name('account.password');
+    Route::post('/favoritos/{business}', [\App\Http\Controllers\FavoriteController::class, 'toggle'])->middleware(['role:client,provider', 'throttle:60,1'])->name('favorites.toggle');
+
     // Saldo prepago: se recarga y con él se pagan destacados, pautas, sello y clasificados
     Route::get('/saldo', [WalletController::class, 'index'])->middleware('role:client,provider')->name('wallet.index');
     Route::post('/saldo/recargas', [WalletController::class, 'store'])->middleware(['role:client,provider', 'throttle:10,1'])->name('wallet.recharge');

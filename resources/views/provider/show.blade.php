@@ -85,7 +85,7 @@
                     <span>QR</span>
                 </button>
                 <button
-                    @click="isFavorite = !isFavorite"
+                    @click="$store.favorites.toggle(business.id)"
                     :class="isFavorite
                         ? 'bg-[#ff0055] text-white border border-[#ff0055]'
                         : 'bg-surface text-gray-400 border border-white/20 hover:border-[#ff0055]/50 hover:text-[#ff0055]'"

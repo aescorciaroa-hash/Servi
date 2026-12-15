@@ -248,6 +248,15 @@
                 {{-- Cuenta del usuario --}}
                 @if ($user)
                     <div x-show="showUserMenu" class="flex flex-wrap items-center justify-end gap-2">
+                        @if ($role === 'client' || $clientMode)
+                            <a href="{{ route('account') }}" class="flex items-center gap-2 rounded-full border border-primary/30 bg-brand/10 px-4 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-brand/20">
+                                <x-lucide-layout-dashboard class="h-4 w-4" /> Mi cuenta
+                            </a>
+                            <a href="{{ route('account', ['tab' => 'favoritos']) }}" class="flex items-center gap-2 rounded-full border border-white/[0.08] bg-raised px-4 py-1.5 text-sm font-semibold text-zinc-300 transition-colors hover:bg-field hover:text-white">
+                                <x-lucide-heart class="h-4 w-4 text-rose-400" /> Favoritos
+                                <span class="text-xs font-bold text-rose-400" x-show="$store.favorites.ids.length" x-text="$store.favorites.ids.length"></span>
+                            </a>
+                        @endif
                         @if ($clientMode)
                             <form method="POST" action="{{ route('client-mode.leave') }}">
                                 @csrf
