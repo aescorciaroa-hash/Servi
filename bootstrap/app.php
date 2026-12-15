@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => CheckRole::class,
         ]);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        // El dueño siempre vuelve a su panel (salvo en modo cliente)
+        $middleware->web(append: [\App\Http\Middleware\KeepOwnerInPanel::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

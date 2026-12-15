@@ -362,7 +362,8 @@ class ServiGoFlowTest extends TestCase
         // Ni destacar un negocio ajeno
         $this->post('/provider/3/destacar', ['plan' => 'day'])->assertForbidden();
 
-        // Los destacados salen primero en el directorio
+        // Los destacados salen primero en el directorio (visto por un visitante)
+        auth()->logout();
         $this->assertSame('1', $this->get('/')->viewData('businesses')[0]['id']);
         $this->assertTrue($this->get('/')->viewData('businesses')[0]['featured']);
     }
@@ -410,6 +411,26 @@ class ServiGoFlowTest extends TestCase
 
         // Un cliente normal no puede usar el cambio de modo
         $this->actingAs($this->user('cliente@servigo.com'))->post('/modo-cliente')->assertSessionMissing('client_mode');
+    }
+
+    public function test_owner_always_stays_in_the_panel_unless_in_client_mode(): void
+    {
+        $this->actingAs($this->user('proveedor@servigo.com'));
+
+        // Al abrir o recargar páginas de cliente, vuelve a su panel
+        foreach (['/', '/map', '/turismo', '/clasificados', '/empleos', '/anunciate', '/provider/3'] as $url) {
+            $this->get($url)->assertRedirect(route('provider.show', 1));
+        }
+        $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', true);
+        $this->get('/saldo')->assertOk();
+
+        // La Vista del cliente (solo mirar) sí puede mostrar el inicio
+        $this->get('/?vista_previa=1')->assertOk();
+
+        // En modo cliente navega libremente
+        $this->post('/modo-cliente');
+        $this->get('/')->assertOk();
+        $this->get('/provider/3')->assertOk();
     }
 
     public function test_business_is_featured_for_a_season(): void
