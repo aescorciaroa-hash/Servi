@@ -50,13 +50,13 @@
         @keydown.escape.window="open && close()">
         <div x-show="open"
             x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-8 opacity-0 sm:scale-95" x-transition:enter-end="translate-y-0 opacity-100 sm:scale-100"
-            class="relative flex max-h-[96vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-[#ffffff] text-[#0f172a] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.55)] sm:max-w-[440px] sm:rounded-[28px]">
+            x-ref="panel" class="relative w-full max-h-[calc(100dvh-0.75rem)] overflow-y-auto overscroll-contain rounded-t-[28px] sm:max-h-[calc(100dvh-2rem)] bg-[#ffffff] text-[#0f172a] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.55)] sm:max-w-[440px] sm:rounded-[28px]">
 
             {{-- Cabecera --}}
-            <div class="shrink-0 border-b border-[#eef1f5] px-6 pb-5 pt-5">
+            <div class="border-b border-[#eef1f5] px-5 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <x-servigo-logo class="h-9 w-auto" />
+                        <x-servigo-logo class="h-8 w-auto" />
                         <span class="flex items-center gap-1 rounded-full bg-[#ecfdf5] px-2.5 py-1 text-[11px] font-semibold text-[#047857]"><x-lucide-lock class="h-3 w-3" /> Pago seguro</span>
                     </div>
                     <button type="button" @click="close()" x-show="step !== 'processing' && step !== 'redirect'"
@@ -76,7 +76,7 @@
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto px-6 py-5">
+            <div class="px-5 py-5 sm:px-6">
                 {{-- Volver --}}
                 <button type="button" x-show="['card','pse','nequi_push','bancolombia','daviplata_otp','efecty'].includes(step)" @click="back()"
                     class="mb-4 -ml-1 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569] hover:text-[#0f172a]">
@@ -149,7 +149,7 @@
                 {{-- ================= Tarjeta ================= --}}
                 <form x-show="step === 'card'" @submit.prevent="submitCard()" class="space-y-4" autocomplete="off" novalidate>
                     {{-- Vista de la tarjeta --}}
-                    <div class="relative aspect-[1.7/1] w-full overflow-hidden rounded-2xl p-5 text-[#ffffff] shadow-[0_18px_40px_-16px_rgba(15,23,42,0.7)] transition-[background] duration-500"
+                    <div class="relative mx-auto aspect-[1.7/1] w-full max-w-[340px] overflow-hidden rounded-2xl p-5 [@media(max-height:820px)]:max-w-[270px] [@media(max-height:820px)]:p-4 text-[#ffffff] shadow-[0_18px_40px_-16px_rgba(15,23,42,0.7)] transition-[background] duration-500"
                         :style="{
                             visa: 'background:linear-gradient(135deg,#1a2a6c 0%,#2b4fb8 55%,#3b82f6 100%)',
                             mastercard: 'background:linear-gradient(135deg,#1c1c1c 0%,#3a3a3a 60%,#5a4632 100%)',
@@ -166,7 +166,7 @@
                                 <span class="text-[15px] font-black" x-show="brand === 'amex'">AMEX</span>
                                 <span class="text-[15px] font-black" x-show="brand === 'diners'">Diners Club</span>
                             </div>
-                            <p class="font-mono text-[19px] tracking-[0.14em] [text-shadow:0_1px_2px_rgba(0,0,0,0.3)]" x-text="form.number || '•••• •••• •••• ••••'"></p>
+                            <p class="font-mono text-[19px] tracking-[0.14em] [@media(max-height:820px)]:text-[15px] [text-shadow:0_1px_2px_rgba(0,0,0,0.3)]" x-text="form.number || '•••• •••• •••• ••••'"></p>
                             <div class="flex items-end justify-between text-[11px] uppercase">
                                 <div class="min-w-0"><p class="text-[9px] text-[#ffffff]/60">Titular</p><p class="truncate font-semibold tracking-wide" x-text="form.holder || 'NOMBRE APELLIDO'"></p></div>
                                 <div class="text-right"><p class="text-[9px] text-[#ffffff]/60">Vence</p><p class="font-mono font-semibold" x-text="form.expiry || 'MM/AA'"></p></div>
@@ -343,12 +343,12 @@
                 </div>
 
                 {{-- ================= Portal del banco ================= --}}
-                <form x-show="step === 'bank'" @submit.prevent="confirmBank(true)" class="-mx-6 -my-5" novalidate>
-                    <div class="flex items-center justify-between px-6 py-3.5" :style="'background:' + bankColors[0] + ';color:' + bankColors[1]">
+                <form x-show="step === 'bank'" @submit.prevent="confirmBank(true)" class="-mx-5 -my-5 sm:-mx-6" novalidate>
+                    <div class="flex items-center justify-between px-5 py-3.5 sm:px-6" :style="'background:' + bankColors[0] + ';color:' + bankColors[1]">
                         <span class="flex items-center gap-2 text-[15px] font-black"><x-lucide-landmark class="h-5 w-5" /> <span x-text="bankName"></span></span>
                         <span class="flex items-center gap-1 text-[11px] font-semibold opacity-80"><x-lucide-lock class="h-3 w-3" /> Sitio seguro</span>
                     </div>
-                    <div class="space-y-4 px-6 py-5">
+                    <div class="space-y-4 px-5 py-5 sm:px-6">
                         <div>
                             <p class="text-[16px] font-bold">Autoriza tu pago</p>
                             <p class="text-[12.5px] text-[#64748b]" x-text="method === 'pse' ? 'Pago PSE · Portal transaccional' : 'Sucursal Virtual Personas'"></p>
@@ -458,7 +458,7 @@
             </div>
 
             {{-- Pie de seguridad --}}
-            <div class="shrink-0 border-t border-[#eef1f5] bg-[#fafbfc] px-6 py-3">
+            <div class="rounded-b-[28px] border-t border-[#eef1f5] bg-[#fafbfc] px-5 py-3 sm:px-6">
                 <div class="flex items-center justify-between gap-3">
                     <span class="flex items-center gap-1.5 text-[11.5px] font-medium text-[#64748b]"><x-lucide-shield-check class="h-4 w-4 text-[#059669]" /> Conexión segura y cifrada</span>
                     <span class="flex gap-1">

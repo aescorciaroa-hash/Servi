@@ -165,6 +165,11 @@ export default function paymentGateway({ sandbox, simulateUrl, rechargeUrl, pref
 
     // Formularios con data-pay="monto": antes de enviarse abren el checkout (saldo u otro método)
     init() {
+      // Cada paso nuevo empieza desde arriba del panel
+      this.$watch('step', () => {
+        if (this.$refs.panel) this.$refs.panel.scrollTop = 0;
+      });
+
       document.addEventListener('submit', (event) => {
         const form = event.target;
         if (!(form instanceof HTMLFormElement) || !form.dataset.pay || form.dataset.paid) return;
