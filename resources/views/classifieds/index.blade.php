@@ -8,7 +8,7 @@
 @endphp
 
 @section('content')
-<div class="{{ $isJob ? 'tone-violet' : 'tone-coral' }} space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() ? 'true' : 'false' }} }">
+<div class="{{ $isJob ? 'tone-violet' : 'tone-coral' }} space-y-6 pb-12" x-data="{ publishing: {{ $errors->any() || ($openPublish && $canPublish) ? 'true' : 'false' }} }">
     {{-- Encabezado --}}
     <div class="relative overflow-hidden rounded-[2rem] border border-white/5 bg-surface p-7 sm:p-9 shadow-2xl">
         <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-brand/10 blur-3xl"></div>
@@ -24,21 +24,30 @@
                 <h1 class="mt-2 text-3xl sm:text-4xl font-black text-white tracking-tight">{{ $isJob ? 'Empleos en el pueblo' : 'Compra, vende y arrienda entre vecinos' }}</h1>
                 <p class="mt-2 text-sm text-zinc-400 max-w-2xl">
                     @if ($isJob)
-                        Vacantes de los negocios y familias de la región. Postúlate directo por WhatsApp.
+                        @if ($canPublish)
+                            Publica las vacantes de tu negocio y recibe a los interesados directo por WhatsApp.
+                        @else
+                            Vacantes de los negocios de la región. Postúlate directo por WhatsApp.
+                        @endif
                     @else
                         Publicar es gratis por {{ \App\Models\Classified::DAYS_ACTIVE }} días. El trato lo haces directo con el anunciante por WhatsApp.
                     @endif
                 </p>
             </div>
             <div class="flex gap-2 shrink-0">
-                <a href="{{ route($isJob ? 'classifieds.index' : 'jobs.index') }}" class="px-4 py-3 rounded-2xl bg-raised border border-white/10 text-sm font-bold text-zinc-300 hover:text-white">
-                    {{ $isJob ? 'Ver clasificados' : 'Ver empleos' }}
-                </a>
+                @unless ($ownerMode)
+                    <a href="{{ route($isJob ? 'classifieds.index' : 'jobs.index') }}" class="px-4 py-3 rounded-2xl bg-raised border border-white/10 text-sm font-bold text-zinc-300 hover:text-white">
+                        {{ $isJob ? 'Ver clasificados' : 'Ver empleos' }}
+                    </a>
+                @endunless
                 @if ($canPublish)
                     <button @click="publishing = true" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand to-brand-deep text-white text-sm font-extrabold shadow-lg shadow-brand/25 flex items-center gap-2">
                         <x-lucide-plus class="w-4 h-4" /> {{ $isJob ? 'Publicar vacante' : 'Publicar gratis' }}
                     </button>
-                @elseif (! auth()->check())
+                @elseif ($isJob && ! auth()->check())
+                    {{-- Las vacantes las publican los negocios --}}
+                    <a href="{{ route('business.register') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand to-brand-deep text-white text-sm font-extrabold shadow-lg shadow-brand/25">¿Tienes un negocio? Publica vacantes</a>
+                @elseif (! $isJob && ! auth()->check())
                     <a href="{{ route('login') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand to-brand-deep text-white text-sm font-extrabold shadow-lg shadow-brand/25">Inicia sesión para publicar</a>
                 @endif
             </div>
@@ -103,9 +112,13 @@
                                 @endif
                                 <p class="text-[11px] text-zinc-500">{{ $item->created_at->diffForHumans() }}</p>
                             </div>
-                            <a href="{{ $item->whatsappUrl() }}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white text-sm font-extrabold flex items-center gap-1.5">
-                                <x-lucide-message-circle class="w-4 h-4" /> {{ $isJob ? 'Postularme' : 'Escribir' }}
-                            </a>
+                            @if ((int) $item->user_id === (int) auth()->id())
+                                <span class="shrink-0 px-3 py-2 rounded-xl bg-brand/10 border border-primary/30 text-primary text-xs font-extrabold">{{ $isJob ? 'Tu vacante' : 'Tu anuncio' }}</span>
+                            @else
+                                <a href="{{ $item->whatsappUrl() }}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white text-sm font-extrabold flex items-center gap-1.5">
+                                    <x-lucide-message-circle class="w-4 h-4" /> {{ $isJob ? 'Postularme' : 'Escribir' }}
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </article>

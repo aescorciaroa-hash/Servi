@@ -21,6 +21,10 @@
         ['label' => 'Empleos', 'description' => 'Vacantes en el pueblo', 'icon' => 'lucide-briefcase', 'tone' => 'tone-violet', 'url' => route('jobs.index')],
         ['label' => 'Anúnciate', 'description' => 'Que más gente te encuentre', 'icon' => 'lucide-megaphone', 'tone' => 'tone-coral', 'url' => route('advertise')],
     ];
+    // "Anúnciate" es para negocios: un cliente con sesión no lo necesita
+    if ($role === 'client' || $clientMode) {
+        $exploreLinks = array_values(array_filter($exploreLinks, fn ($link) => $link['label'] !== 'Anúnciate'));
+    }
 @endphp
 
 {{-- "contents" evita que el contenedor de Alpine rompa el header sticky (flotante) --}}
@@ -231,7 +235,7 @@
                 </div>
 
                 {{-- Explorar --}}
-                <nav x-show="showExplore" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                <nav x-show="showExplore" class="grid grid-cols-2 gap-2 sm:grid-cols-3 {{ count($exploreLinks) === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5' }}">
                     @foreach ($exploreLinks as $link)
                         <a href="{{ $link['url'] }}" class="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-raised">
                             <span class="{{ $link['tone'] }} flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-primary">

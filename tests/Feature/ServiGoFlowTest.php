@@ -418,7 +418,7 @@ class ServiGoFlowTest extends TestCase
         $this->actingAs($this->user('proveedor@servigo.com'));
 
         // Al abrir o recargar páginas de cliente, vuelve a su panel
-        foreach (['/', '/map', '/turismo', '/clasificados', '/empleos', '/anunciate', '/provider/3'] as $url) {
+        foreach (['/', '/map', '/turismo', '/clasificados', '/anunciate', '/provider/3'] as $url) {
             $this->get($url)->assertRedirect(route('provider.show', 1));
         }
         $this->get('/provider/1')->assertOk()->assertViewHas('showPanel', true);
@@ -464,6 +464,30 @@ class ServiGoFlowTest extends TestCase
         $this->get('/mi-cuenta')->assertRedirect(route('provider.show', 1));
         $this->post('/modo-cliente');
         $this->get('/mi-cuenta')->assertOk();
+    }
+
+    public function test_only_businesses_publish_job_vacancies(): void
+    {
+        $job = ['kind' => 'job', 'category' => array_key_first(\App\Models\Classified::categoriesFor('job')), 'title' => 'Mesero', 'description' => 'Fines de semana', 'phone' => '3001234567'];
+
+        // El cliente ve las vacantes y se postula, pero no publica
+        $this->actingAs($this->user('cliente@servigo.com'));
+        $this->get('/empleos')->assertOk()->assertViewHas('canPublish', false)->assertDontSee('Publicar vacante');
+        $this->post('/clasificados', $job)->assertForbidden();
+        $this->get('/')->assertDontSee('Que más gente te encuentre');
+
+        // El negocio publica desde su panel (Empleos sí abre en modo negocio)
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 50000]);
+        $this->actingAs($owner);
+        $this->get('/provider/1')->assertSee('Vacantes');
+        $this->get('/empleos?publicar=1')->assertOk()->assertViewHas('canPublish', true)->assertSee('Publicar vacante');
+        $this->post('/clasificados', $job)->assertSessionHasNoErrors();
+        $this->assertTrue(\App\Models\Classified::where('title', 'Mesero')->where('user_id', $owner->id)->exists());
+
+        // En modo cliente es un cliente más
+        $this->post('/modo-cliente');
+        $this->post('/clasificados', $job)->assertForbidden();
     }
 
     public function test_business_is_featured_for_a_season(): void
@@ -555,17 +579,23 @@ class ServiGoFlowTest extends TestCase
         ])->assertSessionHas('success');
         $this->assertDatabaseHas('classifieds', ['title' => 'Lote en la vereda', 'kind' => 'classified', 'status' => 'active']);
 
-        // Empleo sin saldo: no se publica
+        // Empleo (lo publica un negocio) sin saldo: no se publica
+        $owner = $this->user('proveedor@servigo.com');
+        $owner->update(['balance' => 0]);
+        $this->actingAs($owner);
         $this->post('/clasificados', [
             'kind' => 'job', 'category' => 'campo', 'title' => 'Recolector de café', 'description' => 'Temporada', 'phone' => '318 765 4321',
         ])->assertSessionHasErrors('balance');
         $this->assertDatabaseMissing('classifieds', ['title' => 'Recolector de café']);
 
-        $client->update(['balance' => 10000]);
+        $owner->update(['balance' => 10000]);
         $this->post('/clasificados', [
             'kind' => 'job', 'category' => 'campo', 'title' => 'Recolector de café', 'description' => 'Temporada', 'phone' => '318 765 4321',
         ])->assertSessionHas('success');
-        $this->assertSame(5000, $client->fresh()->balance);
+        $this->assertSame(5000, $owner->fresh()->balance);
+
+        $this->actingAs($client);
+        $client->update(['balance' => 5000]);
 
         // Destacar el clasificado propio
         $lote = Classified::where('title', 'Lote en la vereda')->firstOrFail();

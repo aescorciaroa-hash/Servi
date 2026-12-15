@@ -55,16 +55,32 @@ class ClassifiedController extends Controller
             'search' => $search,
             'items' => $items,
             'mine' => $user ? $user->classifieds()->where('kind', $kind)->latest()->get() : collect(),
-            'canPublish' => $user && $user->hasRole('client', 'provider'),
+            // Las vacantes solo las publican los negocios (en modo negocio); los clasificados, cualquiera con cuenta
+            'canPublish' => $kind === Classified::JOB ? self::canPublishJobs($request) : ($user && $user->hasRole('client', 'provider')),
+            'ownerMode' => $user?->hasRole('provider') && ! ClientModeController::active($request),
+            'openPublish' => $request->boolean('publicar'),
             'jobPrice' => Setting::price('price_job'),
             'featurePrice' => Setting::price('price_classified_feature'),
             'featureDays' => self::FEATURE_DAYS,
         ]);
     }
 
+    /**
+     * Publicar vacantes es cosa de negocios: dueño con negocio y en modo negocio.
+     */
+    public static function canPublishJobs(Request $request): bool
+    {
+        $user = $request->user();
+
+        return (bool) $user?->hasRole('provider')
+            && ! ClientModeController::active($request)
+            && $user->businesses()->exists();
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $kind = $request->input('kind') === Classified::JOB ? Classified::JOB : Classified::CLASSIFIED;
+        abort_if($kind === Classified::JOB && ! self::canPublishJobs($request), 403, 'Las vacantes solo las publican los negocios.');
 
         $validated = $request->validate([
             'kind' => ['required', Rule::in([Classified::CLASSIFIED, Classified::JOB])],

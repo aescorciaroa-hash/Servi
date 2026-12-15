@@ -88,6 +88,9 @@
                 <button @click="isInboxOpen = true" class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 bg-raised hover:bg-field px-4 py-2.5 rounded-xl border border-white/10 transition-colors">
                     <x-lucide-message-square class="w-4 h-4" /> Mensajes
                 </button>
+                <a href="{{ route('jobs.index') }}" title="Publica y maneja las vacantes de tu negocio" class="flex items-center gap-1.5 text-xs font-bold text-zinc-300 bg-raised hover:bg-field px-4 py-2.5 rounded-xl border border-white/10 transition-colors">
+                    <x-lucide-briefcase class="w-4 h-4" /> Vacantes
+                </a>
                 <form method="POST" action="{{ route('client-mode.enter') }}">
                     @csrf
                     <button type="submit" title="Usa tu misma cuenta para buscar, opinar y escribir a otros negocios" class="flex items-center gap-1.5 text-xs font-bold text-primary bg-brand/10 hover:bg-brand/20 px-4 py-2.5 rounded-xl border border-primary/30 transition-colors">
