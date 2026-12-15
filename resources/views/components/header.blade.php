@@ -14,7 +14,6 @@
     // Modo cliente: el dueño navega con su misma cuenta como un cliente normal (ve todo lo del cliente)
     $clientMode = $role === 'provider' && \App\Http\Controllers\ClientModeController::active(request());
     $ownerMode = $role === 'provider' && ! $clientMode;
-    $ownerBtn = 'flex items-center gap-2 h-10 px-3 xl:px-4 rounded-full bg-raised border border-white/[0.1] hover:bg-field hover:border-white/20 text-sm font-semibold text-zinc-300 hover:text-white transition-all duration-200';
     $exploreLinks = [
         ['label' => 'Directorio', 'description' => 'Negocios y servicios', 'icon' => 'lucide-store', 'tone' => 'tone-amber', 'url' => route('home').'#directorio'],
         ['label' => 'Guía turística', 'description' => 'Hoteles, comida y eventos', 'icon' => 'lucide-palmtree', 'tone' => 'tone-green', 'url' => route('tourism.index')],
@@ -116,28 +115,7 @@
 
                     {{-- Auth Section --}}
                     @if ($user)
-                        {{-- Modo dueño: las acciones de la cuenta van directo en la barra (en celular siguen en el menú) --}}
-                        @if ($ownerMode)
-                            <div class="hidden md:flex items-center gap-2 sm:gap-3">
-                                <a href="{{ $providerBusiness ? route('provider.show', $providerBusiness) : route('business.register') }}" title="Mi Dashboard" class="{{ $ownerBtn }}">
-                                    <x-lucide-store class="h-4 w-4 text-primary" /> <span class="hidden xl:inline">Mi Dashboard</span>
-                                </a>
-                                <form method="POST" action="{{ route('client-mode.enter') }}">
-                                    @csrf
-                                    <button type="submit" title="Entrar como cliente: usa tu misma cuenta para buscar, opinar y escribir a otros negocios" class="{{ $ownerBtn }}">
-                                        <x-lucide-shopping-bag class="h-4 w-4 text-sky-400" /> <span class="hidden xl:inline">Entrar como cliente</span>
-                                    </button>
-                                </form>
-                                <a href="{{ route('wallet.index') }}" title="Mi saldo" class="{{ $ownerBtn }}">
-                                    <x-lucide-wallet class="h-4 w-4 text-emerald-400" /> <span class="hidden xl:inline">Mi saldo</span>
-                                    <span class="text-xs font-bold text-emerald-400">${{ number_format($user->balance, 0, ',', '.') }}</span>
-                                </a>
-                                <button type="submit" form="logout-form" title="Cerrar sesión" class="flex items-center gap-2 h-10 px-3 xl:px-4 rounded-full border border-red-500/20 text-sm font-semibold text-red-400 hover:bg-red-500/[0.08] hover:text-red-300 transition-all duration-200">
-                                    <x-lucide-log-in class="h-4 w-4 rotate-180" /> <span class="hidden xl:inline">Cerrar sesión</span>
-                                </button>
-                            </div>
-                        @endif
-                        <div class="relative {{ $ownerMode ? 'md:hidden' : '' }}">
+                        <div class="relative">
                             <button
                                 @click="showUserMenu = !showUserMenu"
                                 class="flex items-center space-x-2 text-sm font-bold text-white bg-white/[0.08] hover:bg-white/[0.15] px-3 py-2 rounded-full border border-white/[0.15] hover:border-primary/30 transition-all duration-200"
