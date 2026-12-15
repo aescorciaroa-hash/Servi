@@ -363,7 +363,7 @@
                     </button>
                 </div>
             @endif
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div class="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                 @foreach ($business->products as $product)
                     <x-product-card :product="$product" :business="$business" :is-owner="$isOwner" />
                 @endforeach

@@ -44,19 +44,18 @@
 
         {{-- Product Image --}}
         @if ($product->image)
+            {{-- Foto limpia: fondo blanco y el producto completo, sin recortar ni difuminar --}}
             <div
-                class="w-full aspect-[4/3] sm:aspect-video bg-canvas relative overflow-hidden cursor-pointer group"
+                class="keep-colors relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#eef1f5] group"
                 @click="isViewingImage = true"
                 title="Clic para ver imagen completa"
             >
-                {{-- Blurred background to fill space gracefully --}}
-                <div class="absolute inset-0 opacity-30 blur-md scale-110" style="background-image: url('{{ $product->image }}'); background-size: cover; background-position: center"></div>
                 <img loading="lazy" decoding="async"
-                    src="{{ $product->image }}"
+                    src="{{ \App\Support\Thumb::url($product->image, 640) }}"
                     alt="{{ $product->name }}"
-                    onerror="this.onerror=null; this.src='/images/servigo-logo-2026.webp?v=2026d'"
+                    onerror="this.onerror=null; this.src=@js($product->image)"
                     :class="!isInStock ? 'grayscale-[40%] opacity-60' : ''"
-                    class="w-full h-full relative z-10 object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                    class="absolute inset-0 h-full w-full object-contain p-3 drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] transition-transform duration-300 group-hover:scale-105"
                 />
             </div>
         @else
