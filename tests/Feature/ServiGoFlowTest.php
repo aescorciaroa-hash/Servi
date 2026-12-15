@@ -317,6 +317,35 @@ class ServiGoFlowTest extends TestCase
         $this->assertSame(20000, $client->fresh()->balance);
     }
 
+    public function test_simulated_gateway_payments_only_work_in_test_mode(): void
+    {
+        $client = $this->user('cliente@servigo.com');
+        $this->actingAs($client);
+
+        $this->get('/saldo')->assertOk()->assertSee('Modo de prueba')->assertSee('PSE')->assertSee('Efecty')->assertSee('Bancolombia');
+
+        // Rechazado: queda en el historial pero no abona
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 20000, 'method' => 'card', 'outcome' => 'declined', 'detail' => 'Mastercard •••• 1111'])
+            ->assertOk()->assertJson(['status' => 'DECLINED']);
+        $this->assertSame(0, $client->fresh()->balance);
+        $this->assertDatabaseHas('wallet_transactions', ['user_id' => $client->id, 'status' => 'rejected', 'payment_method' => 'sim_card']);
+
+        // Aprobado: abona el saldo
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 50000, 'method' => 'pse', 'outcome' => 'approved', 'detail' => 'Davivienda'])
+            ->assertOk()->assertJson(['status' => 'APPROVED', 'balance' => 50000]);
+        $this->assertSame(50000, $client->fresh()->balance);
+
+        // Validación: método inventado o monto bajo
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 50000, 'method' => 'bitcoin', 'outcome' => 'approved'])->assertStatus(422);
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 500, 'method' => 'pse', 'outcome' => 'approved'])->assertStatus(422);
+
+        // Con llave de producción la simulación no existe
+        config(['services.wompi.public_key' => 'pub_prod_xyz']);
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 50000, 'method' => 'pse', 'outcome' => 'approved'])->assertNotFound();
+        $this->get('/saldo')->assertOk()->assertDontSee('Modo de prueba');
+        $this->assertSame(50000, $client->fresh()->balance);
+    }
+
     public function test_transfer_recharge_waits_for_the_admin(): void
     {
         Storage::fake('uploads');

@@ -66,6 +66,22 @@ class WalletTransaction extends Model
         return $query->where('type', self::RECHARGE)->where('status', 'pending');
     }
 
+    /**
+     * Nombre legible del método de pago (los simulados del sandbox llevan "(prueba)").
+     */
+    public function paymentLabel(): string
+    {
+        $method = (string) $this->payment_method;
+
+        if (str_starts_with($method, 'sim_')) {
+            $name = \App\Http\Controllers\WalletController::SIMULATED_METHODS[substr($method, 4)] ?? 'Pasarela';
+
+            return $name.' (prueba)';
+        }
+
+        return ucfirst($method);
+    }
+
     public function conceptLabel(): string
     {
         return self::CONCEPTS[$this->concept] ?? ucfirst($this->concept);

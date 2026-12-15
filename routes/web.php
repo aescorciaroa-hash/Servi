@@ -90,6 +90,7 @@ Route::middleware('auth')->group(function () {
     // Saldo prepago: se recarga y con él se pagan destacados, pautas, sello y clasificados
     Route::get('/saldo', [WalletController::class, 'index'])->middleware('role:client,provider')->name('wallet.index');
     Route::post('/saldo/recargas', [WalletController::class, 'store'])->middleware(['role:client,provider', 'throttle:10,1'])->name('wallet.recharge');
+    Route::post('/saldo/recargas/simulada', [WalletController::class, 'simulate'])->middleware(['role:client,provider', 'throttle:10,1'])->name('wallet.simulate');
 
     // Pautas en la portada (se pagan con saldo)
     Route::post('/promotions', [PromotionController::class, 'store'])->middleware('role:provider')->name('promotions.store');

@@ -33,7 +33,7 @@
                         @endif
                         <div class="flex min-w-0 flex-1 flex-col">
                             <div class="flex items-center gap-2">
-                                <span class="pill pill-warn">{{ ucfirst($recharge->payment_method) }}</span>
+                                <span class="pill pill-warn">{{ $recharge->paymentLabel() }}</span>
                                 <span class="text-[11px] font-semibold text-gray-500">{{ $recharge->created_at->diffForHumans() }}</span>
                             </div>
                             <p class="mt-1.5 text-2xl font-black text-white">{{ $money($recharge->amount) }}</p>
@@ -78,7 +78,7 @@
                                         <span class="font-bold text-white">{{ $recharge->user?->name }}</span>
                                     </div>
                                 </td>
-                                <td class="px-4 py-3 text-gray-400">{{ ucfirst($recharge->payment_method) }}</td>
+                                <td class="px-4 py-3 text-gray-400">{{ $recharge->paymentLabel() }}</td>
                                 <td class="whitespace-nowrap px-4 py-3 text-gray-500">{{ $recharge->created_at->format('d/m/Y h:i a') }}</td>
                                 <td class="px-4 py-3"><span class="pill {{ $recharge->status === 'approved' ? 'pill-ok' : 'pill-bad' }}">{{ $recharge->status === 'approved' ? 'Abonada' : 'Rechazada' }}</span></td>
                                 <td class="px-6 py-3 text-right font-black {{ $recharge->status === 'approved' ? 'text-money' : 'text-gray-500 line-through' }}">{{ $money($recharge->amount) }}</td>

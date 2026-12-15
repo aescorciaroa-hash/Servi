@@ -41,13 +41,13 @@
             method="POST"
             action="{{ route('wallet.recharge') }}"
             enctype="multipart/form-data"
-            x-data="walletRecharge({ prefix: @js($referencePrefix), min: {{ $minRecharge }} })"
+            x-data="walletRecharge({ prefix: @js($referencePrefix), min: {{ $minRecharge }}, sandbox: @js($sandbox), simulateUrl: @js(route('wallet.simulate')) })"
             x-ref="form"
             @submit="submit($event)"
-            class="lg:col-span-3 rounded-[2rem] border border-white/5 bg-surface p-6 sm:p-7 space-y-5"
+            class="min-w-0 lg:col-span-3 rounded-[2rem] border border-white/5 bg-surface p-6 sm:p-7 space-y-5"
         >
             @csrf
-            <input type="hidden" name="payment_method" :value="method" />
+            <input type="hidden" name="payment_method" :value="isTransfer ? transferWith : 'wompi'" />
             <input type="hidden" name="transaction_id" x-ref="transaction" />
 
             <h2 class="text-xl font-black text-white flex items-center gap-2"><x-lucide-plus-circle class="w-5 h-5 text-primary" /> Recargar saldo</h2>
@@ -65,29 +65,65 @@
                     class="w-full bg-raised border border-white/10 rounded-xl px-4 py-3 text-lg font-bold text-white focus:outline-none focus:border-primary" />
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" @click="method = 'wompi'"
-                    :class="method === 'wompi' ? 'border-primary bg-field text-white' : 'border-white/10 bg-raised text-zinc-400'"
-                    class="p-4 rounded-2xl border flex flex-col items-center gap-1.5 transition-colors">
-                    <x-lucide-credit-card class="w-6 h-6 text-primary" />
-                    <span class="text-sm font-extrabold">Wompi</span>
-                    <span class="text-[10px] text-zinc-500">PSE, tarjetas, Bancolombia</span>
-                </button>
-                <button type="button" @click="method = 'nequi'"
-                    :class="method !== 'wompi' ? 'border-primary bg-field text-white' : 'border-white/10 bg-raised text-zinc-400'"
-                    class="p-4 rounded-2xl border flex flex-col items-center gap-1.5 transition-colors">
-                    <span class="w-6 h-6 rounded-lg bg-pink-600 text-white text-xs font-black flex items-center justify-center">N</span>
-                    <span class="text-sm font-extrabold">Nequi / Daviplata</span>
-                    <span class="text-[10px] text-zinc-500">Transferencia + comprobante</span>
-                </button>
+            <div>
+                <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">¿Cómo quieres pagar?</label>
+                @php
+                    $methods = [
+                        ['id' => 'card', 'name' => 'Tarjeta', 'hint' => 'Crédito o débito', 'bg' => '#1f2a44', 'fg' => '#ffffff', 'icon' => 'credit-card'],
+                        ['id' => 'pse', 'name' => 'PSE', 'hint' => 'Débito bancario', 'bg' => '#0b4f9c', 'fg' => '#ffffff', 'text' => 'PSE'],
+                        ['id' => 'nequi_push', 'name' => 'Nequi', 'hint' => 'Notificación en la app', 'bg' => '#200a4f', 'fg' => '#ffffff', 'text' => 'N', 'dot' => '#da0081'],
+                        ['id' => 'bancolombia', 'name' => 'Bancolombia', 'hint' => 'Botón de pago', 'bg' => '#fdda24', 'fg' => '#111111', 'text' => 'B'],
+                        ['id' => 'daviplata_otp', 'name' => 'Daviplata', 'hint' => 'Código por SMS', 'bg' => '#ed1c24', 'fg' => '#ffffff', 'text' => 'D'],
+                        ['id' => 'efecty', 'name' => 'Efecty', 'hint' => 'Efectivo en puntos', 'bg' => '#ffd200', 'fg' => '#111111', 'icon' => 'store'],
+                    ];
+                @endphp
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    @foreach ($methods as $item)
+                        <button type="button" @click="method = '{{ $item['id'] }}'"
+                            :class="method === '{{ $item['id'] }}' ? 'border-primary bg-field ring-2 ring-primary/30' : 'border-white/10 bg-raised hover:border-white/20'"
+                            class="relative min-w-0 p-3 rounded-2xl border flex items-center gap-2.5 text-left transition-all">
+                            <span class="keep-colors relative w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-[11px] font-black" style="background: {{ $item['bg'] }}; color: {{ $item['fg'] }}">
+                                @isset($item['icon'])
+                                    <x-dynamic-component :component="'lucide-'.$item['icon']" class="w-4.5 h-4.5" />
+                                @else
+                                    {{ $item['text'] }}
+                                @endisset
+                                @isset($item['dot'])<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full" style="background: {{ $item['dot'] }}"></span>@endisset
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-extrabold text-white leading-tight">{{ $item['name'] }}</span>
+                                <span class="block text-[10px] text-zinc-500 leading-tight truncate">{{ $item['hint'] }}</span>
+                            </span>
+                        </button>
+                    @endforeach
+                    <button type="button" @click="method = 'transfer'"
+                        :class="method === 'transfer' ? 'border-primary bg-field ring-2 ring-primary/30' : 'border-white/10 bg-raised hover:border-white/20'"
+                        class="col-span-full min-w-0 p-3 rounded-2xl border flex items-center gap-2.5 text-left transition-all">
+                        <span class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-400">
+                            <x-lucide-receipt-text class="w-4.5 h-4.5" />
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-sm font-extrabold text-white leading-tight">Transferencia</span>
+                            <span class="block text-[10px] text-zinc-500 leading-tight truncate">Nequi o Daviplata + comprobante</span>
+                        </span>
+                    </button>
+                </div>
+                <p class="mt-3 flex items-start gap-1.5 text-[11px] text-zinc-500">
+                    <x-lucide-shield-check class="w-3.5 h-3.5 shrink-0 mt-px text-emerald-400" /><span>
+                    @if ($sandbox)
+                        Pasarela en <b class="text-amber-400">modo de prueba</b>: los pagos son simulados y no se cobra dinero real.
+                    @else
+                        Pago seguro procesado por Wompi (Bancolombia). Comercity nunca ve los datos de tu tarjeta.
+                    @endif
+                </span></p>
             </div>
 
-            <div x-show="method !== 'wompi'" x-cloak class="space-y-3">
+            <div x-show="isTransfer" x-cloak class="space-y-3">
                 <div class="rounded-2xl bg-raised border border-white/5 p-4 text-sm space-y-1.5">
                     <div class="flex justify-between"><span class="text-zinc-500">Número Nequi / Daviplata</span><span class="font-mono font-bold text-white">{{ $account['number'] }}</span></div>
                     <div class="flex justify-between"><span class="text-zinc-500">Titular</span><span class="text-zinc-300">{{ $account['holder'] }}</span></div>
                 </div>
-                <select x-model="method" class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
+                <select x-model="transferWith" class="w-full bg-raised border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white">
                     <option value="nequi">Transferí por Nequi</option>
                     <option value="daviplata">Transferí por Daviplata</option>
                 </select>
@@ -99,13 +135,17 @@
             <p x-show="error" x-text="error" class="text-sm font-semibold text-red-400"></p>
 
             <button type="submit" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold py-3.5 rounded-xl shadow-lg shadow-brand/25">
-                <x-lucide-wallet class="w-5 h-5" />
-                <span x-text="method === 'wompi' ? 'Pagar con Wompi' : 'Enviar comprobante'"></span>
+                <x-lucide-lock class="w-5 h-5" />
+                <span x-text="buttonLabel"></span>
             </button>
+
+            @if ($sandbox)
+                @include('wallet.partials.checkout')
+            @endif
         </form>
 
         {{-- Movimientos --}}
-        <div class="lg:col-span-2 rounded-[2rem] border border-white/5 bg-surface p-6 sm:p-7">
+        <div class="min-w-0 lg:col-span-2 rounded-[2rem] border border-white/5 bg-surface p-6 sm:p-7">
             <h2 class="text-xl font-black text-white mb-4 flex items-center gap-2"><x-lucide-receipt class="w-5 h-5 text-primary" /> Movimientos</h2>
             @forelse ($transactions as $movement)
                 <div class="flex items-center justify-between gap-3 py-3 border-b border-white/5 last:border-0">

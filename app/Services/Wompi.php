@@ -18,6 +18,15 @@ class Wompi
         return (string) config('services.wompi.public_key');
     }
 
+    /**
+     * true mientras la llave sea de pruebas (sandbox): ahí se permiten los pagos simulados.
+     * Con una llave pub_prod_ los pagos simulados desaparecen automáticamente.
+     */
+    public static function isSandbox(): bool
+    {
+        return ! Str::startsWith(self::publicKey(), 'pub_prod_');
+    }
+
     public static function baseUrl(): string
     {
         return Str::startsWith(self::publicKey(), 'pub_prod_')

@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Models\WalletTransaction;
 use App\Services\Wallet;
 use App\Services\Wompi;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -27,6 +28,16 @@ class WalletController extends Controller
     /** Montos sugeridos en la pantalla de recarga */
     public const SUGGESTED = [10000, 20000, 50000, 100000];
 
+    /** Métodos de la pasarela que se pueden simular en modo de pruebas */
+    public const SIMULATED_METHODS = [
+        'card' => 'Tarjeta',
+        'pse' => 'PSE',
+        'nequi_push' => 'Nequi',
+        'bancolombia' => 'Botón Bancolombia',
+        'daviplata_otp' => 'Daviplata',
+        'efecty' => 'Efecty',
+    ];
+
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -39,6 +50,7 @@ class WalletController extends Controller
             'minRecharge' => self::MIN_RECHARGE,
             'referencePrefix' => self::referencePrefix($user->id),
             'account' => Setting::transferAccount(),
+            'sandbox' => Wompi::isSandbox(),
         ]);
     }
 
@@ -103,6 +115,62 @@ class WalletController extends Controller
         ]);
 
         return redirect()->route('wallet.index')->with('success', 'Recibimos tu comprobante. El saldo se abonará apenas verifiquemos la transferencia.');
+    }
+
+    /**
+     * Pago simulado de la pasarela (solo con llave de pruebas). Recrea el resultado de una
+     * transacción real: aprobada abona el saldo; rechazada queda en el historial sin abonar.
+     * Nunca recibe datos de tarjetas ni cuentas reales.
+     */
+    public function simulate(Request $request): RedirectResponse|JsonResponse
+    {
+        abort_unless(Wompi::isSandbox(), 404);
+
+        $user = $request->user();
+        $validated = $request->validate([
+            'amount' => ['required', 'integer', 'min:'.self::MIN_RECHARGE, 'max:'.self::MAX_RECHARGE],
+            'method' => ['required', Rule::in(array_keys(self::SIMULATED_METHODS))],
+            'outcome' => ['required', Rule::in(['approved', 'declined'])],
+            'detail' => ['nullable', 'string', 'max:60'],
+        ], [
+            'amount.min' => 'La recarga mínima es de $'.number_format(self::MIN_RECHARGE, 0, ',', '.').'.',
+        ]);
+
+        $amount = (int) $validated['amount'];
+        $label = self::SIMULATED_METHODS[$validated['method']];
+        $detail = trim((string) preg_replace('/[^\pL\pN •·*\-]/u', '', (string) ($validated['detail'] ?? '')));
+        $approved = $validated['outcome'] === 'approved';
+
+        $recharge = $user->walletTransactions()->create([
+            'type' => WalletTransaction::RECHARGE,
+            'concept' => 'recarga',
+            'description' => 'Recarga con '.$label.($detail !== '' ? ' · '.$detail : '').' (prueba)',
+            'amount' => $amount,
+            'status' => $approved ? 'pending' : 'rejected',
+            'payment_method' => 'sim_'.$validated['method'],
+            'transaction_id' => 'SIM-'.Str::upper(Str::random(12)),
+        ]);
+
+        if ($approved) {
+            Wallet::credit($recharge);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => $approved ? 'APPROVED' : 'DECLINED',
+                'reference' => $recharge->transaction_id,
+                'balance' => $user->fresh()->balance,
+                'date' => $recharge->created_at->format('d/m/Y h:i a'),
+            ]);
+        }
+
+        if (! $approved) {
+            return redirect()->route('wallet.index')->withErrors([
+                'payment' => 'Pago rechazado por la entidad ('.$label.'). No se descontó ni se abonó dinero.',
+            ]);
+        }
+
+        return redirect()->route('wallet.index')->with('success', '¡Pago aprobado con '.$label.'! Ya tienes $'.number_format($user->fresh()->balance, 0, ',', '.').' de saldo.');
     }
 
     /**
