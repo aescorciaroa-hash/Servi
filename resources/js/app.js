@@ -11,6 +11,7 @@ import interactiveMap from './servigo/map';
 import providerProfile, { productCard, availabilityManager, providerDashboard } from './servigo/provider';
 import chatView from './servigo/chat-view';
 import walletRecharge from './servigo/wallet';
+import paymentGateway from './servigo/payment-gateway';
 import { registerContactDirective } from './servigo/contact';
 import heroCarousel from './servigo/hero-carousel';
 import schedulePicker from './servigo/schedule-picker';
@@ -34,6 +35,7 @@ Alpine.data('availabilityManager', availabilityManager);
 Alpine.data('providerDashboard', providerDashboard);
 Alpine.data('chatView', chatView);
 Alpine.data('walletRecharge', walletRecharge);
+Alpine.data('paymentGateway', paymentGateway);
 Alpine.data('heroCarousel', heroCarousel);
 Alpine.data('schedulePicker', schedulePicker);
 

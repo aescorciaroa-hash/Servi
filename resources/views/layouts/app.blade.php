@@ -27,6 +27,10 @@
             <x-promotion-checkout-modal />
         @endif
 
+        @if (in_array($role, ['client', 'provider'], true))
+            <x-payment-gateway />
+        @endif
+
         <x-logout-form />
     </body>
 </html>

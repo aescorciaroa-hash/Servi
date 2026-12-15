@@ -67,7 +67,7 @@ class WalletTransaction extends Model
     }
 
     /**
-     * Nombre legible del método de pago (los simulados del sandbox llevan "(prueba)").
+     * Nombre legible del método de pago (para el admin; los simulados del sandbox llevan "(simulado)").
      */
     public function paymentLabel(): string
     {
@@ -76,7 +76,7 @@ class WalletTransaction extends Model
         if (str_starts_with($method, 'sim_')) {
             $name = \App\Http\Controllers\WalletController::SIMULATED_METHODS[substr($method, 4)] ?? 'Pasarela';
 
-            return $name.' (prueba)';
+            return $name.' (simulado)';
         }
 
         return ucfirst($method);

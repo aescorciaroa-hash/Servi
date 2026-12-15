@@ -63,7 +63,7 @@
                 <div class="bg-raised border border-primary/20 rounded-2xl p-4 flex items-start gap-3">
                     <x-lucide-shield-check class="w-5 h-5 text-primary shrink-0 mt-0.5" />
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                        Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas. Se paga con tu saldo prepago y se publica de inmediato.
+                        Tu promoción se posicionará en el <strong>carrusel principal de portada</strong> para todos los visitantes de Yaguará y el Huila durante 24 horas continuas. Pagas con tu saldo, tarjeta, PSE, Nequi o DaviPlata y se publica de inmediato.
                     </p>
                 </div>
 
@@ -278,7 +278,7 @@
                             <x-lucide-wallet class="w-5 h-5" />
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Pagar con mi saldo</h4>
+                            <h4 class="text-sm font-bold text-white">Resumen del pago</h4>
                             <p class="text-xs text-zinc-400">Sin mensualidades: solo pagas las pautas que publicas.</p>
                         </div>
                     </div>
@@ -300,21 +300,20 @@
 
                     <button
                         type="button"
-                        x-show="balance >= fee"
-                        @click="activate()"
+                        @click="pay()"
                         class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
                     >
-                        <x-lucide-check-circle-2 class="w-5 h-5" />
-                        <span>Publicar y pagar {{ $feeLabel }}</span>
+                        <x-lucide-lock class="w-5 h-5" />
+                        <span>Pagar {{ $feeLabel }} y publicar</span>
                     </button>
-                    <a
-                        x-show="balance < fee"
-                        href="{{ route('wallet.index') }}"
-                        class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all"
-                    >
-                        <x-lucide-wallet class="w-5 h-5" />
-                        <span>Recargar saldo</span>
-                    </a>
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                        <span class="text-[11px] text-zinc-500 mr-1">Saldo, tarjeta, PSE o billeteras</span>
+                        <x-payment-mark name="visa" size="sm" />
+                        <x-payment-mark name="mastercard" size="sm" />
+                        <x-payment-mark name="pse" size="sm" />
+                        <x-payment-mark name="nequi" size="sm" />
+                        <x-payment-mark name="daviplata" size="sm" />
+                    </div>
                 </div>
             </div>
 
@@ -354,7 +353,7 @@
                     </div>
                     <div class="flex justify-between pb-2 border-b border-white/5">
                         <span class="text-zinc-400">Valor Pagado:</span>
-                        <span class="font-bold text-primary">{{ $feeLabel }} COP (saldo)</span>
+                        <span class="font-bold text-primary">{{ $feeLabel }} COP</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-zinc-400">Vigencia:</span>

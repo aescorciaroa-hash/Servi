@@ -1,4 +1,4 @@
-// Modal para pautar una promoción en la vitrina (24 horas), pagada con el saldo prepago.
+// Modal para pautar una promoción en la vitrina (24 horas); se paga con el saldo o con la pasarela.
 import { http } from './http';
 
 const DEFAULTS = {
@@ -56,6 +56,27 @@ export default function promotionCheckout({ fee }) {
         this.image = URL.createObjectURL(file);
       }
     },
+    // Abre la pasarela (saldo, tarjeta, PSE, Nequi…); al aprobarse, publica la pauta cobrándola del saldo
+    pay() {
+      if (!this.$store.auth.isAuthenticated) {
+        this.$store.promo.close();
+        this.$store.auth.open();
+        return;
+      }
+      this.errorMessage = '';
+      window.dispatchEvent(new CustomEvent('open-payment', {
+        detail: {
+          amount: this.fee,
+          title: 'Pauta 24 horas en la portada',
+          allowBalance: true,
+          onPaid: () => {
+            this.balance = window.ServiGo.user?.balance ?? this.balance;
+            this.activate();
+          },
+        },
+      }));
+    },
+
     // Guarda la pauta en Laravel (POST /promotions) y la cobra del saldo; solo el dueño puede pautar
     async activate() {
       if (!this.$store.auth.isAuthenticated) {

@@ -322,7 +322,7 @@ class ServiGoFlowTest extends TestCase
         $client = $this->user('cliente@servigo.com');
         $this->actingAs($client);
 
-        $this->get('/saldo')->assertOk()->assertSee('Modo de prueba')->assertSee('PSE')->assertSee('Efecty')->assertSee('Bancolombia');
+        $this->get('/saldo')->assertOk()->assertSee('PSE')->assertSee('Efecty')->assertSee('Bancolombia')->assertDontSee('prueba');
 
         // Rechazado: queda en el historial pero no abona
         $this->postJson('/saldo/recargas/simulada', ['amount' => 20000, 'method' => 'card', 'outcome' => 'declined', 'detail' => 'Mastercard •••• 1111'])
@@ -335,15 +335,26 @@ class ServiGoFlowTest extends TestCase
             ->assertOk()->assertJson(['status' => 'APPROVED', 'balance' => 50000]);
         $this->assertSame(50000, $client->fresh()->balance);
 
-        // Validación: método inventado o monto bajo
+        // Efecty: queda pendiente hasta que el admin confirme el pago en el punto
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 20000, 'method' => 'efecty', 'outcome' => 'pending', 'detail' => 'Código 12345678'])
+            ->assertOk()->assertJson(['status' => 'PENDING']);
+        $this->assertSame(50000, $client->fresh()->balance);
+        $this->assertDatabaseHas('wallet_transactions', ['user_id' => $client->id, 'status' => 'pending', 'payment_method' => 'sim_efecty']);
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 20000, 'method' => 'pse', 'outcome' => 'pending'])->assertStatus(422);
+
+        // Pago directo de una compra (destacado de $3.000): se permite un monto menor al de las recargas
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 3000, 'method' => 'nequi_push', 'outcome' => 'approved', 'concept' => 'Destacado por 1 día'])
+            ->assertOk()->assertJson(['balance' => 53000]);
+        $this->assertDatabaseHas('wallet_transactions', ['user_id' => $client->id, 'description' => 'Recarga para destacado por 1 día con Nequi']);
+        $this->postJson('/saldo/recargas/simulada', ['amount' => 3000, 'method' => 'pse', 'outcome' => 'approved'])->assertStatus(422);
+
+        // Validación: método inventado
         $this->postJson('/saldo/recargas/simulada', ['amount' => 50000, 'method' => 'bitcoin', 'outcome' => 'approved'])->assertStatus(422);
-        $this->postJson('/saldo/recargas/simulada', ['amount' => 500, 'method' => 'pse', 'outcome' => 'approved'])->assertStatus(422);
 
         // Con llave de producción la simulación no existe
         config(['services.wompi.public_key' => 'pub_prod_xyz']);
         $this->postJson('/saldo/recargas/simulada', ['amount' => 50000, 'method' => 'pse', 'outcome' => 'approved'])->assertNotFound();
-        $this->get('/saldo')->assertOk()->assertDontSee('Modo de prueba');
-        $this->assertSame(50000, $client->fresh()->balance);
+        $this->assertSame(53000, $client->fresh()->balance);
     }
 
     public function test_transfer_recharge_waits_for_the_admin(): void

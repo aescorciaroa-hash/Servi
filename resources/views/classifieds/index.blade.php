@@ -149,7 +149,7 @@
                         </div>
                         @if ($active)
                             <div class="flex gap-2 shrink-0">
-                                <form method="POST" action="{{ route('classifieds.feature', $item) }}">
+                                <form method="POST" action="{{ route('classifieds.feature', $item) }}" data-pay="{{ $featurePrice }}" data-pay-title="Destacar clasificado {{ $featureDays }} días">
                                     @csrf
                                     <button class="px-4 py-2 rounded-xl bg-brand/15 border border-primary/30 text-primary text-xs font-extrabold flex items-center gap-1.5">
                                         <x-lucide-star class="w-3.5 h-3.5" /> Destacar {{ $featureDays }} días · {{ $money($featurePrice) }}

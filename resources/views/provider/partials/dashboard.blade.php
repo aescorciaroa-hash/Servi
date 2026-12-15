@@ -489,7 +489,7 @@
         </div>
     </div>
 
-    {{-- MÁS VISIBILIDAD: todo es opcional y se paga con saldo, sin mensualidades --}}
+    {{-- MÁS VISIBILIDAD: todo es opcional, se paga con saldo o con la pasarela, sin mensualidades --}}
     <div x-show="activeTab === 'visibility'" x-cloak class="mb-0! space-y-6 animate-in fade-in">
         <div class="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
             <x-lucide-gift class="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" />
@@ -504,12 +504,13 @@
             @else
                 <div class="grid sm:grid-cols-3 gap-4">
                     @foreach (\App\Http\Controllers\Provider\FeatureController::PLANS as $planKey => $plan)
-                        <form method="POST" action="{{ route('provider.feature', $business) }}" class="bg-surface rounded-2xl border border-white/10 p-5 flex flex-col gap-3">
+                        <form method="POST" action="{{ route('provider.feature', $business) }}" data-pay="{{ $dashboard['prices'][$plan['price']] }}" data-pay-title="Destacado por {{ $plan['label'] }}" class="bg-surface rounded-2xl border border-white/10 p-5 flex flex-col gap-3">
                             @csrf
                             <input type="hidden" name="plan" value="{{ $planKey }}" />
                             <span class="text-xs font-black uppercase tracking-wider text-zinc-400">{{ $plan['label'] }}</span>
                             <span class="text-3xl font-black text-white">{{ $money($dashboard['prices'][$plan['price']]) }}</span>
                             <button class="mt-auto py-3 rounded-xl bg-gradient-to-r from-brand to-brand-deep text-white font-extrabold text-sm">Destacar {{ $plan['label'] }}</button>
+                            <span class="text-[10px] text-center text-zinc-500">Saldo, tarjeta, PSE, Nequi, Daviplata, Bancolombia o Efecty</span>
                         </form>
                     @endforeach
                 </div>
@@ -584,7 +585,7 @@
                 <x-lucide-megaphone class="w-5 h-5 text-primary" /> Crear Promoción Flash
             </h2>
             <p class="text-sm text-gray-400 mb-6">
-                Esta promoción aparecerá en la vitrina de la página principal durante 24 horas. Se paga con tu saldo prepago y se publica al instante.
+                Esta promoción aparecerá en la vitrina de la página principal durante 24 horas. Pagas con tu saldo, tarjeta, PSE, Nequi o DaviPlata y se publica al instante.
             </p>
 
             <form @submit.prevent="createPromo()" class="space-y-4 max-w-xl">
@@ -672,8 +673,8 @@
 
                 <div class="pt-2">
                     <button type="submit" class="bg-gradient-to-r from-brand to-brand-deep hover:from-brand-hover hover:to-brand text-white font-extrabold py-3.5 px-7 rounded-xl transition-all shadow-lg shadow-brand/25 flex items-center gap-2">
-                        <x-lucide-wallet class="w-4 h-4" />
-                        <span>Continuar y pagar con saldo ({{ $money($fee) }})</span>
+                        <x-lucide-lock class="w-4 h-4" />
+                        <span>Continuar al pago ({{ $money($fee) }})</span>
                     </button>
                 </div>
             </form>
